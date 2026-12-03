@@ -1,28 +1,50 @@
 spriteTypes = {
-	# With transparency, save file with DXT5
-
-	#########################
-	#		CHARACTERS		#
-	#########################
-
-	# Joyrge Joyd
-    spriteType = {
-        name = GFX_SAL_joyrge_joyd
-        texturefile = gfx/leaders/SAL/portrait_SAL_joyge_joyd.dds
-    }
-    spriteType = {
-        name = GFX_idea_SAL_joyrge_joyd
-        texturefile = gfx/interface/SAL/idea_SAL_joyrge_joyd.dds
-    }
-
-    # Antosha
-    spriteType = {
-        name = GFX_SAL_antosha
-        texturefile = gfx/leaders/SAL/portrait_SAL_antosha.dds
-    }
-    spriteType = {
-        name = GFX_idea_SAL_antosha
-        texturefile = gfx/interface/SAL/idea_SAL_antosha.dds
-    }
-
+	spriteType = {
+		name = GFX_SAL_anton
+		texturefile = "gfx/leaders/SAL/Artem.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_joyrge_joyd
+		texturefile = "gfx/leaders/SAL/portrait_SAL_joyge_joyd.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_joyrge_joyd
+		texturefile = "gfx/interface/SAL/idea_SAL_joyrge_joyd.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_antosha
+		texturefile = "gfx/leaders/SAL/portrait_SAL_antosha.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_antosha
+		texturefile = "gfx/interface/SAL/idea_SAL_Antosha.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_israel_pedir
+		texturefile = "gfx/leaders/SAL/portrait_SAL_israel_pedir.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_israel_pedir
+		texturefile = "gfx/interface/SAL/idea_SAL_israel_pedir.dds"
+	}
+	spriteType = {
+		name = GFX_focus_SAL_cultural_delegation
+		texturefile = "gfx/interface/focus_invite_antonland.dds"
+	}
+	spriteType = {
+		name = GFX_focus_SAL_speedland_exchange
+		texturefile = "gfx/interface/focus_invite_speedland.dds"
+	}
+	spriteType = {
+		name = GFX_focus_SAL_athens_matinee
+		texturefile = "gfx/interface/focus_invite_leankingdom.dds"
+	}
+	spriteType = {
+		name = GFX_focus_SAL_second_rome
+		texturefile = "gfx/interface/focus_invite_gogapolis.dds"
+	}
+	spriteType = {
+		name = GFX_focus_SAL_riga_picture_house
+		texturefile = "gfx/interface/focus_invite_youssef.dds"
+	}
 }

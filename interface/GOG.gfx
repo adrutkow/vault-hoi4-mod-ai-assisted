@@ -1,0 +1,10 @@
+spriteTypes = {
+	spriteType = {
+		name = GFX_focus_GOG_forum_budget
+		texturefile = "gfx/interface/focus_invite_gogapolis.dds"
+	}
+	spriteType = {
+		name = GFX_focus_GOG_athens_pilot_exchange
+		texturefile = "gfx/interface/focus_invite_leankingdom.dds"
+	}
+}

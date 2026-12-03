@@ -41,5 +41,23 @@ ideas = {
 				army_core_defence_factor = 0.05
 			}
 		}
+
+		GOG_certified_dispatches = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.075
+				political_power_gain = 0.04
+			}
+		}
+
+		GOG_common_escort_tables = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				convoy_escort_efficiency = 0.1
+				naval_morale_factor = 0.04
+			}
+		}
 	}
 }

@@ -37,3 +37,18 @@ GLO_baltic = {
 	color = rgb { 26 116 171 }
 	color_ui = rgb { 26 116 171 }
 }
+
+SPE_theocratic = {
+	color = rgb { 198 154 33 }
+	color_ui = rgb { 198 154 33 }
+}
+
+SPE_islamic = {
+	color = rgb { 47 128 78 }
+	color_ui = rgb { 47 128 78 }
+}
+
+SPE_ultra_nationalist = {
+	color = rgb { 111 101 49 }
+	color_ui = rgb { 111 101 49 }
+}

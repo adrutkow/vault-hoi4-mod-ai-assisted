@@ -66,6 +66,10 @@ on_actions = {
 					limit = { has_idea = SPE_biter_cleanup_program }
 					subtract_from_variable = { var = SPE_pollution value = 2 }
 				}
+				if = {
+					limit = { has_idea = SPE_low_emission_program }
+					subtract_from_variable = { var = SPE_pollution value = 2 }
+				}
 				clamp_variable = { var = SPE_pollution min = 0 max = 100 }
 
 				if = {

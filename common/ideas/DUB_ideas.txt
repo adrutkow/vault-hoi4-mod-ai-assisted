@@ -224,5 +224,41 @@ ideas = {
 				consumer_goods_factor = -0.03
 			}
 		}
+
+		DUB_midnight_broadcasts = {
+			picture = DUB_freaky_rite
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.065
+				land_reinforce_rate = 0.015
+				stability_factor = -0.02
+			}
+		}
+
+		DUB_protected_quiet_hours = {
+			picture = DUB_freaky_rite
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.04
+				production_factory_efficiency_gain_factor = 0.035
+			}
+		}
+
+		DUB_clinic_network = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				experience_loss_factor = -0.08
+			}
+		}
+
+		DUB_joint_pilotage = {
+			picture = generic_naval_manufacturer_1
+			removal_cost = -1
+			modifier = {
+				convoy_escort_efficiency = 0.09
+				spotting_chance = 0.04
+			}
+		}
 	}
 }

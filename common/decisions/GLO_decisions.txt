@@ -133,6 +133,52 @@ GLO_trade_reserves_category = {
 			modifier = { factor = 0 has_war = no }
 		}
 	}
+
+	GLO_refit_the_escort_berths = {
+		icon = generic_industry
+		cost = 0
+		days_re_enable = 180
+		visible = { has_completed_focus = GLO_keep_the_tugboats_ready }
+		available = {
+			GLO_home_port_open = yes
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_30_tt
+				check_variable = { GLO_trade_reserves > 29 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = GLO_trade_reserves value = 30 }
+			add_timed_idea = { idea = GLO_emergency_dry_docks days = 120 }
+		}
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 0 has_war = no }
+			modifier = { factor = 0 check_variable = { GLO_trade_reserves < 55 } }
+		}
+	}
+
+	GLO_open_the_orchard_stores = {
+		icon = generic_industry
+		cost = 0
+		days_re_enable = 180
+		visible = { has_completed_focus = GLO_applejacks_winter_stores }
+		available = {
+			GLO_home_port_open = yes
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_25_tt
+				check_variable = { GLO_trade_reserves > 24 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = GLO_trade_reserves value = 25 }
+			add_timed_idea = { idea = GLO_orchard_provision_trains days = 120 }
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0 has_war = no }
+			modifier = { factor = 0 check_variable = { GLO_trade_reserves < 50 } }
+		}
+	}
 }
 
 GLO_baltic_charter_category = {

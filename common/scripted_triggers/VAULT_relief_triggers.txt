@@ -1,0 +1,53 @@
+VAULT_relief_member = {
+	OR = {
+		tag = SPE
+		tag = BIT
+		tag = DUB
+		tag = SLA
+		tag = GLO
+		tag = SAL
+		tag = SPO
+		tag = GOG
+	}
+}
+
+VAULT_needs_relief = {
+	OR = {
+		has_war = yes
+		has_stability < 0.60
+	}
+}
+
+VAULT_relief_available_for_work = {
+	VAULT_relief_member = yes
+	has_capitulated = no
+	NOT = { has_idea = VAULT_civilian_relief }
+	NOT = { has_idea = VAULT_field_relief }
+	NOT = { has_idea = VAULT_relief_provider }
+}
+
+VAULT_relief_office_free = {
+	VAULT_relief_available_for_work = yes
+	NOT = { has_country_flag = VAULT_relief_offer_pending }
+}
+
+VAULT_can_work_with = {
+	NOT = { tag = $PARTNER$ }
+	NOT = { has_war_with = $PARTNER$ }
+	NOT = { is_embargoing = $PARTNER$ }
+	NOT = { is_embargoed_by = $PARTNER$ }
+}
+
+# Evaluated from the prospective donor when the request is answered.
+VAULT_can_accept_relief_request = {
+	VAULT_relief_available_for_work = yes
+	has_country_flag = VAULT_relief_offer_pending
+	NOT = { has_political_power < 15 }
+	country_exists = event_target:VAULT_relief_requester
+	VAULT_can_work_with = { PARTNER = event_target:VAULT_relief_requester }
+	event_target:VAULT_relief_requester = {
+		VAULT_relief_available_for_work = yes
+		has_country_flag = VAULT_relief_offer_pending
+		VAULT_needs_relief = yes
+	}
+}

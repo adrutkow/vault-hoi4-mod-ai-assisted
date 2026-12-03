@@ -1,0 +1,99 @@
+SAL_moscow_open = {
+	tag = SAL
+	has_capitulated = no
+	owns_state = 219
+	controls_state = 219
+}
+
+SAL_provincial_venues_open = {
+	tag = SAL
+	has_capitulated = no
+	OR = {
+		AND = { owns_state = 248 controls_state = 248 }
+		AND = { owns_state = 223 controls_state = 223 }
+	}
+}
+
+# The provincial screen network can take over if Moscow is cut off.
+SAL_cultural_network_open = {
+	OR = {
+		SAL_moscow_open = yes
+		AND = {
+			has_completed_focus = SAL_provincial_screening_network
+			SAL_provincial_venues_open = yes
+		}
+	}
+}
+
+SAL_is_vault_partner = {
+	OR = {
+		tag = SPE
+		tag = DUB
+		tag = SLA
+		tag = GLO
+		tag = GOG
+		tag = SPO
+		tag = BIT
+	}
+}
+
+# Evaluated from the country receiving an offer or hosting a touring company.
+SAL_can_host_exchange = {
+	SAL_is_vault_partner = yes
+	country_exists = SAL
+	SAL = { SAL_cultural_network_open = yes }
+	has_capitulated = no
+	NOT = { has_war_with = SAL }
+	NOT = { is_embargoing = SAL }
+	NOT = { is_embargoed_by = SAL }
+}
+
+SAL_active_exchange_partner = {
+	has_country_flag = SAL_cultural_exchange_signed
+	SAL_can_host_exchange = yes
+}
+
+SAL_can_offer_tver_pact = {
+	SAL_cultural_network_open = yes
+	country_exists = DUB
+	owns_state = 247
+	controls_state = 247
+	NOT = { has_war_with = DUB }
+	NOT = { has_wargoal_against = DUB }
+	DUB = {
+		has_capitulated = no
+		NOT = { has_wargoal_against = SAL }
+	}
+}
+
+SAL_can_contest_speedland = {
+	is_subject = no
+	has_capitulated = no
+	country_exists = SPE
+	SPE = { has_capitulated = no }
+	NOT = { is_in_faction_with = SPE }
+	NOT = { has_war_together_with = SPE }
+	NOT = { has_truce_with = SPE }
+	NOT = { has_non_aggression_pact_with = SPE }
+}
+
+SAL_can_join_bucket_front = {
+	BIT_bucket_compact_operating = yes
+	SAL_can_contest_speedland = yes
+	NOT = { has_war_with = SPE }
+	BIT = { has_war_with = SPE }
+}
+
+# The Antonian request is the counterpart to the Biters' own second-front offer.
+SAL_can_call_bucket_front = {
+	BIT_bucket_compact_operating = yes
+	SAL_can_contest_speedland = yes
+	has_war_with = SPE
+	BIT = {
+		NOT = { has_war_with = SPE }
+		NOT = { is_in_faction_with = SPE }
+		NOT = { has_war_together_with = SPE }
+		NOT = { has_truce_with = SPE }
+		NOT = { has_non_aggression_pact_with = SPE }
+	}
+}

@@ -417,5 +417,31 @@ ideas = {
 				supply_consumption_factor = -0.035
 			}
 		}
+
+		SLA_public_lean_canteens = {
+			picture = generic_agrarian_society
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.025
+				industry_repair_factor = 0.10
+			}
+		}
+
+		SLA_saturday_matinees = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.04
+				army_morale_factor = 0.03
+			}
+		}
+
+		SLA_lantern_convoys = {
+			picture = generic_naval_manufacturer_1
+			removal_cost = -1
+			modifier = {
+				convoy_escort_efficiency = 0.05
+			}
+		}
 	}
 }

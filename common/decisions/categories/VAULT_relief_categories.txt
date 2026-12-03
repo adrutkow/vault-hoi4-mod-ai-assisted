@@ -1,0 +1,6 @@
+VAULT_relief_category = {
+	icon = generic_political_discourse
+	visible_when_empty = yes
+	allowed = { VAULT_relief_member = yes }
+	visible = { VAULT_relief_member = yes }
+}

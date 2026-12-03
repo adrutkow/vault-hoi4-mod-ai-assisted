@@ -275,5 +275,51 @@ ideas = {
 				production_speed_buildings_factor = 0.05
 			}
 		}
+
+		SPE_low_emission_program = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.05
+			}
+		}
+
+		SPE_redline_shift_program = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.08
+				equipment_conversion_speed = 0.10
+				stability_factor = -0.03
+			}
+		}
+
+		SPE_marshal_shift_orders = {
+			picture = SPE_krzyk_brzeszczykiewicz
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.05
+				training_time_army_factor = -0.07
+				consumer_goods_factor = 0.03
+			}
+		}
+
+		SPE_parish_workshop_charter = {
+			picture = SPE_remag_torio
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.035
+				supply_consumption_factor = -0.025
+			}
+		}
+
+		SPE_mosque_workshop_charter = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+				consumer_goods_factor = -0.03
+			}
+		}
 	}
 }

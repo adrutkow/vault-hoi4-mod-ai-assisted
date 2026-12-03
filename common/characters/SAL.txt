@@ -1,73 +1,119 @@
 characters = {
+	SAL_anton = {
+		name = SAL_anton
+		portraits = {
+			civilian = { large = GFX_SAL_anton }
+		}
+		country_leader = {
+			desc = SAL_anton_desc
+			ideology = fascism_ideology
+			traits = { SAL_patron_of_the_court }
+		}
+	}
+
 	SAL_joyrge_joyd = {
 		name = SAL_joyrge_joyd
 		portraits = {
-			civilian = {
-				large = GFX_SAL_joyrge_joyd
-				small = GFX_idea_SAL_joyrge_joyd
-			}
+			civilian = { large = GFX_SAL_joyrge_joyd small = GFX_idea_SAL_joyrge_joyd }
+			army = { small = GFX_idea_SAL_joyrge_joyd }
 		}
 		country_leader = {
+			desc = SAL_joyrge_joyd_desc
 			ideology = conservatism
-
-			traits = {
-				trait_sal_joyrge
-			}
-
+			traits = { trait_sal_joyrge }
 		}
 		advisor = {
 			cost = 100
-			slot = theorist
+			slot = political_advisor
 			idea_token = SAL_joyrge_joyd
-			ledger = army
-			allowed = {
-				original_tag = SAL
-			}
-			available = {
-
-			}
-			traits = {
-				
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = six_seven_tasty_crousty }
+			traits = { SAL_kitchen_quartermaster }
 		}
 	}
 
 	SAL_antosha = {
 		name = SAL_antosha
 		portraits = {
-			civilian = {
-				large = GFX_SAL_antosha
-				small = GFX_idea_SAL_antosha
-			}
+			civilian = { large = GFX_SAL_antosha small = GFX_idea_SAL_antosha }
+			army = { small = GFX_idea_SAL_antosha }
 		}
 		country_leader = {
+			desc = SAL_antosha_desc
 			ideology = marxism
-
-			traits = {
-				trait_sal_antosha
-			}
-
+			traits = { trait_sal_antosha }
 		}
-		# advisor = {
-		# 	cost = 100
-		# 	slot = theorist
-		# 	idea_token = SAL_antosha
-		# 	ledger = army
-		# 	allowed = {
-		# 		original_tag = SAL
-		# 	}
-		# 	available = {
+		advisor = {
+			cost = 100
+			slot = political_advisor
+			idea_token = SAL_antosha
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_artists_council }
+			traits = { SAL_cooperative_director }
+		}
+	}
 
-		# 	}
-		# 	traits = {
-				
-		# 	}
-		# 	ai_will_do = {
-		# 		factor = 1.000
-		# 	}
-		# }
+	SAL_israel_pedir = {
+		name = SAL_israel_pedir
+		portraits = {
+			civilian = { large = GFX_SAL_israel_pedir small = GFX_idea_SAL_israel_pedir }
+			army = { small = GFX_idea_SAL_israel_pedir }
+		}
+		country_leader = {
+			desc = SAL_israel_pedir_desc
+			ideology = despotism
+			traits = { SAL_keeper_of_the_golden_banner }
+		}
+		advisor = {
+			cost = 100
+			slot = political_advisor
+			idea_token = SAL_israel_pedir
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_archive_of_antonland }
+			traits = { SAL_repertory_curator }
+		}
+	}
+
+	SAL_katya_sokolova = {
+		name = SAL_katya_sokolova
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_5 }
+		}
+		advisor = {
+			cost = 100
+			slot = political_advisor
+			idea_token = SAL_katya_sokolova
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_apprentice_schools }
+			traits = { SAL_apprentice_instructor }
+		}
+	}
+
+	SAL_pavel_zhuravlev = {
+		name = SAL_pavel_zhuravlev
+		portraits = {
+			army = {
+				large = GFX_portrait_gre_charalambos_katsimitros
+				small = GFX_portrait_GRE_charalambos_katsimitros_small
+			}
+		}
+		corps_commander = {
+			desc = SAL_pavel_zhuravlev_desc
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+			traits = { infantry_officer trait_cautious }
+		}
+		advisor = {
+			cost = 100
+			slot = army_chief
+			ledger = army
+			idea_token = SAL_pavel_zhuravlev
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_arm_the_regional_staff }
+			traits = { army_chief_defensive_2 }
+		}
 	}
 }

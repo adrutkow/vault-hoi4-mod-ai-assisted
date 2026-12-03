@@ -168,6 +168,54 @@ focus_tree = {
 		ai_will_do = { factor = 2 }
 	}
 
+	focus = {
+		id = DUB_wire_the_meowlcast
+		icon = GFX_focus_DUB_play_me
+		x = 2
+		y = 3
+		cost = 4
+		prerequisite = { focus = DUB_meatballcraft }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 25
+			unlock_decision_category_tooltip = DUB_meowlcast_category
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_soundproof_the_boxes
+		icon = GFX_focus_DUB_branling
+		x = 3
+		y = 5
+		cost = 4
+		prerequisite = { focus = DUB_wire_the_meowlcast }
+		prerequisite = { focus = DUB_purr_census }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_stability = 0.02
+			custom_effect_tooltip = DUB_quiet_hours_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_nine_lives_clinics
+		icon = GFX_focus_DUB_meowl_kits_3
+		x = 10
+		y = 5
+		cost = 5
+		prerequisite = { focus = DUB_purr_census }
+		prerequisite = { focus = DUB_meowl_kits_3 }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			set_technology = { tech_field_hospital = 1 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 55 producer = DUB }
+			add_ideas = DUB_clinic_network
+		}
+		ai_will_do = { factor = 3 }
+	}
+
 	# The Northern Works
 
 	focus = {
@@ -549,6 +597,27 @@ focus_tree = {
 			add_ideas = DUB_guard_maneuvers
 		}
 		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_turntable_hydrophones
+		icon = GFX_goal_generic_radar
+		x = 37
+		y = 5
+		cost = 5
+		prerequisite = { focus = DUB_convoy_watch }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		available = {
+			owns_state = 825
+			controls_state = 825
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			825 = { add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+			navy_experience = 12
+			add_tech_bonus = { name = DUB_turntable_hydrophones bonus = 0.35 uses = 1 category = electronics }
+		}
+		ai_will_do = { factor = 3 }
 	}
 
 	# Who Runs Dubstepland
@@ -1023,6 +1092,24 @@ focus_tree = {
 			SPO = { add_timed_idea = { idea = DUB_snow_exchange days = 365 } }
 		}
 		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_race_the_winter_convoys
+		icon = GFX_focus_DUB_tastier_snow
+		x = 66
+		y = 3
+		cost = 4
+		prerequisite = { focus = DUB_lean_barrel_regatta }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		available = {
+			DUB_winter_regatta_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SLA = { country_event = { id = dubstepland.24 } }
+		}
+		ai_will_do = { factor = 3 }
 	}
 
 	focus = {

@@ -79,6 +79,34 @@ BIT_evolution_category = {
 		}
 		ai_will_do = { factor = 2 }
 	}
+
+	BIT_rotate_the_nest_watch = {
+		icon = generic_prepare_civil_war
+		cost = 20
+		days_re_enable = 180
+		visible = { has_completed_focus = BIT_call_the_nest_watch }
+		available = {
+			BIT_nests_survive = yes
+			has_war = yes
+			NOT = { has_idea = BIT_nest_watch_rotation }
+			custom_trigger_tooltip = {
+				tooltip = BIT_evolution_20_tt
+				check_variable = { BIT_evolution > 19 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = BIT_evolution value = 20 }
+			add_timed_idea = { idea = BIT_nest_watch_rotation days = 120 }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { has_completed_focus = BIT_behemoth_broods }
+				check_variable = { BIT_evolution < 65 }
+			}
+		}
+	}
 }
 
 BIT_cloud_category = {

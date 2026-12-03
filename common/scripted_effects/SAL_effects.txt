@@ -1,0 +1,56 @@
+SAL_clear_culture_spirits = {
+	remove_ideas = { new_age_1 new_age_2 new_age_3 new_age_4 new_age_5 }
+}
+
+SAL_update_cultural_reach = {
+	if = {
+		limit = {
+			SAL_cultural_network_open = yes
+			has_completed_focus = a_new_era
+		}
+		add_to_variable = { var = SAL_cultural_reach value = 1 }
+		if = {
+			limit = { has_completed_focus = SAL_provincial_screening_network }
+			add_to_variable = { var = SAL_cultural_reach value = 1 }
+		}
+		if = {
+			limit = { any_other_country = { SAL_active_exchange_partner = yes } }
+			add_to_variable = { var = SAL_cultural_reach value = 1 }
+		}
+		clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+	}
+}
+
+# Each partner can sign one exchange. A cancelled route can still resume after peace.
+SAL_register_exchange = {
+	set_country_flag = SAL_cultural_exchange_signed
+	add_opinion_modifier = { target = SAL modifier = medium_increase }
+	SAL = {
+		add_opinion_modifier = { target = PREV modifier = medium_increase }
+		add_to_variable = { var = SAL_cultural_reach value = 8 }
+		clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		country_event = { id = antonland.17 }
+	}
+}
+
+# Also registers the held Antonian provinces when upgrading an existing save.
+SAL_register_original_provinces = {
+	every_owned_state = {
+		limit = {
+			is_controlled_by = SAL
+			NOT = { is_core_of = SAL }
+			OR = {
+				state = 205
+				state = 223
+				state = 242
+				state = 243
+				state = 246
+				state = 247
+				state = 248
+				state = 253
+				state = 254
+			}
+		}
+		add_core_of = SAL
+	}
+}

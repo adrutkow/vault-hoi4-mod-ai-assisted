@@ -134,3 +134,32 @@ SPE_ensure_holy_militia = {
 		}
 	}
 }
+
+SPE_BIT_offer_gauge_exchange = {
+	if = {
+		limit = { SPE_BIT_gauge_exchange_possible = yes }
+		set_global_flag = { flag = SPE_BIT_gauge_offer_pending value = 1 days = 21 }
+		if = {
+			limit = { tag = SPE }
+			BIT = { country_event = { id = border_gauges.1 } }
+		}
+		else = {
+			SPE = { country_event = { id = border_gauges.2 } }
+		}
+	}
+}
+
+SPE_BIT_sign_gauge_exchange = {
+	clr_global_flag = SPE_BIT_gauge_offer_pending
+	set_global_flag = SPE_BIT_gauge_exchange_signed
+	BIT = {
+		add_to_variable = { var = BIT_evolution value = 10 }
+		clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+		add_tech_bonus = { name = SPE_BIT_gauge_exchange_bonus bonus = 0.40 uses = 1 category = electronics }
+		add_opinion_modifier = { target = SPE modifier = medium_increase }
+	}
+	SPE = {
+		add_tech_bonus = { name = SPE_BIT_gauge_exchange_bonus bonus = 0.40 uses = 1 category = industry }
+		add_opinion_modifier = { target = BIT modifier = medium_increase }
+	}
+}

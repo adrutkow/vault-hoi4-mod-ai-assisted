@@ -1,0 +1,6 @@
+spriteTypes = {
+	spriteType = {
+		name = GFX_portrait_SPO_spood
+		texturefile = "gfx/leaders/SPO/Spood.dds"
+	}
+}

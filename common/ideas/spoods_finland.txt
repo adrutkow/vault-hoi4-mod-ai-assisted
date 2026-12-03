@@ -1,103 +1,72 @@
 ideas = {
-
-	country = { 
-
-        vault_reperations_light = {
-				picture = SOV_second_five_year_plan
-			allowed = {
-				tag = spo
-			}
-			available = {
-			
-			}
-			cancel ={
-			
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-		
-				
+	country = {
+		vault_reperations_light = {
+			picture = SOV_second_five_year_plan
+			allowed = { original_tag = SPO }
 			removal_cost = -1
-				
 			modifier = {
-
-				  consumer_goods_factor = -0.2
-				  production_speed_buildings_factor = 0.2
+				consumer_goods_factor = -0.035
+				production_speed_buildings_factor = 0.05
 			}
 		}
-		
+
 		vault_reperations_mid = {
-				picture = SOV_second_five_year_plan
-			allowed = {
-				tag= spo
-			}
-			available = {
-			
-			}
-			cancel ={
-			
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-		
-				
+			picture = SOV_second_five_year_plan
+			allowed = { original_tag = SPO }
 			removal_cost = -1
-				
 			modifier = {
-
-				  consumer_goods_factor = -0.4
-				  production_speed_buildings_factor = 0.4
+				consumer_goods_factor = -0.065
+				production_speed_buildings_factor = 0.085
+				stability_factor = -0.025
 			}
 		}
-		
+
 		vault_reperations_harsh = {
-				picture = SOV_second_five_year_plan
-			allowed = {
-				tag= spo
-			}
-			available = {
-			
-			}
-			cancel ={
-			
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-		
-				
+			picture = SOV_second_five_year_plan
+			allowed = { original_tag = SPO }
 			removal_cost = -1
-				
 			modifier = {
-
-				  consumer_goods_factor = -1
-				  production_speed_buildings_factor = 1
+				consumer_goods_factor = -0.1
+				production_speed_buildings_factor = 0.12
+				stability_factor = -0.055
+				trade_opinion_factor = -0.1
 			}
 		}
-		
-		
 
+		SPO_winter_field_manual = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.12
+				acclimatization_cold_climate_gain_factor = 0.10
+			}
+		}
 
+		SPO_winter_harbour_pilots = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				naval_attrition = -0.06
+				repair_speed_factor = 0.06
+			}
+		}
 
+		SPO_winter_mail_service = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.04
+				political_power_gain = 0.05
+			}
+		}
 
-
-
-
-
-
-
-
-
-
-
-
-    }
+		SPO_joint_ice_charts = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				naval_supply_consumption_factor = -0.07
+				trade_opinion_factor = 0.09
+			}
+		}
+	}
 }

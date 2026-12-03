@@ -260,5 +260,32 @@ ideas = {
 				trade_opinion_factor = 0.08
 			}
 		}
+
+		GLO_emergency_dry_docks = {
+			picture = generic_naval_manufacturer_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.09
+				repair_speed_factor = 0.10
+			}
+		}
+
+		GLO_orchard_provision_trains = {
+			picture = GLO_applejack
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.10
+				supply_consumption_factor = -0.045
+			}
+		}
+
+		GLO_antonian_costume_deliveries = {
+			picture = GLO_rarity
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.05
+				production_factory_start_efficiency_factor = 0.045
+			}
+		}
 	}
 }

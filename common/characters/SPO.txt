@@ -1,0 +1,31 @@
+characters = {
+	SPO_spood = {
+		name = SPO_spood
+		portraits = {
+			civilian = { large = GFX_portrait_SPO_spood }
+		}
+		country_leader = {
+			ideology = fascism_ideology
+		}
+		country_leader = {
+			ideology = despotism
+		}
+	}
+
+	SPO_aino_sarkka = {
+		name = SPO_aino_sarkka
+		portraits = {
+			civilian = { small = GFX_idea_generic_political_advisor_europe_5 }
+			army = { small = GFX_idea_generic_political_advisor_europe_5 }
+		}
+		advisor = {
+			cost = 100
+			slot = political_advisor
+			idea_token = SPO_aino_sarkka
+			allowed = { original_tag = SPO }
+			available = { has_completed_focus = SPO_raise_the_lantern_patrols }
+			traits = { SPO_lantern_quartermaster }
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

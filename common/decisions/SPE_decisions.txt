@@ -18,6 +18,45 @@ SPE_pollution_decisions_category = {
 			}
 		}
 	}
+
+	SPE_run_low_emission_shifts = {
+		icon = generic_industry
+		cost = 25
+		days_re_enable = 150
+		visible = { has_completed_focus = SPE_reclaim_factory_heat }
+		available = {
+			check_variable = { SPE_pollution > 14 }
+			NOT = { has_idea = SPE_low_emission_program }
+		}
+		complete_effect = {
+			add_timed_idea = { idea = SPE_low_emission_program days = 84 }
+			custom_effect_tooltip = SPE_low_emission_weekly_tt
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 check_variable = { SPE_pollution < 45 } }
+		}
+	}
+
+	SPE_authorize_redline_run = {
+		icon = generic_industry
+		cost = 20
+		days_re_enable = 180
+		visible = { has_completed_focus = SPE_redline_the_beacons }
+		available = {
+			check_variable = { SPE_pollution < 86 }
+			NOT = { has_idea = SPE_redline_shift_program }
+		}
+		complete_effect = {
+			add_to_variable = { var = SPE_pollution value = 15 }
+			clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			add_timed_idea = { idea = SPE_redline_shift_program days = 90 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 check_variable = { SPE_pollution > 54 } }
+		}
+	}
 }
 
 SPE_faith_decisions_category = {

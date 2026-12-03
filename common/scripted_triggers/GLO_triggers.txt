@@ -168,3 +168,11 @@ GLO_french_account_closed = {
 		FRA = { is_subject_of = GLO }
 	}
 }
+
+# The costume offer checks the warehouses, the shipping route and the screening network.
+GLO_antonian_costume_trade_open = {
+	country_exists = GLO
+	GLO = { GLO_home_port_open = yes }
+	GLO_active_trade_partner = yes
+	SAL_cultural_network_open = yes
+}

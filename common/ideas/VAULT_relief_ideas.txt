@@ -1,0 +1,30 @@
+ideas = {
+	country = {
+		VAULT_civilian_relief = {
+			picture = generic_goods_red_bonus
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.035
+				consumer_goods_factor = -0.035
+			}
+		}
+
+		VAULT_field_relief = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.075
+				army_morale_factor = 0.04
+			}
+		}
+
+		VAULT_relief_provider = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.08
+				political_power_gain = 0.045
+			}
+		}
+	}
+}

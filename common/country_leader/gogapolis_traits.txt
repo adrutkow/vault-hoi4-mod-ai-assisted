@@ -13,4 +13,10 @@ leader_traits = {
 		random = no
 		production_speed_buildings_factor = 0.05
 	}
+
+	GOG_harbormaster_of_odessa = {
+		random = no
+		production_speed_dockyard_factor = 0.10
+		convoy_escort_efficiency = 0.06
+	}
 }

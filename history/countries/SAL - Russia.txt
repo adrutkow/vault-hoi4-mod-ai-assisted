@@ -1,109 +1,49 @@
-﻿capital = 219
-set_oob = SAL_1936_nsb
-# Starting tech
+capital = 219
+oob = "SAL_1936_nsb"
+
+set_convoys = 24
+set_research_slots = 2
+set_stability = 0.55
+set_war_support = 0.36
+set_variable = { var = SAL_cultural_reach value = 12 }
+
 set_technology = {
-	infantry_weapons = 0
+	infantry_weapons = 1
+	basic_train = 1
 }
-
-recruit_character = SAL_joyrge_joyd
-recruit_character = SAL_antosha
-#recruit_character = SOV_ar
-#recruit_character = SOV_acr
-#recruit_character = SOV_mt
-#recruit_character = SOV_stc
-#recruit_character = SOV_aa2
-#recruit_character = SOV_acgs
-#recruit_character = SOV_ncm
-#recruit_character = SOV_nccr
-#recruit_character = SOV_coi
-#recruit_character = SOV_democratic_guy
-#recruit_character = SOV_acd2
-#recruit_character = SOV_acas
-#recruit_character = SOV_communist_guy
-#recruit_character = SOV_ncs
-#recruit_character = SOV_awt
-#recruit_character = SOV_pot
-#recruit_character = SOV_fascist_guy
-#recruit_character = SOV_ai2
-#recruit_character = SOV_nt
-#recruit_character = SOV_aco2
-
-set_convoys = 100
-
-1939.1.1 = {
-	
-	#generic focuses
-	complete_national_focus = army_effort
-	complete_national_focus = equipment_effort
-	complete_national_focus = motorization_effort
-	complete_national_focus = aviation_effort
-	complete_national_focus = naval_effort
-	complete_national_focus = large_navy
-	complete_national_focus = industrial_effort
-	complete_national_focus = construction_effort
-	complete_national_focus = production_effort
-	
-	set_technology = {
-		tech_support = 1
-		tech_recon = 1
-		support_weapons = 1
-		gw_artillery = 1
-
-		#electronics
-		electronic_mechanical_engineering = 1
-		radio = 1
-		radio_detection = 1
-		mechanical_computing = 1
-		computing_machine = 1
-
-		#industry
-		basic_machine_tools = 1
-		improved_machine_tools = 1
-		advanced_machine_tools = 1
-		construction1 = 1
-		construction2 = 1
-		dispersed_industry = 1
-		dispersed_industry2 = 1
-	}
-}
-
 
 set_politics = {
 	ruling_party = fascism
 	last_election = "1936.1.1"
-	election_frequency = 48
 	elections_allowed = no
 }
 
 set_popularities = {
-	democratic = 1
-	fascism = 40
-	communism = 40
-	neutrality = 19
+	fascism = 42
+	communism = 24
+	neutrality = 24
+	democratic = 10
 }
 
-create_country_leader = {
-	name = SAL_anton
-	desc = SAL_anton_desc
-	picture = "Artem.dds"
-	ideology = fascism_ideology
-	traits = {
-		nationalist_symbol
-	}
+recruit_character = SAL_anton
+recruit_character = SAL_joyrge_joyd
+recruit_character = SAL_antosha
+recruit_character = SAL_israel_pedir
+recruit_character = SAL_katya_sokolova
+recruit_character = SAL_pavel_zhuravlev
+
+add_ideas = {
+	volunteer_only
+	SAL_workshop_gaps
+	SAL_provincial_levies
 }
 
 1939.1.1 = {
-	set_politics = {
-		ruling_party = neutrality
-		last_election = "1936.1.1"
-		election_frequency = 48
-		elections_allowed = no
-	}
-	set_popularities = {
-		democratic = 25
-		fascism = 20
-		communism = 5
-		neutrality = 50
+	set_technology = {
+		infantry_weapons1 = 1
+		tech_support = 1
+		gw_artillery = 1
+		basic_machine_tools = 1
+		construction1 = 1
 	}
 }
-

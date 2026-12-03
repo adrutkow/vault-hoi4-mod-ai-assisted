@@ -1,0 +1,15 @@
+leader_traits = {
+	keeper_of_eternal_peace = {
+		random = no
+		sprite = 13
+		stability_factor = 0.035
+		trade_opinion_factor = 0.08
+	}
+
+	SPO_lantern_quartermaster = {
+		random = no
+		sprite = 13
+		supply_consumption_factor = -0.035
+		attrition = -0.04
+	}
+}

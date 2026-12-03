@@ -1,23 +1,57 @@
 leader_traits = {
-
-    trait_sal_joyrge = {
-        random = no
+	SAL_patron_of_the_court = {
+		random = no
 		sprite = 13
+		stability_factor = 0.035
+		war_support_factor = 0.035
+	}
 
-		democratic_drift = 0.1
-        weekly_manpower = 10000
-    }
-
-    trait_sal_antosha = {
-        random = no
+	trait_sal_joyrge = {
+		random = no
 		sprite = 13
+		political_power_gain = 0.06
+		conscription_factor = 0.06
+	}
 
-	
-        weekly_stability = 0.1
-        construction_speed = 0.1
-        weekly_popularity = 0.1
-        communism_drift = 0.1
+	trait_sal_antosha = {
+		random = no
+		sprite = 13
+		stability_factor = 0.035
+		production_speed_industrial_complex_factor = 0.06
+	}
 
-    }
-	
+	SAL_keeper_of_the_golden_banner = {
+		random = no
+		sprite = 13
+		trade_opinion_factor = 0.10
+		stability_factor = 0.045
+	}
+
+	SAL_kitchen_quartermaster = {
+		random = no
+		sprite = 13
+		supply_consumption_factor = -0.035
+		war_support_factor = 0.025
+	}
+
+	SAL_cooperative_director = {
+		random = no
+		sprite = 13
+		production_factory_efficiency_gain_factor = 0.055
+		consumer_goods_factor = -0.03
+	}
+
+	SAL_repertory_curator = {
+		random = no
+		sprite = 13
+		stability_factor = 0.025
+		trade_opinion_factor = 0.10
+	}
+
+	SAL_apprentice_instructor = {
+		random = no
+		sprite = 13
+		research_speed_factor = 0.035
+		production_factory_efficiency_gain_factor = 0.035
+	}
 }

@@ -1,694 +1,1758 @@
-﻿focus_tree = {
+focus_tree = {
 	id = saltsrussia_focus
-	
 	country = {
 		factor = 0
-		
-		modifier = {
-			add = 10
-			tag = SAL
-		}
+		modifier = { add = 10 tag = SAL }
 	}
-	
 	default = no
-	
-	continuous_focus_position = { x = 100 y = 3000 }
+	initial_show_position = { focus = loss_and_defeat }
+	continuous_focus_position = { x = 70 y = 1120 }
+	shortcut = { name = SAL_jump_culture target = loss_and_defeat }
+	shortcut = { name = SAL_jump_workshops target = SAL_catalogue_workshops }
+	shortcut = { name = SAL_jump_army target = SAL_muster_provincial_rifles }
+	shortcut = { name = SAL_jump_politics target = SAL_congress_of_halls }
+	shortcut = { name = SAL_jump_vault target = SAL_send_the_show_abroad }
+	shortcut = { name = SAL_jump_border target = SAL_provincial_claims_staff }
 
-focus = {
-		id = kill_Speedland_reclaim_kfc
-		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
-		
-		x = 35
+	# The halls, screenings, and cinema
+
+	focus = {
+		id = loss_and_defeat
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 8
 		y = 0
-
-		#relative_position_id = six_seven_tasty_crousty
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		#prerequisite = { focus = six_seven_tasty_crousty }
-		#mutually_exclusive = { focus = start_the_kfc_revolution }
-		
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			
-			create_wargoal = {
-				target = SPE #TODO: add laterDUB
-				type = puppet_wargoal_focus
-				expire = 0 
-			}
-		
+			add_political_power = 30
+			add_stability = 0.02
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
 		}
-			
-		
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = -10
-			}
-		}
+		ai_will_do = { factor = 10 }
 	}
 
 	focus = {
-		id = kill_dubstep_land
-		icon = GFX_focus_AFG_anti_malaria
-		
-		x = 33
-		y = 0
-		#relative_position_id = kill_dubstep_land
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		#prerequisite = { focus = loss_and_defeat }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		create_wargoal = {
-				target = DUB #TODO: add laterDUB
-				type = puppet_wargoal_focus
-				expire = 0 
-			}
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = 0
-			}
-		}
-		
-
-	 }
-
-	 focus = {
-		id = Rise_of_the_Antonians
-		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
-		
-		x = 19
-		y = 0
-		#relative_position_id = AST_empower_the_workers
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		#prerequisite = { focus = AST_workers_paradise }
-		mutually_exclusive = { focus = loss_and_defeat }
-		mutually_exclusive = { focus = start_the_kfc_revolution }
-		mutually_exclusive = { focus = crown_the_new_king }
-		
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			set_politics = {
-				ruling_party = communism  # Options: fascism, democratic, communism, neutrality
-				elections_allowed = yes   # Set to 'yes' if shifting to democratic
-			}
-			add_popularity = {
-				ideology = communism
-				popularity = 0.40       # Adds 40% party popularity to match the new ruling party
-			}
-
-			promote_character = SAL_antosha
-			#add_country_leader_role = {
-			#	character = SAL_antosha
-			#	promote_leader = yes
-			#	country_leader = {
-			#		ideology = socialism
-			#		expire = "1965.1.1.1"
-			#		traits = { trait_sal_Antosha }
-			#	}
-			#}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = -10
-			}
-		}
-	}
-
-	focus = {
-		id = crown_the_new_king
-		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
-		
-		x = 26
-		y = 0
-		#relative_position_id = AST_empower_the_workers
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		#prerequisite = { focus = AST_workers_paradise }
-		mutually_exclusive = { focus = loss_and_defeat }
-		mutually_exclusive = { focus = Rise_of_the_Antonians }
-		mutually_exclusive = { focus = start_the_kfc_revolution }
-		
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			set_politics = {
-				ruling_party = neutrality  # Options: fascism, democratic, communism, neutrality
-				elections_allowed = yes   # Set to 'yes' if shifting to communism
-			}
-			add_popularity = {
-				ideology = neutrality
-				popularity = 0.40       # Adds 40% party popularity to match the new ruling party
-			}
-			add_country_leader_role = {
-				character = SAL_joyrge_joyd
-				promote_leader = yes
-				country_leader = {
-					ideology = centrism
-					expire = "1965.1.1.1"
-					traits = { trait_sal_joyrge }
-				}
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = -10
-			}
-		}
-	}
-
-	focus = {
-		id = start_the_kfc_revolution
-		icon = GFX_idea_BIT_kfc_biter
-		x = 12
-		y = 0
-		cost = 10
-		mutually_exclusive = { focus = loss_and_defeat focus = Rise_of_the_Antonians focus = crown_the_new_king }
-		completion_reward = {
-			set_politics = { ruling_party = democratic elections_allowed = yes }
-			add_popularity = { ideology = democratic popularity = 0.40 }
-			promote_character = SAL_joyrge_joyd
-			unlock_decision_category_tooltip = BIT_bucket_category
-		}
-		ai_will_do = {
-			factor = 3
-			modifier = {
-				factor = 0
-				NOT = {
-					AND = {
-						country_exists = BIT
-						BIT = { has_completed_focus = BIT_kfc_revolution }
-					}
-				}
-			}
-		}
-	}
-
-	focus = {
-		id = six_seven_tasty_crousty
-		icon = GFX_goal_generic_production
-		x = 0
+		id = a_new_era
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 8
 		y = 1
-		relative_position_id = start_the_kfc_revolution
-		cost = 7
-		prerequisite = { focus = start_the_kfc_revolution }
+		cost = 4
+		prerequisite = { focus = loss_and_defeat }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_popularity = { ideology = democratic popularity = 0.15 }
-			add_political_power = 40
-			add_stability = 0.03
+			SAL_clear_culture_spirits = yes
+			add_ideas = new_age_1
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			unlock_decision_category_tooltip = SAL_culture_category
+			custom_effect_tooltip = SAL_weekly_reach_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = SAL_reopen_playhouses
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 3
+		y = 2
+		cost = 4
+		prerequisite = { focus = a_new_era }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			OR = { SAL_moscow_open = yes SAL_provincial_venues_open = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.025
+			add_to_variable = { var = SAL_cultural_reach value = 5 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = SAL_record_village_songs
+		icon = GFX_idea_SAL_israel_pedir
+		x = 6
+		y = 2
+		cost = 4
+		prerequisite = { focus = a_new_era }
+		mutually_exclusive = { focus = SAL_print_weekly_satire }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SAL_village_repertories
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_print_weekly_satire
+		icon = GFX_goal_generic_propaganda
+		x = 10
+		y = 2
+		cost = 4
+		prerequisite = { focus = a_new_era }
+		mutually_exclusive = { focus = SAL_record_village_songs }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SAL_weekly_satire
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_cinema_carpenters
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 16
+		y = 2
+		cost = 5
+		prerequisite = { focus = a_new_era }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			if = {
+				limit = { SAL_moscow_open = yes }
+				219 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = { owns_state = 248 controls_state = 248 }
+				248 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				223 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			add_to_variable = { var = SAL_cultural_reach value = 4 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = SAL_provincial_screening_network
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 3
+		y = 3
+		cost = 4
+		prerequisite = { focus = SAL_reopen_playhouses }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_provincial_venues_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SAL_provincial_reach_tt
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = antonian_renaissance
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 8
+		y = 3
+		cost = 5
+		prerequisite = { focus = SAL_record_village_songs focus = SAL_print_weekly_satire }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SAL_clear_culture_spirits = yes
+			add_ideas = new_age_2
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	focus = {
+		id = SAL_theatre_rail_vans
+		icon = GFX_focus_generic_railroad
+		x = 15
+		y = 3
+		cost = 4
+		prerequisite = { focus = SAL_cinema_carpenters }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 producer = SAL }
+			add_to_variable = { var = SAL_cultural_reach value = 4 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
 		}
 		ai_will_do = { factor = 4 }
 	}
 
 	focus = {
-		id = the_great_kfc_wars
-		icon = GFX_focus_BIT_speedland_cloud
-		x = 0
-		y = 1
-		relative_position_id = six_seven_tasty_crousty
-		cost = 7
-		prerequisite = { focus = six_seven_tasty_crousty }
+		id = SAL_stage_the_mobile_cinemas
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 3
+		y = 4
+		cost = 5
+		prerequisite = { focus = SAL_provincial_screening_network }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		available = {
-			country_exists = SPE
-			is_subject = no
-			NOT = { is_in_faction_with = SPE }
-			NOT = { has_war_together_with = SPE }
-			NOT = { has_truce_with = SPE }
-			NOT = { has_non_aggression_pact_with = SPE }
+			SAL_cultural_network_open = yes
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
-			add_war_support = 0.04
-			army_experience = 20
+			custom_effect_tooltip = SAL_mobile_cinemas_tt
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = SAL }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = antonian_cinema_industry_boom
+		icon = GFX_goal_generic_propaganda
+		x = 8
+		y = 4
+		cost = 5
+		prerequisite = { focus = antonian_renaissance }
+		prerequisite = { focus = SAL_cinema_carpenters }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SAL_clear_culture_spirits = yes
+			add_ideas = new_age_3
+			add_to_variable = { var = SAL_cultural_reach value = 10 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			custom_effect_tooltip = SAL_premieres_tt
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = SAL_archive_of_antonland
+		icon = GFX_idea_SAL_israel_pedir
+		x = 15
+		y = 4
+		cost = 5
+		prerequisite = { focus = SAL_theatre_rail_vans }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
 			if = {
-				limit = {
-					NOT = { has_war_with = SPE }
-					NOT = { has_wargoal_against = SPE }
-				}
-				create_wargoal = { type = puppet_wargoal_focus target = SPE }
+				limit = { NOT = { has_character = SAL_israel_pedir } }
+				recruit_character = SAL_israel_pedir
+			}
+			custom_effect_tooltip = SAL_pedir_tt
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_letters_from_the_front
+		icon = GFX_goal_generic_propaganda
+		x = 3
+		y = 5
+		cost = 4
+		prerequisite = { focus = SAL_stage_the_mobile_cinemas }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_war_support = 0.035
+			add_manpower = 1800
+			add_to_variable = { var = SAL_cultural_reach value = 4 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = antonian_new_wave_style
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 8
+		y = 5
+		cost = 5
+		prerequisite = { focus = antonian_cinema_industry_boom }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SAL_clear_culture_spirits = yes
+			add_ideas = new_age_4
+			add_to_variable = { var = SAL_cultural_reach value = 9 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = SAL_subtitle_patrol
+		icon = GFX_goal_generic_scientific_exchange
+		x = 15
+		y = 5
+		cost = 4
+		prerequisite = { focus = SAL_archive_of_antonland }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 25
+			add_to_variable = { var = SAL_cultural_reach value = 10 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = antonian_memes
+		icon = GFX_goal_generic_propaganda
+		x = 8
+		y = 6
+		cost = 4
+		prerequisite = { focus = antonian_new_wave_style }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SAL_clear_culture_spirits = yes
+			add_ideas = new_age_5
+			add_to_variable = { var = SAL_cultural_reach value = 12 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = antonian_golden_era
+		icon = GFX_idea_SAL_israel_pedir
+		x = 8
+		y = 7
+		cost = 6
+		prerequisite = { focus = antonian_memes }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			SAL_cultural_network_open = yes
+			custom_trigger_tooltip = {
+				tooltip = SAL_reach_35_tt
+				check_variable = { SAL_cultural_reach > 34 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			subtract_from_variable = { var = SAL_cultural_reach value = 35 }
+			add_ideas = SAL_golden_era_endowment
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = SAL_field_broadcast_vans
+		icon = GFX_goal_generic_propaganda
+		x = 3
+		y = 6
+		cost = 5
+		prerequisite = { focus = SAL_letters_from_the_front }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SAL }
+			army_experience = 8
+			custom_effect_tooltip = SAL_field_broadcasts_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_show_the_archive_on_tour
+		icon = GFX_idea_SAL_israel_pedir
+		x = 15
+		y = 6
+		cost = 4
+		prerequisite = { focus = SAL_subtitle_patrol }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = SAL_cultural_reach value = 9 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			custom_effect_tooltip = SAL_lending_circuits_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_costumes_for_the_new_wave
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 15
+		y = 7
+		cost = 5
+		prerequisite = { focus = SAL_show_the_archive_on_tour }
+		prerequisite = { focus = antonian_new_wave_style }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SAL_district_costume_orders
+			add_stability = 0.015
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# Local workshops, rail maintenance, and apprentices
+
+	focus = {
+		id = SAL_catalogue_workshops
+		icon = GFX_goal_generic_production
+		x = 26
+		y = 0
+		cost = 4
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 25
+			add_tech_bonus = { name = SAL_catalogue_workshops bonus = 0.3 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = SAL_repair_tula_arsenals
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 21
+		y = 1
+		cost = 5
+		prerequisite = { focus = SAL_catalogue_workshops }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 223
+			controls_state = 223
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			223 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 180 producer = SAL }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = SAL_provincial_councils
+		icon = GFX_goal_generic_national_unity
+		x = 26
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_catalogue_workshops }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			SAL_register_original_provinces = yes
+			add_stability = 0.025
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = SAL_sort_the_rail_yards
+		icon = GFX_focus_generic_railroad
+		x = 32
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_catalogue_workshops }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 14 producer = SAL }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = SAL_foundry_shifts
+		icon = GFX_focus_generic_steel
+		x = 21
+		y = 2
+		cost = 5
+		prerequisite = { focus = SAL_repair_tula_arsenals }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 223
+			controls_state = 223
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			223 = { add_resource = { type = steel amount = 8 } }
+			add_tech_bonus = { name = SAL_foundry_shifts bonus = 0.35 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = antonian_age
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 26
+		y = 2
+		cost = 5
+		prerequisite = { focus = SAL_provincial_councils }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			SAL_moscow_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			219 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.015
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = SAL_moscow_smolensk_line
+		icon = GFX_focus_generic_railroad
+		x = 32
+		y = 2
+		cost = 5
+		prerequisite = { focus = SAL_sort_the_rail_yards }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			SAL_moscow_open = yes
+			owns_state = 242
+			controls_state = 242
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			build_railway = {
+			    level = 2
+			    start_province = 6380
+			    target_province = 306
+			    build_only_on_allied = yes
+			}
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SAL }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = SAL_apprentice_schools
+		icon = GFX_focus_research2
+		x = 26
+		y = 3
+		cost = 6
+		prerequisite = { focus = antonian_age }
+		prerequisite = { focus = SAL_foundry_shifts focus = SAL_moscow_smolensk_line }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			remove_ideas = SAL_workshop_gaps
+			add_ideas = SAL_apprentice_workshops
+			if = {
+				limit = { NOT = { has_character = SAL_katya_sokolova } }
+				recruit_character = SAL_katya_sokolova
+			}
+			custom_effect_tooltip = SAL_sokolova_tt
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = SAL_tver_grain_lifts
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 35
+		y = 3
+		cost = 5
+		prerequisite = { focus = SAL_sort_the_rail_yards }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 247
+			controls_state = 247
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			247 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			247 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_depot_jobs_for_kaluga
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 35
+		y = 4
+		cost = 5
+		prerequisite = { focus = SAL_tver_grain_lifts }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 205
+			controls_state = 205
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			205 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SAL }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_local_machine_patterns
+		icon = GFX_goal_generic_production
+		x = 22
+		y = 4
+		cost = 5
+		prerequisite = { focus = SAL_apprentice_schools }
+		mutually_exclusive = { focus = SAL_buy_machine_licenses }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = SAL_local_parts_contracts
+			add_tech_bonus = { name = SAL_local_machine_patterns bonus = 0.5 uses = 1 category = infantry_weapons }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_buy_machine_licenses
+		icon = GFX_goal_generic_scientific_exchange
+		x = 29
+		y = 4
+		cost = 5
+		prerequisite = { focus = SAL_apprentice_schools }
+		mutually_exclusive = { focus = SAL_local_machine_patterns }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			any_other_country = { SAL_active_exchange_partner = yes }
+			custom_trigger_tooltip = {
+				tooltip = SAL_reach_20_tt
+				check_variable = { SAL_cultural_reach > 19 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			subtract_from_variable = { var = SAL_cultural_reach value = 20 }
+			add_ideas = SAL_imported_machine_patterns
+			add_tech_bonus = { name = SAL_buy_machine_licenses bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_joint_tool_standards
+		icon = GFX_goal_generic_production
+		x = 26
+		y = 5
+		cost = 6
+		prerequisite = { focus = SAL_local_machine_patterns focus = SAL_buy_machine_licenses }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			remove_ideas = { SAL_workshop_gaps SAL_apprentice_workshops }
+			add_ideas = SAL_standardized_workshops
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	focus = {
+		id = SAL_reading_rooms_by_post
+		icon = GFX_idea_SAL_israel_pedir
+		x = 33
+		y = 5
+		cost = 5
+		prerequisite = { focus = SAL_apprentice_schools }
+		prerequisite = { focus = SAL_moscow_smolensk_line focus = SAL_tver_grain_lifts }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			custom_effect_tooltip = SAL_scholarships_tt
+			add_to_variable = { var = SAL_cultural_reach value = 5 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_polytechnic_by_the_studios
+		icon = GFX_focus_research2
+		x = 26
+		y = 6
+		cost = 7
+		prerequisite = { focus = SAL_joint_tool_standards }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			SAL_cultural_network_open = yes
+			has_completed_focus = SAL_archive_of_antonland
+			custom_trigger_tooltip = {
+				tooltip = SAL_reach_30_tt
+				check_variable = { SAL_cultural_reach > 29 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			subtract_from_variable = { var = SAL_cultural_reach value = 30 }
+			add_research_slot = 1
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	focus = {
+		id = SAL_connect_the_sound_studios
+		icon = GFX_goal_generic_scientific_exchange
+		x = 22
+		y = 6
+		cost = 5
+		prerequisite = { focus = SAL_joint_tool_standards }
+		prerequisite = { focus = SAL_reading_rooms_by_post }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_tech_bonus = { name = SAL_connect_the_sound_studios bonus = 0.35 uses = 1 category = electronics }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 55 producer = SAL }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_spare_parts_for_every_train
+		icon = GFX_focus_generic_railroad
+		x = 22
+		y = 7
+		cost = 5
+		prerequisite = { focus = SAL_connect_the_sound_studios }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SAL_portable_repair_kits
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SAL }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# Provincial regiments and the field staff
+
+	focus = {
+		id = SAL_muster_provincial_rifles
+		icon = GFX_goal_generic_army_doctrines
+		x = 44
+		y = 0
+		cost = 4
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			remove_ideas = SAL_provincial_levies
+			add_ideas = SAL_common_muster
+			if = {
+				limit = { NOT = { has_character = SAL_pavel_zhuravlev } }
+				recruit_character = SAL_pavel_zhuravlev
+			}
+			army_experience = 10
+			add_manpower = 2200
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = SAL_volga_watchposts
+		icon = GFX_goal_generic_fortify_city
+		x = 40
+		y = 1
+		cost = 5
+		prerequisite = { focus = SAL_muster_provincial_rifles }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			owns_state = 248
+			controls_state = 248
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			248 = {
+				add_building_construction = { type = bunker level = 2 province = 121 instant_build = yes }
+			}
+			army_experience = 8
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_standard_rifle_issues
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 44
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_muster_provincial_rifles }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 360 producer = SAL }
+			add_tech_bonus = { name = SAL_standard_rifle_issues bonus = 0.4 uses = 1 category = infantry_weapons }
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	focus = {
+		id = SAL_saddle_the_rail_guard
+		icon = GFX_focus_generic_railroad
+		x = 48
+		y = 1
+		cost = 5
+		prerequisite = { focus = SAL_muster_provincial_rifles }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = SAL_frontier_rail_guard
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SAL }
+			army_experience = 8
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_staff_tver_junction
+		icon = GFX_goal_generic_fortify_city
+		x = 39
+		y = 2
+		cost = 5
+		prerequisite = { focus = SAL_volga_watchposts }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			owns_state = 247
+			controls_state = 247
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			247 = {
+				add_building_construction = { type = bunker level = 2 province = 6245 instant_build = yes }
+			}
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_tula_piecework
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 44
+		y = 2
+		cost = 5
+		prerequisite = { focus = SAL_standard_rifle_issues }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 223
+			controls_state = 223
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			223 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 220 producer = SAL }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = SAL_draw_the_river_maps
+		icon = GFX_goal_generic_army_doctrines
+		x = 49
+		y = 2
+		cost = 5
+		prerequisite = { focus = SAL_saddle_the_rail_guard }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			set_technology = { tech_support = 1 tech_recon = 1 }
+			army_experience = 15
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_keep_the_field_stage_open
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 39
+		y = 3
+		cost = 4
+		prerequisite = { focus = SAL_staff_tver_junction }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_timed_idea = { idea = SAL_mobile_cinema_program days = 150 }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SAL }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_combine_the_battery
+		icon = GFX_goal_generic_army_doctrines
+		x = 44
+		y = 3
+		cost = 5
+		prerequisite = { focus = SAL_standard_rifle_issues }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			set_technology = { tech_support = 1 gw_artillery = 1 }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 42 producer = SAL }
+			army_experience = 14
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = SAL_arm_the_regional_staff
+		icon = GFX_goal_generic_army_doctrines
+		x = 45
+		y = 4
+		cost = 6
+		prerequisite = { focus = SAL_combine_the_battery }
+		prerequisite = { focus = SAL_staff_tver_junction focus = SAL_draw_the_river_maps }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = SAL_regional_field_staff
+			army_experience = 20
+			custom_effect_tooltip = SAL_zhuravlev_tt
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = SAL_commit_the_reserves
+		icon = GFX_goal_generic_national_unity
+		x = 47
+		y = 5
+		cost = 5
+		prerequisite = { focus = SAL_arm_the_regional_staff }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 6500
+			army_experience = 18
+			add_war_support = 0.035
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# The Congress of Halls and four governments
+
+	focus = {
+		id = SAL_congress_of_halls
+		icon = GFX_goal_generic_national_unity
+		x = 62
+		y = 0
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 45
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	focus = {
+		id = SAL_anton_keeps_the_court
+		icon = GFX_goal_generic_national_unity
+		x = 54
+		y = 1
+		cost = 6
+		prerequisite = { focus = SAL_congress_of_halls }
+		mutually_exclusive = { focus = crown_the_new_king focus = Rise_of_the_Antonians focus = start_the_kfc_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_character = SAL_anton } }
+				recruit_character = SAL_anton
+			}
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			add_popularity = { ideology = fascism popularity = 0.19 }
+			promote_character = SAL_anton
+			add_war_support = 0.025
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = crown_the_new_king
+		icon = GFX_idea_SAL_israel_pedir
+		x = 59
+		y = 1
+		cost = 6
+		prerequisite = { focus = SAL_congress_of_halls }
+		mutually_exclusive = { focus = SAL_anton_keeps_the_court focus = Rise_of_the_Antonians focus = start_the_kfc_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_character = SAL_israel_pedir } }
+				recruit_character = SAL_israel_pedir
+			}
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			add_popularity = { ideology = neutrality popularity = 0.3 }
+			promote_character = SAL_israel_pedir
+			add_stability = 0.025
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = Rise_of_the_Antonians
+		icon = GFX_idea_SAL_antosha
+		x = 64
+		y = 1
+		cost = 6
+		prerequisite = { focus = SAL_congress_of_halls }
+		mutually_exclusive = { focus = SAL_anton_keeps_the_court focus = crown_the_new_king focus = start_the_kfc_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_character = SAL_antosha } }
+				recruit_character = SAL_antosha
+			}
+			set_politics = { ruling_party = communism elections_allowed = no }
+			add_popularity = { ideology = communism popularity = 0.3 }
+			promote_character = SAL_antosha
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = start_the_kfc_revolution
+		icon = GFX_idea_SAL_joyrge_joyd
+		x = 69
+		y = 1
+		cost = 6
+		prerequisite = { focus = SAL_congress_of_halls }
+		mutually_exclusive = { focus = SAL_anton_keeps_the_court focus = crown_the_new_king focus = Rise_of_the_Antonians }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_character = SAL_joyrge_joyd } }
+				recruit_character = SAL_joyrge_joyd
+			}
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_popularity = { ideology = democratic popularity = 0.49 }
+			promote_character = SAL_joyrge_joyd
+			unlock_decision_category_tooltip = BIT_bucket_category
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 2 country_exists = BIT BIT = { has_completed_focus = BIT_kfc_revolution } }
+		}
+	}
+
+	focus = {
+		id = SAL_court_pages
+		icon = GFX_goal_generic_propaganda
+		x = 54
+		y = 2
+		cost = 5
+		prerequisite = { focus = SAL_anton_keeps_the_court }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			has_government = fascism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SAL_court_patronage
+			add_manpower = 2000
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_keep_the_gold_banner
+		icon = GFX_idea_SAL_israel_pedir
+		x = 59
+		y = 2
+		cost = 5
+		prerequisite = { focus = crown_the_new_king }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			has_government = neutrality
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SAL_provincial_charter
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_cooperative_plays
+		icon = GFX_idea_SAL_antosha
+		x = 64
+		y = 2
+		cost = 5
+		prerequisite = { focus = Rise_of_the_Antonians }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			has_government = communism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SAL_artists_cooperatives
+			add_to_variable = { var = SAL_cultural_reach value = 7 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = six_seven_tasty_crousty
+		icon = GFX_idea_SAL_joyrge_joyd
+		x = 69
+		y = 2
+		cost = 5
+		prerequisite = { focus = start_the_kfc_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = democratic
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SAL_kitchen_committees
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			add_political_power = 25
+			add_stability = 0.025
+			custom_effect_tooltip = SAL_joyd_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_bind_the_provincial_patronage
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 54
+		y = 3
+		cost = 5
+		prerequisite = { focus = SAL_court_pages }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			has_government = fascism
+			SAL_moscow_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			219 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_war_support = 0.03
+			army_experience = 10
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_crown_pays_the_troupes
+		icon = GFX_idea_SAL_israel_pedir
+		x = 59
+		y = 3
+		cost = 5
+		prerequisite = { focus = SAL_keep_the_gold_banner }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			has_government = neutrality
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.045
+			add_to_variable = { var = SAL_cultural_reach value = 12 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_artists_council
+		icon = GFX_idea_SAL_antosha
+		x = 64
+		y = 3
+		cost = 5
+		prerequisite = { focus = SAL_cooperative_plays }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 35
+			custom_effect_tooltip = SAL_antosha_tt
+			add_to_variable = { var = SAL_cultural_reach value = 10 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_touring_kitchens
+		icon = GFX_idea_SAL_joyrge_joyd
+		x = 69
+		y = 3
+		cost = 5
+		prerequisite = { focus = six_seven_tasty_crousty }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			has_government = democratic
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 55 producer = SAL }
+			custom_effect_tooltip = SAL_kitchen_relief_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_common_stage_charter
+		icon = GFX_goal_generic_national_unity
+		x = 62
+		y = 4
+		cost = 5
+		prerequisite = { focus = SAL_bind_the_provincial_patronage focus = SAL_crown_pays_the_troupes focus = SAL_artists_council focus = SAL_touring_kitchens }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.025
+			add_to_variable = { var = SAL_cultural_reach value = 7 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = the_great_kfc_wars
+		icon = GFX_focus_BIT_speedland_cloud
+		x = 69
+		y = 4
+		cost = 6
+		prerequisite = { focus = six_seven_tasty_crousty }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			has_government = democratic
+			date > 1937.1.1
+			SAL_can_contest_speedland = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_war_support = 0.035
+			army_experience = 18
+			if = {
+			    limit = {
+			        NOT = { has_war_with = SPE }
+			        NOT = { has_wargoal_against = SPE }
+			        NOT = { SAL_can_join_bucket_front = yes }
+			    }
+			    create_wargoal = { type = puppet_wargoal_focus target = SPE }
 			}
 		}
 		ai_will_do = {
 			factor = 4
-			modifier = { factor = 0 NOT = { has_war_with = SPE } }
+			modifier = { factor = 0 NOT = { has_war_with = SPE } NOT = { SAL_can_join_bucket_front = yes } }
 		}
 	}
 
-		
 	focus = {
-		id = a_new_era
-		icon = GFX_focus_PER_war_plan_darius
-		
-		x = 0
-		y = 1.5
-		relative_position_id = loss_and_defeat
-		
+		id = SAL_the_bucket_front
+		icon = GFX_idea_BIT_kfc_biter
+		x = 69
+		y = 5
+		cost = 5
+		prerequisite = { focus = the_great_kfc_wars }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
+			BIT_bucket_compact_operating = yes
+			SAL_can_contest_speedland = yes
 		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		prerequisite = { focus = loss_and_defeat }
-		
-	
-
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-		
-		  add_ideas = { new_age_1 }
-		   add_political_power = 100
-			
-		
+			add_timed_idea = { idea = SAL_bucket_front_stores days = 180 }
+			unlock_decision_category_tooltip = SAL_bucket_front_category
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = 0
-			}
-		}
-		
+		ai_will_do = { factor = 6 }
+	}
 
-	 }
+	# Exchanges with the Vault
 
 	focus = {
-		id = loss_and_defeat
-		icon = GFX_focus_AFG_retire_the_uncles
-		
-		x = 5
+		id = SAL_send_the_show_abroad
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 84
 		y = 0
-		#relative_position_id = AST_empower_the_workers
-		
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
+			SAL_cultural_network_open = yes
 		}
-			bypass = {
-
-		}
-		
-		cost = 20
-		#prerequisite = { focus = AST_workers_paradise }
-		mutually_exclusive = { focus = start_the_kfc_revolution }
-		mutually_exclusive = { focus = Rise_of_the_Antonians }
-		mutually_exclusive = { focus = crown_the_new_king }
-		
-	
-
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-		
-		  
-		   add_political_power = -1000
-			
-		
+			add_political_power = 30
+			add_to_variable = { var = SAL_cultural_reach value = 6 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = 0
-			}
-		}
-		
-	}
-		
-	focus = {
-		id = antonian_renaissance
-		icon = GFX_focus_CHL_protect_the_easter_island
-		
-		x = 0
-		y = 1.5
-		relative_position_id = a_new_era
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 7
-		prerequisite = { focus = a_new_era }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		swap_ideas = {
-			remove_idea = new_age_1    
-			add_idea = new_age_2            
-			}
-		  
-		   add_political_power = 50
-			
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = 0
-			}
-		}
-		
-
-	 }
-
-	focus = {
-		id = antonian_age
-		icon = GFX_focus_PRC_rural_region_development
-		
-		x = -2
-		y = 1.5
-		relative_position_id = a_new_era
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 7
-		prerequisite = { focus = a_new_era }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		  
-		   add_political_power = 50
-			
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = 0
-			}
-		}
-		
-
-	 }
-
-	 focus = {
-		id = antonian_golden_era
-		icon = GFX_focus_CHL_strengthen_the_central_bank
-		
-		x = 2
-		y = 1.5
-		relative_position_id = a_new_era
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 7
-		prerequisite = { focus = a_new_era }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		  
-		   add_political_power = 50
-			
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = 0
-			}
-		}
-	 }
-		focus = {
-		id = antonian_cinema_industry_boom
-		icon = GFX_focus_generic_horse_studs
-		
-		x = 0
-		y = 1.5
-		relative_position_id = antonian_renaissance
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 7
-		prerequisite = { focus = antonian_renaissance }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		swap_ideas = {
-			remove_idea = new_age_2    
-			add_idea = new_age_3            
-			}
-		  
-		   add_political_power = 50
-			
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = 0
-			}
-		}
-		
-
- 		}
-
-	focus = {
-		id = antonian_new_wave_style
-		icon = GFX_focus_mex_privatisation
-		
-		x = 0
-		y = 1.5
-		relative_position_id = antonian_cinema_industry_boom
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 7
-		prerequisite = { focus = antonian_cinema_industry_boom }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		swap_ideas = {
-			remove_idea = new_age_3    
-			add_idea = new_age_4            
-			}
-		  
-		  
-			
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = 0
-			}
-		}
-		
-	}
-	focus = {
-		id = antonian_memes
-		icon = GFX_focus_smiling_buddha
-		
-		x = 0
-		y = 1.5
-		relative_position_id = antonian_new_wave_style
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 7
-		prerequisite = { focus = antonian_new_wave_style }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		swap_ideas = {
-			remove_idea = new_age_4    
-			add_idea = new_age_5            
-			}
-		  
-		  
-			
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = 0
-			}
-		}
-		
+		ai_will_do = { factor = 7 }
 	}
 
+	focus = {
+		id = SAL_exchange_reels_with_speedland
+		icon = GFX_focus_SAL_speedland_exchange
+		x = 75
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_send_the_show_abroad }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = SPE
+			SPE = { SAL_can_host_exchange = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPE = { country_event = { id = antonland.10 } }
+		}
+		ai_will_do = { factor = 4 }
+	}
 
+	focus = {
+		id = SAL_the_tver_stagecoach_pact
+		icon = GFX_focus_DUB_attack_antonland
+		x = 78
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_send_the_show_abroad }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = DUB
+			DUB = { SAL_can_host_exchange = yes }
+			SAL_can_offer_tver_pact = yes
+			DUB = { NOT = { has_completed_focus = DUB_attack_antonland } }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			DUB = { country_event = { id = antonland.11 } }
+		}
+		ai_will_do = { factor = 4 }
+	}
 
- 
+	focus = {
+		id = SAL_athens_matinee
+		icon = GFX_focus_SAL_athens_matinee
+		x = 81
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_send_the_show_abroad }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = SLA
+			SLA = { SAL_can_host_exchange = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SLA = { country_event = { id = antonland.12 } }
+		}
+		ai_will_do = { factor = 4 }
+	}
 
-     
-	 
-  
+	focus = {
+		id = SAL_riga_picture_house
+		icon = GFX_focus_SAL_riga_picture_house
+		x = 84
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_send_the_show_abroad }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = GLO
+			GLO = { SAL_can_host_exchange = yes }
+			GLO = { GLO_home_port_open = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			GLO = { country_event = { id = antonland.13 } }
+		}
+		ai_will_do = { factor = 4 }
+	}
 
+	focus = {
+		id = SAL_second_rome_premiere
+		icon = GFX_focus_SAL_second_rome
+		x = 87
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_send_the_show_abroad }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = GOG
+			GOG = { SAL_can_host_exchange = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			GOG = { country_event = { id = antonland.14 } }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_winter_theatre_exchange
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 90
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_send_the_show_abroad }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = SPO
+			SPO = { SAL_can_host_exchange = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPO = { country_event = { id = antonland.15 } }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_biter_stagehands
+		icon = GFX_idea_BIT_biter
+		x = 93
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_send_the_show_abroad }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = BIT
+			BIT = { SAL_can_host_exchange = yes }
+			owns_state = 223
+			controls_state = 223
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			BIT = { country_event = { id = antonland.16 } }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_antonian_passage_to_the_coast
+		icon = GFX_focus_SAL_speedland_exchange
+		x = 75
+		y = 2
+		cost = 4
+		prerequisite = { focus = SAL_send_the_show_abroad }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = SPE
+			SPE = { SAL_can_host_exchange = yes }
+		}
+		cancel_if_invalid = yes
+		bypass = {
+			country_exists = SPE
+			SPE = {
+			    OR = {
+			        has_country_flag = SPE_antonian_immigrants_welcomed
+			        has_country_flag = SPE_antonian_immigration_refused
+			    }
+			}
+		}
+		completion_reward = {
+			SPE = { country_event = { id = speedland.30 } }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_antoshkin_letters_home
+		icon = GFX_focus_SAL_speedland_exchange
+		x = 74
+		y = 3
+		cost = 4
+		prerequisite = { focus = SAL_antonian_passage_to_the_coast }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = SPE
+			SPE = { SAL_can_host_exchange = yes has_country_flag = SPE_antonian_immigrants_welcomed }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPE = { country_event = { id = antonland.20 } }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_seats_for_returning_families
+		icon = GFX_focus_generic_railroad
+		x = 77
+		y = 3
+		cost = 4
+		prerequisite = { focus = SAL_antonian_passage_to_the_coast }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			SAL_cultural_network_open = yes
+			country_exists = SPE
+			SPE = { has_country_flag = SPE_antonian_immigration_refused }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.02
+			add_to_variable = { var = SAL_cultural_reach value = 7 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_riga_front_screenings
+		icon = GFX_focus_SAL_riga_picture_house
+		x = 84
+		y = 2
+		cost = 4
+		prerequisite = { focus = SAL_riga_picture_house }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			SAL_cultural_network_open = yes
+			country_exists = GLO
+			GLO_active_daugava_signatory = yes
+			GLO = { SAL_active_exchange_partner = yes has_war_with = FRA }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_timed_idea = { idea = SAL_daugava_field_screenings days = 240 }
+			GLO = { add_timed_idea = { idea = SAL_daugava_field_screenings days = 240 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_trans_vault_film_circuit
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 88
+		y = 2
+		cost = 5
+		prerequisite = { focus = SAL_exchange_reels_with_speedland focus = SAL_the_tver_stagecoach_pact focus = SAL_athens_matinee focus = SAL_riga_picture_house focus = SAL_second_rome_premiere focus = SAL_winter_theatre_exchange focus = SAL_biter_stagehands }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_cultural_network_open = yes
+			any_other_country = { SAL_active_exchange_partner = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 25
+			add_to_variable = { var = SAL_cultural_reach value = 12 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_all_vault_film_festival
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 88
+		y = 3
+		cost = 6
+		prerequisite = { focus = SAL_trans_vault_film_circuit }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_cultural_network_open = yes
+			any_other_country = { SAL_active_exchange_partner = yes }
+			custom_trigger_tooltip = {
+				tooltip = SAL_reach_35_tt
+				check_variable = { SAL_cultural_reach > 34 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			subtract_from_variable = { var = SAL_cultural_reach value = 35 }
+			add_ideas = SAL_all_vault_film_distributors
+			every_other_country = {
+			    limit = { SAL_active_exchange_partner = yes }
+			    country_event = { id = antonland.21 }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# Frontier claims and settlements
+
+	focus = {
+		id = SAL_provincial_claims_staff
+		icon = GFX_goal_generic_national_unity
+		x = 101
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			is_subject = no
+			has_completed_focus = SAL_muster_provincial_rifles
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 12
+			add_political_power = 20
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = kill_dubstep_land
+		icon = GFX_focus_DUB_attack_antonland
+		x = 98
+		y = 1
+		cost = 6
+		prerequisite = { focus = SAL_provincial_claims_staff }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			is_subject = no
+			has_capitulated = no
+			date > 1937.1.1
+			country_exists = DUB
+			DUB = { owns_state = 262 has_capitulated = no }
+			NOT = { has_war_with = DUB }
+			NOT = { is_in_faction_with = DUB }
+			NOT = { has_war_together_with = DUB }
+			NOT = { has_truce_with = DUB }
+			NOT = { has_non_aggression_pact_with = DUB }
+			NOT = { has_wargoal_against = DUB }
+			NOT = { has_country_flag = SAL_tver_stagecoach_signed }
+			DUB = { NOT = { has_country_flag = DUB_antonland_corridor_signed } }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_state_claim = 262
+			create_wargoal = { type = take_state_focus target = DUB generator = { 262 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = kill_Speedland_reclaim_kfc
+		icon = GFX_focus_SAL_speedland_exchange
+		x = 101
+		y = 1
+		cost = 6
+		prerequisite = { focus = SAL_provincial_claims_staff }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			has_completed_focus = SAL_anton_keeps_the_court
+			has_government = fascism
+			date > 1937.1.1
+			SAL_can_contest_speedland = yes
+			SPE = { owns_state = 807 }
+			NOT = { has_war_with = SPE }
+			NOT = { has_wargoal_against = SPE }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_state_claim = 807
+			create_wargoal = { type = take_state_focus target = SPE generator = { 807 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = SAL_reopen_the_border_markets
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 98
+		y = 2
+		cost = 5
+		prerequisite = { focus = kill_dubstep_land }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 262
+			controls_state = 262
+			NOT = { has_war_with = DUB }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			262 = { add_core_of = SAL }
+			262 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_stability = 0.025
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_close_the_coastal_account
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 101
+		y = 2
+		cost = 6
+		prerequisite = { focus = SAL_provincial_claims_staff }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 807
+			controls_state = 807
+			NOT = { has_war_with = SPE }
+			OR = {
+			    has_completed_focus = kill_Speedland_reclaim_kfc
+			    has_completed_focus = the_great_kfc_wars
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			807 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.03
+			807 = { add_compliance = 15 }
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

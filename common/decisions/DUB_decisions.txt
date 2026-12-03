@@ -27,3 +27,41 @@ DUB_obelisk_category = {
 		}
 	}
 }
+
+DUB_meowlcast_category = {
+	DUB_play_midnight_bass = {
+		icon = generic_political_discourse
+		cost = 20
+		available = {
+			has_capitulated = no
+			NOT = { has_country_flag = DUB_meowlcast_schedule_committed }
+		}
+		complete_effect = {
+			set_country_flag = { flag = DUB_meowlcast_schedule_committed value = 1 days = 180 }
+			add_timed_idea = { idea = DUB_midnight_broadcasts days = 180 }
+		}
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 0 has_war = no }
+		}
+	}
+
+	DUB_switch_to_quiet_hours = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { has_completed_focus = DUB_soundproof_the_boxes }
+		available = {
+			has_capitulated = no
+			NOT = { has_country_flag = DUB_meowlcast_schedule_committed }
+		}
+		complete_effect = {
+			set_country_flag = { flag = DUB_meowlcast_schedule_committed value = 1 days = 180 }
+			add_timed_idea = { idea = DUB_protected_quiet_hours days = 180 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_war = yes }
+			modifier = { factor = 0 has_stability > 0.75 }
+		}
+	}
+}

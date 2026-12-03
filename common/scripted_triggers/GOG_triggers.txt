@@ -1,0 +1,21 @@
+GOG_has_odessa_port = {
+	tag = GOG
+	owns_state = 192
+	controls_state = 192
+	has_capitulated = no
+}
+
+# Used from Gogapolis when sending the offer and from Athens on reply.
+GOG_athens_pilot_exchange_open = {
+	country_exists = GOG
+	country_exists = SLA
+	GOG = { GOG_has_odessa_port = yes }
+	SLA = {
+		owns_state = 47
+		controls_state = 47
+		has_capitulated = no
+		NOT = { has_war_with = GOG }
+		NOT = { is_embargoing = GOG }
+		NOT = { is_embargoed_by = GOG }
+	}
+}

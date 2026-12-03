@@ -429,4 +429,152 @@ focus_tree = {
 			}
 		}
 	}
+
+	focus = {
+		id = GOG_return_the_census_rolls
+		icon = GFX_goal_generic_army_doctrines
+		x = 3
+		y = 3
+		cost = 5
+		prerequisite = { focus = GOG_register_the_new_provinces }
+		completion_reward = {
+			army_experience = 15
+			add_manpower = 1800
+			add_war_support = 0.02
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 240 producer = GOG }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_link_the_provincial_post
+		icon = GFX_focus_generic_railroad
+		x = 9
+		y = 5
+		cost = 5
+		prerequisite = { focus = GOG_the_eastern_mile }
+		available = {
+			owns_state = 198
+			controls_state = 198
+			owns_state = 201
+			controls_state = 201
+			owns_state = 202
+			controls_state = 202
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_technology = { basic_train = 1 }
+			build_railway = {
+				level = 2
+				start_state = 198
+				target_state = 202
+				build_only_on_allied = yes
+			}
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = GOG }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_publish_the_first_budget
+		icon = GFX_focus_GOG_forum_budget
+		x = 6
+		y = 6
+		cost = 5
+		prerequisite = { focus = GOG_a_place_in_the_forum }
+		available = {
+			owns_state = 198
+			controls_state = 198
+			OR = {
+				has_idea = GOG_public_works_charter
+				has_idea = GOG_guard_charter
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 20
+			198 = { add_extra_state_shared_building_slots = 1 }
+			if = {
+				limit = { has_idea = GOG_public_works_charter }
+				198 = {
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+				add_stability = 0.025
+			}
+			else_if = {
+				limit = { has_idea = GOG_guard_charter }
+				198 = {
+					add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+				}
+				army_experience = 10
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GOG_allus_relay_register
+		icon = GFX_goal_generic_improve_relations
+		x = 18
+		y = 2
+		cost = 4
+		prerequisite = { focus = GOG_envoys_with_maps }
+		completion_reward = {
+			add_political_power = 20
+			add_stability = 0.02
+			add_ideas = GOG_certified_dispatches
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_engineers_of_the_second_legion
+		icon = GFX_goal_generic_fortify_city
+		x = 12
+		y = 5
+		cost = 5
+		prerequisite = { focus = GOG_the_second_legion }
+		completion_reward = {
+			set_technology = { tech_support = 1 tech_engineers = 1 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 55 producer = GOG }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GOG_sound_the_odessa_approaches
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 12
+		y = 9
+		cost = 5
+		prerequisite = { focus = GOG_a_forum_by_the_sea }
+		available = { GOG_has_odessa_port = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = GOG_junia_maris
+			custom_effect_tooltip = GOG_unlock_junia_tt
+			navy_experience = 15
+			add_tech_bonus = { name = GOG_sound_the_odessa_approaches bonus = 0.5 uses = 1 category = naval_equipment }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_athens_pilot_exchange
+		icon = GFX_focus_GOG_athens_pilot_exchange
+		x = 15
+		y = 9
+		cost = 4
+		prerequisite = { focus = GOG_a_forum_by_the_sea }
+		available = {
+			GOG_athens_pilot_exchange_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			navy_experience = 8
+			SLA = { country_event = { id = gogapolis.5 } }
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

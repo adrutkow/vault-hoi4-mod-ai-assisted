@@ -1,0 +1,10 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { tag = SAL }
+				SAL_update_cultural_reach = yes
+			}
+		}
+	}
+}

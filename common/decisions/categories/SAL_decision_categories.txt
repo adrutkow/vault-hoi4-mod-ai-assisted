@@ -1,0 +1,14 @@
+SAL_culture_category = {
+	visible_when_empty = yes
+	allowed = { original_tag = SAL }
+	visible = { tag = SAL has_completed_focus = a_new_era }
+}
+
+SAL_bucket_front_category = {
+	allowed = { original_tag = SAL }
+	visible = {
+		tag = SAL
+		has_completed_focus = SAL_the_bucket_front
+		BIT_bucket_compact_operating = yes
+	}
+}

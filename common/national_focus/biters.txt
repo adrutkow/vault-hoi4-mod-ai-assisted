@@ -336,6 +336,93 @@ focus_tree = {
 		ai_will_do = { factor = 3 }
 	}
 
+	# Civil defense and time on the nest watch
+
+	focus = {
+		id = BIT_map_the_flood_tunnels
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 5
+		y = 4
+		cost = 4
+		prerequisite = { focus = BIT_emergency_burrows }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			BIT_nests_survive = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			if = {
+				limit = { owns_state = 5 controls_state = 5 }
+				5 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			else_if = {
+				limit = { owns_state = 763 controls_state = 763 }
+				763 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			}
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 30 producer = BIT }
+		}
+		ai_will_do = {
+			factor = 4
+		}
+	}
+
+	focus = {
+		id = BIT_call_the_nest_watch
+		icon = GFX_idea_BIT_behemoth_biter
+		x = 5
+		y = 5
+		cost = 5
+		prerequisite = { focus = BIT_map_the_flood_tunnels }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			BIT_nests_survive = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = BIT_evolution value = 8 }
+			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+			custom_effect_tooltip = BIT_rotate_nest_watch_tt
+		}
+		ai_will_do = {
+			factor = 4
+		}
+	}
+
+	focus = {
+		id = BIT_shelter_surface_kitchens
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 8
+		y = 6
+		cost = 5
+		prerequisite = { focus = BIT_seed_banks }
+		prerequisite = { focus = BIT_map_the_flood_tunnels }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			BIT_nests_survive = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			if = {
+				limit = { owns_state = 5 controls_state = 5 }
+				5 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else_if = {
+				limit = { owns_state = 763 controls_state = 763 }
+				763 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 5
+		}
+	}
+
 	# Evolution and the field broods
 
 	focus = {
@@ -596,6 +683,42 @@ focus_tree = {
 			add_war_support = 0.04
 		}
 		ai_will_do = { factor = 5 }
+	}
+
+	# Training after the specialist molt
+
+	focus = {
+		id = BIT_shell_wall_drills
+		icon = GFX_idea_BIT_behemoth_biter
+		x = 24
+		y = 4
+		cost = 5
+		prerequisite = { focus = BIT_armored_carapaces }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 12
+			add_ideas = BIT_overlapping_shells
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	focus = {
+		id = BIT_spitter_spotter_codes
+		icon = GFX_idea_BIT_big_spitter
+		x = 32
+		y = 4
+		cost = 5
+		prerequisite = { focus = BIT_acid_glands }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 12
+			add_ideas = BIT_spitter_observer_codes
+		}
+		ai_will_do = {
+			factor = 3
+		}
 	}
 
 	# Who speaks for the nests
@@ -1135,6 +1258,31 @@ focus_tree = {
 			add_tech_bonus = { name = BIT_coast_cleanup bonus = 0.5 uses = 1 category = industry }
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# Reciprocal border monitoring
+
+	focus = {
+		id = BIT_twin_border_gauges
+		icon = GFX_focus_BIT_speedland_cloud
+		x = 70
+		y = 2
+		cost = 4
+		prerequisite = { focus = BIT_cloud_chart }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SPE_BIT_gauge_exchange_possible = yes
+		}
+		cancel_if_invalid = yes
+		bypass = {
+			has_global_flag = SPE_BIT_gauge_exchange_signed
+		}
+		completion_reward = {
+			SPE_BIT_offer_gauge_exchange = yes
+		}
+		ai_will_do = {
+			factor = 4
+		}
 	}
 
 	# The other Vault countries

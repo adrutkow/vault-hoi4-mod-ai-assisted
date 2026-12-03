@@ -1,160 +1,318 @@
 ideas = {
+	country = {
+		SAL_workshop_gaps = {
+			picture = generic_goods_red_bonus
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = -0.14
+				production_factory_efficiency_gain_factor = -0.1
+			}
+		}
 
-	country = { 
+		SAL_apprentice_workshops = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = -0.06
+				production_factory_efficiency_gain_factor = -0.045
+			}
+		}
+
+		SAL_standardized_workshops = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				production_factory_start_efficiency_factor = 0.045
+			}
+		}
+
+		SAL_provincial_levies = {
+			picture = generic_goods_red_bonus
+			removal_cost = -1
+			modifier = {
+				army_org_factor = -0.05
+				training_time_army_factor = 0.1
+			}
+		}
+
+		SAL_common_muster = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.035
+				conscription_factor = 0.06
+			}
+		}
 
 		new_age_1 = {
-				picture = CHL_ligas_patrioticas
-			allowed = {
-				tag = sal
-			}
-			available = {
-			
-			}
-			cancel ={
-			
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-		
-				
+			picture = SAL_israel_pedir
 			removal_cost = -1
-				
 			modifier = {
-
-				  consumer_goods_factor = 0.1
-				  political_power_gain = 0.01
-
-				  
+				stability_factor = 0.02
 			}
 		}
 
 		new_age_2 = {
-				picture = CHL_ligas_patrioticas
-			allowed = {
-				tag = sal
-			}
-			available = {
-			
-			}
-			cancel ={
-			
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-		
-				
+			picture = SAL_israel_pedir
 			removal_cost = -1
-				
 			modifier = {
-
-				  consumer_goods_factor = 0.2
-				  political_power_gain = 0.02
-				  production_speed_buildings_factor = 0.05
-
-				  
+				stability_factor = 0.035
+				political_power_gain = 0.045
 			}
 		}
 
 		new_age_3 = {
-				picture = CHL_ligas_patrioticas
-			allowed = {
-				tag = sal
-			}
-			available = {
-			
-			}
-			cancel ={
-			
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-		
-				
+			picture = SAL_israel_pedir
 			removal_cost = -1
-				
 			modifier = {
-
-				  consumer_goods_factor = 0.25
-				  political_power_gain = 0.05
-				  production_speed_buildings_factor = 0.1
-
-				  
+				stability_factor = 0.045
+				political_power_gain = 0.045
+				trade_opinion_factor = 0.06
 			}
 		}
 
 		new_age_4 = {
-				picture = CHL_ligas_patrioticas
-			allowed = {
-				tag = sal
-			}
-			available = {
-			
-			}
-			cancel ={
-			
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-		
-				
+			picture = SAL_israel_pedir
 			removal_cost = -1
-				
 			modifier = {
-
-				  consumer_goods_factor = 0.13
-				  political_power_gain = 0.1
-				  production_speed_buildings_factor = 0.5
-				  weekly_manpower = 1
-
-				  
+				stability_factor = 0.055
+				political_power_gain = 0.06
+				trade_opinion_factor = 0.09
 			}
 		}
+
 		new_age_5 = {
-				picture = CHL_ligas_patrioticas
-			allowed = {
-				tag = sal
-			}
-			available = {
-			
-			}
-			cancel ={
-			
-			}
-
-			allowed_civil_war = {
-				always = yes
-			}
-
-		
-				
+			picture = SAL_israel_pedir
 			removal_cost = -1
-				
 			modifier = {
-
-				  consumer_goods_factor = -0.1
-				  political_power_gain = 0.5
-				  production_speed_buildings_factor = 1
-				  weekly_manpower = 100
-
-				  
+				stability_factor = 0.065
+				political_power_gain = 0.07
+				trade_opinion_factor = 0.12
 			}
 		}
 
+		SAL_village_repertories = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.05
+				war_support_factor = 0.03
+			}
+		}
 
+		SAL_weekly_satire = {
+			picture = SAL_antosha
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.055
+				stability_factor = 0.025
+			}
+		}
 
+		SAL_mobile_cinema_program = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.075
+				war_support_factor = 0.035
+			}
+		}
+
+		SAL_golden_era_endowment = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.04
+				stability_factor = 0.03
+			}
+		}
+
+		SAL_local_parts_contracts = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = 0.075
+				production_lack_of_resource_penalty_factor = -0.05
+			}
+		}
+
+		SAL_imported_machine_patterns = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.07
+				production_speed_buildings_factor = 0.04
+			}
+		}
+
+		SAL_reading_room_scholarships = {
+			picture = idea_research
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.045
+			}
+		}
+
+		SAL_frontier_rail_guard = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.045
+				army_defence_factor = 0.035
+			}
+		}
+
+		SAL_regional_field_staff = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.07
+				experience_gain_army_factor = 0.05
+			}
+		}
+
+		SAL_court_patronage = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.055
+				planning_speed = 0.06
+			}
+		}
+
+		SAL_provincial_charter = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.04
+				political_power_gain = 0.045
+			}
+		}
+
+		SAL_artists_cooperatives = {
+			picture = SAL_antosha
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.045
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		SAL_kitchen_committees = {
+			picture = SAL_joyrge_joyd
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.045
+				stability_factor = 0.03
+			}
+		}
+
+		SAL_kitchen_relief = {
+			picture = SAL_joyrge_joyd
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.04
+				army_morale_factor = 0.05
+			}
+		}
+
+		SAL_speedland_reel_exchange = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.025
+				trade_opinion_factor = 0.07
+			}
+		}
+
+		SAL_northern_tour = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.07
+				stability_factor = 0.02
+			}
+		}
+
+		SAL_riga_picture_programme = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.1
+				political_power_gain = 0.035
+			}
+		}
+
+		SAL_daugava_field_screenings = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.04
+				war_support_factor = 0.025
+			}
+		}
+
+		SAL_all_vault_film_distributors = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.1
+				stability_factor = 0.025
+			}
+		}
+
+		SAL_festival_guest_programme = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.075
+				stability_factor = 0.015
+			}
+		}
+
+		SAL_bucket_front_stores = {
+			picture = SAL_joyrge_joyd
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.07
+				army_morale_factor = 0.04
+			}
+		}
+
+		SAL_athens_catering = {
+			picture = SAL_joyrge_joyd
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.035
+				army_morale_factor = 0.025
+			}
+		}
+
+		SAL_lending_libraries = {
+			picture = SAL_israel_pedir
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.06
+				training_time_army_factor = -0.04
+			}
+		}
+
+		SAL_district_costume_orders = {
+			picture = SAL_antosha
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.055
+				trade_opinion_factor = 0.04
+			}
+		}
+
+		SAL_portable_repair_kits = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				repair_speed_factor = 0.08
+				supply_consumption_factor = -0.03
+			}
+		}
 	}
 }
-
-

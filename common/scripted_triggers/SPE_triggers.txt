@@ -72,3 +72,32 @@ SPE_is_polish_union = {
 		has_cosmetic_tag = SPEPOL
 	}
 }
+
+SPE_can_adopt_independent_flag = {
+	NOT = { SPE_is_polish_union = yes }
+	NOT = { has_cosmetic_tag = SPE_imperial }
+}
+
+# The exchange can follow a cleanup truce or a voluntary return to clear air.
+SPE_BIT_gauge_readings_safe = {
+	country_exists = SPE
+	country_exists = BIT
+	SPE = {
+		has_capitulated = no
+		has_country_flag = SPE_biter_warning_seen
+		check_variable = { SPE_pollution < 25 }
+		NOT = { has_war_with = BIT }
+		NOT = { is_embargoing = BIT }
+		NOT = { is_embargoed_by = BIT }
+	}
+	BIT = {
+		BIT_nests_survive = yes
+		NOT = { has_country_flag = BIT_ultimatum_pending }
+	}
+	NOT = { has_global_flag = SPE_BIT_gauge_exchange_signed }
+}
+
+SPE_BIT_gauge_exchange_possible = {
+	SPE_BIT_gauge_readings_safe = yes
+	NOT = { has_global_flag = SPE_BIT_gauge_offer_pending }
+}

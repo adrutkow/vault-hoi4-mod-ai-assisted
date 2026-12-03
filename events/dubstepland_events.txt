@@ -288,3 +288,70 @@ country_event = {
 		ai_chance = { factor = 5 }
 	}
 }
+
+country_event = {
+	id = dubstepland.24
+	title = dubstepland.24.t
+	desc = dubstepland.24.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SLA }
+
+	option = {
+		name = dubstepland.24.c
+		if = {
+			limit = { country_exists = DUB }
+			DUB = { country_event = { id = dubstepland.26 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = dubstepland.24.a
+		trigger = { DUB_winter_regatta_open = yes }
+		set_country_flag = DUB_winter_regatta_signed
+		add_timed_idea = { idea = DUB_joint_pilotage days = 365 }
+		navy_experience = 12
+		DUB = {
+			set_country_flag = DUB_winter_regatta_signed
+			add_timed_idea = { idea = DUB_joint_pilotage days = 365 }
+			navy_experience = 12
+			country_event = { id = dubstepland.25 }
+		}
+		ai_chance = {
+			factor = 4
+			modifier = { factor = 2 has_completed_focus = SLA_aegean_lantern_service }
+		}
+	}
+
+	option = {
+		name = dubstepland.24.b
+		trigger = { DUB_winter_regatta_open = yes }
+		set_country_flag = DUB_winter_regatta_signed
+		add_equipment_to_stockpile = { type = convoy_1 amount = 18 producer = SLA }
+		DUB = {
+			set_country_flag = DUB_winter_regatta_signed
+			add_equipment_to_stockpile = { type = convoy_1 amount = 18 producer = DUB }
+			country_event = { id = dubstepland.25 }
+		}
+		ai_chance = { factor = 3 }
+	}
+}
+
+country_event = {
+	id = dubstepland.25
+	title = dubstepland.25.t
+	desc = dubstepland.25.d
+	is_triggered_only = yes
+
+	option = { name = dubstepland.25.a }
+}
+
+country_event = {
+	id = dubstepland.26
+	title = dubstepland.26.t
+	desc = dubstepland.26.d
+	is_triggered_only = yes
+
+	option = { name = dubstepland.26.a }
+}

@@ -1,0 +1,36 @@
+VAULT_relief_category = {
+	VAULT_request_relief_mission = {
+		icon = generic_political_discourse
+		targets = { SPE BIT DUB SLA GLO SAL SPO GOG }
+		cost = 20
+		target_trigger = {
+			NOT = { tag = FROM }
+			country_exists = FROM
+		}
+		available = {
+			VAULT_needs_relief = yes
+			VAULT_relief_office_free = yes
+			NOT = { has_country_flag = VAULT_relief_request_cooldown }
+			VAULT_can_work_with = { PARTNER = FROM }
+			FROM = {
+				VAULT_relief_office_free = yes
+				NOT = { has_political_power < 15 }
+			}
+		}
+		complete_effect = {
+			save_event_target_as = VAULT_relief_requester
+			set_country_flag = { flag = VAULT_relief_offer_pending value = 1 days = 21 }
+			set_country_flag = { flag = VAULT_relief_request_cooldown value = 1 days = 35 }
+			FROM = {
+				set_country_flag = { flag = VAULT_relief_offer_pending value = 1 days = 21 }
+				country_event = { id = vault_relief.1 }
+			}
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 0 has_war = no has_stability > 0.45 }
+			modifier = { factor = 2 is_in_faction_with = FROM }
+		}
+	}
+}

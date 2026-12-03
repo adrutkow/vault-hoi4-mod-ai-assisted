@@ -1,0 +1,15 @@
+SPO_helsinki_open = {
+	tag = SPO
+	has_capitulated = no
+	owns_state = 111
+	controls_state = 111
+}
+
+SPO_can_offer_riga_charts = {
+	SPO_helsinki_open = yes
+	country_exists = GLO
+	GLO = { GLO_home_port_open = yes }
+	NOT = { has_war_with = GLO }
+	NOT = { is_embargoing = GLO }
+	NOT = { is_embargoed_by = GLO }
+}

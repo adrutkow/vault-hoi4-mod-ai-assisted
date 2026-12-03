@@ -14,3 +14,18 @@ DUB_can_join_nine_lives_league = {
 	has_capitulated = no
 	has_war = no
 }
+
+# Both ports must remain open until the Lean Kingdom has chosen a course.
+DUB_winter_regatta_open = {
+	country_exists = DUB
+	country_exists = SLA
+	DUB = {
+		owns_state = 825
+		controls_state = 825
+		has_capitulated = no
+		NOT = { has_war_with = SLA }
+		NOT = { is_embargoing = SLA }
+		NOT = { is_embargoed_by = SLA }
+	}
+	SLA_lean_lake_open = yes
+}

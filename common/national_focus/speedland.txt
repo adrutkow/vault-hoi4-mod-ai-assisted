@@ -1658,4 +1658,162 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 2 }
 	}
+
+	# Factory dispatch and foreign air readings
+
+	focus = {
+		id = SPE_reclaim_factory_heat
+		icon = GFX_focus_advanced_oil_processing
+		x = 43
+		y = 7
+		cost = 5
+		prerequisite = { focus = SPE_efficiency_modules }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = SPE_unlock_low_emission_shifts_tt
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	focus = {
+		id = SPE_redline_the_beacons
+		icon = GFX_focus_SPE_beacons
+		x = 44
+		y = 10
+		cost = 5
+		prerequisite = { focus = SPE_beacons }
+		prerequisite = { focus = SPE_overclock_assemblers }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_to_variable = { var = SPE_pollution value = 8 }
+			clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			add_timed_idea = { idea = SPE_redline_shift_program days = 90 }
+			custom_effect_tooltip = SPE_unlock_redline_shifts_tt
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 check_variable = { SPE_pollution > 69 } }
+		}
+	}
+
+	focus = {
+		id = SPE_factory_in_uniform
+		icon = GFX_idea_SPE_krzyk_brzeszczykiewicz
+		x = 32
+		y = 8
+		cost = 6
+		prerequisite = { focus = SPE_military_3 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			has_completed_focus = SPE_investigate_bakuganbot
+			has_completed_focus = SPE_overclock_assemblers
+			SPE_can_adopt_independent_flag = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_character = SPE_krzyk_brzeszczykiewicz } }
+				recruit_character = SPE_krzyk_brzeszczykiewicz
+			}
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			add_popularity = { ideology = fascism popularity = 0.35 }
+			promote_character = SPE_krzyk_brzeszczykiewicz
+			set_cosmetic_tag = SPE_ultra_nationalist
+			add_ideas = SPE_marshal_shift_orders
+		}
+		ai_will_do = {
+			factor = 0
+		}
+	}
+
+	focus = {
+		id = SPE_border_gauge_exchange
+		icon = GFX_focus_SPE_radars
+		x = 43
+		y = 5
+		cost = 4
+		prerequisite = { focus = SPE_install_scrubbers }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SPE_BIT_gauge_exchange_possible = yes
+		}
+		cancel_if_invalid = yes
+		bypass = {
+			has_global_flag = SPE_BIT_gauge_exchange_signed
+		}
+		completion_reward = {
+			SPE_BIT_offer_gauge_exchange = yes
+		}
+		ai_will_do = {
+			factor = 4
+		}
+	}
+
+	# Confessional workshop charters
+
+	focus = {
+		id = SPE_charter_of_the_parishes
+		icon = GFX_idea_SPE_remag_torio
+		x = 20
+		y = 6
+		cost = 5
+		prerequisite = { focus = SPE_parish_network }
+		prerequisite = { focus = SPE_remags_feast }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = {
+			    tooltip = SPE_faith_35_tt
+			    check_variable = { SPE_faith > 34 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			subtract_from_variable = { var = SPE_faith value = 35 }
+			add_ideas = SPE_parish_workshop_charter
+			if = {
+			    limit = { SPE_can_adopt_independent_flag = yes }
+			    set_cosmetic_tag = SPE_theocratic
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
+	focus = {
+		id = SPE_charter_of_the_mosques
+		icon = GFX_focus_SPE_polish_losque
+		x = 24
+		y = 6
+		cost = 5
+		prerequisite = { focus = SPE_mass_produce_praying_mats }
+		prerequisite = { focus = SPE_remags_feast }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = {
+			    tooltip = SPE_faith_35_tt
+			    check_variable = { SPE_faith > 34 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			subtract_from_variable = { var = SPE_faith value = 35 }
+			add_ideas = SPE_mosque_workshop_charter
+			if = {
+			    limit = { SPE_can_adopt_independent_flag = yes }
+			    set_cosmetic_tag = SPE_islamic
+			}
+		}
+		ai_will_do = {
+			factor = 3
+		}
+	}
+
 }

@@ -58,4 +58,21 @@ characters = {
 			ai_will_do = { factor = 1 }
 		}
 	}
+
+	GOG_junia_maris = {
+		name = GOG_junia_maris
+		portraits = {
+			civilian = { small = GFX_idea_generic_political_advisor_europe_5 }
+			army = { small = GFX_idea_generic_political_advisor_europe_5 }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = GOG_junia_maris
+			cost = 100
+			allowed = { original_tag = GOG }
+			available = { GOG_has_odessa_port = yes }
+			traits = { GOG_harbormaster_of_odessa }
+			ai_will_do = { factor = 1 }
+		}
+	}
 }

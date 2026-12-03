@@ -353,6 +353,26 @@ focus_tree = {
 		ai_will_do = { factor = 3 }
 	}
 
+	focus = {
+		id = GLO_the_shipping_forecasters
+		icon = GFX_focus_GLO_port_charter
+		x = 18
+		y = 3
+		cost = 4
+		prerequisite = { focus = GLO_winter_warehousing }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_tech_bonus = { name = GLO_the_shipping_forecasters bonus = 0.35 uses = 1 category = electronics }
+			add_to_variable = { var = GLO_trade_reserves value = 8 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
 	# The guard and the convoy fleet
 
 	focus = {
@@ -564,6 +584,26 @@ focus_tree = {
 			add_war_support = 0.04
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_keep_the_tugboats_ready
+		icon = GFX_goal_generic_navy_cruiser
+		x = 34
+		y = 5
+		cost = 5
+		prerequisite = { focus = GLO_war_risk_clauses }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			navy_experience = 12
+			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = GLO }
+			custom_effect_tooltip = GLO_refit_berths_tt
+		}
+		ai_will_do = { factor = 4 }
 	}
 
 	# Four governments of the harbor
@@ -1686,6 +1726,70 @@ focus_tree = {
 				limit = { GLO_active_trade_partner = yes }
 				country_event = { id = riga_ponies.1 }
 			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_cloudsdale_fog_signals
+		icon = GFX_focus_GLO_rainbow_dash
+		x = 122
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_twilight_navigation_school }
+		prerequisite = { focus = GLO_rainbow_weather_patrol }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = { add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+			air_experience = 12
+			navy_experience = 12
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_silk_and_celluloid
+		icon = GFX_focus_GLO_rarity
+		x = 126
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_rarity_silk_salon }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = SAL
+			custom_trigger_tooltip = {
+				tooltip = GLO_antonian_costume_trade_tt
+				SAL = { GLO_antonian_costume_trade_open = yes }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SAL = { country_event = { id = riga_couture.1 } }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_applejacks_winter_stores
+		icon = GFX_focus_GLO_applejack
+		x = 132
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_applejack_harbor_cooperative }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+			has_completed_focus = GLO_winter_warehousing
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 10 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			custom_effect_tooltip = GLO_winter_stores_tt
 		}
 		ai_will_do = { factor = 4 }
 	}

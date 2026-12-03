@@ -1,0 +1,59 @@
+add_namespace = riga_couture
+
+country_event = {
+	id = riga_couture.1
+	title = riga_couture.1.t
+	desc = riga_couture.1.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = riga_couture.1.b
+		if = {
+			limit = { country_exists = GLO }
+			GLO = { country_event = { id = riga_couture.3 } }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = riga_couture.1.a
+		trigger = {
+			GLO_antonian_costume_trade_open = yes
+			custom_trigger_tooltip = {
+				tooltip = SAL_reach_15_tt
+				check_variable = { SAL_cultural_reach > 14 }
+			}
+		}
+		subtract_from_variable = { var = SAL_cultural_reach value = 15 }
+		add_timed_idea = { idea = GLO_antonian_costume_deliveries days = 180 }
+		GLO = {
+			add_to_variable = { var = GLO_trade_reserves value = 14 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_political_power = 15
+			country_event = { id = riga_couture.2 }
+		}
+		ai_chance = {
+			factor = 5
+			modifier = { factor = 0.3 check_variable = { SAL_cultural_reach < 30 } }
+		}
+	}
+}
+
+country_event = {
+	id = riga_couture.2
+	title = riga_couture.2.t
+	desc = riga_couture.2.d
+	is_triggered_only = yes
+	option = { name = riga_couture.2.a }
+}
+
+country_event = {
+	id = riga_couture.3
+	title = riga_couture.3.t
+	desc = riga_couture.3.d
+	is_triggered_only = yes
+	option = { name = riga_couture.3.a }
+}
