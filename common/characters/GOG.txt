@@ -1,0 +1,22 @@
+characters = {
+	GOG_goga = {
+		name = GOG_goga
+		country_leader = {
+			ideology = oligarchism
+		}
+	}
+
+	GOG_allus_earus = {
+		name = GOG_allus_earus
+
+		advisor = {
+			slot = political_advisor
+			idea_token = GOG_allus_earus
+			cost = 100
+			allowed = { original_tag = GOG }
+			available = { has_completed_focus = GOG_envoys_with_maps }
+			traits = { GOG_chief_messenger }
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

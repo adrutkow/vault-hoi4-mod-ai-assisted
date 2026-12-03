@@ -1,11 +1,8 @@
 SPE_faith_decisions_category = {
-    #TODO: Currently visible for everyone, is nono
     SPE_recruit_holy_militia = {
         icon = infiltrate_state
         available = {
-            original_tag = SPE
-        }
-        available = {
+            any_owned_state = { is_controlled_by = ROOT }
             check_variable = { SPE_faith > 49 }
         }
         days_re_enable = 90

@@ -1,0 +1,11 @@
+ideas = {
+	country = {
+		GOG_overnight_administration = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.10
+			}
+		}
+	}
+}

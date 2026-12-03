@@ -1,0 +1,265 @@
+focus_tree = {
+	id = gogapolis_focus
+	country = {
+		factor = 0
+		modifier = {
+			add = 10
+			tag = GOG
+		}
+	}
+	default = no
+
+	focus = {
+		id = GOG_a_city_appears
+		icon = GFX_goal_generic_political_pressure
+		x = 6
+		y = 0
+		cost = 0.1
+		completion_reward = {
+			add_political_power = 25
+		}
+	}
+
+	focus = {
+		id = GOG_built_in_a_day
+		icon = GFX_goal_generic_demand_territory
+		x = 3
+		y = 1
+		cost = 0.1
+		prerequisite = { focus = GOG_a_city_appears }
+		mutually_exclusive = { focus = GOG_rome_wasnt_built_in_a_day }
+		cancel_if_invalid = yes
+		available = {
+			201 = { is_owned_by = SOV is_controlled_by = SOV }
+			202 = { is_owned_by = SOV is_controlled_by = SOV }
+			203 = { is_owned_by = SOV is_controlled_by = SOV }
+		}
+		completion_reward = {
+			transfer_state = 201
+			transfer_state = 202
+			transfer_state = 203
+			add_timed_idea = { idea = GOG_overnight_administration days = 180 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = GOG_register_the_new_provinces
+		icon = GFX_goal_generic_national_unity
+		x = 3
+		y = 2
+		cost = 10
+		prerequisite = { focus = GOG_built_in_a_day }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 201 }
+				add_state_core = 201
+			}
+			if = {
+				limit = { owns_state = 202 }
+				add_state_core = 202
+			}
+			if = {
+				limit = { owns_state = 203 }
+				add_state_core = 203
+			}
+			remove_ideas = GOG_overnight_administration
+		}
+	}
+
+	focus = {
+		id = GOG_rome_wasnt_built_in_a_day
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 9
+		y = 1
+		cost = 5
+		prerequisite = { focus = GOG_a_city_appears }
+		mutually_exclusive = { focus = GOG_built_in_a_day }
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 35
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_the_road_to_zhytomyr
+		icon = GFX_goal_generic_demand_territory
+		x = 9
+		y = 2
+		cost = 5
+		prerequisite = { focus = GOG_rome_wasnt_built_in_a_day }
+		cancel_if_invalid = yes
+		available = {
+			OR = {
+				owns_state = 201
+				201 = { is_owned_by = SOV is_controlled_by = SOV }
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { owns_state = 201 } }
+				transfer_state = 201
+			}
+			add_state_core = 201
+		}
+	}
+
+	focus = {
+		id = GOG_welcome_kyiv
+		icon = GFX_goal_generic_demand_territory
+		x = 9
+		y = 3
+		cost = 5
+		prerequisite = { focus = GOG_the_road_to_zhytomyr }
+		cancel_if_invalid = yes
+		available = {
+			OR = {
+				owns_state = 202
+				202 = { is_owned_by = SOV is_controlled_by = SOV }
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { owns_state = 202 } }
+				transfer_state = 202
+			}
+			add_state_core = 202
+		}
+	}
+
+	focus = {
+		id = GOG_the_eastern_mile
+		icon = GFX_goal_generic_demand_territory
+		x = 9
+		y = 4
+		cost = 5
+		prerequisite = { focus = GOG_welcome_kyiv }
+		cancel_if_invalid = yes
+		available = {
+			OR = {
+				owns_state = 203
+				203 = { is_owned_by = SOV is_controlled_by = SOV }
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { owns_state = 203 } }
+				transfer_state = 203
+			}
+			add_state_core = 203
+		}
+	}
+
+	focus = {
+		id = GOG_a_place_in_the_forum
+		icon = GFX_goal_generic_national_unity
+		x = 6
+		y = 5
+		cost = 5
+		prerequisite = {
+			focus = GOG_register_the_new_provinces
+			focus = GOG_the_eastern_mile
+		}
+		completion_reward = {
+			add_stability = 0.05
+			add_political_power = 50
+		}
+	}
+
+	focus = {
+		id = GOG_pave_the_first_road
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = { focus = GOG_a_city_appears }
+		completion_reward = {
+			capital_scope = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GOG_workshops_of_the_forum
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = GOG_pave_the_first_road }
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GOG_arsenal_of_the_guard
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 0
+		y = 3
+		cost = 5
+		prerequisite = { focus = GOG_workshops_of_the_forum }
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GOG_muster_the_guard
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 12
+		y = 1
+		cost = 5
+		prerequisite = { focus = GOG_a_city_appears }
+		completion_reward = {
+			army_experience = 25
+			add_manpower = 2500
+		}
+	}
+
+	focus = {
+		id = GOG_drill_the_legions
+		icon = GFX_goal_generic_army_doctrines
+		x = 12
+		y = 2
+		cost = 5
+		prerequisite = { focus = GOG_muster_the_guard }
+		completion_reward = {
+			army_experience = 25
+			add_tech_bonus = {
+				name = GOG_drill_the_legions
+				bonus = 0.5
+				uses = 1
+				category = infantry_weapons
+			}
+		}
+	}
+
+	focus = {
+		id = GOG_envoys_with_maps
+		icon = GFX_goal_generic_improve_relations
+		x = 15
+		y = 1
+		cost = 5
+		prerequisite = { focus = GOG_a_city_appears }
+		completion_reward = {
+			custom_effect_tooltip = GOG_unlock_allus_earus_tt
+			add_political_power = 25
+			if = {
+				limit = { country_exists = POL }
+				POL = { add_opinion_modifier = { target = GOG modifier = medium_increase } }
+			}
+			if = {
+				limit = { country_exists = ROM }
+				ROM = { add_opinion_modifier = { target = GOG modifier = medium_increase } }
+			}
+		}
+	}
+}

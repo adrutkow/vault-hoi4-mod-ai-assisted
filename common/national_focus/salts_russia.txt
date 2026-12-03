@@ -470,52 +470,6 @@ focus = {
 	}
 		
 	focus = {
-		id = a_new_era
-		icon = GFX_focus_PER_war_plan_darius
-		
-		x = 0
-		y = 1.5
-		relative_position_id = loss_and_defeat
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		prerequisite = { focus = loss_and_defeat }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		  add_ideas = { new_age_1 }
-		   add_political_power = 100
-			
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = 0
-			}
-		}
-		
-
-	 }
-
-	focus = {
 		id = antonian_renaissance
 		icon = GFX_focus_CHL_protect_the_easter_island
 		
@@ -703,55 +657,6 @@ focus = {
 		
 
  		}
-
-		focus = {
-		id = antonian_cinema_industry_boom
-		icon = GFX_focus_generic_horse_studs
-		
-		x = 0
-		y = 1.5
-		relative_position_id = antonian_renaissance
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 7
-		prerequisite = { focus = antonian_renaissance }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		swap_ideas = {
-			remove_idea = new_age_2    
-			add_idea = new_age_3            
-			}
-		  
-		   add_political_power = 50
-			
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = 0
-			}
-		}
-		
-	}
 
 	focus = {
 		id = antonian_new_wave_style

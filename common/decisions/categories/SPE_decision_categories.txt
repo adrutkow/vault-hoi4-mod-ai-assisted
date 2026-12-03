@@ -1,2 +1,4 @@
 SPE_faith_decisions_category = {
+    allowed = { original_tag = SPE }
+    visible = { has_completed_focus = SPE_follow_allah }
 }

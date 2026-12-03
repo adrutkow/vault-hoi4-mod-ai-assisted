@@ -1,0 +1,23 @@
+﻿l_english:
+ SPO:0 "Spoodapolia"
+ SPO_DEF:0 "Spoodapolia"
+ SPO_ADJ:0 "Spoodapolian"
+ vault_reperations_light:0 "Light Vault Reparations"
+ vault_reperations_mid:0 "Moderate Vault Reparations"
+ vault_reperations_harsh:0 "Harsh Vault Reparations"
+
+ # NATIONAL FOCUSES
+ winner_of_the_vault_war:0 "Winner of the Vault War"
+ take_land:0 "Take Land"
+ take_reperations:0 "Demand Reparations"
+ take_land_light:0 "Limited Territorial Demands"
+ take_land_mid:0 "Expanded Territorial Demands"
+ take_land_harsh:0 "Maximum Territorial Demands"
+ take_reperations_light:0 "Light Reparations"
+ take_reperations_mid:0 "Moderate Reparations"
+ take_reperations_harsh:0 "Harsh Reparations"
+ peace_in_vault:0 "Peace in Vault"
+ structure:0 "Structure"
+ factorio:0 "Factorio"
+ wealth_of_suomi:0 "Wealth of Suomi"
+ academia:0 "Academia"
