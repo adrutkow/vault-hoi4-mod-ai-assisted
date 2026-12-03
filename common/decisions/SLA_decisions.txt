@@ -9,7 +9,11 @@ SLA_lean_lake_category = {
 		days_re_enable = 180
 		complete_effect = {
 			set_country_flag = { flag = SLA_lean_cargo_allocated value = 1 days = 180 }
-			add_political_power = 20
+			add_political_power = 15
+			if = {
+				limit = { has_completed_focus = SLA_lake_pump_station }
+				add_political_power = 5
+			}
 			if = {
 				limit = { has_idea = SLA_automated_lean_lake }
 				add_political_power = 10
@@ -72,5 +76,15 @@ SLA_lean_lake_category = {
 			factor = 1
 			modifier = { factor = 2 has_war = yes }
 		}
+	}
+}
+
+SLA_greek_union_category = {
+	SLA_reopen_union_negotiations = {
+		icon = generic_political_discourse
+		cost = 15
+		available = { SLA_can_propose_greek_union = yes }
+		complete_effect = { SLA_send_greek_union_offer = yes }
+		ai_will_do = { factor = 0 }
 	}
 }

@@ -4,7 +4,10 @@ state = {
 	manpower = 420250
 	state_category = large_city
 	buildings_max_level_factor = 1.0
-	resources = { steel = 3 }
+	resources = {
+		steel = 8
+		coal = 8
+	}
 
 	history = {
 		owner = GLO

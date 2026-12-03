@@ -376,3 +376,7 @@
  biters.24.a:0 "Open an Antonian front against Speedland."
  biters.24.b:0 "Decline the request."
  biters.24.c:0 "Send rifles and support equipment."
+
+ BIT_evolution_10_tt:0 "At least §Y10 Evolution§!"
+ BIT_recover_foundry_scrap:0 "Sort the Foundry Scrap"
+ BIT_recover_foundry_scrap_desc:0 "Spend 10 Evolution to have the broods sort the old metal. An open nest gains 6 steel for 120 days and the depot receives 45 support equipment."

@@ -1,7 +1,7 @@
 SAL_culture_category = {
 	visible_when_empty = yes
 	allowed = { original_tag = SAL }
-	visible = { tag = SAL has_completed_focus = a_new_era }
+	visible = { tag = SAL }
 }
 
 SAL_bucket_front_category = {

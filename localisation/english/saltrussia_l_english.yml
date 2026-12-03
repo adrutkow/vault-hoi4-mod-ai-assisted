@@ -72,7 +72,7 @@
 
  SAL_cultural_reach:0 "Cultural Reach"
  SAL_culture_category:0 "Antonian Touring Office"
- SAL_culture_category_desc:0 "§YCultural Reach§! [?ROOT.SAL_cultural_reach|0]/100\n\nOur stages gain Reach each week they can operate. A provincial screening network adds one point a week. Having at least one active film exchange adds another. Spend Reach on army screenings, scholarships, and major cultural projects. War or an embargo can interrupt a foreign exchange."
+ SAL_culture_category_desc:0 "§YCultural Reach§! [?ROOT.SAL_cultural_reach|0]/100\n\nUse the opening reserves for local matinees, or complete A New Era to start earning Reach each week the touring network can operate. Provincial screenings and active film exchanges can each add another point. Spend Reach on army screenings, scholarships, and major cultural projects. War or an embargo can interrupt a foreign exchange."
  SAL_bucket_front_category:0 "Antonian Bucket Front"
  SAL_bucket_front_category_desc:0 "The kitchens and the nests have signed the Bucket Compact. Their general staffs can now coordinate a campaign against Speedland."
  SAL_stage_a_premiere:0 "Stage a National Premiere"
@@ -395,3 +395,7 @@
  SAL_district_costume_orders_desc:0 "Antonian sewing rooms keep their machines busy filling contracts for the studios and the provinces."
  SAL_portable_repair_kits:0 "Portable Repair Kits"
  SAL_portable_repair_kits_desc:0 "Trains and remote depots carry parts they can fit on the spot."
+
+ SAL_reach_12_tt:0 "At least §Y12 Cultural Reach§!"
+ SAL_book_the_village_matinees:0 "Book the Village Matinees"
+ SAL_book_the_village_matinees_desc:0 "Spend 12 Cultural Reach on reduced-price screenings. The shows steady the home front and give the volunteer offices a place to sign up recruits."

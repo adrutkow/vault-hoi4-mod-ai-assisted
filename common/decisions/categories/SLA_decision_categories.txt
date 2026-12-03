@@ -1,8 +1,11 @@
 SLA_lean_lake_category = {
 	icon = GFX_decision_category_generic_industry
 	allowed = { original_tag = SLA }
-	visible = {
-		has_completed_focus = SLA_lake_pump_station
-		SLA_lean_lake_open = yes
-	}
+	visible = { SLA_lean_lake_open = yes }
+}
+
+SLA_greek_union_category = {
+	icon = GFX_decision_category_generic_industry
+	allowed = { original_tag = SLA }
+	visible = { has_completed_focus = SLA_treaty_of_athens country_exists = GRE }
 }

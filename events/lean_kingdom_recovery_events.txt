@@ -312,3 +312,53 @@ country_event = {
 		}
 	}
 }
+
+country_event = {
+	id = lean_kingdom.34
+	title = lean_kingdom.34.t
+	desc = lean_kingdom.34.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = GRE }
+
+	option = {
+		name = lean_kingdom.34.b
+		ai_chance = { factor = 1 }
+		if = {
+			limit = { country_exists = SLA }
+			SLA = {
+				clr_country_flag = SLA_greek_union_pending
+				country_event = { id = lean_kingdom.36 }
+			}
+		}
+	}
+
+	option = {
+		name = lean_kingdom.34.a
+		trigger = {
+			SLA_greek_union_possible = yes
+			SLA = { has_country_flag = SLA_greek_union_pending }
+		}
+		ai_chance = {
+			factor = 4
+			modifier = { factor = 3 is_in_faction_with = SLA }
+		}
+		SLA = { SLA_accept_greek_union = yes }
+	}
+}
+
+country_event = {
+	id = lean_kingdom.35
+	title = lean_kingdom.35.t
+	desc = lean_kingdom.35.d
+	is_triggered_only = yes
+	option = { name = lean_kingdom.35.a }
+}
+
+country_event = {
+	id = lean_kingdom.36
+	title = lean_kingdom.36.t
+	desc = lean_kingdom.36.d
+	is_triggered_only = yes
+	option = { name = lean_kingdom.36.a }
+}

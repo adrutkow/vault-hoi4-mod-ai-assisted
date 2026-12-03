@@ -10,7 +10,7 @@
  SPE_SLA_escalate_rice_dispute:0 "Press the Rice Claim"
  SPE_SLA_escalate_rice_dispute_desc:0 "Prepare a war goal against the other claimant. The side that owns and controls Gdynia when the war ends takes the remaining stores."
  SPE_SLA_propose_lean_machinery:0 "Propose Lean Extraction Collaboration"
- SPE_SLA_propose_lean_machinery_desc:0 "The Lean Kingdom will host Speedland's Automation II extraction equipment and share the output. Speedland pays 40 Political Power and gains 5 Pollution if the offer is accepted."
+ SPE_SLA_propose_lean_machinery_desc:0 "The Lean Kingdom can host Speedland’s first powered extraction equipment and share the output. Speedland pays 40 Political Power and gains 5 Pollution if the offer is accepted."
 
  SPE_SLA_shared_rice_stores:0 "Shared Rice Stores"
  SPE_SLA_shared_rice_stores_desc:0 "The Gdynia stockpile is being split between Speedland and the Lean Kingdom. Our quartermasters can plan around regular deliveries for two years."

@@ -1,7 +1,7 @@
 SPE_pollution_decisions_category = {
 	SPE_clean_the_fumes = {
 		icon = generic_industry
-		cost = 35
+		cost = 25
 		days_re_enable = 120
 		available = { check_variable = { SPE_pollution > 24 } }
 		complete_effect = {
@@ -184,6 +184,50 @@ SPE_clone_batches_category = {
 		ai_will_do = {
 			factor = 2
 			modifier = { factor = 0 has_manpower > 15000 }
+		}
+	}
+}
+
+SPE_first_shift_category = {
+	SPE_contract_the_dockside_crews = {
+		icon = generic_industry
+		cost = 20
+		available = { SPE_can_fund_the_first_shift = yes }
+		complete_effect = {
+			set_country_flag = SPE_first_shift_budget_spent
+			if = {
+				limit = { owns_state = 807 controls_state = 807 }
+				807 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+			else = {
+				85 = {
+					add_extra_state_shared_building_slots = 1
+					add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0 has_manpower < 15000 }
+		}
+	}
+
+	SPE_sign_the_foundry_payroll = {
+		icon = generic_prepare_civil_war
+		cost = 20
+		available = { SPE_can_fund_the_first_shift = yes }
+		complete_effect = {
+			set_country_flag = SPE_first_shift_budget_spent
+			add_manpower = 5000
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 240 producer = SPE }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 25 producer = SPE }
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = { factor = 0 NOT = { has_manpower < 15000 } }
 		}
 	}
 }

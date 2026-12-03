@@ -89,4 +89,8 @@ instant_effect = {
 		progress = 0.35
 		efficiency = 100
 	}
+	add_equipment_production = {
+		equipment = { type = convoy_1 creator = "SPO" }
+		requested_factories = 1
+	}
 }

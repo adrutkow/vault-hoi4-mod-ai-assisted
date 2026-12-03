@@ -4,7 +4,10 @@ state = {
 	manpower = 366730
 	
 	state_category = large_city
-	resources = { steel = 8 }
+	resources = {
+		steel = 16
+		coal = 11
+	}
 
 	history = {
 
@@ -20,7 +23,7 @@ state = {
 		buildings = {
 			infrastructure = 3
 			arms_factory = 2
-			industrial_complex = 4
+			industrial_complex = 5
 			dockyard = 3
 			362 = {
 				naval_base = 5

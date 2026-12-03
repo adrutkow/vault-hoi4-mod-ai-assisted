@@ -10,7 +10,7 @@ focus_tree = {
 		}
 	}
 	default = no
-	initial_show_position = { focus = SPE_war_efforts }
+	initial_show_position = { focus = SPE_industry_efforts }
 
 	shortcut = { name = SPE_jump_industry target = SPE_industry_efforts }
 	shortcut = { name = SPE_jump_diplomacy target = SPE_baltic_crossroads }
@@ -26,13 +26,23 @@ focus_tree = {
 		icon = GFX_focus_generic_industry_investment
 		x = 41
 		y = 0
-		cost = 5
+		cost = 4
 
 		ai_will_do = {
 			factor = 5
 		}
 		completion_reward = {
 			unlock_decision_category_tooltip = SPE_pollution_decisions_category
+			add_tech_bonus = { name = SPE_industry_efforts bonus = 0.35 uses = 1 category = construction_tech }
+			if = {
+				limit = { owns_state = 85 controls_state = 85 owns_state = 807 controls_state = 807 }
+				build_railway = {
+					level = 1
+					start_province = 362
+					target_province = 9263
+					build_only_on_allied = yes
+				}
+			}
 			capital_scope = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
@@ -45,7 +55,7 @@ focus_tree = {
 		icon = GFX_focus_automation_1
 		x = 41
 		y = 1
-		cost = 5
+		cost = 4
 		prerequisite = {
 			focus = SPE_industry_efforts
 		}
@@ -86,17 +96,20 @@ focus_tree = {
 		id = SPE_mining_drill_1
 		icon = GFX_focus_mining_drill_1
 		x = 43
-		y = 2
-		cost = 5
+		y = 1
+		cost = 4
 		prerequisite = {
-			focus = SPE_automation_1
+			focus = SPE_industry_efforts
 		}
 
 		ai_will_do = {
 			factor = 3
 		}
 		completion_reward = {
-			capital_scope = { add_resource = { type = steel amount = 8 } }
+			capital_scope = {
+				add_resource = { type = steel amount = 8 }
+				add_resource = { type = coal amount = 4 }
+			}
 		}
 	}
 
@@ -105,7 +118,7 @@ focus_tree = {
 		icon = GFX_focus_automation_2
 		x = 41
 		y = 3
-		cost = 7
+		cost = 6
 		prerequisite = {
 			focus = SPE_automation_1
 		}
@@ -240,13 +253,14 @@ focus_tree = {
 		icon = GFX_focus_SWI_issue_war_bonds
 		x = 33
 		y = 0
-		cost = 5
+		cost = 4
 
 		ai_will_do = {
 			factor = 4
 		}
 		completion_reward = {
 			army_experience = 15
+			add_manpower = 2000
 			add_war_support = 0.05
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 300 producer = SPE }
 		}
@@ -330,7 +344,7 @@ focus_tree = {
 		prerequisite = {
 			focus = SPE_war_efforts
 		}
-		cost = 5
+		cost = 4
 		ai_will_do = {
 			factor = 4
 		}
@@ -489,7 +503,7 @@ focus_tree = {
 		icon = GFX_focus_generic_ally_leankingdom
 		x = 48
 		y = 0
-		cost = 5
+		cost = 4
 		completion_reward = {
 			add_political_power = 35
 			add_timed_idea = { idea = SPE_vault_trade days = 365 }
@@ -1338,10 +1352,11 @@ focus_tree = {
 	focus = {
 		id = SPE_install_scrubbers
 		icon = GFX_focus_generic_industry_investment
-		x = 45
-		y = 4
-		cost = 5
-		prerequisite = { focus = SPE_automation_2 }
+		x = 43
+		y = 2
+		cost = 4
+		prerequisite = { focus = SPE_automation_1 }
+		prerequisite = { focus = SPE_mining_drill_1 }
 		completion_reward = {
 			add_to_variable = { var = SPE_pollution value = -15 }
 			clamp_variable = { var = SPE_pollution min = 0 max = 100 }
@@ -1710,8 +1725,8 @@ focus_tree = {
 	focus = {
 		id = SPE_border_gauge_exchange
 		icon = GFX_focus_SPE_radars
-		x = 43
-		y = 5
+		x = 45
+		y = 3
 		cost = 4
 		prerequisite = { focus = SPE_install_scrubbers }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1797,9 +1812,9 @@ focus_tree = {
 		icon = GFX_focus_SPE_biolabs
 		x = 37
 		y = 4
-		cost = 5
-		prerequisite = { focus = SPE_military_2 }
-		prerequisite = { focus = SPE_automation_2 }
+		cost = 4
+		prerequisite = { focus = SPE_military_1 }
+		prerequisite = { focus = SPE_automation_1 }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_political_power = 20

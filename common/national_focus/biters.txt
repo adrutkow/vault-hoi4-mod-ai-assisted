@@ -20,7 +20,7 @@ focus_tree = {
 		icon = GFX_idea_BIT_biter
 		x = 8
 		y = 0
-		cost = 5
+		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_political_power = 45
@@ -34,7 +34,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 3
 		y = 1
-		cost = 5
+		cost = 4
 		prerequisite = { focus = BIT_count_the_nests }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available = {
@@ -464,7 +464,7 @@ focus_tree = {
 		icon = GFX_idea_BIT_biter
 		x = 28
 		y = 0
-		cost = 5
+		cost = 4
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
 			add_to_variable = { var = BIT_evolution value = 10 }

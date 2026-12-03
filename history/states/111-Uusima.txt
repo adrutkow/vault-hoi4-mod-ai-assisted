@@ -6,7 +6,10 @@ state = {
 	
 	state_category = large_city
 	
-	resources = { steel = 4 }
+	resources = {
+		steel = 10
+		coal = 12
+	}
 
 	history = {
 		owner = SPO
@@ -26,6 +29,7 @@ state = {
 		buildings = {
 			infrastructure = 2 #MM: Was 3
 			arms_factory = 2
+			dockyard = 1
 			industrial_complex = 4
 			air_base = 3
 			11105 = {

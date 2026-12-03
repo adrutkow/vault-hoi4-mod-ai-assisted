@@ -491,3 +491,7 @@
  riga_couture.3.t:0 "The Wardrobe Order Falls Through"
  riga_couture.3.d:0 "The Antonian touring office has returned the order. The Silk Salon can still put the designs on display in Riga."
  riga_couture.3.a:0 "Send the sketches back to the salon."
+
+ GLO_reserves_14_tt:0 "At least §Y14 trade reserves§!"
+ GLO_book_quayside_coal:0 "Book a Quayside Fuel Cargo"
+ GLO_book_quayside_coal_desc:0 "Spend 14 trade reserves to bring in 8 coal and 4 steel for 90 days. The shipment occupies the booking slot used by the other port cargoes."

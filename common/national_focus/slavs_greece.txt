@@ -12,6 +12,7 @@ focus_tree = {
 	shortcut = { name = SLA_jump_politics target = greece_will_rise_again }
 	shortcut = { name = SLA_jump_diplomacy target = SLA_vault_trade_desk }
 	shortcut = { name = SLA_jump_aegean target = SLA_aegean_desk }
+	shortcut = { name = SLA_jump_greek_union target = SLA_call_the_panhellenic_congress }
 
 	# Postwar reconstruction
 
@@ -20,7 +21,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_infrastructure
 		x = 6
 		y = 0
-		cost = 5
+		cost = 4
 		completion_reward = {
 			add_political_power = 55
 			add_stability = 0.04
@@ -99,7 +100,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_civ_factory
 		x = 6
 		y = 1
-		cost = 5
+		cost = 4
 		prerequisite = { focus = time_to_rebuild }
 		available = {
 			SLA_lean_lake_open = yes
@@ -233,7 +234,7 @@ focus_tree = {
 				add_building_construction = { type = dockyard level = 1 instant_build = yes }
 			}
 			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = SLA }
-			unlock_decision_category_tooltip = SLA_lean_lake_category
+			add_political_power = 15
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -356,7 +357,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_infrastructure
 		x = 15
 		y = 1
-		cost = 5
+		cost = 4
 		prerequisite = { focus = time_to_rebuild }
 		completion_reward = {
 			if = {
@@ -778,7 +779,7 @@ focus_tree = {
 		completion_reward = {
 			set_politics = { ruling_party = fascism elections_allowed = no }
 			promote_character = { character = SLA_anastasis_slav_papadopoulos ideology = fascism_ideology }
-			add_party_popularity = { ideology = fascism popularity = 0.25 }
+			add_popularity = { ideology = fascism popularity = 0.25 }
 			add_ideas = SLA_emergency_mandate
 			SLA_ease_recovery_crisis = yes
 		}
@@ -803,7 +804,7 @@ focus_tree = {
 					traits = { SLA_chartered_king }
 				}
 			}
-			add_party_popularity = { ideology = neutrality popularity = 0.25 }
+			add_popularity = { ideology = neutrality popularity = 0.25 }
 			set_cosmetic_tag = SLA_crown
 			add_ideas = SLA_crown_council
 			SLA_ease_recovery_crisis = yes
@@ -829,7 +830,7 @@ focus_tree = {
 					traits = { SLA_shipping_reformer }
 				}
 			}
-			add_party_popularity = { ideology = democratic popularity = 0.25 }
+			add_popularity = { ideology = democratic popularity = 0.25 }
 			set_cosmetic_tag = SLA_dem_monarchy
 			add_ideas = SLA_parliamentary_budget
 			SLA_ease_recovery_crisis = yes
@@ -855,7 +856,7 @@ focus_tree = {
 					traits = { SLA_parish_organizer }
 				}
 			}
-			add_party_popularity = { ideology = communism popularity = 0.25 }
+			add_popularity = { ideology = communism popularity = 0.25 }
 			add_ideas = SLA_cooperative_charter
 			SLA_ease_recovery_crisis = yes
 		}
@@ -1191,6 +1192,73 @@ focus_tree = {
 	}
 
 	# Aegean diplomacy and regional ambitions
+
+	focus = {
+		id = SLA_call_the_panhellenic_congress
+		icon = GFX_goal_generic_improve_relations
+		x = 82
+		y = 1
+		cost = 4
+		prerequisite = { focus = SLA_aegean_desk }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = GRE
+			owns_state = 47
+			controls_state = 47
+			NOT = { has_war_with = GRE }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.02
+			add_opinion_modifier = { target = GRE modifier = medium_increase }
+			GRE = { add_opinion_modifier = { target = SLA modifier = medium_increase } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_treaty_of_athens
+		icon = GFX_focus_SLA_panhellenic_congress
+		x = 82
+		y = 2
+		cost = 6
+		prerequisite = { focus = SLA_call_the_panhellenic_congress }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SLA_can_propose_greek_union = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			SLA_send_greek_union_offer = yes
+			unlock_decision_category_tooltip = SLA_greek_union_category
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_one_hellenic_state
+		icon = GFX_goal_generic_national_unity
+		x = 82
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_treaty_of_athens }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			has_country_flag = SLA_greek_union_ratified
+			NOT = { country_exists = GRE }
+			owns_state = 47
+			controls_state = 47
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_cosmetic_tag = SLA_greater_greece
+			add_stability = 0.04
+			add_political_power = 35
+			47 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
 
 	focus = {
 		id = SLA_aegean_desk

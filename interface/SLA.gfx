@@ -15,4 +15,8 @@ spriteTypes = {
 		name = GFX_portrait_sla_alexander_the_great_small
 		texturefile = "gfx/leaders/SLA/portrait_small_alexander_the_great.dds"
 	}
+	spriteType = {
+		name = GFX_focus_SLA_panhellenic_congress
+		texturefile = "gfx/interface/focus_invite_leankingdom.dds"
+	}
 }

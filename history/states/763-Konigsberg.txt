@@ -3,6 +3,9 @@ state = {
 	name = "STATE_763"
 	manpower = 2140234
 	state_category = city
+	resources = {
+		coal = 6
+	}
 
 	history = {
 

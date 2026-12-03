@@ -5,8 +5,9 @@ state={
 	manpower = 8335992
 	
 	state_category = megalopolis
-	resources={
-		steel=16 # was: 28
+	resources = {
+		steel = 16 # was: 28
+		coal = 8
 	}
 
 	history={

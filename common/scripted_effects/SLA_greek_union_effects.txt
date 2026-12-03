@@ -1,0 +1,22 @@
+SLA_send_greek_union_offer = {
+	set_country_flag = { flag = SLA_greek_union_pending value = 1 days = 21 }
+	set_country_flag = { flag = SLA_greek_union_recess value = 1 days = 120 }
+	GRE = { country_event = { id = lean_kingdom.34 } }
+}
+
+SLA_accept_greek_union = {
+	clr_country_flag = SLA_greek_union_pending
+	if = {
+		limit = { is_in_faction_with = GRE GRE = { is_faction_leader = yes } }
+		set_faction_leader = yes
+	}
+	GRE = {
+		every_owned_state = {
+			limit = { is_core_of = GRE is_controlled_by = GRE }
+			add_core_of = SLA
+		}
+	}
+	annex_country = { target = GRE transfer_troops = yes }
+	set_country_flag = SLA_greek_union_ratified
+	country_event = { id = lean_kingdom.35 }
+}

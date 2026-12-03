@@ -71,7 +71,7 @@ SPE_SLA_can_offer_lean_machinery = {
 	NOT = { has_global_flag = SPE_SLA_lean_deal_signed }
 	SPE_SLA_lean_trade_available = yes
 	SPE = {
-		has_completed_focus = SPE_automation_2
+		has_completed_focus = SPE_automation_1
 		NOT = { has_political_power < 40 }
 	}
 }

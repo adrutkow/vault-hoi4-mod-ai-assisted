@@ -4,10 +4,11 @@ state = {
 	manpower = 2312500
 	state_category = metropolis
 	resources = {
-		steel = 3
+		steel = 7
 		chromium = 12
 		aluminium = 30
 		tungsten = 10
+		coal = 14
 	}
 
 	history = {

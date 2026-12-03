@@ -66,7 +66,7 @@ add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = SP
 # recruit_character = FIN_aco2
 
 
-set_convoys = 100
+set_convoys = 40
 
 1939.1.1 = {
 	

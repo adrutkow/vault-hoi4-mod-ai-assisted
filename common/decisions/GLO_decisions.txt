@@ -1,4 +1,29 @@
 GLO_trade_reserves_category = {
+	GLO_book_quayside_coal = {
+		icon = generic_industry
+		cost = 0
+		available = {
+			GLO_home_port_open = yes
+			NOT = { has_country_flag = GLO_current_cargo_booked }
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_14_tt
+				check_variable = { GLO_trade_reserves > 13 }
+			}
+		}
+		complete_effect = {
+			set_country_flag = { flag = GLO_current_cargo_booked value = 1 days = 90 }
+			subtract_from_variable = { var = GLO_trade_reserves value = 14 }
+			808 = {
+				add_resource = { type = coal amount = 8 days = 90 }
+				add_resource = { type = steel amount = 4 days = 90 }
+			}
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 NOT = { energy_ratio < 0.9 } }
+		}
+	}
+
 	GLO_book_silk_road_metals = {
 		icon = generic_industry
 		cost = 0

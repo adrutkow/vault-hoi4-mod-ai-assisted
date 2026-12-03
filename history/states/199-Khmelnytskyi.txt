@@ -4,6 +4,9 @@ state={
 	manpower = 1424022
 
 	state_category = town
+	resources = {
+		coal = 6
+	}
 
 	history={
 		victory_points = {

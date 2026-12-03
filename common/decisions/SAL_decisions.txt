@@ -1,4 +1,26 @@
 SAL_culture_category = {
+	SAL_book_the_village_matinees = {
+		icon = generic_political_discourse
+		cost = 10
+		days_re_enable = 140
+		available = {
+			SAL_cultural_network_open = yes
+			custom_trigger_tooltip = {
+				tooltip = SAL_reach_12_tt
+				check_variable = { SAL_cultural_reach > 11 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = SAL_cultural_reach value = 12 }
+			add_stability = 0.02
+			add_manpower = 1600
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 check_variable = { SAL_cultural_reach < 30 } }
+		}
+	}
+
 	SAL_stage_a_premiere = {
 		icon = generic_political_discourse
 		cost = 25

@@ -14,7 +14,7 @@
  GOG_register_the_new_provinces:0 "Register the New Provinces"
  GOG_register_the_new_provinces_desc:0 "The new provinces have spent weeks sending their paperwork to three different addresses. Give them seats in the forum and tell everyone which office is ours."
  GOG_rome_wasnt_built_in_a_day:0 "Rome Wasn't Built in a Day"
- GOG_rome_wasnt_built_in_a_day_desc:0 "The city may have appeared overnight, but Goga can take his time with the rest of the country. Expand one province at a time and bring each into the state as we go."
+ GOG_rome_wasnt_built_in_a_day_desc:0 "The city appeared overnight. Goga can take his time with the rest of the country. Open a workshop in the original city, then bring the neighboring provinces into the state one at a time."
  GOG_the_road_to_zhytomyr:0 "The Road to Zhytomyr"
  GOG_the_road_to_zhytomyr_desc:0 "Surveyors have marked the road north. Send the first delegation to Zhytomyr and set up a provincial office there."
  GOG_welcome_kyiv:0 "Welcome Kyiv"
@@ -40,7 +40,7 @@
 
  # National spirits
  GOG_overnight_administration:0 "Overnight Administration"
- GOG_overnight_administration_desc:0 "The borders were drawn by supper. The clerks are still looking for enough desks."
+ GOG_overnight_administration_desc:0 "The new districts need clerks and basic services immediately. The extra civilian expenses last until the administration is put in order or can support itself."
  GOG_overnight_legions:0 "Overnight Legions"
  GOG_overnight_legions_desc:0 "When the borders moved overnight, the Guard learned to assemble units just as quickly."
  GOG_provincial_road_crews:0 "Provincial Road Crews"

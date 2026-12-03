@@ -1,4 +1,32 @@
 BIT_evolution_category = {
+	BIT_recover_foundry_scrap = {
+		icon = generic_industry
+		cost = 10
+		days_re_enable = 120
+		available = {
+			BIT_nests_survive = yes
+			custom_trigger_tooltip = {
+				tooltip = BIT_evolution_10_tt
+				check_variable = { BIT_evolution > 9 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = BIT_evolution value = 10 }
+			if = {
+				limit = { owns_state = 5 controls_state = 5 }
+				5 = { add_resource = { type = steel amount = 6 days = 120 } }
+			}
+			else = {
+				763 = { add_resource = { type = steel amount = 6 days = 120 } }
+			}
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = BIT }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 check_variable = { BIT_evolution < 75 } }
+		}
+	}
+
 	BIT_raise_reserve_brood = {
 		icon = generic_prepare_civil_war
 		cost = 15
