@@ -173,6 +173,11 @@
  SPE_berlin_production_board:0 "Berlin–Danzig Production Board"
  SPE_berlin_production_board_desc:0 "The German and Speedlandian factories are planning orders against a common timetable."
 
+ # Focus tree navigation
+ SPE_jump_industry:0 "Automation"
+ SPE_jump_diplomacy:0 "Baltic Diplomacy"
+ SPE_jump_bakuganbot:0 "BakuganBot and Faith"
+
  # Industry
  SPE_industry_efforts:0 "The Factory Must Grow"
  SPE_industry_efforts_desc:0 "The workshop foremen have drawn a bigger plan for the coast. Build the first plant and start recording how far the smoke gets."
