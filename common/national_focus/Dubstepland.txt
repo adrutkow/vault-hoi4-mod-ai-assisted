@@ -1,266 +1,1118 @@
 focus_tree = {
-
 	id = dubstepland_focus
-	
 	country = {
 		factor = 0
-		
-		modifier = {
-			add = 10
-			tag = DUB
-		}
+		modifier = { add = 10 tag = DUB }
 	}
+	default = no
+	initial_show_position = { focus = DUB_industry_efforts }
 
-	############################
-	####  POLITICAL SECTION ####
-	############################
+	shortcut = { name = DUB_jump_home target = DUB_qol_improvements }
+	shortcut = { name = DUB_jump_industry target = DUB_industry_efforts }
+	shortcut = { name = DUB_jump_guard target = DUB_prepare_for_war }
+	shortcut = { name = DUB_jump_politics target = DUB_political_efforts }
+	shortcut = { name = DUB_jump_vault target = DUB_foreign_desk }
 
-
-	focus = {
-		id = DUB_political_efforts
-		icon = GFX_goal_generic_political_pressure
-		#relative_position_id = DUB_qol_improvements
-		x = 12
-		y = 0
-		cost = 5
-		prerequisite = {
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-
-		completion_reward = {
-		}
-	}
-
-
-	focus = {
-		id = DUB_recruit_sidorovich
-		icon = GFX_focus_DUB_sidorovich
-		relative_position_id = DUB_political_efforts
-		x = 0
-		y = 1
-		cost = 5
-		prerequisite = {
-			focus = DUB_political_efforts
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-
-		completion_reward = {
-		}
-	}
-
-
-	############################
-	####  INDUSTRY SECTION  ####
-	############################
-
-	focus = {
-		id = DUB_industry_efforts
-		icon = GFX_focus_generic_modernize_industry
-		#relative_position_id = DUB_qol_improvements
-		x = 9
-		y = 0
-		cost = 5
-		prerequisite = {
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-
-		completion_reward = {
-		}
-	}
-
-	focus = {
-		id = DUB_hamster_wheels
-		icon = GFX_focus_DUB_hamster_wheels
-		relative_position_id = DUB_industry_efforts
-		x = 0
-		y = 1
-		cost = 5
-		prerequisite = {
-			focus = DUB_industry_efforts
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-
-		completion_reward = {
-		}
-	}
-
-	
-	############################
-	####  	WAR SECTION 	####
-	############################
-
-	focus = {
-		id = DUB_prepare_for_war
-		icon = GFX_focus_RAJ_lions_of_the_great_war
-		#relative_position_id = DUB_qol_improvements
-		x = 5
-		y = 0
-		cost = 5
-		prerequisite = {
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-
-		completion_reward = {
-		}
-	}
-
-	############################
-	####  UTILITIES SECTION ####
-	############################
+	# The Homiki at Home
 
 	focus = {
 		id = DUB_qol_improvements
-		icon = GFX_focus_DUB_qol_improvements
-		
-		x = 0
+		icon = GFX_goal_generic_construction2
+		x = 6
 		y = 0
-		
-		available = {
-		}
-
-			bypass = {
-		}
-		
-		cost = 10
-		#prerequisite = { focus = loss_and_defeat }
-		
+		cost = 5
 		completion_reward = {
-		create_wargoal = {
-				target = DUB #TODO: add laterDUB
-				type = puppet_wargoal_focus
-				expire = 0 
-			}
-		
+			add_stability = 0.04
+			add_political_power = 25
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#GER = { has_government = communism }
-				factor = 0
-			}
-		}
-		
-
+		ai_will_do = { factor = 4 }
 	}
 
 	focus = {
 		id = DUB_branling
 		icon = GFX_focus_DUB_branling
-		relative_position_id = DUB_qol_improvements
-		x = -2
-		y = 1
-		cost = 5
-		prerequisite = {
-			focus = DUB_qol_improvements
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-
-		completion_reward = {
-		}
-	}
-
-	focus = {
-		id = DUB_toilets
-		icon = GFX_focus_DUB_toilets
-		relative_position_id = DUB_qol_improvements
 		x = 2
 		y = 1
 		cost = 5
-		prerequisite = {
-			focus = DUB_qol_improvements
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-
+		prerequisite = { focus = DUB_qol_improvements }
 		completion_reward = {
+			add_manpower = 2500
+			add_political_power = 15
 		}
+		ai_will_do = { factor = 2 }
 	}
 
 	focus = {
 		id = DUB_tastier_snow
 		icon = GFX_focus_DUB_tastier_snow
-		relative_position_id = DUB_qol_improvements
-		x = 0
+		x = 6
 		y = 1
 		cost = 5
-		prerequisite = {
-			focus = DUB_qol_improvements
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-
+		prerequisite = { focus = DUB_qol_improvements }
 		completion_reward = {
+			add_stability = 0.025
+			add_ideas = DUB_winter_canteens
 		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_toilets
+		icon = GFX_focus_DUB_toilets
+		x = 10
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_qol_improvements }
+		completion_reward = {
+			capital_scope = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 2 }
 	}
 
 	focus = {
 		id = DUB_meowl_pops
 		icon = GFX_focus_DUB_meowl_pops
-		relative_position_id = DUB_tastier_snow
-		x = 0
-		y = 1
+		x = 6
+		y = 2
 		cost = 5
-		prerequisite = {
-			focus = DUB_tastier_snow
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-
+		prerequisite = { focus = DUB_tastier_snow }
 		completion_reward = {
+			add_ideas = DUB_meowl_pop_trade
+			add_political_power = 20
 		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_meowl_kits
+		icon = GFX_focus_DUB_meowl_kits
+		x = 10
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_toilets }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = DUB }
+			add_ideas = DUB_meowl_medical_1
+		}
+		ai_will_do = { factor = 2 }
 	}
 
 	focus = {
 		id = DUB_pregnant
 		icon = GFX_focus_DUB_pregnant
-		relative_position_id = DUB_qol_improvements
-		x = 0
+		x = 6
 		y = 3
 		cost = 5
-		prerequisite = {
-			focus = DUB_meowl_pops
-		}
-		prerequisite = {
-			focus = DUB_branling
-		}
-
-		prerequisite = {
-			focus = DUB_toilets
-		}
-
-		ai_will_do = {
-			factor = 10
-		}
-
+		prerequisite = { focus = DUB_meowl_pops }
+		prerequisite = { focus = DUB_branling }
+		prerequisite = { focus = DUB_toilets }
 		completion_reward = {
+			add_stability = 0.04
+			add_manpower = 3000
 		}
+		ai_will_do = { factor = 2 }
 	}
 
-	
+	focus = {
+		id = DUB_purr_census
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 4
+		y = 4
+		cost = 5
+		prerequisite = { focus = DUB_pregnant }
+		completion_reward = {
+			add_ideas = DUB_registered_homiki
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_meowl_kits_2
+		icon = GFX_focus_DUB_meowl_kits_2
+		x = 10
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_meowl_kits }
+		completion_reward = {
+			swap_ideas = { remove_idea = DUB_meowl_medical_1 add_idea = DUB_meowl_medical_2 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_meowl_kits_3
+		icon = GFX_focus_DUB_meowl_kits_3
+		x = 10
+		y = 4
+		cost = 7
+		prerequisite = { focus = DUB_meowl_kits_2 }
+		prerequisite = { focus = DUB_military_stores }
+		completion_reward = {
+			swap_ideas = { remove_idea = DUB_meowl_medical_2 add_idea = DUB_meowl_medical_3 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_meatballcraft
+		icon = GFX_focus_DUB_play_me
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_branling }
+		completion_reward = {
+			custom_effect_tooltip = DUB_unlock_play_me_tt
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# The Northern Works
+
+	focus = {
+		id = DUB_industry_efforts
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 20
+		y = 0
+		cost = 5
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = DUB_hamster_wheels
+		icon = GFX_focus_DUB_hamster_wheels
+		x = 20
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_industry_efforts }
+		completion_reward = {
+			add_ideas = DUB_hamster_grid
+			add_tech_bonus = { name = DUB_hamster_wheels bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = DUB_cardboard_recovery
+		icon = GFX_goal_generic_construction2
+		x = 16
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_industry_efforts }
+		completion_reward = {
+			capital_scope = {
+				add_resource = { type = steel amount = 6 }
+				add_resource = { type = aluminium amount = 4 }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_nenets_pumpjacks
+		icon = GFX_goal_generic_oil_refinery
+		x = 24
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_industry_efforts }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 825
+			controls_state = 825
+		}
+		completion_reward = {
+			825 = { add_resource = { type = oil amount = 6 } }
+			add_fuel = 3000
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_speaker_workshops
+		icon = GFX_goal_generic_scientific_exchange
+		x = 18
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_hamster_wheels }
+		completion_reward = {
+			add_tech_bonus = { name = DUB_speaker_workshops bonus = 0.5 uses = 1 category = electronics }
+			add_political_power = 20
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_five_nights_at_the_warehouse
+		icon = GFX_focus_DUB_fnaf
+		x = 22
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_hamster_wheels }
+		completion_reward = {
+			add_timed_idea = { idea = DUB_night_inventory days = 365 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = DUB }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_torzhok_works_road
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 16
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_cardboard_recovery }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 262
+			controls_state = 262
+		}
+		completion_reward = {
+			262 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_catproof_the_port
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 24
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_nenets_pumpjacks }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 825
+			controls_state = 825
+		}
+		completion_reward = {
+			825 = {
+				add_building_construction = { type = naval_base level = 2 province = 12530 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = DUB }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_military_stores
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 22
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_five_nights_at_the_warehouse }
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			army_experience = 10
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_sidorovich_exchange
+		icon = GFX_focus_DUB_sidorovich
+		x = 20
+		y = 4
+		cost = 5
+		prerequisite = { focus = DUB_five_nights_at_the_warehouse }
+		prerequisite = { focus = DUB_recruit_sidorovich }
+		completion_reward = {
+			add_ideas = DUB_depot_exchange
+			add_political_power = 30
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_acoustics_academy
+		icon = GFX_goal_generic_scientific_exchange
+		x = 18
+		y = 4
+		cost = 10
+		prerequisite = { focus = DUB_speaker_workshops }
+		prerequisite = { focus = DUB_meatballcraft }
+		completion_reward = {
+			add_research_slot = 1
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_northern_schedule
+		icon = GFX_goal_generic_production
+		x = 23
+		y = 5
+		cost = 7
+		prerequisite = { focus = DUB_military_stores }
+		prerequisite = { focus = DUB_torzhok_works_road focus = DUB_catproof_the_port }
+		completion_reward = {
+			add_ideas = DUB_northern_freight
+			add_tech_bonus = { name = DUB_northern_schedule bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# The Homik Guard
+
+	focus = {
+		id = DUB_prepare_for_war
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 33
+		y = 0
+		cost = 5
+		completion_reward = {
+			army_experience = 15
+			add_war_support = 0.03
+			set_technology = { infantry_weapons = 1 infantry_weapons1 = 1 }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 450 producer = DUB }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = DUB_stacked_homiki
+		icon = GFX_focus_DUB_stacked_homiki
+		x = 33
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_prepare_for_war }
+		completion_reward = {
+			add_ideas = DUB_stacked_reserves
+			army_experience = 15
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_letters_to_the_front
+		icon = GFX_goal_generic_defence
+		x = 29
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_prepare_for_war }
+		completion_reward = {
+			add_stability = 0.025
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_stalker_morale_boost
+		icon = GFX_focus_DUB_stalker_morale_boost
+		x = 29
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_letters_to_the_front }
+		prerequisite = { focus = DUB_recruit_sidorovich }
+		completion_reward = {
+			add_ideas = DUB_depot_concerts
+			army_experience = 10
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_elite_homiki
+		icon = GFX_focus_DUB_elite_homiki
+		x = 32
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_stacked_homiki }
+		completion_reward = {
+			set_technology = { tech_mountaineers = 1 }
+			add_manpower = 2000
+			army_experience = 20
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_snow_paws
+		icon = GFX_focus_DUB_tastier_snow
+		x = 32
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_elite_homiki }
+		completion_reward = {
+			add_ideas = DUB_snow_paws_idea
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_heavy_armored_homiki
+		icon = GFX_focus_DUB_heavy_armored_homiki
+		x = 35
+		y = 2
+		cost = 7
+		prerequisite = { focus = DUB_stacked_homiki }
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = DUB_heavy_armored_homiki bonus = 0.5 uses = 1 category = armor }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_balou_bomb
+		icon = GFX_focus_DUB_balou_bomb
+		x = 35
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_heavy_armored_homiki }
+		completion_reward = {
+			set_technology = { gw_artillery = 1 }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 36 producer = DUB }
+			add_tech_bonus = { name = DUB_balou_bomb bonus = 0.5 uses = 1 category = artillery }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_letterbox_forts
+		icon = GFX_goal_generic_fortify_city
+		x = 29
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_letters_to_the_front }
+		completion_reward = {
+			if = {
+				limit = { owns_state = 825 controls_state = 825 }
+				825 = { add_building_construction = { type = bunker level = 1 province = 105 instant_build = yes } }
+			}
+			if = {
+				limit = { owns_state = 262 controls_state = 262 }
+				262 = { add_building_construction = { type = bunker level = 1 province = 11182 instant_build = yes } }
+			}
+			add_ideas = DUB_home_guard_defenses
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_scrap_motor_pool
+		icon = GFX_goal_generic_army_motorized
+		x = 37
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_heavy_armored_homiki }
+		completion_reward = {
+			set_technology = { motorised_infantry = 1 }
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 60 producer = DUB }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_convoy_watch
+		icon = GFX_goal_generic_navy_cruiser
+		x = 37
+		y = 4
+		cost = 5
+		prerequisite = { focus = DUB_prepare_for_war }
+		prerequisite = { focus = DUB_catproof_the_port }
+		completion_reward = {
+			navy_experience = 15
+			add_tech_bonus = { name = DUB_convoy_watch bonus = 0.5 uses = 1 category = naval_equipment }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_guard_exercises
+		icon = GFX_goal_generic_army_doctrines
+		x = 33
+		y = 5
+		cost = 7
+		prerequisite = { focus = DUB_snow_paws }
+		prerequisite = { focus = DUB_balou_bomb }
+		completion_reward = {
+			army_experience = 30
+			add_ideas = DUB_guard_maneuvers
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# Who Runs Dubstepland
+
+	focus = {
+		id = DUB_political_efforts
+		icon = GFX_goal_generic_political_pressure
+		x = 45
+		y = 0
+		cost = 5
+		completion_reward = {
+			add_political_power = 40
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = DUB_recruit_sidorovich
+		icon = GFX_focus_DUB_sidorovich
+		x = 52
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_political_efforts }
+		completion_reward = {
+			custom_effect_tooltip = DUB_unlock_sidorovich_tt
+			add_political_power = 15
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_test_the_stereo
+		icon = GFX_goal_generic_propaganda
+		x = 45
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_political_efforts }
+		completion_reward = {
+			add_stability = 0.02
+			add_political_power = 15
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_crown_meal
+		icon = GFX_goal_generic_national_unity
+		x = 41
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_test_the_stereo }
+		mutually_exclusive = { focus = DUB_stack_the_council focus = DUB_bass_directorate }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			add_country_leader_role = {
+				character = DUB_meal
+				promote_leader = yes
+				country_leader = {
+					ideology = oligarchism
+					traits = { DUB_royal_homik_trait }
+				}
+			}
+			set_character_name = { character = DUB_meal name = DUB_king_meal }
+			set_cosmetic_tag = DUB_monarchist
+			add_stability = 0.04
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_stack_the_council
+		icon = GFX_focus_DUB_stacked_homiki
+		x = 45
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_test_the_stereo }
+		mutually_exclusive = { focus = DUB_crown_meal focus = DUB_bass_directorate }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			promote_character = DUB_evil_gooning_springy
+			add_stability = 0.03
+			add_political_power = 20
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_bass_directorate
+		icon = GFX_goal_generic_propaganda
+		x = 49
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_test_the_stereo }
+		mutually_exclusive = { focus = DUB_crown_meal focus = DUB_stack_the_council }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			add_country_leader_role = {
+				character = DUB_albanian_terumi
+				promote_leader = yes
+				country_leader = {
+					ideology = fascism_ideology
+					traits = { DUB_bass_director_trait }
+				}
+			}
+			add_war_support = 0.05
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = DUB_cardboard_palace
+		icon = GFX_goal_generic_construction2
+		x = 41
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_crown_meal }
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = 20
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_council_nap_breaks
+		icon = GFX_focus_DUB_hamster_wheels
+		x = 45
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_stack_the_council }
+		completion_reward = {
+			add_ideas = DUB_workshop_council
+			add_stability = 0.025
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_mandatory_soundcheck
+		icon = GFX_goal_generic_major_war
+		x = 49
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_bass_directorate }
+		completion_reward = {
+			add_ideas = DUB_marching_basslines
+			army_experience = 15
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_royal_audience
+		icon = GFX_goal_generic_political_pressure
+		x = 41
+		y = 4
+		cost = 5
+		prerequisite = { focus = DUB_cardboard_palace }
+		completion_reward = {
+			add_ideas = DUB_royal_petitions
+			add_political_power = 40
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_a_box_for_every_homik
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 45
+		y = 4
+		cost = 5
+		prerequisite = { focus = DUB_council_nap_breaks }
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_manpower = 2000
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_ten_thousand_decibels
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 49
+		y = 4
+		cost = 5
+		prerequisite = { focus = DUB_mandatory_soundcheck }
+		completion_reward = {
+			add_war_support = 0.03
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = DUB }
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_obelisk
+		icon = GFX_focus_DUB_obelisk
+		x = 45
+		y = 5
+		cost = 7
+		prerequisite = { focus = DUB_royal_audience focus = DUB_a_box_for_every_homik focus = DUB_ten_thousand_decibels }
+		prerequisite = { focus = DUB_speaker_workshops }
+		completion_reward = {
+			country_event = { id = dubstepland.1 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	# The Vault Abroad
+
+	focus = {
+		id = DUB_foreign_desk
+		icon = GFX_goal_generic_major_alliance
+		x = 65
+		y = 0
+		cost = 5
+		completion_reward = {
+			add_political_power = 35
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = DUB_speedland_wheel_exchange
+		icon = GFX_focus_DUB_hamster_wheels
+		x = 55
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_foreign_desk }
+		cancel_if_invalid = yes
+		available = {
+			has_completed_focus = DUB_hamster_wheels
+			country_exists = SPE
+			NOT = { has_war_with = SPE }
+		}
+		completion_reward = {
+			SPE = { country_event = { id = dubstepland.10 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_antonland_passage
+		icon = GFX_focus_generic_ally_antonland
+		x = 59
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_foreign_desk }
+		cancel_if_invalid = yes
+		available = {
+			country_exists = SAL
+			NOT = { has_war_with = SAL }
+			NOT = { has_completed_focus = DUB_attack_antonland }
+		}
+		completion_reward = {
+			SAL = { country_event = { id = dubstepland.11 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_spoodapolian_snow_truce
+		icon = GFX_focus_DUB_tastier_snow
+		x = 63
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_foreign_desk }
+		cancel_if_invalid = yes
+		available = {
+			country_exists = SPO
+			NOT = { has_war_with = SPO }
+		}
+		completion_reward = {
+			SPO = { country_event = { id = dubstepland.12 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_lean_barrel_regatta
+		icon = GFX_focus_DUB_meowl_pops
+		x = 66
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_foreign_desk }
+		cancel_if_invalid = yes
+		available = {
+			has_completed_focus = DUB_meowl_pops
+			country_exists = SLA
+			NOT = { has_war_with = SLA }
+			SLA_lean_lake_open = yes
+		}
+		completion_reward = {
+			SLA = { country_event = { id = dubstepland.13 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_riga_quays
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 69
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_foreign_desk }
+		cancel_if_invalid = yes
+		available = {
+			country_exists = GLO
+			NOT = { has_war_with = GLO }
+			GLO = { controls_state = 808 }
+		}
+		completion_reward = {
+			GLO = { country_event = { id = dubstepland.14 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_homik_in_the_forum
+		icon = GFX_focus_generic_ally_leankingdom
+		x = 72
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_foreign_desk }
+		cancel_if_invalid = yes
+		available = {
+			country_exists = GOG
+			NOT = { has_war_with = GOG }
+		}
+		completion_reward = {
+			GOG = { country_event = { id = dubstepland.15 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_scrap_for_the_biters
+		icon = GFX_focus_DUB_meowl_kits
+		x = 75
+		y = 1
+		cost = 5
+		prerequisite = { focus = DUB_foreign_desk }
+		cancel_if_invalid = yes
+		available = {
+			country_exists = BIT
+			NOT = { has_war_with = BIT }
+		}
+		completion_reward = {
+			BIT = { country_event = { id = dubstepland.16 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_electrify_the_wheels
+		icon = GFX_focus_DUB_hamster_wheels
+		x = 55
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_speedland_wheel_exchange }
+		cancel_if_invalid = yes
+		available = {
+			has_country_flag = DUB_speedland_wheel_agreement
+		}
+		completion_reward = {
+			remove_ideas = DUB_hamster_grid
+			add_ideas = DUB_electric_wheels
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_torzhok_freight_schedule
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 57
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_antonland_passage }
+		cancel_if_invalid = yes
+		available = {
+			has_country_flag = DUB_antonland_corridor_signed
+			NOT = { has_war_with = SAL }
+			owns_state = 262
+			controls_state = 262
+		}
+		completion_reward = {
+			262 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 producer = DUB }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_attack_antonland
+		icon = GFX_focus_DUB_attack_antonland
+		x = 60
+		y = 2
+		cost = 7
+		prerequisite = { focus = DUB_foreign_desk }
+		prerequisite = { focus = DUB_prepare_for_war }
+		cancel_if_invalid = yes
+		available = {
+			date > 1937.1.1
+			is_subject = no
+			country_exists = SAL
+			NOT = { has_country_flag = DUB_antonland_corridor_signed }
+			NOT = { is_in_faction_with = SAL }
+			NOT = { has_war_with = SAL }
+			NOT = { has_wargoal_against = SAL }
+			SAL = { is_subject = no }
+		}
+		completion_reward = {
+			if = {
+				limit = { SAL = { owns_state = 247 } }
+				add_state_claim = 247
+				create_wargoal = { type = take_state_focus target = SAL generator = { 247 } }
+			}
+			else = {
+				create_wargoal = { type = puppet_wargoal_focus target = SAL }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = DUB_hold_the_junction
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 60
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_attack_antonland }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 247
+			controls_state = 247
+			NOT = { has_war_with = SAL }
+		}
+		completion_reward = {
+			add_state_core = 247
+			247 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_political_power = 30
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_exchange_snow_recipes
+		icon = GFX_focus_DUB_tastier_snow
+		x = 63
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_spoodapolian_snow_truce }
+		cancel_if_invalid = yes
+		available = {
+			has_country_flag = DUB_spood_snow_truce_signed
+			country_exists = SPO
+			has_non_aggression_pact_with = SPO
+		}
+		completion_reward = {
+			add_stability = 0.03
+			add_timed_idea = { idea = DUB_snow_exchange days = 365 }
+			SPO = { add_timed_idea = { idea = DUB_snow_exchange days = 365 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_riga_repair_rotation
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 69
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_riga_quays }
+		cancel_if_invalid = yes
+		available = {
+			has_country_flag = DUB_riga_docking_signed
+			country_exists = GLO
+			NOT = { has_war_with = GLO }
+		}
+		completion_reward = {
+			add_timed_idea = { idea = DUB_riga_rotation days = 365 }
+			GLO = { add_timed_idea = { idea = DUB_riga_rotation days = 365 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_forum_in_a_box
+		icon = GFX_focus_generic_ally_leankingdom
+		x = 72
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_homik_in_the_forum }
+		cancel_if_invalid = yes
+		available = {
+			has_country_flag = DUB_forum_agreement
+			country_exists = GOG
+			NOT = { has_war_with = GOG }
+		}
+		completion_reward = {
+			add_tech_bonus = { name = DUB_forum_in_a_box bonus = 0.5 uses = 1 category = industry }
+			GOG = { add_tech_bonus = { name = DUB_forum_in_a_box bonus = 0.5 uses = 1 category = industry } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_vault_trade_fair
+		icon = GFX_goal_generic_major_alliance
+		x = 67
+		y = 4
+		cost = 7
+		prerequisite = { focus = DUB_foreign_desk }
+		cancel_if_invalid = yes
+		available = {
+			check_variable = { DUB_vault_agreements > 1 }
+		}
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = 30
+			add_timed_idea = { idea = DUB_vault_fair_trade days = 365 }
+			every_other_country = {
+				limit = {
+					has_country_flag = DUB_vault_partner
+					NOT = { has_war_with = DUB }
+				}
+				add_timed_idea = { idea = DUB_vault_fair_trade days = 365 }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_nine_lives_league
+		icon = GFX_goal_generic_major_alliance
+		x = 67
+		y = 5
+		cost = 7
+		prerequisite = { focus = DUB_vault_trade_fair }
+		cancel_if_invalid = yes
+		available = {
+			is_subject = no
+			is_in_faction = no
+			has_war = no
+			any_other_country = { DUB_can_join_nine_lives_league = yes }
+		}
+		completion_reward = {
+			create_faction = DUB_nine_lives_league_name
+			unlock_decision_category_tooltip = DUB_vault_invites_category
+			DUB_invite_vault_partners = yes
+		}
+		ai_will_do = { factor = 2 }
+	}
 }

@@ -1,0 +1,29 @@
+DUB_vault_invites_category = {
+	DUB_renew_league_invitations = {
+		icon = generic_political_discourse
+		cost = 20
+		available = {
+			is_faction_leader = yes
+			has_war = no
+			NOT = { has_country_flag = DUB_league_invitation_cooldown }
+			any_other_country = { DUB_can_join_nine_lives_league = yes }
+		}
+		complete_effect = { DUB_invite_vault_partners = yes }
+		ai_will_do = { factor = 1 }
+	}
+}
+
+DUB_obelisk_category = {
+	DUB_unplug_the_obelisk = {
+		icon = generic_industry
+		cost = 20
+		available = { has_idea = DUB_live_obelisk }
+		complete_effect = {
+			swap_ideas = { remove_idea = DUB_live_obelisk add_idea = DUB_sealed_obelisk }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_stability > 0.45 }
+		}
+	}
+}

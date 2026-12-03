@@ -1,0 +1,9 @@
+DUB_vault_invites_category = {
+	allowed = { original_tag = DUB }
+	visible = { has_completed_focus = DUB_nine_lives_league }
+}
+
+DUB_obelisk_category = {
+	allowed = { original_tag = DUB }
+	visible = { has_idea = DUB_live_obelisk }
+}

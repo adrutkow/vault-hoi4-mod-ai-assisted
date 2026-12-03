@@ -1,0 +1,17 @@
+# An agreement is recorded on the country that accepted the offer.
+DUB_register_vault_agreement = {
+	set_country_flag = DUB_vault_partner
+	add_opinion_modifier = { target = DUB modifier = medium_increase }
+	DUB = {
+		add_to_variable = { var = DUB_vault_agreements value = 1 }
+		country_event = { id = dubstepland.17 }
+	}
+}
+
+DUB_invite_vault_partners = {
+	set_country_flag = { flag = DUB_league_invitation_cooldown value = 1 days = 180 }
+	every_other_country = {
+		limit = { DUB_can_join_nine_lives_league = yes }
+		country_event = { id = dubstepland.20 }
+	}
+}

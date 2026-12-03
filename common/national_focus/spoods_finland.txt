@@ -228,17 +228,29 @@
 		  add_state_core = 216
 		  
 			 transfer_state = 214
-			 transfer_state = 825
 			 transfer_state = 879
-		     transfer_state = 262
 			 transfer_state = 581
 			 transfer_state = 880
 		     transfer_state = 397
 			 
 			 add_state_core = 214
-		     add_state_core = 825 
+			if = {
+				limit = { owns_state = 825 }
+				add_state_core = 825
+			}
+			else_if = {
+				limit = { NOT = { has_non_aggression_pact_with = DUB } }
+				add_state_claim = 825
+			}
 			 add_state_core = 879 
-			 add_state_core = 262
+			if = {
+				limit = { owns_state = 262 }
+				add_state_core = 262
+			}
+			else_if = {
+				limit = { NOT = { has_non_aggression_pact_with = DUB } }
+				add_state_claim = 262
+			}
 			 add_state_core = 581
 			 add_state_core = 880
 			 add_state_core = 397
@@ -297,9 +309,7 @@
 		  
 		
 			 transfer_state = 214
-			 transfer_state = 825
 			 transfer_state = 879
-		     transfer_state = 262
 			 transfer_state = 581
 			 transfer_state = 880
 		     transfer_state = 397
@@ -330,9 +340,23 @@
 		     add_state_core = 216
 		     	 
 		     add_state_core = 214
-		     add_state_core = 825 
+			if = {
+				limit = { owns_state = 825 }
+				add_state_core = 825
+			}
+			else_if = {
+				limit = { NOT = { has_non_aggression_pact_with = DUB } }
+				add_state_claim = 825
+			}
 	         add_state_core = 879 
-	         add_state_core = 262
+			if = {
+				limit = { owns_state = 262 }
+				add_state_core = 262
+			}
+			else_if = {
+				limit = { NOT = { has_non_aggression_pact_with = DUB } }
+				add_state_claim = 262
+			}
 		     add_state_core = 581
 		     add_state_core = 880
 		     add_state_core = 397

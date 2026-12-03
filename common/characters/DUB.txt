@@ -21,12 +21,7 @@ characters = {
 			allowed = {
 				original_tag = DUB
 			}
-			available = {
-
-			}
-			traits = {
-				
-			}
+			traits = { trait_dub_albanian_terumi }
 			ai_will_do = {
 				factor = 1.000
 			}
@@ -48,19 +43,14 @@ characters = {
 			ideology = marxism
 		}
 		advisor = {
-			cost = 150
+			cost = 100
 			slot = political_advisor
 			idea_token = DUB_evil_gooning_springy
 			ledger = army
 			allowed = {
 				original_tag = DUB
 			}
-			available = {
-
-			}
-			traits = {
-				
-			}
+			traits = { trait_dub_evil_gooning_springy }
 			ai_will_do = {
 				factor = 1.000
 			}
@@ -82,19 +72,14 @@ characters = {
 			ideology = socialism
 		}
 		advisor = {
-			cost = 150
+			cost = 100
 			slot = political_advisor
 			idea_token = DUB_fenomeno
 			ledger = army
 			allowed = {
 				original_tag = DUB
 			}
-			available = {
-
-			}
-			traits = {
-				
-			}
+			traits = { trait_dub_fenomeno }
 			ai_will_do = {
 				factor = 1.000
 			}
@@ -120,12 +105,7 @@ characters = {
 			allowed = {
 				original_tag = DUB
 			}
-			available = {
-
-			}
-			traits = {
-				
-			}
+			traits = { trait_dub_freaky_rite }
 			ai_will_do = {
 				factor = 1.000
 			}
@@ -147,19 +127,14 @@ characters = {
 			ideology = centrism
 		}
 		advisor = {
-			cost = 150
+			cost = 100
 			slot = political_advisor
 			idea_token = DUB_lion
 			ledger = army
 			allowed = {
 				original_tag = DUB
 			}
-			available = {
-
-			}
-			traits = {
-				
-			}
+			traits = { trait_dub_lion }
 			ai_will_do = {
 				factor = 1.000
 			}
@@ -181,19 +156,14 @@ characters = {
 			ideology = centrism
 		}
 		advisor = {
-			cost = 150
+			cost = 100
 			slot = theorist
 			idea_token = DUB_meal
 			ledger = army
 			allowed = {
 				original_tag = DUB
 			}
-			available = {
-
-			}
-			traits = {
-				
-			}
+			traits = { trait_dub_meal }
 			ai_will_do = {
 				factor = 1.000
 			}
@@ -213,26 +183,20 @@ characters = {
 		}
 
 		advisor = {
-			cost = 150
+			cost = 100
 			slot = theorist
 			idea_token = DUB_peprika
 			ledger = army
 			allowed = {
 				original_tag = DUB
 			}
-			available = {
-
-			}
-			traits = {
-				
-			}
+			traits = { trait_dub_peprika }
 			ai_will_do = {
 				factor = 1.000
 			}
 		}
 	}
 
-	#TODO: become philadelphia
 	DUB_peter_griffin = {
 		name = DUB_peter_griffin
 		portraits = {
@@ -246,19 +210,14 @@ characters = {
 		}
 
 		advisor = {
-			cost = 150
+			cost = 100
 			slot = political_advisor
 			idea_token = DUB_peter_griffin
 			ledger = army
 			allowed = {
 				original_tag = DUB
 			}
-			available = {
-
-			}
-			traits = {
-				
-			}
+			traits = { trait_dub_peter_griffin }
 			ai_will_do = {
 				factor = 1.000
 			}
@@ -278,19 +237,15 @@ characters = {
 		}
 
 		advisor = {
-			cost = 150
+			cost = 100
 			slot = political_advisor
 			idea_token = DUB_play_me
 			ledger = army
 			allowed = {
 				original_tag = DUB
 			}
-			available = {
-
-			}
-			traits = {
-				
-			}
+			available = { has_completed_focus = DUB_meatballcraft }
+			traits = { trait_dub_play_me }
 			ai_will_do = {
 				factor = 1.000
 			}
@@ -319,24 +274,19 @@ characters = {
 		}
 
 		advisor = {
-			cost = 150
+			cost = 100
 			slot = political_advisor
 			idea_token = DUB_sidorovich
 			ledger = army
 			allowed = {
 				original_tag = DUB
 			}
-			available = {
-
-			}
-			traits = {
-				
-			}
+			available = { has_completed_focus = DUB_recruit_sidorovich }
+			traits = { trait_dub_sidorovich }
 			ai_will_do = {
 				factor = 1.000
 			}
 		}
 	}
-
 }
 

@@ -2,9 +2,9 @@
 state = {
 	id = 825
 	name = "STATE_825" # Nenets
-	manpower = 21795
+	manpower = 365000
 	
-	state_category = rural
+	state_category = town
 	
 	resources = {
 		oil = 7 # was: 8
@@ -16,10 +16,13 @@ state = {
 		}
 		owner = DUB
 		controller = DUB
+		add_core_of = DUB
 		buildings = {
-			infrastructure = 1
+			infrastructure = 2
+			industrial_complex = 1
+			arms_factory = 1
 			12530 = {
-				naval_base = 1
+				naval_base = 2
 			}
 
 		}
@@ -29,5 +32,5 @@ state = {
 		105 198 3147 6040 6192 9205 10207 11047 11119 12530
 	}
 
-	local_supplies = 0.0 
+	local_supplies = 2.0
 }

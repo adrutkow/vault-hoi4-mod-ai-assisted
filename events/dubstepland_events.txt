@@ -1,0 +1,290 @@
+add_namespace = dubstepland
+
+country_event = {
+	id = dubstepland.1
+	title = dubstepland.1.t
+	desc = dubstepland.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = dubstepland.1.a
+		add_ideas = DUB_sealed_obelisk
+		ai_chance = { factor = 4 }
+	}
+
+	option = {
+		name = dubstepland.1.b
+		add_ideas = DUB_live_obelisk
+		unlock_decision_category_tooltip = DUB_obelisk_category
+		ai_chance = { factor = 2 }
+	}
+}
+
+country_event = {
+	id = dubstepland.10
+	title = dubstepland.10.t
+	desc = dubstepland.10.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SPE }
+
+	option = {
+		name = dubstepland.10.b
+		DUB = { country_event = { id = dubstepland.18 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = dubstepland.10.a
+		trigger = {
+			DUB_can_sign_vault_agreement = yes
+		}
+		subtract_from_variable = { var = SPE_pollution value = 8 }
+		clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+		DUB = {
+			set_country_flag = DUB_speedland_wheel_agreement
+			add_tech_bonus = { name = DUB_speedland_wheel_exchange bonus = 0.5 uses = 1 category = industry }
+		}
+		DUB_register_vault_agreement = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = dubstepland.11
+	title = dubstepland.11.t
+	desc = dubstepland.11.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = dubstepland.11.b
+		DUB = { country_event = { id = dubstepland.18 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = dubstepland.11.a
+		trigger = {
+			DUB_can_sign_vault_agreement = yes
+			DUB = { NOT = { has_completed_focus = DUB_attack_antonland } }
+		}
+		give_military_access = DUB
+		add_political_power = 15
+		DUB = {
+			give_military_access = SAL
+			set_country_flag = DUB_antonland_corridor_signed
+		}
+		DUB_register_vault_agreement = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = dubstepland.12
+	title = dubstepland.12.t
+	desc = dubstepland.12.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SPO }
+
+	option = {
+		name = dubstepland.12.b
+		DUB = { country_event = { id = dubstepland.18 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = dubstepland.12.a
+		trigger = {
+			DUB_can_sign_vault_agreement = yes
+		}
+		diplomatic_relation = {
+			country = DUB
+			relation = non_aggression_pact
+			active = yes
+		}
+		remove_state_claim = 825
+		remove_state_claim = 262
+		add_stability = 0.02
+		DUB = { set_country_flag = DUB_spood_snow_truce_signed }
+		DUB_register_vault_agreement = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = dubstepland.13
+	title = dubstepland.13.t
+	desc = dubstepland.13.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SLA }
+
+	option = {
+		name = dubstepland.13.b
+		DUB = { country_event = { id = dubstepland.18 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = dubstepland.13.a
+		trigger = {
+			DUB_can_sign_vault_agreement = yes
+			SLA_lean_lake_open = yes
+		}
+		add_timed_idea = { idea = DUB_meowl_shipments days = 365 }
+		DUB = { add_timed_idea = { idea = DUB_lean_barrels days = 365 } }
+		DUB_register_vault_agreement = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = dubstepland.14
+	title = dubstepland.14.t
+	desc = dubstepland.14.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = GLO }
+
+	option = {
+		name = dubstepland.14.b
+		DUB = { country_event = { id = dubstepland.18 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = dubstepland.14.a
+		trigger = {
+			DUB_can_sign_vault_agreement = yes
+			controls_state = 808
+		}
+		diplomatic_relation = { country = DUB relation = docking_rights active = yes }
+		add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = DUB }
+		DUB = {
+			diplomatic_relation = { country = GLO relation = docking_rights active = yes }
+			set_country_flag = DUB_riga_docking_signed
+		}
+		DUB_register_vault_agreement = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = dubstepland.15
+	title = dubstepland.15.t
+	desc = dubstepland.15.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = GOG }
+
+	option = {
+		name = dubstepland.15.b
+		DUB = { country_event = { id = dubstepland.18 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = dubstepland.15.a
+		trigger = {
+			DUB_can_sign_vault_agreement = yes
+		}
+		add_stability = 0.02
+		DUB = {
+			set_country_flag = DUB_forum_agreement
+			add_political_power = 25
+		}
+		if = {
+			limit = { has_completed_focus = GOG_envoys_with_maps }
+			DUB = { add_political_power = 15 }
+		}
+		DUB_register_vault_agreement = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = dubstepland.16
+	title = dubstepland.16.t
+	desc = dubstepland.16.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = BIT }
+
+	option = {
+		name = dubstepland.16.b
+		DUB = { country_event = { id = dubstepland.18 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = dubstepland.16.a
+		trigger = {
+			DUB_can_sign_vault_agreement = yes
+		}
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = DUB }
+		add_timed_idea = { idea = DUB_scrapyard_rations days = 365 }
+		DUB = {
+			capital_scope = {
+				add_resource = { type = steel amount = 6 }
+				add_resource = { type = aluminium amount = 4 }
+			}
+		}
+		DUB_register_vault_agreement = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = dubstepland.17
+	title = dubstepland.17.t
+	desc = dubstepland.17.d
+	is_triggered_only = yes
+
+	option = { name = dubstepland.17.a }
+}
+
+country_event = {
+	id = dubstepland.18
+	title = dubstepland.18.t
+	desc = dubstepland.18.d
+	is_triggered_only = yes
+
+	option = { name = dubstepland.18.a }
+}
+
+country_event = {
+	id = dubstepland.20
+	title = dubstepland.20.t
+	desc = dubstepland.20.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = dubstepland.20.b
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = dubstepland.20.a
+		trigger = {
+			DUB_can_join_nine_lives_league = yes
+			country_exists = DUB
+			DUB = {
+				is_faction_leader = yes
+				has_war = no
+			}
+		}
+		DUB = { add_to_faction = ROOT }
+		ai_chance = { factor = 5 }
+	}
+}

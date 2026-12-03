@@ -1,0 +1,16 @@
+# Used in the recipient's scope when they answer a Dubstepland offer.
+DUB_can_sign_vault_agreement = {
+	country_exists = DUB
+	has_capitulated = no
+	NOT = { has_war_with = DUB }
+	NOT = { has_country_flag = DUB_vault_partner }
+	DUB = { has_capitulated = no }
+}
+
+DUB_can_join_nine_lives_league = {
+	has_country_flag = DUB_vault_partner
+	is_subject = no
+	is_in_faction = no
+	has_capitulated = no
+	has_war = no
+}

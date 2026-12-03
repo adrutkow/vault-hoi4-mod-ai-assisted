@@ -1,0 +1,66 @@
+leader_traits = {
+	trait_dub_albanian_terumi = {
+		random = no
+		experience_gain_army = 0.05
+	}
+
+	trait_dub_evil_gooning_springy = {
+		random = no
+		industrial_capacity_factory = 0.04
+		stability_factor = -0.02
+	}
+
+	trait_dub_fenomeno = {
+		random = no
+		political_power_factor = 0.07
+	}
+
+	trait_dub_freaky_rite = {
+		random = no
+		stability_factor = 0.04
+	}
+
+	trait_dub_lion = {
+		random = no
+		army_morale_factor = 0.05
+	}
+
+	trait_dub_meal = {
+		random = no
+		experience_gain_army = 0.04
+		land_reinforce_rate = 0.01
+	}
+
+	trait_dub_peprika = {
+		random = no
+		experience_gain_army = 0.04
+		army_org_factor = 0.02
+	}
+
+	trait_dub_peter_griffin = {
+		random = no
+		consumer_goods_factor = -0.04
+	}
+
+	trait_dub_play_me = {
+		random = no
+		research_speed_factor = 0.04
+	}
+
+	trait_dub_sidorovich = {
+		random = no
+		consumer_goods_factor = -0.03
+		trade_opinion_factor = 0.1
+	}
+
+	DUB_royal_homik_trait = {
+		random = no
+		stability_factor = 0.06
+	}
+
+	DUB_bass_director_trait = {
+		random = no
+		war_support_factor = 0.05
+		army_attack_factor = 0.03
+	}
+}

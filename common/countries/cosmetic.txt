@@ -7,3 +7,8 @@ SPE_imperial = {
 	color = rgb { 171 122 42 }
 	color_ui = rgb { 171 122 42 }
 }
+
+DUB_monarchist = {
+	color = rgb { 52 75 126 }
+	color_ui = rgb { 52 75 126 }
+}

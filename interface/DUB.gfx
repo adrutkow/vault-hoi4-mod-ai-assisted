@@ -98,7 +98,7 @@ spriteTypes = {
 	# peter_griffin
     spriteType = {
         name = GFX_DUB_peter_griffin
-        texturefile = gfx/leaders/DUB/portrait_DUB_peter_griffin.dds
+        texturefile = gfx/leaders/DUB/portrait_DUST_peter_griffin.dds
 	}
     spriteType = {
         name = GFX_idea_DUB_peter_griffin

@@ -1,0 +1,228 @@
+ideas = {
+	country = {
+		DUB_winter_canteens = {
+			picture = generic_agrarian_society
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.08
+			}
+		}
+
+		DUB_meowl_pop_trade = {
+			picture = generic_agrarian_society
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+			}
+		}
+
+		DUB_meowl_medical_1 = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.03
+			}
+		}
+
+		DUB_meowl_medical_2 = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.05
+				supply_consumption_factor = -0.02
+			}
+		}
+
+		DUB_meowl_medical_3 = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.07
+				supply_consumption_factor = -0.04
+			}
+		}
+
+		DUB_registered_homiki = {
+			picture = generic_manpower_bonus
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.08
+			}
+		}
+
+		DUB_hamster_grid = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.04
+			}
+		}
+
+		DUB_electric_wheels = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.07
+				production_factory_efficiency_gain_factor = 0.04
+			}
+		}
+
+		DUB_night_inventory = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.06
+			}
+		}
+
+		DUB_depot_exchange = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.04
+			}
+		}
+
+		DUB_northern_freight = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.04
+			}
+		}
+
+		DUB_stacked_reserves = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				land_reinforce_rate = 0.02
+			}
+		}
+
+		DUB_depot_concerts = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.04
+			}
+		}
+
+		DUB_snow_paws_idea = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.08
+				army_org_factor = 0.02
+			}
+		}
+
+		DUB_home_guard_defenses = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.05
+			}
+		}
+
+		DUB_guard_maneuvers = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.04
+				planning_speed = 0.05
+			}
+		}
+
+		DUB_workshop_council = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.06
+				production_speed_buildings_factor = 0.03
+			}
+		}
+
+		DUB_marching_basslines = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				mobilization_speed = 0.08
+				training_time_army_factor = -0.06
+			}
+		}
+
+		DUB_royal_petitions = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				political_power_factor = 0.08
+			}
+		}
+
+		DUB_live_obelisk = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.08
+				stability_factor = -0.04
+			}
+		}
+
+		DUB_sealed_obelisk = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.04
+			}
+		}
+
+		DUB_lean_barrels = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.04
+				stability_factor = 0.02
+			}
+		}
+
+		DUB_meowl_shipments = {
+			picture = generic_agrarian_society
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.03
+			}
+		}
+
+		DUB_snow_exchange = {
+			picture = generic_agrarian_society
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.08
+			}
+		}
+
+		DUB_riga_rotation = {
+			picture = generic_naval_manufacturer_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.06
+			}
+		}
+
+		DUB_scrapyard_rations = {
+			picture = generic_infantry_bonus
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.04
+			}
+		}
+
+		DUB_vault_fair_trade = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+			}
+		}
+	}
+}
