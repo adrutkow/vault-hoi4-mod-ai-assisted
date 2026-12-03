@@ -52,12 +52,14 @@
  SLA_jump_guard:0 "The Greek Guard"
  SLA_jump_politics:0 "The Political Settlement"
  SLA_jump_diplomacy:0 "Vault Diplomacy"
- SLA_jump_aegean:0 "The Aegean"
+ SLA_jump_aegean:0 "Balkan Expansion"
  SLA_vault_pact_name:0 "Vault Pact"
  SLA_unlock_mamalakis_tt:0 "Unlocks §YIlias Mamalakis§! as a political advisor."
  SLA_unlock_toriyama_tt:0 "Unlocks §YAkira Toriyama§! as a political advisor."
  SLA_thessaloniki_accord:0 "The Thessaloniki Accord"
- SLA_thessaloniki_accord_desc:0 "Ask the government in Thessaloniki to negotiate the return of Central Macedonia. Its cabinet has the final say."
+ SLA_thessaloniki_accord_desc:0 "Offer §Y20 Political Power§! for an agreed transfer of Central Macedonia. Greece can keep the existing border. A cession requires Greece to control another state so that both governments survive."
+ SLA_press_thessaloniki_claim:0 "Press the Thessaloniki Claim"
+ SLA_press_thessaloniki_claim_desc:0 "If the talks end with the old border in place, the Greek Guard can plan a limited campaign for Central Macedonia. A successful settlement makes this step unnecessary."
 
  # National focuses
  time_to_rebuild:0 "Time to Rebuild"
@@ -172,8 +174,8 @@
  SLA_invite_riga_desc:0 "Invite Riga to join the defense council as an equal partner."
  SLA_joint_staff_offices:0 "Open the Joint Staff Offices"
  SLA_joint_staff_offices_desc:0 "Place a joint liaison office next to the Guard’s school to turn the defense pact into workable field plans."
- SLA_aegean_desk:0 "The Aegean Desk"
- SLA_aegean_desk_desc:0 "Reopen talks across the Aegean. The Guard can press claims if the cabinet chooses, and the diplomats can pursue the islands by negotiation."
+ SLA_aegean_desk:0 "Open the Balkan Expansion Desk"
+ SLA_aegean_desk_desc:0 "Open negotiations with Thessaloniki, file the claims along the Balkan railways, and draw up the island offers. The desk can start work while the reconstruction crews are still in the capital."
  bring_albania_into_the_fold:0 "Press the Albanian Claim"
  bring_albania_into_the_fold_desc:0 "Reopen the Albanian question. The cabinet must decide whether to press the claim in the field."
  alb_intergrate:0 "A Charter for Albania"
@@ -346,8 +348,8 @@
  lean_kingdom.32.a:0 "Agree to the transfer."
  lean_kingdom.32.b:0 "Keep the territory under our administration."
  lean_kingdom.33.t:0 "Athens Requests Central Macedonia"
- lean_kingdom.33.d:0 "The Lean Kingdom has asked us to transfer administration of Central Macedonia. The cabinet has the final say on whether the proposal goes ahead."
- lean_kingdom.33.a:0 "Agree to the transfer."
+ lean_kingdom.33.d:0 "Athens wants Central Macedonia and has offered to compensate our administration for transferring its offices and railways. The agreement preserves our government and leaves us free to keep the current border."
+ lean_kingdom.33.a:0 "Accept the settlement for Central Macedonia."
  lean_kingdom.33.b:0 "Keep the territory under our administration."
 
  # Lean Lake decisions

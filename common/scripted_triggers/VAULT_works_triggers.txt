@@ -1,0 +1,58 @@
+# A country at war with another signatory or involved in an embargo stands aside.
+VAULT_works_has_open_relations = {
+	NOT = {
+		any_other_country = {
+			has_country_flag = VAULT_works_member
+			has_capitulated = no
+			OR = {
+				has_war_with = PREV
+				is_embargoing = PREV
+				is_embargoed_by = PREV
+			}
+		}
+	}
+}
+
+VAULT_works_is_active = {
+	has_country_flag = VAULT_works_member
+	has_capitulated = no
+	VAULT_works_has_open_relations = yes
+}
+
+VAULT_works_can_change_pledge = {
+	VAULT_works_is_active = yes
+	NOT = { has_global_flag = VAULT_works_program_in_progress }
+	NOT = { has_country_flag = VAULT_works_assignment_cooldown }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_works_can_pay_tt
+		OR = {
+			has_country_flag = VAULT_works_paid_subscription
+			NOT = { has_political_power < 20 }
+		}
+	}
+}
+
+VAULT_works_role_is_filled = {
+	any_country = {
+		VAULT_works_is_active = yes
+		has_country_flag = $ROLE$
+	}
+}
+
+VAULT_works_can_commission = {
+	VAULT_works_is_active = yes
+	has_country_flag = VAULT_works_paid_subscription
+	NOT = { has_global_flag = VAULT_works_program_in_progress }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_works_requires_rail_tt
+		VAULT_works_role_is_filled = { ROLE = VAULT_works_rail_pledge }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_works_requires_workshop_tt
+		VAULT_works_role_is_filled = { ROLE = VAULT_works_workshop_pledge }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_works_requires_civic_tt
+		VAULT_works_role_is_filled = { ROLE = VAULT_works_civic_pledge }
+	}
+}

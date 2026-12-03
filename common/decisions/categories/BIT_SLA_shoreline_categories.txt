@@ -1,0 +1,12 @@
+BIT_SLA_shoreline_category = {
+	icon = GFX_decision_category_generic_industry
+	allowed = { OR = { original_tag = BIT original_tag = SLA } }
+	visible = {
+		country_exists = BIT
+		country_exists = SLA
+		OR = {
+			AND = { tag = BIT has_completed_focus = BIT_quarantine_perimeter_delegation }
+			AND = { tag = SLA has_completed_focus = SLA_the_shoreline_hearing }
+		}
+	}
+}

@@ -99,3 +99,10 @@ units = {
 		start_equipment_factor = 0.8
 	}
 }
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_0 creator = "SAL" }
+		requested_factories = 1
+	}
+}

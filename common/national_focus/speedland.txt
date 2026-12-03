@@ -554,33 +554,7 @@ focus_tree = {
 		}
 		completion_reward = {
 			custom_effect_tooltip = SPE_unlock_antoshkin_tt
-			hidden_effect = {
-				# Generate him when he enters politics, including in an existing campaign.
-				generate_character = {
-					token_base = SPE_antoshkin
-					name = SPE_antoshkin
-					portraits = {
-						civilian = {
-							large = GFX_SPE_antoshkin
-							small = GFX_idea_SPE_antoshkin
-						}
-					}
-					advisor = {
-						slot = political_advisor
-						# generate_character prefixes this token with SPE_antoshkin_.
-						idea_token = advisor
-						cost = 75
-						allowed = { original_tag = SPE }
-						traits = { trait_spe_antoshkin_advisor }
-						on_add = {
-							set_character_flag = SPE_is_antoshkin
-							SPE = { set_country_flag = SPE_antoshkin_in_cabinet }
-						}
-						on_remove = { SPE = { clr_country_flag = SPE_antoshkin_in_cabinet } }
-						ai_will_do = { factor = 3 }
-					}
-				}
-			}
+			hidden_effect = { SPE_ensure_antoshkin_advisor = yes }
 		}
 		ai_will_do = { factor = 4 }
 	}
@@ -1816,4 +1790,155 @@ focus_tree = {
 		}
 	}
 
+	# A second shift for the army
+
+	focus = {
+		id = SPE_the_second_shift_lab
+		icon = GFX_focus_SPE_biolabs
+		x = 37
+		y = 4
+		cost = 5
+		prerequisite = { focus = SPE_military_2 }
+		prerequisite = { focus = SPE_automation_2 }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_political_power = 20
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 30 producer = SPE }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_clone_the_lemon_crews
+		icon = GFX_focus_SPE_tough_work
+		x = 37
+		y = 5
+		cost = 6
+		prerequisite = { focus = SPE_the_second_shift_lab }
+		mutually_exclusive = { focus = SPE_assemble_the_clockwork_sentries }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			set_technology = { SPE_lemon_crew_cloning = 1 }
+			add_manpower = 18000
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 210 producer = SPE }
+			division_template = {
+				name = "Lemon Crew Column"
+				regiments = {
+					SPE_lemon_crew_infantry = { x = 0 y = 0 }
+					SPE_lemon_crew_infantry = { x = 0 y = 1 }
+					SPE_lemon_crew_infantry = { x = 0 y = 2 }
+					SPE_lemon_crew_infantry = { x = 1 y = 0 }
+					SPE_lemon_crew_infantry = { x = 1 y = 1 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = SPE }
+				create_unit = {
+					division = "name = \"Lemon Crew First Shift\" division_template = \"Lemon Crew Column\" start_experience_factor = 0.10 start_equipment_factor = 0.8"
+					owner = SPE
+				}
+				create_unit = {
+					division = "name = \"Lemon Crew Second Shift\" division_template = \"Lemon Crew Column\" start_experience_factor = 0.10 start_equipment_factor = 0.8"
+					owner = SPE
+				}
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_assemble_the_clockwork_sentries
+		icon = GFX_focus_SPE_bots
+		x = 39
+		y = 5
+		cost = 6
+		prerequisite = { focus = SPE_the_second_shift_lab }
+		prerequisite = { focus = SPE_advanced_circuits }
+		mutually_exclusive = { focus = SPE_clone_the_lemon_crews }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			set_technology = { SPE_clockwork_sentry_design = 1 }
+			add_equipment_to_stockpile = { type = SPE_clockwork_sentry_equipment_1 amount = 90 producer = SPE }
+			add_to_variable = { var = SPE_pollution value = 5 }
+			clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			division_template = {
+				name = "Clockwork Sentry Company"
+				regiments = {
+					SPE_clockwork_sentry_infantry = { x = 0 y = 0 }
+					SPE_clockwork_sentry_infantry = { x = 0 y = 1 }
+					SPE_clockwork_sentry_infantry = { x = 1 y = 0 }
+					SPE_clockwork_sentry_infantry = { x = 1 y = 1 }
+				}
+			}
+			random_owned_controlled_state = {
+				limit = { is_core_of = SPE }
+				create_unit = {
+					division = "name = \"Clockwork Sentry Prototype Company\" division_template = \"Clockwork Sentry Company\" start_experience_factor = 0.2 start_equipment_factor = 1.0"
+					owner = SPE
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 1.5 num_of_military_factories > 7 }
+		}
+	}
+
+	focus = {
+		id = SPE_build_the_clone_barracks
+		icon = GFX_focus_SPE_biolabs
+		x = 35
+		y = 6
+		cost = 5
+		prerequisite = { focus = SPE_clone_the_lemon_crews }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 4000
+			custom_effect_tooltip = SPE_clone_batch_unlock_tt
+			unlock_decision_category_tooltip = SPE_clone_batches_category
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPE_standardize_sentry_frames
+		icon = GFX_focus_module_3
+		x = 37
+		y = 6
+		cost = 5
+		prerequisite = { focus = SPE_assemble_the_clockwork_sentries }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			capital_scope = { is_controlled_by = SPE }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = SPE_clockwork_sentry_equipment_1 amount = 24 producer = SPE }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# A joint winter railway trial
+
+	focus = {
+		id = SPE_propose_the_cold_start_trial
+		icon = GFX_focus_SPE_bots
+		x = 43
+		y = 4
+		cost = 4
+		prerequisite = { focus = SPE_automation_2 }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SPE_SPO_can_start_rail_talks = yes }
+		bypass = { has_global_flag = SPE_SPO_rail_protocol_signed }
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPE_SPO_start_rail_talks = yes
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

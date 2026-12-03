@@ -1,0 +1,25 @@
+# The compact can operate only while both participants can staff their own shore.
+BIT_SLA_shoreline_open = {
+	country_exists = BIT
+	country_exists = SLA
+	BIT = {
+		BIT_nests_survive = yes
+		NOT = { has_war_with = SLA }
+		NOT = { is_embargoing = SLA }
+		NOT = { is_embargoed_by = SLA }
+	}
+	SLA_lean_lake_open = yes
+}
+
+BIT_SLA_shoreline_can_offer = {
+	BIT_SLA_shoreline_open = yes
+	NOT = { has_global_flag = BIT_SLA_shoreline_signed }
+	NOT = { has_global_flag = BIT_SLA_shoreline_pending }
+	NOT = { has_global_flag = BIT_SLA_shoreline_offer_cooldown }
+}
+
+BIT_SLA_shoreline_can_sign = {
+	BIT_SLA_shoreline_open = yes
+	has_global_flag = BIT_SLA_shoreline_pending
+	NOT = { has_global_flag = BIT_SLA_shoreline_signed }
+}

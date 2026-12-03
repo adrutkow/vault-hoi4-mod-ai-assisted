@@ -15,3 +15,11 @@ DUB_invite_vault_partners = {
 		country_event = { id = dubstepland.20 }
 	}
 }
+
+DUB_announce_obelisk = {
+	if = {
+		limit = { NOT = { has_global_flag = DUB_obelisk_discovery_announced } }
+		set_global_flag = DUB_obelisk_discovery_announced
+		news_event = { id = dubstepland.29 }
+	}
+}

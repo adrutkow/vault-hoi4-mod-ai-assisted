@@ -26,4 +26,17 @@ technologies = {
 		start_year = 1939
 		enable_equipments = { SPE_power_armor_equipment_3 }
 	}
+
+	SPE_lemon_crew_cloning = {
+		research_cost = 2
+		start_year = 1937
+		enable_subunits = { SPE_lemon_crew_infantry }
+	}
+
+	SPE_clockwork_sentry_design = {
+		research_cost = 2
+		start_year = 1937
+		enable_equipments = { SPE_clockwork_sentry_equipment_1 }
+		enable_subunits = { SPE_clockwork_sentry_infantry }
+	}
 }

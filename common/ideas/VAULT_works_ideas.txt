@@ -1,0 +1,29 @@
+ideas = {
+	country = {
+		VAULT_works_through_freight = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.08
+			}
+		}
+
+		VAULT_works_common_tooling = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.055
+				research_speed_factor = 0.025
+			}
+		}
+
+		VAULT_works_joint_contracts = {
+			picture = generic_goods_red_bonus
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.10
+				consumer_goods_factor = -0.04
+			}
+		}
+	}
+}

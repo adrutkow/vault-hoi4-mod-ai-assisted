@@ -117,6 +117,40 @@ focus_tree = {
 	}
 
 	focus = {
+		id = BIT_chart_the_nursery_marshes
+		icon = GFX_idea_BIT_biter
+		x = 0
+		y = 3
+		cost = 4
+		prerequisite = { focus = BIT_silt_filters }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { BIT_nests_survive = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 30 producer = BIT }
+			add_to_variable = { var = BIT_evolution value = 8 }
+			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_rotate_the_filter_broods
+		icon = GFX_idea_BIT_behemoth_biter
+		x = 0
+		y = 4
+		cost = 4
+		prerequisite = { focus = BIT_chart_the_nursery_marshes }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { BIT_nests_survive = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = BIT_filter_broods_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
 		id = BIT_covered_supply_lanes
 		icon = GFX_goal_generic_construct_infrastructure
 		x = 5
@@ -1335,6 +1369,23 @@ focus_tree = {
 		cancel_if_invalid = yes
 		completion_reward = {
 			SLA = { country_event = { id = biters.11 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_quarantine_perimeter_delegation
+		icon = GFX_focus_BIT_lean_trade
+		x = 86
+		y = 2
+		cost = 4
+		prerequisite = { focus = BIT_lean_filters }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { BIT_nests_survive = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 20
+			unlock_decision_category_tooltip = BIT_SLA_shoreline_category
 		}
 		ai_will_do = { factor = 3 }
 	}

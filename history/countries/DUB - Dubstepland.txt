@@ -1,6 +1,10 @@
 capital = 825
 oob = "DUB_1936"
 set_research_slots = 2
+set_stability = 0.57
+set_war_support = 0.34
+add_ideas = civilian_economy
+
 add_ideas = limited_conscription
 
 set_technology = {
@@ -9,6 +13,13 @@ set_technology = {
 	tech_support = 1
 	basic_train = 1
 }
+
+# Home reserves and a replacement stock for the starting units.
+add_manpower = 10000
+add_political_power = 25
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 400 producer = DUB }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = DUB }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 4 producer = DUB }
 
 recruit_character = DUB_albanian_terumi
 recruit_character = DUB_evil_gooning_springy

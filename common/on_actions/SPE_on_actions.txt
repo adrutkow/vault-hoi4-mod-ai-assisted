@@ -90,6 +90,13 @@ on_actions = {
 					clr_country_flag = SPE_biter_grievance_active
 					BIT = { remove_opinion_modifier = { target = SPE modifier = SPE_biter_cloud_grievance } }
 				}
+				if = {
+					limit = {
+						has_completed_focus = SPE_antoshkin_right_hand
+						NOT = { has_completed_focus = SPE_crown_antoshkin }
+					}
+					SPE_ensure_antoshkin_advisor = yes
+				}
 				SPE_update_lean_imports = yes
 			}
 			else_if = {

@@ -216,6 +216,74 @@ focus_tree = {
 		ai_will_do = { factor = 3 }
 	}
 
+	focus = {
+		id = DUB_crystal_sets_from_offcuts
+		icon = GFX_focus_DUB_play_me
+		x = 1
+		y = 4
+		cost = 4
+		prerequisite = { focus = DUB_wire_the_meowlcast }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = { DUB_GLO_torzhok_station_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_tech_bonus = { name = DUB_crystal_sets_from_offcuts bonus = 0.35 uses = 1 category = electronics }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 25 producer = DUB }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = DUB_the_meowlcast_news_desk
+		icon = GFX_focus_DUB_branling
+		x = 1
+		y = 5
+		cost = 4
+		prerequisite = { focus = DUB_crystal_sets_from_offcuts }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { DUB_GLO_torzhok_station_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 15
+			custom_effect_tooltip = DUB_hiss_report_decision_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = DUB_chairs_at_the_transmitter
+		icon = GFX_focus_DUB_play_me
+		x = 5
+		y = 5
+		cost = 4
+		prerequisite = { focus = DUB_crystal_sets_from_offcuts }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { DUB_GLO_torzhok_station_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.015
+			unlock_decision_category_tooltip = DUB_GLO_signal_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = DUB_torzhok_listener_clubs
+		icon = GFX_focus_DUB_branling
+		x = 5
+		y = 6
+		cost = 5
+		prerequisite = { focus = DUB_chairs_at_the_transmitter }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = { DUB_GLO_torzhok_station_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = DUB_listener_club_network
+			custom_effect_tooltip = DUB_GLO_signal_renewal_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
 	# The Northern Works
 
 	focus = {

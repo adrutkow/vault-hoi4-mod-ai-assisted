@@ -163,3 +163,20 @@ SPE_BIT_sign_gauge_exchange = {
 		add_opinion_modifier = { target = BIT modifier = medium_increase }
 	}
 }
+
+# A fixed roster entry works at the unlock and repairs saves made with the generated advisor.
+SPE_ensure_antoshkin_advisor = {
+	if = {
+		limit = {
+			NOT = { has_character = SPE_antoshkin_cabinet }
+			NOT = {
+				any_character = {
+					has_character_flag = SPE_is_antoshkin
+					is_political_advisor = yes
+				}
+			}
+		}
+		recruit_character = SPE_antoshkin_cabinet
+		SPE_antoshkin_cabinet = { set_character_flag = SPE_is_antoshkin }
+	}
+}

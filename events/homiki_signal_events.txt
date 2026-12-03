@@ -1,0 +1,62 @@
+add_namespace = homiki_signal
+
+country_event = {
+	id = homiki_signal.1
+	title = homiki_signal.1.t
+	desc = homiki_signal.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { OR = { tag = DUB tag = GLO } }
+
+	option = {
+		name = homiki_signal.1.c
+		clr_global_flag = DUB_GLO_signal_offer_pending
+		DUB_GLO_send_signal_reply = yes
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = homiki_signal.1.a
+		trigger = { DUB_GLO_can_accept_signal_charter = yes }
+		set_global_flag = DUB_GLO_weather_charter
+		clr_global_flag = DUB_GLO_signal_offer_pending
+		DUB_GLO_run_a_joint_broadcast = yes
+		DUB_GLO_send_signal_reply = yes
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+
+	option = {
+		name = homiki_signal.1.b
+		trigger = { DUB_GLO_can_accept_signal_charter = yes }
+		set_global_flag = DUB_GLO_variety_charter
+		clr_global_flag = DUB_GLO_signal_offer_pending
+		DUB_GLO_run_a_joint_broadcast = yes
+		DUB_GLO_send_signal_reply = yes
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 2 has_war = no }
+		}
+	}
+}
+
+country_event = {
+	id = homiki_signal.2
+	title = homiki_signal.2.t
+	desc = {
+		trigger = { has_global_flag = DUB_GLO_weather_charter }
+		text = homiki_signal.2.weather
+	}
+	desc = {
+		trigger = { has_global_flag = DUB_GLO_variety_charter }
+		text = homiki_signal.2.variety
+	}
+	desc = {
+		trigger = { NOT = { DUB_GLO_any_signal_charter = yes } }
+		text = homiki_signal.2.refused
+	}
+	is_triggered_only = yes
+	option = { name = homiki_signal.2.a }
+}

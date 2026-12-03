@@ -9,12 +9,14 @@ country_event = {
 	option = {
 		name = dubstepland.1.a
 		add_ideas = DUB_sealed_obelisk
+		DUB_announce_obelisk = yes
 		ai_chance = { factor = 4 }
 	}
 
 	option = {
 		name = dubstepland.1.b
 		add_ideas = DUB_live_obelisk
+		DUB_announce_obelisk = yes
 		unlock_decision_category_tooltip = DUB_obelisk_category
 		ai_chance = { factor = 2 }
 	}
@@ -354,4 +356,15 @@ country_event = {
 	is_triggered_only = yes
 
 	option = { name = dubstepland.26.a }
+}
+
+news_event = {
+	id = dubstepland.29
+	title = dubstepland.29.t
+	desc = dubstepland.29.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	major = yes
+	show_major = { always = yes }
+	option = { name = dubstepland.29.a }
 }

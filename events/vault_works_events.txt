@@ -1,0 +1,10 @@
+add_namespace = vault_works
+
+country_event = {
+	id = vault_works.1
+	title = vault_works.1.t
+	desc = vault_works.1.d
+	is_triggered_only = yes
+
+	option = { name = vault_works.1.a }
+}

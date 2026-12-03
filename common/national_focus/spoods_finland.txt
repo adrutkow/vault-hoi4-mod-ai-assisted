@@ -824,4 +824,23 @@
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# A joint winter railway trial
+
+	focus = {
+		id = SPO_propose_the_cold_start_trial
+		icon = GFX_focus_generic_railroad
+		x = 16
+		y = 3
+		cost = 4
+		prerequisite = { focus = SPO_light_the_winter_channel }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SPE_SPO_can_start_rail_talks = yes }
+		bypass = { has_global_flag = SPE_SPO_rail_protocol_signed }
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPE_SPO_start_rail_talks = yes
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

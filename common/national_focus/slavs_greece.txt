@@ -297,6 +297,40 @@ focus_tree = {
 	}
 
 	focus = {
+		id = SLA_test_the_lean_intakes
+		icon = GFX_goal_generic_scientific_exchange
+		x = 12
+		y = 5
+		cost = 4
+		prerequisite = { focus = SLA_lake_quality_board }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SLA_lean_lake_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SLA_sediment_traps
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 20 producer = SLA }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_certify_the_reserve_drums
+		icon = GFX_goal_generic_production
+		x = 12
+		y = 6
+		cost = 4
+		prerequisite = { focus = SLA_test_the_lean_intakes }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SLA_lean_lake_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SLA_reserve_drums_unlock_tt
+			add_political_power = 15
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
 		id = SLA_public_canteen_reserve
 		icon = GFX_goal_generic_production
 		x = 10
@@ -984,6 +1018,23 @@ focus_tree = {
 	}
 
 	focus = {
+		id = SLA_the_shoreline_hearing
+		icon = GFX_idea_BIT_biter
+		x = 57
+		y = 2
+		cost = 4
+		prerequisite = { focus = SLA_biter_breakwaters }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SLA_lean_lake_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 20
+			unlock_decision_category_tooltip = BIT_SLA_shoreline_category
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
 		id = SLA_spoodapolian_winter_kegs
 		icon = GFX_goal_generic_improve_relations
 		x = 60
@@ -1146,11 +1197,60 @@ focus_tree = {
 		icon = GFX_goal_generic_improve_relations
 		x = 68
 		y = 0
-		cost = 5
+		cost = 4
 		completion_reward = {
 			add_political_power = 30
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_thessaloniki_accord
+		icon = GFX_goal_generic_improve_relations
+		x = 74
+		y = 1
+		cost = 4
+		prerequisite = { focus = SLA_aegean_desk }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SLA_thessaloniki_talks_possible = yes
+		}
+		cancel_if_invalid = yes
+		bypass = { owns_state = 731 }
+		completion_reward = {
+			set_country_flag = { flag = SLA_thessaloniki_offer_pending days = 21 value = 1 }
+			GRE = { country_event = { id = lean_kingdom.33 } }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = SLA_press_thessaloniki_claim
+		icon = GFX_goal_generic_demand_territory
+		x = 74
+		y = 2
+		cost = 5
+		prerequisite = { focus = SLA_thessaloniki_accord }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			has_completed_focus = Greek_guard
+			is_subject = no
+			NOT = { has_country_flag = SLA_thessaloniki_offer_pending }
+			country_exists = GRE
+			GRE = { owns_state = 731 has_capitulated = no is_subject = no }
+			NOT = { is_in_faction_with = GRE }
+			NOT = { has_war_with = GRE }
+			NOT = { has_truce_with = GRE }
+			NOT = { has_non_aggression_pact_with = GRE }
+			NOT = { has_wargoal_against = GRE }
+		}
+		cancel_if_invalid = yes
+		bypass = { owns_state = 731 }
+		completion_reward = {
+			add_state_claim = 731
+			create_wargoal = { type = take_state_focus target = GRE generator = { 731 } }
+		}
+		ai_will_do = { factor = 0 }
 	}
 
 	focus = {
@@ -1160,14 +1260,15 @@ focus_tree = {
 		y = 1
 		cost = 7
 		prerequisite = { focus = SLA_aegean_desk }
-		prerequisite = { focus = Greek_guard }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		available = {
-			date > 1937.1.1
+			has_completed_focus = Greek_guard
 			is_subject = no
 			country_exists = ALB
-			ALB = { owns_state = 44 is_subject = no }
+			ALB = { owns_state = 44 has_capitulated = no is_subject = no }
 			NOT = { is_in_faction_with = ALB }
 			NOT = { has_war_with = ALB }
+			NOT = { has_truce_with = ALB }
 			NOT = { has_non_aggression_pact_with = ALB }
 			NOT = { has_wargoal_against = ALB }
 		}
@@ -1211,14 +1312,15 @@ focus_tree = {
 		y = 1
 		cost = 7
 		prerequisite = { focus = SLA_aegean_desk }
-		prerequisite = { focus = Greek_guard }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		available = {
-			date > 1937.1.1
+			has_completed_focus = Greek_guard
 			is_subject = no
 			country_exists = YUG
-			YUG = { owns_state = 106 is_subject = no }
+			YUG = { owns_state = 106 has_capitulated = no is_subject = no }
 			NOT = { is_in_faction_with = YUG }
 			NOT = { has_war_with = YUG }
+			NOT = { has_truce_with = YUG }
 			NOT = { has_non_aggression_pact_with = YUG }
 			NOT = { has_wargoal_against = YUG }
 		}
@@ -1262,14 +1364,15 @@ focus_tree = {
 		y = 1
 		cost = 7
 		prerequisite = { focus = SLA_aegean_desk }
-		prerequisite = { focus = Greek_guard }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		available = {
-			date > 1937.1.1
+			has_completed_focus = Greek_guard
 			is_subject = no
 			country_exists = BUL
-			BUL = { owns_state = 212 is_subject = no }
+			BUL = { owns_state = 212 has_capitulated = no is_subject = no }
 			NOT = { is_in_faction_with = BUL }
 			NOT = { has_war_with = BUL }
+			NOT = { has_truce_with = BUL }
 			NOT = { has_non_aggression_pact_with = BUL }
 			NOT = { has_wargoal_against = BUL }
 		}
@@ -1313,14 +1416,15 @@ focus_tree = {
 		y = 1
 		cost = 7
 		prerequisite = { focus = SLA_aegean_desk }
-		prerequisite = { focus = Greek_guard }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
 		available = {
-			date > 1937.1.1
+			has_completed_focus = Greek_guard
 			is_subject = no
 			country_exists = TUR
-			TUR = { owns_state = 797 is_subject = no }
+			TUR = { owns_state = 797 has_capitulated = no is_subject = no }
 			NOT = { is_in_faction_with = TUR }
 			NOT = { has_war_with = TUR }
+			NOT = { has_truce_with = TUR }
 			NOT = { has_non_aggression_pact_with = TUR }
 			NOT = { has_wargoal_against = TUR }
 		}
@@ -1430,7 +1534,7 @@ focus_tree = {
 		y = 3
 		cost = 7
 		prerequisite = { focus = SLA_close_the_emergency }
-		prerequisite = { focus = alb_intergrate focus = mac_intergrate focus = bul_intergrate focus = tur_intergrate }
+		prerequisite = { focus = alb_intergrate focus = mac_intergrate focus = bul_intergrate focus = tur_intergrate focus = upgrade_thesaloniki }
 		available = {
 			has_war = no
 			is_subject = no
@@ -1445,36 +1549,16 @@ focus_tree = {
 	}
 
 	focus = {
-		id = SLA_thessaloniki_accord
-		icon = GFX_goal_generic_improve_relations
-		x = 63
-		y = 3
-		cost = 5
-		prerequisite = { focus = SLA_aegean_desk }
-		available = {
-			country_exists = GRE
-			NOT = { has_war_with = GRE }
-			GRE = { owns_state = 731 controls_state = 731 }
-			is_subject = no
-		}
-		cancel_if_invalid = yes
-		bypass = { owns_state = 731 }
-		completion_reward = {
-			GRE = { country_event = { id = lean_kingdom.33 } }
-		}
-		ai_will_do = { factor = 1 }
-	}
-
-	focus = {
 		id = upgrade_thesaloniki
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 65
-		y = 4
+		x = 76
+		y = 2
 		cost = 5
 		prerequisite = { focus = SLA_thessaloniki_accord }
 		available = {
 			owns_state = 731
 			controls_state = 731
+			NOT = { has_war_with = GRE }
 		}
 		cancel_if_invalid = yes
 		completion_reward = {

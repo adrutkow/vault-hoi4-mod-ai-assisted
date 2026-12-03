@@ -1,0 +1,96 @@
+VAULT_works_category = {
+	VAULT_works_join = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { NOT = { has_country_flag = VAULT_works_member } }
+		available = {
+			has_capitulated = no
+			VAULT_works_has_open_relations = yes
+			NOT = { has_country_flag = VAULT_works_rejoin_cooldown }
+		}
+		complete_effect = { set_country_flag = VAULT_works_member }
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 65 }
+		}
+	}
+
+	VAULT_works_assign_rail = {
+		icon = generic_industry
+		cost = 0
+		visible = { has_country_flag = VAULT_works_member }
+		available = {
+			VAULT_works_can_change_pledge = yes
+			NOT = { has_country_flag = VAULT_works_rail_pledge }
+		}
+		complete_effect = { VAULT_works_assign_role = { ROLE = VAULT_works_rail_pledge } }
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 0 has_country_flag = VAULT_works_paid_subscription }
+			modifier = { factor = 0 has_political_power < 45 }
+			modifier = { factor = 0 VAULT_works_role_is_filled = { ROLE = VAULT_works_rail_pledge } }
+		}
+	}
+
+	VAULT_works_assign_workshop = {
+		icon = generic_industry
+		cost = 0
+		visible = { has_country_flag = VAULT_works_member }
+		available = {
+			VAULT_works_can_change_pledge = yes
+			NOT = { has_country_flag = VAULT_works_workshop_pledge }
+		}
+		complete_effect = { VAULT_works_assign_role = { ROLE = VAULT_works_workshop_pledge } }
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 0 has_country_flag = VAULT_works_paid_subscription }
+			modifier = { factor = 0 has_political_power < 45 }
+			modifier = { factor = 0 VAULT_works_role_is_filled = { ROLE = VAULT_works_workshop_pledge } }
+		}
+	}
+
+	VAULT_works_assign_civic = {
+		icon = generic_industry
+		cost = 0
+		visible = { has_country_flag = VAULT_works_member }
+		available = {
+			VAULT_works_can_change_pledge = yes
+			NOT = { has_country_flag = VAULT_works_civic_pledge }
+		}
+		complete_effect = { VAULT_works_assign_role = { ROLE = VAULT_works_civic_pledge } }
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 0 has_country_flag = VAULT_works_paid_subscription }
+			modifier = { factor = 0 has_political_power < 45 }
+			modifier = { factor = 0 VAULT_works_role_is_filled = { ROLE = VAULT_works_civic_pledge } }
+		}
+	}
+
+	VAULT_works_commission = {
+		icon = generic_industry
+		cost = 0
+		visible = { has_country_flag = VAULT_works_member }
+		available = { VAULT_works_can_commission = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_works_can_commission = yes }
+				VAULT_works_dispatch_program = yes
+			}
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	VAULT_works_withdraw = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { has_country_flag = VAULT_works_member }
+		complete_effect = {
+			clr_country_flag = VAULT_works_member
+			clr_country_flag = VAULT_works_paid_subscription
+			clr_country_flag = VAULT_works_assignment_cooldown
+			VAULT_works_clear_pledges = yes
+			set_country_flag = { flag = VAULT_works_rejoin_cooldown value = 1 days = 60 }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

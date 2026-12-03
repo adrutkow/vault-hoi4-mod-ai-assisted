@@ -13,3 +13,8 @@ SPE_baltic_diplomacy_category = {
 	allowed = { original_tag = SPE }
 	visible = { has_completed_focus = SPE_baltic_crossroads }
 }
+
+SPE_clone_batches_category = {
+	allowed = { original_tag = SPE }
+	visible = { has_completed_focus = SPE_build_the_clone_barracks }
+}

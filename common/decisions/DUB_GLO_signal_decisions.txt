@@ -1,0 +1,36 @@
+DUB_GLO_signal_category = {
+	DUB_GLO_propose_signal_charter = {
+		icon = generic_political_discourse
+		cost = 20
+		visible = { NOT = { DUB_GLO_any_signal_charter = yes } }
+		available = {
+			DUB_GLO_signal_links_usable = yes
+			NOT = { has_global_flag = DUB_GLO_signal_offer_pending }
+			NOT = { has_global_flag = DUB_GLO_signal_offer_cooldown }
+		}
+		complete_effect = { DUB_GLO_send_signal_offer = yes }
+		ai_will_do = { factor = 4 }
+	}
+
+	DUB_GLO_fund_another_broadcast = {
+		icon = generic_political_discourse
+		cost = 20
+		days_re_enable = 150
+		visible = {
+			DUB_GLO_any_signal_charter = yes
+			OR = {
+				AND = { tag = DUB has_completed_focus = DUB_torzhok_listener_clubs }
+				AND = { tag = GLO has_completed_focus = GLO_sea_watch_subscriptions }
+			}
+		}
+		available = {
+			DUB_GLO_signal_links_usable = yes
+			NOT = { has_global_flag = DUB_GLO_joint_broadcast_on_air }
+		}
+		complete_effect = { DUB_GLO_run_a_joint_broadcast = yes }
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 0 has_war = no has_global_flag = DUB_GLO_weather_charter }
+		}
+	}
+}

@@ -280,21 +280,35 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.33.b
-		ai_chance = { factor = 1 }
-		SLA = { country_event = { id = lean_kingdom.2 } }
+		ai_chance = { factor = 2 }
+		if = {
+			limit = { country_exists = SLA }
+			SLA = {
+				clr_country_flag = SLA_thessaloniki_offer_pending
+				country_event = { id = lean_kingdom.2 }
+			}
+		}
 	}
 
 	option = {
 		name = lean_kingdom.33.a
 		trigger = {
-			SLA_can_accept_offer = yes
-			owns_state = 731
-			controls_state = 731
-			has_war = no
-			SLA = { is_subject = no }
+			SLA_thessaloniki_talks_possible = yes
+			any_owned_state = { is_controlled_by = GRE NOT = { state = 731 } }
+			SLA = { has_political_power > 19 }
 		}
-		ai_chance = { factor = 0 modifier = { add = 3 is_in_faction_with = SLA } }
-		SLA = { transfer_state = 731 }
-		SLA = { country_event = { id = lean_kingdom.1 } }
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 3 is_in_faction_with = SLA }
+		}
+		add_political_power = 20
+		add_opinion_modifier = { target = SLA modifier = medium_increase }
+		SLA = {
+			add_political_power = -20
+			transfer_state = 731
+			clr_country_flag = SLA_thessaloniki_offer_pending
+			add_opinion_modifier = { target = GRE modifier = medium_increase }
+			country_event = { id = lean_kingdom.1 }
+		}
 	}
 }

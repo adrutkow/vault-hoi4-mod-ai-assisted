@@ -107,6 +107,28 @@ BIT_evolution_category = {
 			}
 		}
 	}
+
+	BIT_cycle_the_filter_broods = {
+		icon = generic_industry
+		cost = 15
+		days_re_enable = 150
+		visible = { has_completed_focus = BIT_rotate_the_filter_broods }
+		available = {
+			BIT_nests_survive = yes
+			custom_trigger_tooltip = {
+				tooltip = BIT_evolution_15_tt
+				check_variable = { BIT_evolution > 14 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = BIT_evolution value = 15 }
+			add_timed_idea = { idea = BIT_marsh_tenders days = 105 }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 check_variable = { BIT_evolution < 65 } }
+		}
+	}
 }
 
 BIT_cloud_category = {

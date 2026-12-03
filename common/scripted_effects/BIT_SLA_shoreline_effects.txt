@@ -1,0 +1,54 @@
+# Set the shared lock before sending the offer so either capital can initiate it once.
+BIT_SLA_send_shoreline_offer = {
+	set_global_flag = { flag = BIT_SLA_shoreline_pending value = 1 days = 21 }
+	set_global_flag = { flag = BIT_SLA_shoreline_offer_cooldown value = 1 days = 150 }
+	if = {
+		limit = { tag = BIT }
+		SLA = { country_event = { id = bit_sla_shoreline.1 } }
+	}
+	else = {
+		BIT = { country_event = { id = bit_sla_shoreline.1 } }
+	}
+}
+
+# Evaluated from the country responding to the proposal.
+BIT_SLA_sign_shoreline_compact = {
+	set_global_flag = BIT_SLA_shoreline_signed
+	clr_global_flag = BIT_SLA_shoreline_pending
+	BIT = { BIT_SLA_refresh_shoreline_support = yes }
+	SLA = { BIT_SLA_refresh_shoreline_support = yes }
+	if = {
+		limit = { tag = BIT }
+		SLA = { country_event = { id = bit_sla_shoreline.2 } }
+	}
+	else = {
+		BIT = { country_event = { id = bit_sla_shoreline.2 } }
+	}
+}
+
+# Runs for each participant. Active benefits suspend after an occupation, embargo, or war.
+BIT_SLA_refresh_shoreline_support = {
+	if = {
+		limit = { BIT_SLA_shoreline_open = yes }
+		if = {
+			limit = {
+				has_global_flag = BIT_SLA_shoreline_survey
+				NOT = { has_idea = BIT_SLA_survey_teams }
+			}
+			add_ideas = BIT_SLA_survey_teams
+		}
+		else_if = {
+			limit = {
+				NOT = { has_global_flag = BIT_SLA_shoreline_survey }
+				NOT = { has_idea = BIT_SLA_screened_provisions }
+			}
+			add_ideas = BIT_SLA_screened_provisions
+		}
+	}
+	else = {
+		remove_ideas = {
+			BIT_SLA_survey_teams
+			BIT_SLA_screened_provisions
+		}
+	}
+}

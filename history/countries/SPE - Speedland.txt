@@ -1,7 +1,11 @@
 ﻿capital = 85
 oob = "SPE_1936"
 set_research_slots = 2
-add_ideas = limited_conscription
+set_stability = 0.62
+set_war_support = 0.35
+add_political_power = 25
+add_ideas = { limited_conscription early_mobilization }
+add_manpower = 10000
 
 set_technology = {
 	infantry_weapons = 1
@@ -9,6 +13,10 @@ set_technology = {
 	tech_support = 1
 	basic_train = 1
 }
+
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 400 producer = SPE }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPE }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = SPE }
 
 set_variable = { var = SPE_faith value = 0 }
 set_variable = { var = SPE_pollution value = 0 }

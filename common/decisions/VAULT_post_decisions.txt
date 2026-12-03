@@ -1,0 +1,24 @@
+VAULT_post_category = {
+	VAULT_post_propose_charter = {
+		icon = generic_political_discourse
+		cost = 0
+		available = {
+			VAULT_post_route_open = yes
+			VAULT_post_can_fund_exchange = yes
+			NOT = { has_global_flag = VAULT_post_charter_signed }
+			NOT = { has_global_flag = VAULT_post_charter_pending }
+			NOT = { has_global_flag = VAULT_post_proposals_in_recess }
+		}
+		complete_effect = {
+			save_event_target_as = VAULT_post_proposer
+			set_global_flag = { flag = VAULT_post_charter_pending value = 1 days = 21 }
+			set_global_flag = { flag = VAULT_post_proposals_in_recess value = 1 days = 90 }
+			if = {
+				limit = { tag = SAL }
+				GOG = { country_event = { id = vault_post.1 } }
+			}
+			else = { SAL = { country_event = { id = vault_post.1 } } }
+		}
+		ai_will_do = { factor = 4 }
+	}
+}

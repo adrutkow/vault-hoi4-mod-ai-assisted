@@ -1755,4 +1755,62 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# The Antonian–Gogapolitan postal exchange
+
+	focus = {
+		id = SAL_fit_the_parcel_buses
+		icon = GFX_focus_generic_railroad
+		x = 33
+		y = 6
+		cost = 4
+		prerequisite = { focus = SAL_reading_rooms_by_post }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SAL }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_foreign_post_charter
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 33
+		y = 7
+		cost = 4
+		prerequisite = { focus = SAL_fit_the_parcel_buses }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 15
+			unlock_decision_category_tooltip = VAULT_post_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_reading_room_dispatches
+		icon = GFX_idea_SAL_israel_pedir
+		x = 33
+		y = 8
+		cost = 4
+		prerequisite = { focus = SAL_foreign_post_charter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_cultural_network_open = yes
+			has_global_flag = VAULT_post_charter_signed
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SAL_lending_library_catalogue
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

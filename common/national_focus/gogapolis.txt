@@ -577,4 +577,60 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# The Antonian–Gogapolitan postal exchange
+
+	focus = {
+		id = GOG_number_the_post_roads
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 18
+		y = 3
+		cost = 4
+		prerequisite = { focus = GOG_allus_relay_register }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			VAULT_post_southern_depot_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			198 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_political_power = 15
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_post_roads_across_the_border
+		icon = GFX_goal_generic_improve_relations
+		x = 18
+		y = 4
+		cost = 4
+		prerequisite = { focus = GOG_number_the_post_roads }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 15
+			unlock_decision_category_tooltip = VAULT_post_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_the_postmasters_school
+		icon = GFX_focus_research2
+		x = 18
+		y = 5
+		cost = 4
+		prerequisite = { focus = GOG_post_roads_across_the_border }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			VAULT_post_route_open = yes
+			has_global_flag = VAULT_post_charter_signed
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GOG_postmasters_school_staff
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

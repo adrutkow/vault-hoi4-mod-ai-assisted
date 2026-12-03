@@ -1,0 +1,43 @@
+VAULT_works_clear_pledges = {
+	clr_country_flag = VAULT_works_rail_pledge
+	clr_country_flag = VAULT_works_workshop_pledge
+	clr_country_flag = VAULT_works_civic_pledge
+}
+
+VAULT_works_assign_role = {
+	if = {
+		limit = { NOT = { has_country_flag = VAULT_works_paid_subscription } }
+		add_political_power = -20
+		set_country_flag = VAULT_works_paid_subscription
+	}
+	VAULT_works_clear_pledges = yes
+	set_country_flag = $ROLE$
+	set_country_flag = { flag = VAULT_works_assignment_cooldown value = 1 days = 30 }
+}
+
+VAULT_works_dispatch_program = {
+	set_global_flag = { flag = VAULT_works_program_in_progress value = 1 days = 240 }
+	every_country = {
+		limit = { has_country_flag = VAULT_works_paid_subscription }
+		if = {
+			limit = { VAULT_works_is_active = yes }
+			if = {
+				limit = { has_country_flag = VAULT_works_rail_pledge }
+				add_timed_idea = { idea = VAULT_works_through_freight days = 180 }
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 }
+			}
+			else_if = {
+				limit = { has_country_flag = VAULT_works_workshop_pledge }
+				add_timed_idea = { idea = VAULT_works_common_tooling days = 180 }
+			}
+			else_if = {
+				limit = { has_country_flag = VAULT_works_civic_pledge }
+				add_timed_idea = { idea = VAULT_works_joint_contracts days = 180 }
+			}
+			clr_country_flag = VAULT_works_paid_subscription
+			clr_country_flag = VAULT_works_assignment_cooldown
+			VAULT_works_clear_pledges = yes
+			country_event = { id = vault_works.1 }
+		}
+	}
+}

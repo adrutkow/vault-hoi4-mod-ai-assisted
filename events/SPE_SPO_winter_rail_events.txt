@@ -1,0 +1,74 @@
+add_namespace = winter_rail
+
+country_event = {
+	id = winter_rail.1
+	title = winter_rail.1.t
+	desc = winter_rail.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = winter_rail.1.c
+		clr_global_flag = SPE_SPO_rail_offer_pending
+		SPE_SPO_notify_rail_partner = { EVENT = winter_rail.3 }
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = winter_rail.1.a
+		trigger = {
+			SPE_SPO_can_reply_to_rail_talks = yes
+			SPE = { has_equipment = { train_equipment > 7 } }
+			SPO = { NOT = { has_political_power < 15 } }
+		}
+		SPE = {
+			send_equipment = { target = SPO type = train_equipment amount = 8 }
+			add_political_power = 15
+			add_timed_idea = { idea = SPE_SPO_winter_rail_exchange days = 180 }
+		}
+		SPO = {
+			add_political_power = -15
+			add_timed_idea = { idea = SPE_SPO_winter_rail_exchange days = 180 }
+		}
+		SPE_SPO_conclude_rail_talks = yes
+		ai_chance = { factor = 4 }
+	}
+
+	option = {
+		name = winter_rail.1.b
+		trigger = {
+			SPE_SPO_can_reply_to_rail_talks = yes
+			SPO = { has_completed_focus = SPO_light_the_winter_channel }
+			SPE = {
+				has_completed_focus = SPE_automation_2
+				check_variable = { SPE_pollution < 65 }
+			}
+		}
+		SPE = {
+			add_to_variable = { var = SPE_pollution value = 5 }
+			clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			add_tech_bonus = { name = SPE_SPO_rail_patterns bonus = 0.35 uses = 1 category = industry }
+		}
+		SPO = {
+			add_tech_bonus = { name = SPE_SPO_rail_patterns bonus = 0.35 uses = 1 category = electronics }
+		}
+		SPE_SPO_conclude_rail_talks = yes
+		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = winter_rail.2
+	title = winter_rail.2.t
+	desc = winter_rail.2.d
+	is_triggered_only = yes
+	option = { name = winter_rail.2.a }
+}
+
+country_event = {
+	id = winter_rail.3
+	title = winter_rail.3.t
+	desc = winter_rail.3.d
+	is_triggered_only = yes
+	option = { name = winter_rail.3.a }
+}

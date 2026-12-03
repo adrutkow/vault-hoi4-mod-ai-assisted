@@ -19,3 +19,21 @@ SLA_can_join_vault_pact = {
 	has_war = no
 	has_capitulated = no
 }
+
+# Used by the initiating focus and rechecked by Greece before signing.
+SLA_thessaloniki_talks_possible = {
+	country_exists = SLA
+	country_exists = GRE
+	SLA = {
+		is_subject = no
+		has_capitulated = no
+		has_war = no
+	}
+	GRE = {
+		owns_state = 731
+		controls_state = 731
+		is_subject = no
+		has_capitulated = no
+		has_war = no
+	}
+}

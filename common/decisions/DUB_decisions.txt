@@ -64,4 +64,16 @@ DUB_meowlcast_category = {
 			modifier = { factor = 0 has_stability > 0.75 }
 		}
 	}
+
+	DUB_publish_the_hiss_report = {
+		icon = generic_industry
+		cost = 20
+		days_re_enable = 150
+		visible = { has_completed_focus = DUB_the_meowlcast_news_desk }
+		available = { DUB_GLO_torzhok_station_open = yes }
+		complete_effect = {
+			add_timed_idea = { idea = DUB_workshop_bulletins days = 90 }
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

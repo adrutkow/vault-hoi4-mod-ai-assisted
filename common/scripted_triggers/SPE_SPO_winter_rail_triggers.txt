@@ -1,0 +1,26 @@
+SPE_SPO_rail_permitted = {
+	country_exists = SPE
+	country_exists = SPO
+	SPO = { SPO_helsinki_open = yes }
+	SPE = {
+		has_capitulated = no
+		OR = {
+			AND = { owns_state = 85 controls_state = 85 }
+			AND = { owns_state = 807 controls_state = 807 }
+		}
+		NOT = { has_war_with = SPO }
+		NOT = { is_embargoing = SPO }
+		NOT = { is_embargoed_by = SPO }
+	}
+	NOT = { has_global_flag = SPE_SPO_rail_protocol_signed }
+}
+
+SPE_SPO_can_start_rail_talks = {
+	SPE_SPO_rail_permitted = yes
+	NOT = { has_global_flag = SPE_SPO_rail_offer_pending }
+}
+
+SPE_SPO_can_reply_to_rail_talks = {
+	SPE_SPO_rail_permitted = yes
+	has_global_flag = SPE_SPO_rail_offer_pending
+}

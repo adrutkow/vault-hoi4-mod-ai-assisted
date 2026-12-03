@@ -373,6 +373,75 @@ focus_tree = {
 		ai_will_do = { factor = 4 }
 	}
 
+	focus = {
+		id = GLO_the_harbor_waveband
+		icon = GFX_focus_GLO_port_charter
+		x = 18
+		y = 4
+		cost = 4
+		prerequisite = { focus = GLO_the_shipping_forecasters }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 30 producer = GLO }
+			add_to_variable = { var = GLO_trade_reserves value = 6 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_storm_maps_in_the_window
+		icon = GFX_goal_generic_radar
+		x = 16
+		y = 5
+		cost = 4
+		prerequisite = { focus = GLO_the_harbor_waveband }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			navy_experience = 10
+			custom_effect_tooltip = GLO_storm_window_decision_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_license_tower_time
+		icon = GFX_focus_GLO_port_charter
+		x = 20
+		y = 5
+		cost = 4
+		prerequisite = { focus = GLO_the_harbor_waveband }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 20
+			unlock_decision_category_tooltip = DUB_GLO_signal_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_sea_watch_subscriptions
+		icon = GFX_focus_GLO_port_charter
+		x = 20
+		y = 6
+		cost = 5
+		prerequisite = { focus = GLO_license_tower_time }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GLO_sea_watch_subscribers
+			custom_effect_tooltip = DUB_GLO_signal_renewal_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
 	# The guard and the convoy fleet
 
 	focus = {

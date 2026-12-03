@@ -1,6 +1,11 @@
 ﻿capital = 111
 oob = "SPO_1936"
 set_research_slots = 2
+set_stability = 0.64
+set_war_support = 0.35
+add_ideas = civilian_economy
+add_ideas = limited_conscription
+
 # Starting tech
 set_technology = {
 	infantry_weapons = 1
@@ -31,6 +36,13 @@ set_technology = {
 		engine_tech_1 = 1
 		engine_tech_2 = 1
 }
+
+# Home reserves and a replacement stock for the starting units.
+add_manpower = 6500
+add_political_power = 25
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 320 producer = SPO }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPO }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = SPO }
 
 # recruit_character = FIN_ar
 # recruit_character = FIN_acr
@@ -95,7 +107,6 @@ set_convoys = 100
 		dispersed_industry2 = 1
 	}
 }
-
 
 set_politics = {
 	ruling_party = fascism

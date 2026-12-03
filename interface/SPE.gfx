@@ -381,4 +381,9 @@ spriteTypes = {
 		legacy_lazy_load = no
 		noOfFrames = 2
 	}
+
+	spriteType = {
+		name = "GFX_SPE_clockwork_sentry_equipment_1_medium"
+		texturefile = "gfx/interface/SPE/focus_SPE_bots.dds"
+	}
 }

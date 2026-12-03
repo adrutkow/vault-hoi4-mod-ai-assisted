@@ -3,10 +3,7 @@ division_template = {
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
-		infantry = { x = 0 y = 2 }
 		infantry = { x = 1 y = 0 }
-		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
 	}
 }
 
@@ -16,7 +13,7 @@ units = {
 		location = 362
 		division_template = "Speedlandian Recruit"
 		start_experience_factor = 0.25
-		start_equipment_factor = 0.85
+		start_equipment_factor = 0.90
 	}
 
 	division = {
@@ -24,7 +21,7 @@ units = {
 		location = 9263
 		division_template = "Speedlandian Recruit"
 		start_experience_factor = 0.25
-		start_equipment_factor = 0.85
+		start_equipment_factor = 0.90
 	}
 
 	division = {
@@ -32,7 +29,7 @@ units = {
 		location = 3295
 		division_template = "Speedlandian Recruit"
 		start_experience_factor = 0.25
-		start_equipment_factor = 0.85
+		start_equipment_factor = 0.90
 	}
 
 	division = {
@@ -40,6 +37,32 @@ units = {
 		location = 279
 		division_template = "Speedlandian Recruit"
 		start_experience_factor = 0.25
-		start_equipment_factor = 0.85
+		start_equipment_factor = 0.90
+	}
+}
+
+instant_effect = {
+	add_equipment_production = {
+		equipment = { type = infantry_equipment_1 creator = "SPE" }
+		requested_factories = 2
+		progress = 0.45
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = { type = support_equipment_1 creator = "SPE" }
+		requested_factories = 1
+		progress = 0.35
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = { type = train_equipment_1 creator = "SPE" }
+		requested_factories = 1
+		progress = 0.35
+		efficiency = 100
+	}
+	add_equipment_production = {
+		equipment = { type = convoy_1 creator = "SPE" }
+		requested_factories = 3
+		progress = 0.35
 	}
 }

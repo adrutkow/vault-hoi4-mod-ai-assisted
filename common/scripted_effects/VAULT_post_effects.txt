@@ -1,0 +1,13 @@
+VAULT_post_sign_charter = {
+	clr_global_flag = VAULT_post_charter_pending
+	set_global_flag = VAULT_post_charter_signed
+	SAL = {
+		add_political_power = -15
+		add_opinion_modifier = { target = GOG modifier = medium_increase }
+	}
+	GOG = {
+		add_political_power = -15
+		add_opinion_modifier = { target = SAL modifier = medium_increase }
+	}
+	event_target:VAULT_post_proposer = { country_event = { id = vault_post.2 } }
+}

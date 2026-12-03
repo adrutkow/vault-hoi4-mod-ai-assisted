@@ -54,4 +54,23 @@ SLA_lean_lake_category = {
 			modifier = { factor = 3 has_stability < 0.55 }
 		}
 	}
+
+	SLA_supply_the_filter_workshops = {
+		icon = generic_industry
+		cost = 0
+		days_re_enable = 180
+		visible = { has_completed_focus = SLA_certify_the_reserve_drums }
+		available = {
+			SLA_lean_lake_open = yes
+			NOT = { has_country_flag = SLA_lean_cargo_allocated }
+		}
+		complete_effect = {
+			set_country_flag = { flag = SLA_lean_cargo_allocated value = 1 days = 180 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 75 producer = SLA }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
 }

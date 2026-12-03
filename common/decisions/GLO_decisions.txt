@@ -179,6 +179,29 @@ GLO_trade_reserves_category = {
 			modifier = { factor = 0 check_variable = { GLO_trade_reserves < 50 } }
 		}
 	}
+
+	GLO_chart_the_storm_window = {
+		icon = generic_industry
+		cost = 0
+		days_re_enable = 150
+		visible = { has_completed_focus = GLO_storm_maps_in_the_window }
+		available = {
+			GLO_home_port_open = yes
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_20_tt
+				check_variable = { GLO_trade_reserves > 19 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = GLO_trade_reserves value = 20 }
+			add_timed_idea = { idea = GLO_posted_storm_windows days = 90 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_war = no }
+			modifier = { factor = 0 check_variable = { GLO_trade_reserves < 55 } }
+		}
+	}
 }
 
 GLO_baltic_charter_category = {

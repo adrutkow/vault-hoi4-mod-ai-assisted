@@ -1,0 +1,10 @@
+VAULT_post_category = {
+	icon = generic_political_discourse
+	allowed = { OR = { original_tag = SAL original_tag = GOG } }
+	visible = {
+		OR = {
+			AND = { tag = SAL has_completed_focus = SAL_foreign_post_charter }
+			AND = { tag = GOG has_completed_focus = GOG_post_roads_across_the_border }
+		}
+	}
+}

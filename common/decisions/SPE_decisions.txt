@@ -164,3 +164,26 @@ SPE_baltic_diplomacy_category = {
 		ai_will_do = { factor = 1 }
 	}
 }
+
+SPE_clone_batches_category = {
+	SPE_raise_another_lemon_shift = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		days_re_enable = 140
+		available = {
+			has_capitulated = no
+			any_owned_state = {
+				is_controlled_by = SPE
+				is_core_of = SPE
+			}
+		}
+		complete_effect = {
+			add_manpower = 4000
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 80 producer = SPE }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 has_manpower > 15000 }
+		}
+	}
+}

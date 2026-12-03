@@ -1,0 +1,77 @@
+add_namespace = vault_post
+
+country_event = {
+	id = vault_post.1
+	title = vault_post.1.t
+	desc = vault_post.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = vault_post.1.c
+		clr_global_flag = VAULT_post_charter_pending
+		if = {
+			limit = { country_exists = event_target:VAULT_post_proposer }
+			event_target:VAULT_post_proposer = { country_event = { id = vault_post.3 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = vault_post.1.a
+		trigger = {
+			has_global_flag = VAULT_post_charter_pending
+			NOT = { has_global_flag = VAULT_post_charter_signed }
+			VAULT_post_route_open = yes
+			VAULT_post_can_fund_exchange = yes
+		}
+		VAULT_post_sign_charter = yes
+		GOG = {
+			add_timed_idea = { idea = VAULT_post_parcel_schedule days = 180 }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = GOG }
+		}
+		SAL = {
+			add_timed_idea = { idea = VAULT_post_parcel_schedule days = 180 }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SAL }
+		}
+		ai_chance = { factor = 4 }
+	}
+
+	option = {
+		name = vault_post.1.b
+		trigger = {
+			has_global_flag = VAULT_post_charter_pending
+			NOT = { has_global_flag = VAULT_post_charter_signed }
+			VAULT_post_route_open = yes
+			VAULT_post_can_fund_exchange = yes
+		}
+		VAULT_post_sign_charter = yes
+		GOG = {
+			add_stability = 0.025
+			add_tech_bonus = { name = VAULT_post_translated_manuals bonus = 0.40 uses = 1 category = industry }
+		}
+		SAL = {
+			add_to_variable = { var = SAL_cultural_reach value = 15 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_chance = { factor = 4 }
+	}
+}
+
+country_event = {
+	id = vault_post.2
+	title = vault_post.2.t
+	desc = vault_post.2.d
+	is_triggered_only = yes
+
+	option = { name = vault_post.2.a }
+}
+
+country_event = {
+	id = vault_post.3
+	title = vault_post.3.t
+	desc = vault_post.3.d
+	is_triggered_only = yes
+
+	option = { name = vault_post.3.a }
+}

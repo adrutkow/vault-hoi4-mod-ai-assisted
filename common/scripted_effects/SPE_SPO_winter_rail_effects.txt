@@ -1,0 +1,26 @@
+SPE_SPO_start_rail_talks = {
+	if = {
+		limit = { SPE_SPO_can_start_rail_talks = yes }
+		set_global_flag = { flag = SPE_SPO_rail_offer_pending value = 1 days = 21 }
+		SPE_SPO_notify_rail_partner = { EVENT = winter_rail.1 }
+	}
+}
+
+SPE_SPO_notify_rail_partner = {
+	if = {
+		limit = { tag = SPE country_exists = SPO }
+		SPO = { country_event = { id = $EVENT$ } }
+	}
+	else_if = {
+		limit = { tag = SPO country_exists = SPE }
+		SPE = { country_event = { id = $EVENT$ } }
+	}
+}
+
+SPE_SPO_conclude_rail_talks = {
+	clr_global_flag = SPE_SPO_rail_offer_pending
+	set_global_flag = SPE_SPO_rail_protocol_signed
+	SPE = { add_opinion_modifier = { target = SPO modifier = medium_increase } }
+	SPO = { add_opinion_modifier = { target = SPE modifier = medium_increase } }
+	SPE_SPO_notify_rail_partner = { EVENT = winter_rail.2 }
+}

@@ -1,0 +1,39 @@
+ideas = {
+	country = {
+		BIT_marsh_tenders = {
+			picture = BIT_behemoth_biter
+			removal_cost = -1
+			modifier = {
+				industry_repair_factor = 0.12
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		SLA_sediment_traps = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				industry_repair_factor = 0.07
+				production_factory_efficiency_gain_factor = 0.025
+			}
+		}
+
+		BIT_SLA_survey_teams = {
+			picture = BIT_biter
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.025
+				industry_repair_factor = 0.07
+			}
+		}
+
+		BIT_SLA_screened_provisions = {
+			picture = generic_agrarian_society
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.035
+				winter_attrition_factor = -0.05
+			}
+		}
+	}
+}

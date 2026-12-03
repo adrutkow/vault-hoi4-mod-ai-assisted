@@ -1,0 +1,35 @@
+DUB_GLO_torzhok_station_open = {
+	tag = DUB
+	owns_state = 262
+	controls_state = 262
+	has_capitulated = no
+}
+
+DUB_GLO_signal_links_usable = {
+	country_exists = DUB
+	country_exists = GLO
+	DUB = {
+		DUB_GLO_torzhok_station_open = yes
+		has_completed_focus = DUB_crystal_sets_from_offcuts
+		NOT = { has_war_with = GLO }
+		NOT = { is_embargoing = GLO }
+		NOT = { is_embargoed_by = GLO }
+	}
+	GLO = {
+		GLO_home_port_open = yes
+		has_completed_focus = GLO_the_harbor_waveband
+	}
+}
+
+DUB_GLO_any_signal_charter = {
+	OR = {
+		has_global_flag = DUB_GLO_weather_charter
+		has_global_flag = DUB_GLO_variety_charter
+	}
+}
+
+DUB_GLO_can_accept_signal_charter = {
+	has_global_flag = DUB_GLO_signal_offer_pending
+	NOT = { DUB_GLO_any_signal_charter = yes }
+	DUB_GLO_signal_links_usable = yes
+}

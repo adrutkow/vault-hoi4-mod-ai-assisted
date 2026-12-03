@@ -1,0 +1,48 @@
+# The two transmitters use a single lock before either office contacts the other.
+DUB_GLO_send_signal_offer = {
+	set_global_flag = { flag = DUB_GLO_signal_offer_pending value = 1 days = 21 }
+	set_global_flag = { flag = DUB_GLO_signal_offer_cooldown value = 1 days = 120 }
+	if = {
+		limit = { tag = DUB }
+		GLO = { country_event = { id = homiki_signal.1 } }
+	}
+	else = {
+		DUB = { country_event = { id = homiki_signal.1 } }
+	}
+}
+
+DUB_GLO_send_signal_reply = {
+	if = {
+		limit = { tag = DUB country_exists = GLO }
+		GLO = { country_event = { id = homiki_signal.2 } }
+	}
+	else_if = {
+		limit = { tag = GLO country_exists = DUB }
+		DUB = { country_event = { id = homiki_signal.2 } }
+	}
+}
+
+DUB_GLO_run_a_joint_broadcast = {
+	set_global_flag = { flag = DUB_GLO_joint_broadcast_on_air value = 1 days = 120 }
+	if = {
+		limit = { has_global_flag = DUB_GLO_weather_charter }
+		DUB = { add_timed_idea = { idea = DUB_GLO_weather_bulletins days = 120 } }
+		GLO = { add_timed_idea = { idea = DUB_GLO_weather_bulletins days = 120 } }
+	}
+	else = {
+		DUB = { add_timed_idea = { idea = DUB_GLO_variety_programme days = 120 } }
+		GLO = { add_timed_idea = { idea = DUB_GLO_variety_programme days = 120 } }
+	}
+}
+
+DUB_GLO_suspend_joint_broadcast = {
+	clr_global_flag = DUB_GLO_joint_broadcast_on_air
+	if = {
+		limit = { country_exists = DUB }
+		DUB = { remove_ideas = { DUB_GLO_weather_bulletins DUB_GLO_variety_programme } }
+	}
+	if = {
+		limit = { country_exists = GLO }
+		GLO = { remove_ideas = { DUB_GLO_weather_bulletins DUB_GLO_variety_programme } }
+	}
+}

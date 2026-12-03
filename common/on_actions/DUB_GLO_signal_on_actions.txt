@@ -1,0 +1,14 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					OR = { tag = DUB tag = GLO }
+					has_global_flag = DUB_GLO_joint_broadcast_on_air
+					NOT = { DUB_GLO_signal_links_usable = yes }
+				}
+				DUB_GLO_suspend_joint_broadcast = yes
+			}
+		}
+	}
+}

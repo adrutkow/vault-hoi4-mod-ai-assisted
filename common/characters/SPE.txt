@@ -197,5 +197,28 @@ characters = {
 		}
 	}
 
-}
 
+	SPE_antoshkin_cabinet = {
+		name = SPE_antoshkin
+		portraits = {
+			civilian = { large = GFX_SPE_antoshkin small = GFX_idea_SPE_antoshkin }
+			army = { small = GFX_idea_SPE_antoshkin }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPE_antoshkin_cabinet_advisor
+			cost = 75
+			allowed = { original_tag = SPE }
+			available = {
+				ROOT = {
+					has_completed_focus = SPE_antoshkin_right_hand
+					NOT = { has_completed_focus = SPE_crown_antoshkin }
+				}
+			}
+			traits = { trait_spe_antoshkin_advisor }
+			on_add = { SPE = { set_country_flag = SPE_antoshkin_in_cabinet } }
+			on_remove = { SPE = { clr_country_flag = SPE_antoshkin_in_cabinet } }
+			ai_will_do = { factor = 3 }
+		}
+	}
+}

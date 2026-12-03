@@ -1,0 +1,13 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					OR = { tag = BIT tag = SLA }
+					has_global_flag = BIT_SLA_shoreline_signed
+				}
+				BIT_SLA_refresh_shoreline_support = yes
+			}
+		}
+	}
+}

@@ -1,0 +1,69 @@
+add_namespace = bit_sla_shoreline
+
+country_event = {
+	id = bit_sla_shoreline.1
+	title = bit_sla_shoreline.1.t
+	desc = bit_sla_shoreline.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = bit_sla_shoreline.1.c
+		clr_global_flag = BIT_SLA_shoreline_pending
+		if = {
+			limit = { tag = BIT country_exists = SLA }
+			SLA = { country_event = { id = bit_sla_shoreline.3 } }
+		}
+		else_if = {
+			limit = { tag = SLA country_exists = BIT }
+			BIT = { country_event = { id = bit_sla_shoreline.3 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = bit_sla_shoreline.1.a
+		trigger = { BIT_SLA_shoreline_can_sign = yes }
+		set_global_flag = BIT_SLA_shoreline_survey
+		BIT = {
+			add_to_variable = { var = BIT_evolution value = 12 }
+			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+		}
+		SLA = { add_tech_bonus = { name = BIT_SLA_offer_the_shoreline_compact bonus = 0.3 uses = 1 category = industry } }
+		BIT_SLA_sign_shoreline_compact = yes
+		ai_chance = {
+			factor = 5
+			modifier = { factor = 0.5 has_war = yes }
+		}
+	}
+
+	option = {
+		name = bit_sla_shoreline.1.b
+		trigger = { BIT_SLA_shoreline_can_sign = yes }
+		BIT = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = BIT } }
+		SLA = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = SLA } }
+		BIT_SLA_sign_shoreline_compact = yes
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+}
+
+country_event = {
+	id = bit_sla_shoreline.2
+	title = bit_sla_shoreline.2.t
+	desc = bit_sla_shoreline.2.d
+	is_triggered_only = yes
+
+	option = { name = bit_sla_shoreline.2.a }
+}
+
+country_event = {
+	id = bit_sla_shoreline.3
+	title = bit_sla_shoreline.3.t
+	desc = bit_sla_shoreline.3.d
+	is_triggered_only = yes
+
+	option = { name = bit_sla_shoreline.3.a }
+}

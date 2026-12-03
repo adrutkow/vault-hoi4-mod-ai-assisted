@@ -1,0 +1,20 @@
+VAULT_post_southern_depot_open = {
+	has_capitulated = no
+	owns_state = 198
+	controls_state = 198
+}
+
+VAULT_post_route_open = {
+	country_exists = SAL
+	country_exists = GOG
+	SAL = {
+		SAL_cultural_network_open = yes
+		VAULT_can_work_with = { PARTNER = GOG }
+	}
+	GOG = { VAULT_post_southern_depot_open = yes }
+}
+
+VAULT_post_can_fund_exchange = {
+	SAL = { NOT = { has_political_power < 15 } }
+	GOG = { NOT = { has_political_power < 15 } }
+}

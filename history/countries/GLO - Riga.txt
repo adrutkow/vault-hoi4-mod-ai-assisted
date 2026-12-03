@@ -5,6 +5,8 @@ set_convoys = 35
 set_research_slots = 2
 set_stability = 0.67
 set_war_support = 0.25
+add_ideas = civilian_economy
+
 set_variable = { var = GLO_trade_reserves value = 24 }
 set_variable = { var = GLO_weekly_trade_income value = 2 }
 
@@ -14,6 +16,13 @@ set_technology = {
 	basic_train = 1
 	tech_support = 1
 }
+
+# Home reserves and a replacement stock for the starting units.
+add_manpower = 6000
+add_political_power = 30
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 240 producer = GLO }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = GLO }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 4 producer = GLO }
 
 set_politics = {
 	ruling_party = neutrality

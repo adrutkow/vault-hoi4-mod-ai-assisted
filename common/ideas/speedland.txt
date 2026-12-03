@@ -321,5 +321,14 @@ ideas = {
 				consumer_goods_factor = -0.03
 			}
 		}
+
+		SPE_SPO_winter_rail_exchange = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.035
+				winter_attrition_factor = -0.06
+			}
+		}
 	}
 }

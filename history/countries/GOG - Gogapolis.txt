@@ -1,6 +1,10 @@
 capital = 198
 oob = "GOG_1936"
 set_research_slots = 2
+set_stability = 0.63
+set_war_support = 0.29
+add_ideas = civilian_economy
+add_ideas = limited_conscription
 
 set_politics = {
 	ruling_party = neutrality
@@ -14,7 +18,16 @@ set_popularities = {
 set_technology = {
 	infantry_weapons = 1
 	infantry_weapons1 = 1
+	tech_support = 1
+	basic_train = 1
 }
+
+# Home reserves and a replacement stock for the starting units.
+add_manpower = 11000
+add_political_power = 25
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 330 producer = GOG }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = GOG }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = GOG }
 
 recruit_character = GOG_goga
 recruit_character = GOG_allus_earus

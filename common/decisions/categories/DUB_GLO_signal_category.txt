@@ -1,0 +1,12 @@
+DUB_GLO_signal_category = {
+	icon = GFX_decision_category_generic_industry
+	allowed = {
+		OR = { original_tag = DUB original_tag = GLO }
+	}
+	visible = {
+		OR = {
+			AND = { tag = DUB has_completed_focus = DUB_chairs_at_the_transmitter }
+			AND = { tag = GLO has_completed_focus = GLO_license_tower_time }
+		}
+	}
+}
