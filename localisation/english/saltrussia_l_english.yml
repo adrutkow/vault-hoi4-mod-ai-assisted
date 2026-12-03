@@ -1,0 +1,48 @@
+﻿l_english:
+  SAL_fascism:0 "Antonian Russia"
+ SAL_fascism_DEF:0 "the Antonian Russia"
+ SAL_democratic:0 "KFC REVOLUTION"
+ SAL_democratic_DEF:0 "the KFC REVOLUTION"
+ SAL_neutrality:0 "Russia"
+ SAL_neutrality_DEF:0 "Russia"
+ SAL_communism:0 "Soviet Union"
+ SAL_communism_DEF:0 "the Soviet Union"
+ SAL_fascism_ADJ:0 "Russian"
+ SAL_democratic_ADJ:0 "Russian"
+ SAL_neutrality_ADJ:0 "Russian"
+ SAL_communism_ADJ:0 "Soviet"
+ SAL_autonomy_dominion:0 "Russian Dominion"
+ SAL_autonomy_dominion_DEF:0 "the Russian Dominion"
+ SAL_autonomy_colony:0 "$OVERLORDADJ$ Russia"
+ SAL_autonomy_colony_DEF:0 "the $OVERLORDADJ$ Russia"
+ SAL_autonomy_integrated_puppet:0 "Russian Protectorate"
+ SAL_autonomy_integrated_puppet_DEF:0 "the Russian Protectorate"
+ SAL_autonomy_puppet:0 "$OVERLORDADJ$ Russia"
+ SAL_autonomy_puppet_DEF:0 "$OVERLORDADJ$ Russia"
+ SAL_autonomy_reichskommissariat:0 "Reichskommissariat Russia"
+ SAL_autonomy_reichskommissariat_DEF:0 "the Reichskommissariat Russia"
+ SAL_GER_fascism_autonomy_reichskommissariat:0 "Reichskommissariat Muscovien"
+ SAL_GER_fascism_autonomy_reichskommissariat_DEF:0 "Reichskommissariat Muscovien"
+ SAL_autonomy_reichsprotectorate:0 "Protectorate Russia"
+ SAL_autonomy_reichsprotectorate_DEF:0 "the Protectorate of Russia"
+ SAL_autonomy_wtt_imperial_protectorate:0 "Russian Imperial Protectorate"
+ SAL_autonomy_wtt_imperial_protectorate_DEF:0 "the Imperial Protectorate of Russia"
+ SAL_autonomy_supervised_state:0 "$OVERLORDADJ$ Mandate of Russia"
+ SAL_autonomy_supervised_state_DEF:0 "the $OVERLORDADJ$ Mandate of Russia"
+ SAL:0 "Russia"
+ SAL_DEF:0 "Russia"
+ SAL_ADJ:0 "Russian"
+
+ SAL_joyrge_joyd:0 "Joyrge Joyd"
+ SAL_joyrge_joyd_desc:0 "THE LEADER OF THE KFC "
+
+ SAL_antosha:0 "Antosha"
+ SAL_antosha_desc:0 "THE LEADER OF THE ANTONIANS "
+
+ SAL_anton:0 "Anton the 100th"
+ SAL_anton_desc:0 "The goblin of Moscow"
+
+
+
+
+

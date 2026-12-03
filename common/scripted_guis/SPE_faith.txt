@@ -1,0 +1,12 @@
+scripted_gui = {
+    SPE_faith_scripted_gui = {
+        context_type = player_context
+
+        window_name = "SPE_faith_window"
+        parent_window_name = "topbar"
+
+        visible = {
+            tag = SPE
+        }
+    }
+}

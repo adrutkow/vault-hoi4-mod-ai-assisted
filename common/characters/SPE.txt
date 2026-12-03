@@ -1,0 +1,231 @@
+characters = {
+	SPE_adam_the_first = {
+		name = SPE_adam_the_first
+		portraits = {
+			civilian = {
+				large = GFX_SPE_adam_the_first
+				small = GFX_idea_SPE_adam_the_first
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+		}
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = SPE_adam_the_first
+			ledger = army
+			allowed = {
+				original_tag = SPE
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	SPE_krzyk_brzeszczykiewicz = {
+		name = SPE_krzyk_brzeszczykiewicz
+		portraits = {
+			army = {
+				large = GFX_SPE_krzyk_brzeszczykiewicz
+				small = GFX_idea_SPE_krzyk_brzeszczykiewicz
+			}
+			civilian = {
+				large = GFX_SPE_krzyk_brzeszczykiewicz
+			}
+		}
+
+		field_marshal = {
+			traits = { thorough_planner }
+			skill=4
+			attack_skill=4
+			defense_skill=2
+			planning_skill=4
+			logistics_skill=3
+		}
+
+		country_leader = {
+			ideology = nazism
+		}
+
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = SPE_krzyk_brzeszczykiewicz
+			ledger = army
+			allowed = {
+				original_tag = SPE
+			}
+			available = {
+
+			}
+			traits = {
+				trait_spe_krzyk
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	SPE_leon_whitefungus = {
+		name = SPE_leon_whitefungus
+		portraits = {
+			civilian = {
+				large = GFX_SPE_leon_whitefungus
+				small = GFX_idea_SPE_leon_whitefungus
+			}
+		}
+		country_leader = {
+			ideology = socialism
+		}
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = SPE_leon_whitefungus
+			ledger = army
+			allowed = {
+				original_tag = SPE
+			}
+			available = {
+
+			}
+			traits = {
+				trait_spe_leon
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	SPE_musta_hardgas = {
+		name = SPE_musta_hardgas
+		portraits = {
+			civilian = {
+				large = GFX_SPE_musta_hardgas
+				small = GFX_idea_SPE_musta_hardgas
+			}
+		}
+		country_leader = {
+			ideology = marxism
+		}
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = SPE_musta_hardgas
+			ledger = army
+			allowed = {
+				original_tag = SPE
+			}
+			available = {
+
+			}
+			traits = {
+				trait_spe_musta
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	SPE_eintevan_torio = {
+		name = SPE_eintevan_torio
+		portraits = {
+			civilian = {
+				large = GFX_SPE_eintevan_torio
+				small = GFX_idea_SPE_eintevan_torio
+			}
+		}
+		country_leader = {
+			ideology = centrism
+		}
+		advisor = {
+			cost = 200
+			slot = political_advisor
+			idea_token = SPE_eintevan_torio
+			allowed = {
+				original_tag = SPE
+			}
+			available = {
+
+			}
+			traits = {
+				trait_spe_eintevan
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	SPE_remag_torio = {
+		name = SPE_remag_torio
+		portraits = {
+			civilian = {
+				large = GFX_SPE_remag_torio
+				small = GFX_idea_SPE_remag_torio
+			}
+		}
+		country_leader = {
+			ideology = theocracy
+		}
+		advisor = {
+			cost = 200
+			slot = political_advisor
+			idea_token = SPE_remag_torio
+			allowed = {
+				original_tag = SPE
+			}
+			available = {
+
+			}
+			traits = {
+				trait_spe_remag
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	SPE_dietz_nutoriosus = {
+		name = SPE_dietz_nutoriosus
+		portraits = {
+			civilian = {
+				large = GFX_SPE_dietz_nutoriosus
+				small = GFX_idea_SPE_dietz_nutoriosus
+			}
+		}
+		country_leader = {
+			ideology = theocracy
+		}
+		advisor = {
+			cost = 150
+			slot = political_advisor
+			idea_token = SPE_dietz_nutoriosus
+			allowed = {
+				original_tag = SPE
+			}
+			available = {
+
+			}
+			traits = {
+				trait_spe_dietz
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+}
+

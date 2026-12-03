@@ -1,0 +1,707 @@
+ideas = {
+
+	country = { 
+
+ouzo = {
+				picture = ETH_coffee_exports
+			allowed = {
+				tag = sla
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+
+				  consumer_goods_factor = -1
+				  
+			}
+		}
+
+
+furry_porn = {
+				picture = gre_venerate_the_ancient_hellenes_plato
+			allowed = {
+				tag = sla
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+
+				  weekly_manpower = 100000
+				  
+			}
+		}
+
+
+	vault_reperations_sla = {
+				picture = generic_goods_red_bonus
+			allowed = {
+				tag = sla
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+
+				  consumer_goods_factor = 0.2
+				  production_speed_buildings_factor = -0.05
+			}
+		}
+
+        time_of_great_catastrophe = {
+				picture = idea_gre_martyrs_of_the_anatolian_catastrophe
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			     
+				
+				  stability_factor = -0.60
+				  war_support_factor = -0.60
+				 
+			}
+		}
+		 time_of_great_catastrophe_2 = {
+				picture = idea_gre_martyrs_of_the_anatolian_catastrophe
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			     
+				
+				  stability_factor = -0.30
+				  war_support_factor = -0.30
+				 
+			}
+		}
+		
+		 time_of_great_catastrophe_3 = {
+				picture = idea_gre_martyrs_of_the_anatolian_catastrophe
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			     
+				
+				  stability_factor = -0.10
+				  war_support_factor = -0.10
+				 
+			}
+		}
+		
+		victorious_spirit_1 = {
+				picture = idea_gre_martyrs_of_the_anatolian_catastrophe
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			     
+				
+				  stability_factor = 0.10
+				  war_support_factor = 0.10
+				 
+			}
+		}
+		
+		victorious_spirit_2 = {
+				picture = idea_gre_martyrs_of_the_anatolian_catastrophe
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			     
+				
+				  stability_factor = 0.20
+				  war_support_factor = 0.20
+				 
+			}
+		}
+
+        dragon_ball = {
+				picture = goku
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			     
+				  weekly_manpower = 500
+			}
+		}
+
+	    greek_cocaine = {
+				picture = greekcoc
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			     
+				  consumer_goods_factor = -0.01
+				 political_power_gain = 0.01
+			}
+		}
+		
+		  blown_up_schools = {
+				picture = idea_raj_risk_of_famine
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			    research_speed_factor = -0.50
+			}
+		}
+		  lack_of_schools = {
+				picture = idea_raj_risk_of_famine
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			    research_speed_factor = -0.30
+			}
+		}
+		underpaid_schools = {
+				picture = idea_jap_supremacy_of_technology
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			    research_speed_factor = -0.10
+			}
+		}
+		greek_history_schools = {
+				picture = idea_jap_supremacy_of_technology
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			    research_speed_factor = 0.5
+			}
+		}
+			
+		
+		
+		
+		  destroyed_military = {
+				picture = idea_tfv_can_conscription_crisis
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			     
+				 cannot_use_abilities = 1
+				 army_defence_factor = -0.2
+		         army_attack_factor = -0.2
+				army_org_factor = -0.2
+				recruitable_population_factor = -0.5
+				
+			}
+		}
+		
+		    first_vault_war_1 = {
+				picture = death
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			     
+				 production_speed_buildings_factor = -0.3
+				  consumer_goods_factor = 0.3
+				 
+				 
+			}
+		}
+			    first_vault_war_2 = {
+				picture = death
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			     
+				 production_speed_buildings_factor = -0.2
+				  consumer_goods_factor = 0.15
+				 
+				 
+			}
+		}
+			    first_vault_war_3 = {
+				picture = death
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			     
+				 production_speed_buildings_factor = -0.1
+				  consumer_goods_factor = 0.05
+				  
+				 
+			}
+		}
+			    orthodox_education = {
+				picture = idea_yug_orthodox_church_support
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			    recruitable_population_factor = 0.1
+			}
+		}
+		    atheist_education = {
+				picture = idea_jap_supremacy_of_technology
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			    research_speed_factor = 0.1
+			}
+		}
+		
+		 mafia_problems = {
+				picture = idea_rom_carol_emptied_accounts
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			    
+				
+				political_power_gain = -1
+				political_advisor_cost_factor = 1
+				
+			}
+		}
+
+       mafia_problems_2 = {
+				picture = idea_rom_carol_emptied_accounts
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			    
+
+				political_power_gain = -0.5
+				political_advisor_cost_factor = 0.6
+			
+			}
+		}
+		
+		mafia_problems_3 = {
+				picture = idea_rom_carol_emptied_accounts
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			    
+				
+				political_power_gain = -0.2
+				political_advisor_cost_factor = 0.2
+		
+			}
+		}
+		
+		
+
+        corruption_1 = {
+				picture = great_depression
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			    
+				production_speed_buildings_factor = -0.01
+				  consumer_goods_factor = 0.01
+			}
+		}
+
+        new_colossus_of_rhodes = {
+				picture = colossus
+			allowed = {
+				tag= SLA
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+			    stability_weekly = 0.01
+				war_support_factor = 0.5
+			}
+		}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+}

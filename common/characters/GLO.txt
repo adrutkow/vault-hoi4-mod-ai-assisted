@@ -1,0 +1,78 @@
+characters = {
+	GLO_youssef = {
+		name = GLO_youssef
+		portraits = {
+			civilian = {
+				large = GFX_GLO_youssef
+				small = GFX_idea_GLO_youssef
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+		}
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = GLO_youssef
+			ledger = army
+			allowed = {
+				original_tag = GLO
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	GLO_liz = {
+		name = GLO_liz
+		portraits = {
+			army = {
+				large = GFX_GLO_liz
+				small = GFX_idea_GLO_liz
+			}
+			civilian = {
+				large = GFX_GLO_liz
+			}
+		}
+
+		field_marshal = {
+			traits = { thorough_planner }
+			skill=4
+			attack_skill=4
+			defense_skill=2
+			planning_skill=4
+			logistics_skill=3
+		}
+
+		country_leader = {
+			ideology = nazism
+		}
+
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = GLO_liz
+			ledger = army
+			allowed = {
+				original_tag = GLO
+			}
+			available = {
+
+			}
+			traits = {
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+}
+

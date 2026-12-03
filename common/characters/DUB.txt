@@ -1,0 +1,342 @@
+characters = {
+	DUB_albanian_terumi = {
+		name = DUB_albanian_terumi
+		portraits = {
+			civilian = {
+				large = GFX_DUB_albanian_terumi
+				small = GFX_idea_DUB_albanian_terumi
+			}
+			army = {
+				large = GFX_DUB_albanian_terumi
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+		}
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = DUB_albanian_terumi
+			ledger = army
+			allowed = {
+				original_tag = DUB
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	DUB_evil_gooning_springy = {
+		name = DUB_evil_gooning_springy
+		portraits = {
+			civilian = {
+				large = GFX_DUB_evil_gooning_springy
+				small = GFX_idea_DUB_evil_gooning_springy
+			}
+			army = {
+				large = GFX_DUB_evil_gooning_springy
+			}
+		}
+		country_leader = {
+			ideology = marxism
+		}
+		advisor = {
+			cost = 150
+			slot = political_advisor
+			idea_token = DUB_evil_gooning_springy
+			ledger = army
+			allowed = {
+				original_tag = DUB
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	DUB_fenomeno = {
+		name = DUB_fenomeno
+		portraits = {
+			civilian = {
+				large = GFX_DUB_fenomeno
+				small = GFX_idea_DUB_fenomeno
+			}
+			army = {
+				large = GFX_DUB_fenomeno
+			}
+		}
+		country_leader = {
+			ideology = socialism
+		}
+		advisor = {
+			cost = 150
+			slot = political_advisor
+			idea_token = DUB_fenomeno
+			ledger = army
+			allowed = {
+				original_tag = DUB
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	DUB_freaky_rite = {
+		name = DUB_freaky_rite
+		portraits = {
+			civilian = {
+				large = GFX_DUB_freaky_rite
+				small = GFX_idea_DUB_freaky_rite
+			}
+			army = {
+				large = GFX_DUB_freaky_rite
+			}
+		}
+		advisor = {
+			cost = 75
+			slot = political_advisor
+			idea_token = DUB_freaky_rite
+			ledger = army
+			allowed = {
+				original_tag = DUB
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	DUB_lion = {
+		name = DUB_lion
+		portraits = {
+			civilian = {
+				large = GFX_DUB_lion
+				small = GFX_idea_DUB_lion
+			}
+			army = {
+				large = GFX_DUB_lion
+			}
+		}
+		country_leader = {
+			ideology = centrism
+		}
+		advisor = {
+			cost = 150
+			slot = political_advisor
+			idea_token = DUB_lion
+			ledger = army
+			allowed = {
+				original_tag = DUB
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	DUB_meal = {
+		name = DUB_meal
+		portraits = {
+			civilian = {
+				large = GFX_DUB_meal
+				small = GFX_idea_DUB_meal
+			}
+			army = {
+				large = GFX_DUB_meal
+			}
+		}
+		country_leader = {
+			ideology = centrism
+		}
+		advisor = {
+			cost = 150
+			slot = theorist
+			idea_token = DUB_meal
+			ledger = army
+			allowed = {
+				original_tag = DUB
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	DUB_peprika = {
+		name = DUB_peprika
+		portraits = {
+			civilian = {
+				large = GFX_DUB_peprika
+				small = GFX_idea_DUB_peprika
+			}
+			army = {
+				large = GFX_DUB_peprika
+			}
+		}
+
+		advisor = {
+			cost = 150
+			slot = theorist
+			idea_token = DUB_peprika
+			ledger = army
+			allowed = {
+				original_tag = DUB
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	#TODO: become philadelphia
+	DUB_peter_griffin = {
+		name = DUB_peter_griffin
+		portraits = {
+			civilian = {
+				large = GFX_DUB_peter_griffin
+				small = GFX_idea_DUB_peter_griffin
+			}
+			army = {
+				large = GFX_DUB_peter_griffin
+			}
+		}
+
+		advisor = {
+			cost = 150
+			slot = political_advisor
+			idea_token = DUB_peter_griffin
+			ledger = army
+			allowed = {
+				original_tag = DUB
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	DUB_play_me = {
+		name = DUB_play_me
+		portraits = {
+			civilian = {
+				large = GFX_DUB_play_me
+				small = GFX_idea_DUB_play_me
+			}
+			army = {
+				large = GFX_DUB_play_me
+			}
+		}
+
+		advisor = {
+			cost = 150
+			slot = political_advisor
+			idea_token = DUB_play_me
+			ledger = army
+			allowed = {
+				original_tag = DUB
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	DUB_sidorovich = {
+		name = DUB_sidorovich
+		portraits = {
+			civilian = {
+				large = GFX_DUB_sidorovich
+				small = GFX_idea_DUB_sidorovich
+			}
+			army = {
+				large = GFX_DUB_sidorovich
+			}
+		}
+
+		field_marshal = {
+			traits = { thorough_planner }
+			skill=4
+			attack_skill=4
+			defense_skill=2
+			planning_skill=4
+			logistics_skill=3
+		}
+
+		advisor = {
+			cost = 150
+			slot = political_advisor
+			idea_token = DUB_sidorovich
+			ledger = army
+			allowed = {
+				original_tag = DUB
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+}
+

@@ -1,0 +1,73 @@
+characters = {
+	SAL_joyrge_joyd = {
+		name = SAL_joyrge_joyd
+		portraits = {
+			civilian = {
+				large = GFX_SAL_joyrge_joyd
+				small = GFX_idea_SAL_joyrge_joyd
+			}
+		}
+		country_leader = {
+			ideology = conservatism
+
+			traits = {
+				trait_sal_joyrge
+			}
+
+		}
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = SAL_joyrge_joyd
+			ledger = army
+			allowed = {
+				original_tag = SAL
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	SAL_antosha = {
+		name = SAL_antosha
+		portraits = {
+			civilian = {
+				large = GFX_SAL_antosha
+				small = GFX_idea_SAL_antosha
+			}
+		}
+		country_leader = {
+			ideology = marxism
+
+			traits = {
+				trait_sal_antosha
+			}
+
+		}
+		# advisor = {
+		# 	cost = 100
+		# 	slot = theorist
+		# 	idea_token = SAL_antosha
+		# 	ledger = army
+		# 	allowed = {
+		# 		original_tag = SAL
+		# 	}
+		# 	available = {
+
+		# 	}
+		# 	traits = {
+				
+		# 	}
+		# 	ai_will_do = {
+		# 		factor = 1.000
+		# 	}
+		# }
+	}
+}

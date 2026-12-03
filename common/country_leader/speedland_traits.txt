@@ -1,0 +1,47 @@
+leader_traits = {
+    trait_spe_krzyk = {
+        random = no
+		sprite = 13
+
+		fascism_drift = 0.1
+        army_attack_factor = 0.1
+		defence = 0.1
+		war_support_weekly = 0.01
+    }
+	trait_spe_musta = {
+		random = no
+		sprite = 13
+
+		political_power_factor = 0.1
+		production_speed_buildings_factor = 0.1
+		communism_drift = 0.01
+	}
+	trait_spe_leon = {
+		random = no
+		
+		political_power_factor = 0.2
+		democratic_drift = 0.1
+	}
+	trait_spe_eintevan = {
+		random = no
+
+		political_power_factor = 0.2
+		planning_speed = 0.25
+		research_speed_factor = 0.25
+	}
+	trait_spe_remag = {
+		random = no
+
+		political_power_factor = 0.1
+		planning_speed = 0.1
+		research_speed_factor = 0.1
+	}
+	trait_spe_dietz = {
+		random = no
+
+		production_speed_buildings_factor = 0.2
+		cic_construction_boost_factor = 0.1
+		line_change_production_efficiency_factor = 0.1
+		production_factory_efficiency_gain_factor = 0.1
+	}
+}

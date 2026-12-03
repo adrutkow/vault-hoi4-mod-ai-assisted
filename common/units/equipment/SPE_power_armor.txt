@@ -1,0 +1,77 @@
+equipments = {
+
+    SPE_power_armor_equipment = {
+        year = 1936
+
+        is_archetype = yes
+        is_buildable = no
+        picture = power_armor_equipment_0
+
+        type = infantry
+        group_by = archetype
+        interface_category = interface_category_land
+    }
+
+    SPE_power_armor_equipment_0 = {
+        year = 1918
+
+        archetype = SPE_power_armor_equipment
+        # TODO: make this no later
+		active = yes
+		priority = 05
+		visual_level = 0
+        picture = power_armor_equipment_0
+    }
+
+    SPE_power_armor_equipment_1 = {
+        archetype = SPE_power_armor_equipment
+        parent = SPE_power_armor_equipment_0
+
+        year = 1936
+        is_buildable = yes
+        # TODO: SET TO NO, TEMP
+        active = no
+
+        type = infantry
+
+        build_cost_ic = 6
+        reliability = 0.90
+		visual_level = 1
+        picture = power_armor_equipment_1
+
+    }
+
+    SPE_power_armor_equipment_2 = {
+        archetype = SPE_power_armor_equipment
+        parent = SPE_power_armor_equipment_1
+
+        year = 1936
+        is_buildable = yes
+        # TODO: SET TO NO, TEMP
+        active = no
+
+        type = infantry
+
+        build_cost_ic = 6
+        reliability = 0.90
+		visual_level = 2
+        picture = power_armor_equipment_2
+    }
+
+    SPE_power_armor_equipment_3 = {
+        archetype = SPE_power_armor_equipment
+        parent = SPE_power_armor_equipment_2
+
+        year = 1936
+        is_buildable = yes
+        # TODO: SET TO NO, TEMP
+        active = no
+
+        type = infantry
+
+        build_cost_ic = 6
+        reliability = 0.90
+		visual_level = 3
+        picture = power_armor_equipment_3
+    }
+}

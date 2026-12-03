@@ -1,0 +1,317 @@
+spriteTypes = {
+	# With transparency, save file with DXT5
+
+	#########################
+	#		CHARACTERS		#
+	#########################
+
+	# Adam the first
+    spriteType = {
+        name = GFX_SPE_adam_the_first
+        texturefile = gfx/leaders/SPE/portrait_SPE_adam_the_first.dds
+    }
+    spriteType = {
+        name = GFX_idea_SPE_adam_the_first
+        texturefile = gfx/interface/SPE/idea_SPE_adam_the_first.dds
+    }
+
+	# Krzyk Brzeszczykiewicz
+	spriteType = {
+		name = GFX_SPE_krzyk_brzeszczykiewicz
+		texturefile = gfx/leaders/SPE/portrait_SPE_krzyk_brzeszczykiewicz.dds
+	}
+	spriteType = {
+		name = GFX_idea_SPE_krzyk_brzeszczykiewicz
+		texturefile = gfx/interface/SPE/idea_SPE_krzyk_brzeszczykiewicz.dds
+	}
+
+	# Leon Whitefungus
+	spriteType = {
+		name = GFX_SPE_leon_whitefungus
+		texturefile = gfx/leaders/SPE/portrait_SPE_leon_whitefungus.dds
+	}
+	spriteType = {
+		name = GFX_idea_SPE_leon_whitefungus
+		texturefile = gfx/interface/SPE/idea_SPE_leon_whitefungus.dds
+	}
+
+	# Musta Hardgas
+	spriteType = {
+		name = GFX_SPE_musta_hardgas
+		texturefile = gfx/leaders/SPE/portrait_SPE_musta_hardgas.dds
+	}
+	spriteType = {
+		name = GFX_idea_SPE_musta_hardgas
+		texturefile = gfx/interface/SPE/idea_SPE_musta_hardgas.dds
+	}
+
+	# Dietz Nutoriosus
+	spriteType = {
+		name = GFX_SPE_dietz_nutoriosus
+		texturefile = gfx/leaders/SPE/portrait_SPE_dietz_nutoriosus.dds
+	}
+	spriteType = {
+		name = GFX_idea_SPE_dietz_nutoriosus
+		texturefile = gfx/interface/SPE/idea_SPE_dietz_nutoriosus.dds
+	}
+
+	# Eintevan Torio
+	spriteType = {
+		name = GFX_SPE_eintevan_torio
+		texturefile = gfx/leaders/SPE/portrait_SPE_eintevan_torio.dds
+	}
+	spriteType = {
+		name = GFX_idea_SPE_eintevan_torio
+		texturefile = gfx/interface/SPE/idea_SPE_eintevan_torio.dds
+	}
+
+	# Remag Torio
+	spriteType = {
+		name = GFX_SPE_remag_torio
+		texturefile = gfx/leaders/SPE/portrait_SPE_remag_torio.dds
+	}
+	spriteType = {
+		name = GFX_idea_SPE_remag_torio
+		texturefile = gfx/interface/SPE/idea_SPE_remag_torio.dds
+	}
+
+	#########################
+	#		 FOCUSES  		#
+	#########################
+
+	# Repair bakuganBot
+	spriteType = {
+		name = GFX_focus_SPE_bakuganbot
+		texturefile = "gfx/interface/SPE/focus_SPE_bakuganbot.dds"
+	}
+
+	# Study polish Mosques
+	spriteType = {
+		name = GFX_focus_SPE_polish_losque
+		texturefile = "gfx/interface/SPE/focus_SPE_polish_losque.dds"
+	}
+
+	# Study polish Mosques
+	spriteType = {
+		name = GFX_focus_SPE_follow_allah
+		texturefile = "gfx/interface/SPE/focus_SPE_embrace_allah.dds"
+	}
+
+	# Ally Lean Kingdom
+	spriteType = {
+		name = GFX_focus_generic_ally_leankingdom
+		texturefile = "gfx/interface/focus_invite_leankingdom.dds"
+	}
+
+	# Ally Antonland
+	spriteType = {
+		name = GFX_focus_generic_ally_antonland
+		texturefile = "gfx/interface/focus_invite_antonland.dds"
+	}
+
+	# Weaponize strawberry elephant
+	spriteType = {
+		name = GFX_focus_weaponize_strawberry_elephant
+		texturefile = "gfx/interface/SPE/focus_SPE_strawberry_war_elephants.dds"
+	}
+
+	# Gun turrets
+	spriteType = {
+		name = GFX_focus_gun_turrets
+		texturefile = "gfx/interface/SPE/focus_SPE_gun_turrets.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_advanced_circuits
+		texturefile = "gfx/interface/SPE/focus_SPE_advanced_circuits.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_advanced_oil_processing
+		texturefile = "gfx/interface/SPE/focus_SPE_advanced_oil_processing.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_processing_units
+		texturefile = "gfx/interface/SPE/focus_SPE_advanced_processing_units.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_armor_1
+		texturefile = "gfx/interface/SPE/focus_SPE_armor_1.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_armor_2
+		texturefile = "gfx/interface/SPE/focus_SPE_armor_2.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_armor_3
+		texturefile = "gfx/interface/SPE/focus_SPE_armor_3.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_mech_armor
+		texturefile = "gfx/interface/SPE/focus_SPE_mech_armor.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_mining_drill_1
+		texturefile = "gfx/interface/SPE/focus_SPE_mining_drill_1.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_mining_drill_2
+		texturefile = "gfx/interface/SPE/focus_SPE_mining_drill_2.dds"
+	}
+
+	# Efficiency
+	spriteType = {
+		name = GFX_focus_module_1
+		texturefile = "gfx/interface/SPE/focus_SPE_module_1.dds"
+	}
+
+	# Productivity
+	spriteType = {
+		name = GFX_focus_module_2
+		texturefile = "gfx/interface/SPE/focus_SPE_module_2.dds"
+	}
+
+	# Speed
+	spriteType = {
+		name = GFX_focus_module_3
+		texturefile = "gfx/interface/SPE/focus_SPE_module_3.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_military_1
+		texturefile = "gfx/interface/SPE/focus_SPE_military_1.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_military_2
+		texturefile = "gfx/interface/SPE/focus_SPE_military_1.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_rocketry
+		textureFile = "gfx/interface/SPE/focus_SPE_rocketry.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_stronger_explosives
+		textureFile = "gfx/interface/SPE/focus_SPE_stronger_explosives.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_automation_1
+		textureFile = "gfx/interface/SPE/focus_SPE_automation_1.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_automation_2
+		textureFile = "gfx/interface/SPE/focus_SPE_automation_2.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_automation_3
+		textureFile = "gfx/interface/SPE/focus_SPE_automation_3.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_electronics
+		textureFile = "gfx/interface/SPE/focus_SPE_electronics.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_mining_drill_1
+		textureFile = "gfx/interface/SPE/focus_SPE_mining_drill_1.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_quantum_processing
+		textureFile = "gfx/interface/SPE/focus_SPE_quantum_processing.dds"
+	}
+	
+
+	#########################
+	#		 ICONS  		#
+	#########################
+
+	spriteType = {
+		name = "GFX_icon_faith"
+		texturefile = "gfx/icons/faith_20x20.dds"
+		legacy_lazy_load = no
+	}
+
+
+	#########################
+	#		  MISC			#
+	#########################
+
+	spriteType = {
+		name = "GFX_SPE_infantry_weapons0_medium"
+		texturefile = "gfx/interface/SPE/spe_infantry_weapons0.dds"
+	}
+
+	spriteType = {
+		name = "GFX_SPE_infantry_weapons1_medium"
+		texturefile = "gfx/interface/SPE/spe_infantry_weapons1.dds"
+	}
+
+	spriteType = {
+		name = "GFX_SPE_infantry_weapons2_medium"
+		texturefile = "gfx/interface/SPE/spe_improved_infantry_weapons.dds"
+	}
+
+	spriteType = {
+		name = "GFX_SPE_infantry_weapons3_medium"
+		texturefile = "gfx/interface/SPE/spe_advanced_infantry_weapons.dds"
+	}
+
+    spriteType = {
+        name = "GFX_SPE_power_armor_equipment_0_medium"
+        texturefile = "gfx/interface/SPE/spe_power_armor_equipment0.dds"
+    }
+
+    spriteType = {
+        name = "GFX_SPE_power_armor_equipment_1_medium"
+        texturefile = "gfx/interface/SPE/spe_power_armor_equipment1.dds"
+    }
+
+    spriteType = {
+        name = "GFX_SPE_power_armor_equipment_2_medium"
+        texturefile = "gfx/interface/SPE/spe_power_armor_equipment2.dds"
+    }
+
+    spriteType = {
+        name = "GFX_SPE_power_armor_equipment_3_medium"
+        texturefile = "gfx/interface/SPE/spe_power_armor_equipment3.dds"
+    }
+
+	spriteType = {
+    	name = "GFX_unit_power_armor_infantry_icon_medium"
+    	texturefile = "gfx/interface/SPE/unit_power_armor_icon.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+    	name = "GFX_group_power_armor_icon"
+    	texturefile = "gfx/interface/SPE/unit_power_armor_icon.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+    	name = "GFX_unit_power_armor_infantry_icon_medium_white"
+    	texturefile = "gfx/interface/SPE/onmap_unit_power_armor_icon.dds"
+		noOfFrames = 2
+	}
+
+	spriteType = {
+		name = "GFX_unit_power_armor_infantry_icon_small"
+		texturefile = "gfx/interface/SPE/unit_powerarmor_icon_small.dds"
+		legacy_lazy_load = no
+		noOfFrames = 2
+	}
+}

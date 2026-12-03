@@ -1,0 +1,233 @@
+spriteTypes = {
+	# With transparency, save file with DXT5
+
+	#########################
+	#		CHARACTERS		#
+	#########################
+
+	# Albanian Terumi
+    spriteType = {
+        name = GFX_DUB_albanian_terumi
+        texturefile = gfx/leaders/DUB/portrait_DUB_albanian_terumi.dds
+	}
+    spriteType = {
+        name = GFX_idea_DUB_albanian_terumi
+        texturefile = gfx/interface/DUB/idea_DUB_albanian_terumi.dds
+    }
+
+	# evil_gooning_springy
+    spriteType = {
+        name = GFX_DUB_evil_gooning_springy
+        texturefile = gfx/leaders/DUB/portrait_DUB_evil_gooning_springy.dds
+	}
+    spriteType = {
+        name = GFX_idea_DUB_evil_gooning_springy
+        texturefile = gfx/interface/DUB/idea_DUB_evil_gooning_springy.dds
+    }
+
+	# fenomeno
+    spriteType = {
+        name = GFX_DUB_fenomeno
+        texturefile = gfx/leaders/DUB/portrait_DUB_fenomeno.dds
+	}
+    spriteType = {
+        name = GFX_idea_DUB_fenomeno
+        texturefile = gfx/interface/DUB/idea_DUB_fenomeno.dds
+    }
+
+	# freaky_rite
+    spriteType = {
+        name = GFX_DUB_freaky_rite
+        texturefile = gfx/leaders/DUB/portrait_DUB_freaky_rite.dds
+	}
+    spriteType = {
+        name = GFX_idea_DUB_freaky_rite
+        texturefile = gfx/interface/DUB/idea_DUB_freaky_rite.dds
+    }
+
+	# lion
+    spriteType = {
+        name = GFX_DUB_lion
+        texturefile = gfx/leaders/DUB/portrait_DUB_lion.dds
+	}
+    spriteType = {
+        name = GFX_idea_DUB_lion
+        texturefile = gfx/interface/DUB/idea_DUB_lion.dds
+    }
+
+	# peprika
+    spriteType = {
+        name = GFX_DUB_peprika
+        texturefile = gfx/leaders/DUB/portrait_DUB_peprika.dds
+	}
+    spriteType = {
+        name = GFX_idea_DUB_peprika
+        texturefile = gfx/interface/DUB/idea_DUB_peprika.dds
+    }
+
+	# play_me
+    spriteType = {
+        name = GFX_DUB_play_me
+        texturefile = gfx/leaders/DUB/portrait_DUB_play_me.dds
+	}
+    spriteType = {
+        name = GFX_idea_DUB_play_me
+        texturefile = gfx/interface/DUB/idea_DUB_play_me.dds
+    }
+
+	# sidorovich
+    spriteType = {
+        name = GFX_DUB_sidorovich
+        texturefile = gfx/leaders/DUB/portrait_DUB_sidorovich.dds
+	}
+    spriteType = {
+        name = GFX_idea_DUB_sidorovich
+        texturefile = gfx/interface/DUB/idea_DUB_sidorovich.dds
+    }
+
+	# meal
+    spriteType = {
+        name = GFX_DUB_meal
+        texturefile = gfx/leaders/DUB/portrait_DUB_meal.dds
+	}
+    spriteType = {
+        name = GFX_idea_DUB_meal
+        texturefile = gfx/interface/DUB/idea_DUB_meal.dds
+    }
+
+	# peter_griffin
+    spriteType = {
+        name = GFX_DUB_peter_griffin
+        texturefile = gfx/leaders/DUB/portrait_DUB_peter_griffin.dds
+	}
+    spriteType = {
+        name = GFX_idea_DUB_peter_griffin
+        texturefile = gfx/interface/DUB/idea_DUB_peter_griffin.dds
+    }
+
+	#########################
+	#		 FOCUSES  		#
+	#########################
+
+	# Hamster wheels
+	spriteType = {
+		name = GFX_focus_DUB_hamster_wheels
+		texturefile = "gfx/interface/DUB/focus_DUB_hamster_wheels.dds"
+	}
+
+	# Balou bomb
+	spriteType = {
+		name = GFX_focus_DUB_balou_bomb
+		texturefile = "gfx/interface/DUB/focus_DUB_balou_bomb.dds"
+	}
+
+	# Branling
+	spriteType = {
+		name = GFX_focus_DUB_branling
+		texturefile = "gfx/interface/DUB/focus_DUB_branling.dds"
+	}
+
+
+	# Elite homiki
+	spriteType = {
+		name = GFX_focus_DUB_elite_homiki
+		texturefile = "gfx/interface/DUB/focus_DUB_elite_homiki.dds"
+	}
+
+	# Fnaf
+	spriteType = {
+		name = GFX_focus_DUB_fnaf
+		texturefile = "gfx/interface/DUB/focus_DUB_fnaf.dds"
+	}
+
+	# Heavy armored homiki
+	spriteType = {
+		name = GFX_focus_DUB_heavy_armored_homiki
+		texturefile = "gfx/interface/DUB/focus_DUB_heavy_armored_homiki.dds"
+	}
+
+	# 
+	spriteType = {
+		name = GFX_focus_DUB_meowl_pops
+		texturefile = "gfx/interface/DUB/focus_DUB_meowl_pops.dds"
+	}
+
+	# 
+	spriteType = {
+		name = GFX_focus_DUB_play_me
+		texturefile = "gfx/interface/DUB/focus_DUB_play_me.dds"
+	}
+
+	# 
+	spriteType = {
+		name = GFX_focus_DUB_pregnant
+		texturefile = "gfx/interface/DUB/focus_DUB_pregnant.dds"
+	}
+
+	# 
+	spriteType = {
+		name = GFX_focus_DUB_sidorovich
+		texturefile = "gfx/interface/DUB/focus_DUB_sidorovich.dds"
+	}
+
+	# 
+	spriteType = {
+		name = GFX_focus_DUB_stacked_homiki
+		texturefile = "gfx/interface/DUB/focus_DUB_stacked_homiki.dds"
+	}
+
+	# 
+	spriteType = {
+		name = GFX_focus_DUB_tastier_snow
+		texturefile = "gfx/interface/DUB/focus_DUB_tastier_snow.dds"
+	}
+
+	# 
+	spriteType = {
+		name = GFX_focus_DUB_toilets
+		texturefile = "gfx/interface/DUB/focus_DUB_toilets.dds"
+	}
+
+	# 
+	spriteType = {
+		name = GFX_focus_DUB_stalker_morale_boost
+		texturefile = "gfx/interface/DUB/focus_DUB_stalker_morale_boost.dds"
+	}
+
+	# meowl_kits
+	spriteType = {
+		name = GFX_focus_DUB_meowl_kits
+		texturefile = "gfx/interface/DUB/focus_DUB_meowl_kits.dds"
+	}
+
+	# meowl_kits 2
+	spriteType = {
+		name = GFX_focus_DUB_meowl_kits_2
+		texturefile = "gfx/interface/DUB/focus_DUB_meowl_kits_2.dds"
+	}
+
+	# meowl_kits 3
+	spriteType = {
+		name = GFX_focus_DUB_meowl_kits_3
+		texturefile = "gfx/interface/DUB/focus_DUB_meowl_kits_3.dds"
+	}
+
+	# qol_improvements
+	spriteType = {
+		name = GFX_focus_DUB_qol_improvements
+		texturefile = "gfx/interface/focus_placeholder.dds"
+	}
+
+	# attack antonland
+	spriteType = {
+		name = GFX_focus_DUB_attack_antonland
+		texturefile = "gfx/interface/DUB/focus_DUB_attack_antonland.dds"
+	}
+
+	# obelisk
+	spriteType = {
+		name = GFX_focus_DUB_obelisk
+		texturefile = "gfx/interface/DUB/focus_DUB_obelisk.dds"
+	}
+	
+}

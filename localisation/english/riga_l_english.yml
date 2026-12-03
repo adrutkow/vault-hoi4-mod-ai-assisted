@@ -1,0 +1,26 @@
+﻿l_english:
+ # CHARACTERS
+ GLO_youssef:0 "Glowing Jelly"
+ GLO_liz:0 "Liz"
+
+ # NATION NAME
+ GLO_fascism:0 "Riga"
+ GLO_fascism_DEF:0 "Riga"
+ GLO_democratic:0 "Riga"
+ GLO_democratic_DEF:0 "Riga"
+ GLO_neutrality:0 "Riga"
+ GLO_neutrality_DEF:0 "Riga"
+ GLO_communism:0 "The people's Riga"
+ GLO_communism_DEF:0 "The people's Riga"
+ GLO:0 "Riga"
+ GLO_DEF:0 "Riga"
+ GLO_ADJ:0 "Rigian"
+ GLO_fascism_ADJ:0 "Rigian"
+ GLO_democratic_ADJ:0 "Rigian"
+ GLO_neutrality_ADJ:0 "Rigian"
+ GLO_communism_ADJ:0 "Rigian"
+ GLO:0 "Riga"
+ GLO_DEF:0 "Riga"
+ GLO_ADJ:0 "Rigian"
+ GLO_subject:0 "$OVERLORDADJ$ $GLO$"
+ GLO_subject_DEF:0 "$OVERLORDADJ$ $GLO$"

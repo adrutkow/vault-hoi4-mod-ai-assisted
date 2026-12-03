@@ -1,0 +1,8 @@
+ideologies = {
+    neutrality = {
+        types = {
+            theocracy = {
+            }
+        }
+    }
+}

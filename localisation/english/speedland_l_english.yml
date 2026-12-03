@@ -1,0 +1,111 @@
+﻿l_english:
+ # CHARACTERS
+ SPE_adam_the_first:0 "Adam the First"
+ SPE_krzyk_brzeszczykiewicz:0 "Krzyk Brzeszczykiewicz"
+ SPE_leon_whitefungus:0 "Leon Whitefungus"
+ SPE_musta_hardgas:0 "Musta Hardgas"
+ SPE_eintevan_torio:0 "Eintevan Torio"
+ SPE_remag_torio:0 "Remag Torio"
+ SPE_dietz_nutoriosus:0 "Dietz Nutoriosus"
+
+ # NATION NAME
+ SPE_fascism:0 "Speedland"
+ SPE_fascism_DEF:0 "Speedland"
+ SPE_democratic:0 "Speedland"
+ SPE_democratic_DEF:0 "Speedland"
+ SPE_neutrality:0 "Speedland"
+ SPE_neutrality_DEF:0 "Speedland"
+ SPE_communism:0 "The people's Speedland"
+ SPE_communism_DEF:0 "The people's Speedland"
+ SPE:0 "Speedland"
+ SPE_DEF:0 "Speedland"
+ SPE_ADJ:0 "Speedlandian"
+ SPE_fascism_ADJ:0 "Speedlandian"
+ SPE_democratic_ADJ:0 "Speedlandian"
+ SPE_neutrality_ADJ:0 "Speedlandian"
+ SPE_communism_ADJ:0 "Speedlandian"
+ SPE:0 "Speedland"
+ SPE_DEF:0 "Speedland"
+ SPE_ADJ:0 "Speedlandian"
+ SPE_subject:0 "$OVERLORDADJ$ $SPE$"
+ SPE_subject_DEF:0 "$OVERLORDADJ$ $SPE$"
+ SPEPOL:0 "Polish Speedland"
+ SPEPOL_fascism:0 "Polish Speedland"
+ SPEPOL_democratic:0 "Polish Speedland"
+ SPEPOL_democratic_DEF:0 "Polish Speedland"
+ SPEPOL_neutrality:0 "Polish Speedland"
+ SPEPOL_neutrality_DEF:0 "Polish Speedland"
+ SPEPOL_communism:0 "The people's Polish Speedland"
+ SPEPOL_communism_DEF:0 "The people's Polish Speedland"
+ 
+
+ # TRAITS
+ trait_spe_krzyk:0 "Love for Speedland"
+ trait_spe_krzyk_desc:0 "Scream if you love Speedland"
+ trait_spe_musta:0 "Musta work"
+ trait_spe_musta_desc:0 "The people will follow musta"
+ trait_spe_leon:0 "Will for democracy"
+ trait_spe_leon_desc:0 "Leon listens to the people"
+ trait_spe_eintevan:0 "Education Minister"
+ trait_spe_eintevan:0 "Genius"
+ trait_spe_remag:0 "Nepo child"
+ trait_spe_remag_desc:0 "Not as good as his father"
+ trait_spe_dietz:0 "Leader of Engineering"
+ trait_spe_dietz_desc:0 "A master at his craft"
+
+ # EVENTS
+ speedland.1.t:0 "This is an event for speedland"
+ speedland.1.d:0 "This is event descritipjoi"
+ speedland.1.a:0 "Option A"
+ speedland.1.b:0 "Option B"
+
+ # FOCUSES
+ SPE_start_bakuganbot_repairs:0 "Start BakuganBot repairs"
+ SPE_start_bakuganbot_repairs_desc:0 "We must recover BakuganBot power to what it was"
+ SPE_reject_technology:0 "Seek God"
+ SPE_reject_technology_desc:0 "Technology is against God's teachings, we need to reject it."
+ 
+ # CUSTOM VARS
+ SPE_faith:0 "Faith"
+
+ # BUILDINGS
+ SPE_polish_mosque:0 "Polish Mosque"
+ SPE_polish_mosque_plural:0 "Polish Mosques"
+ SPE_polish_mosque_desc:0 "A mosque inspired from Poland"
+
+ # IDEAS (bonuses)
+ SPE_bakuganbot_repairs_1:0 "Initial bakuganBot repairs"
+ SPE_bakuganbot_repairs_1_desc:0 "Barely working bakuganBot"
+ SPE_bakuganbot_repairs_2:0 "BakuganBot repaired"
+ SPE_bakuganbot_repairs_2_desc:0 "BakuganBot at its full power"
+
+ # DECISIONS
+ SPE_faith_decisions_category:0 "Religious decisions"
+
+ # CUSTOM GUI
+ SPE_FAITH_VALUE:0 "[GetSPEFaithValue]"
+ SPE_FAITH_TOOLTIP:0 "§HFaith§!\nCurrent Faith: §Y[?GetSPEFaithValue|0]"
+ SPE_FAITH_MORE_THAN_100:0 "More than 100"
+ SPE_FAITH_LESS_THAN_100:0 "Less than 100"
+
+ speedland.debug.t:0 "This is an event for speedland"
+ speedland.debug.d:0 "[?ROOT.SPE_faith|0]"
+ speedland.debug.a:0 "Option A"
+ speedland.debug.b:0 "Option B"
+ SPE_FAITH_DISPLAY:0 "[?ROOT.SPE_faith|0]"
+ SPE_ct_focus_study_polish_mosques:0 "§GUnlocks§! the §YPolish Mosque§! building."
+ SPE_ct_gain_50_faith:0 "Gain §Y50§! £GFX_icon_faith Faith."
+
+# MISC
+ BIT_hates_SPE:0 "Polluting faggots"
+ SPE_hates_BIT:0 "Bug faggots"
+ SPE_likes_SAL:0 "Contributes to HOI4 mod"
+ SPE_hates_SPO:0 "Doesn't play rust with me"
+ SPE_likes_GLO:0 "Helped in farming sim 22 contract"
+ SPE_hates_FRA:0 "French"
+ SPE_hates_BEL:0 "Stinky Brussels"
+ SPE_likes_BEL:0 "Kebab"
+ SPE_likes_SLA:0 "Greek"
+ SPE_likes_DUB:0 "Homik"
+
+

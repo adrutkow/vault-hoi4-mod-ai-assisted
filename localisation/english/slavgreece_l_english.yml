@@ -1,0 +1,49 @@
+l_english:
+ SLA_fascism:0 "Hellenic State"
+ SLA_fascism_DEF:0 "the Hellenic State"
+ SLA_democratic:0 "Hellenic Republic"
+ SLA_democratic_DEF:0 "the Hellenic Republic"
+ SLA_neutrality:0 "Kingdom of Greece"
+ SLA_neutrality_DEF:0 "the Kingdom of Greece"
+ SLA_communism:0 "Provisional Democratic Greece"
+ SLA_communism_DEF:0 "Provisional Democratic Greece"
+ SLA_fascism_ADJ:0 "Hellenic"
+ SLA_democratic_ADJ:0 "Hellenic"
+ SLA_neutrality_ADJ:0 "Greek"
+ SLA_communism_ADJ:0 "Greek"
+ SLA:0 "Greece"
+ SLA_DEF:0 "Greece"
+ SLA_ADJ:0 "Greek"
+ SLA_subject:0 "$OVERLORDADJ$ $Gre$"
+ SLA_subject_DEF:0 "$OVERLORDADJ$ $Gre$"
+
+ greece_will_rise_again:0 "Greece will rise again!"
+ greece_will_rise_again_desc:0 "We are so back!"
+ 
+ greece_reclaim_its_glory:0 "Deal with the Bulgarian mistake"
+ greece_reclaim_its_glory_desc:0 "What is the point of Bulgaria and Bulgarians? Like literally what purpose is there to their existence? -Anastasis"
+ 
+ time_to_rebuild:0 "Time to Rebuild from The Vault War"
+ time_to_rebuild_desc:0 "Greece was hit hard during the Vault war... No time to grief, time to rebuild!"
+ 
+ build_an_economy:0 "Greek Construction Industry"
+ build_an_economy_desc:0 "Anastasis is deadset on Greece becoming a major power, for that we need to industrialise"
+ 
+ build_roads:0 "Pave The Roads!"
+ build_roads_desc:0 "Most of our roads were damaged in the Vault war"
+ 
+ build_an_army:0 "Build a Military Industrial Complex"
+ build_an_army_desc:0 "To achive Anastasis's ambitions we need to construct a Military Industrial Complex"
+ 
+ resource:0 "Discover the secret wealth of Hellenic lands"
+ resource_desc:0 "huh"
+ 
+ clear_space_for_factories:0 "Level mountains for factories"
+ clear_space_for_factories_desc:0 "greece has no space for industry, we are about to change that."
+ 
+ war_reconstruction_effort:0 "War reconstruction effort"
+ war_reconstruction_effort_desc:0 "Much of the country is still in runins from the Vault war, we need to continue working hard!"
+ 
+ greekcoc:0 "Greek cocaine"
+
+ #sla_tip_1:tt "Cooperating with the mafia may have future negative consequences..."

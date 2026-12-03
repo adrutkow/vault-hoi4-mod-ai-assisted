@@ -1,0 +1,262 @@
+characters = {
+	BIT_biter = {
+		name = BIT_biter
+		portraits = {
+			civilian = {
+				large = GFX_BIT_biter
+				small = GFX_idea_BIT_biter
+			}
+		}
+		country_leader = {
+			ideology = oligarchism
+		}
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = BIT_biter
+			ledger = army
+			allowed = {
+				original_tag = BIT
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	BIT_big_biter = {
+		name = BIT_big_biter
+		portraits = {
+			army = {
+				large = GFX_BIT_big_biter
+				small = GFX_idea_BIT_big_biter
+			}
+			civilian = {
+				large = GFX_BIT_big_biter
+			}
+		}
+
+		field_marshal = {
+			traits = { thorough_planner }
+			skill=4
+			attack_skill=4
+			defense_skill=2
+			planning_skill=4
+			logistics_skill=3
+		}
+
+		country_leader = {
+			ideology = nazism
+		}
+
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = BIT_big_biter
+			ledger = army
+			allowed = {
+				original_tag = BIT
+			}
+			available = {
+
+			}
+			traits = {
+
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	BIT_behemoth_biter = {
+		name = BIT_behemoth_biter
+		portraits = {
+			civilian = {
+				large = GFX_BIT_behemoth_biter
+				small = GFX_idea_BIT_behemoth_biter
+			}
+		}
+		country_leader = {
+			ideology = socialism
+		}
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = BIT_behemoth_biter
+			ledger = army
+			allowed = {
+				original_tag = BIT
+			}
+			available = {
+
+			}
+			traits = {
+
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	BIT_kfc_biter = {
+		name = BIT_kfc_biter
+		portraits = {
+			civilian = {
+				large = GFX_BIT_kfc_biter
+				small = GFX_idea_BIT_kfc_biter
+			}
+		}
+		country_leader = {
+			ideology = marxism
+		}
+		advisor = {
+			cost = 100
+			slot = theorist
+			idea_token = BIT_kfc_biter
+			ledger = army
+			allowed = {
+				original_tag = BIT
+			}
+			available = {
+
+			}
+			traits = {
+				trait_spe_musta
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	BIT_spitter = {
+		name = BIT_spitter
+		portraits = {
+			civilian = {
+				large = GFX_BIT_spitter
+				small = GFX_idea_BIT_spitter
+			}
+		}
+		country_leader = {
+			ideology = centrism
+		}
+		advisor = {
+			cost = 200
+			slot = political_advisor
+			idea_token = BIT_spitter
+			allowed = {
+				original_tag = BIT
+			}
+			available = {
+
+			}
+			traits = {
+
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	BIT_big_spitter = {
+		name = BIT_big_spitter
+		portraits = {
+			civilian = {
+				large = GFX_BIT_big_spitter
+				small = GFX_idea_BIT_big_spitter
+			}
+		}
+		country_leader = {
+			ideology = theocracy
+		}
+		advisor = {
+			cost = 200
+			slot = political_advisor
+			idea_token = BIT_big_spitter
+			allowed = {
+				original_tag = BIT
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+	BIT_behemoth_spitter = {
+		name = BIT_behemoth_spitter
+		portraits = {
+			civilian = {
+				large = GFX_BIT_behemoth_spitter
+				small = GFX_idea_BIT_behemoth_spitter
+			}
+		}
+		country_leader = {
+			ideology = theocracy
+		}
+		advisor = {
+			cost = 150
+			slot = political_advisor
+			idea_token = BIT_behemoth_spitter
+			allowed = {
+				original_tag = BIT
+			}
+			available = {
+
+			}
+			traits = {
+
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+
+	BIT_gay_spitter = {
+		name = BIT_gay_spitter
+		portraits = {
+			civilian = {
+				large = GFX_BIT_gay_spitter
+				small = GFX_idea_BIT_gay_spitter
+			}
+		}
+		country_leader = {
+			ideology = theocracy
+		}
+		advisor = {
+			cost = 250
+			slot = political_advisor
+			idea_token = BIT_gay_spitter
+			allowed = {
+				original_tag = BIT
+			}
+			available = {
+
+			}
+			traits = {
+				
+			}
+			ai_will_do = {
+				factor = 1.000
+			}
+		}
+	}
+
+}
+

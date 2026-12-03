@@ -1,0 +1,55 @@
+technologies = {
+    SPE_polish_mosque_construction = {
+        research_cost = 1
+        enable_building = {
+            building = SPE_polish_mosque
+            level = 1
+        }
+    }
+
+    SPE_power_armor1_tech = {
+        research_cost = 2
+        start_year = 1938
+
+        enable_equipments = {
+            SPE_power_armor_equipment_1
+            
+        }
+
+        enable_subunits = {
+            SPE_power_armor_infantry
+        }
+        mark_older_equipment_obsolete = 1
+    }
+
+    SPE_power_armor2_tech = {
+        research_cost = 2
+        start_year = 1938
+
+        enable_equipments = {
+            SPE_power_armor_equipment_2
+            
+        }
+
+        enable_subunits = {
+            SPE_power_armor_infantry
+        }
+        mark_older_equipment_obsolete = 1
+    }
+
+    SPE_power_armor3_tech = {
+        research_cost = 2
+        start_year = 1938
+
+        enable_equipments = {
+            SPE_power_armor_equipment_3
+            
+        }
+
+        enable_subunits = {
+            SPE_power_armor_infantry
+        }
+        mark_older_equipment_obsolete = 1
+    }
+
+}

@@ -1,0 +1,25 @@
+spriteTypes = {
+	#########################
+	#		CHARACTERS		#
+	#########################
+
+	# Alexander the great
+    spriteType = {
+        name = GFX_portrait_alexander_the_great
+        texturefile = gfx/leaders/placeholder.dds
+    }
+    spriteType = {
+        name = GFX_portrait_sla_alexander_the_great_small
+        texturefile = gfx/interface/idea_placeholder.dds
+    }
+
+	# aristotle onassis
+    spriteType = {
+        name = GFX_portrait_SLA_aristotle_onassis
+        texturefile = gfx/leaders/placeholder.dds
+    }
+    spriteType = {
+        name = GFX_idea_gre_aristotle_onassis
+        texturefile = gfx/interface/idea_placeholder.dds
+    }
+}

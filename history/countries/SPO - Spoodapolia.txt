@@ -1,0 +1,137 @@
+﻿capital = 111
+set_oob = SPO_1936
+# Starting tech
+set_technology = {
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_recon = 1
+	tech_support = 1		
+	tech_engineers = 1
+	motorised_infantry = 1
+	gw_artillery = 1
+	interwar_antiair = 1
+	basic_train = 1
+	support_weapons = 1
+	aa_lmg = 1
+			aa_cannon_1 = 1
+			engines_1 = 1
+			engines_2 = 1
+			early_bombs = 1
+			aircraft_construction = 1
+			iw_small_airframe = 1
+			basic_small_airframe = 1
+			iw_medium_airframe = 1
+			basic_medium_airframe = 1
+			iw_large_airframe = 1
+		gwtank_chassis = 1
+		basic_light_tank_chassis = 1
+		#basic_heavy_tank_chassis = 1
+		improved_light_tank_chassis = 1
+		engine_tech_1 = 1
+		engine_tech_2 = 1
+}
+
+# recruit_character = FIN_ar
+# recruit_character = FIN_acr
+# recruit_character = FIN_mt
+# recruit_character = FIN_stc
+# recruit_character = FIN_aa2
+# recruit_character = FIN_acgs
+# recruit_character = FIN_ncm
+# recruit_character = FIN_nccr
+# recruit_character = FIN_coi
+# recruit_character = FIN_democratic_guy
+# recruit_character = FIN_acd2
+# recruit_character = FIN_acas
+# recruit_character = FIN_communist_guy
+# recruit_character = FIN_ncs
+# recruit_character = FIN_awt
+# recruit_character = FIN_pot
+# recruit_character = FIN_fascist_guy
+# recruit_character = FIN_ai2
+# recruit_character = FIN_nt
+# recruit_character = FIN_aco2
+
+
+set_convoys = 100
+
+1939.1.1 = {
+	
+	#generic focuses
+	complete_national_focus = army_effort
+	complete_national_focus = equipment_effort
+	complete_national_focus = motorization_effort
+	complete_national_focus = aviation_effort
+	complete_national_focus = naval_effort
+	complete_national_focus = large_navy
+	complete_national_focus = industrial_effort
+	complete_national_focus = construction_effort
+	complete_national_focus = production_effort
+	
+	set_technology = {
+		tech_support = 1
+		tech_recon = 1
+		support_weapons = 1
+		gw_artillery = 1
+
+		#doctrines
+		
+
+		#electronics
+		electronic_mechanical_engineering = 1
+		radio = 1
+		radio_detection = 1
+		mechanical_computing = 1
+		computing_machine = 1
+
+		#industry
+		basic_machine_tools = 1
+		improved_machine_tools = 1
+		advanced_machine_tools = 1
+		construction1 = 1
+		construction2 = 1
+		dispersed_industry = 1
+		dispersed_industry2 = 1
+	}
+}
+
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	democratic = 2
+	fascism = 95
+	communism = 1
+	neutrality = 2
+}
+
+create_country_leader = {
+	name = "Iiro 'Spood' Paska"
+	desc = "Fingoloid"
+	picture = "Spood.dds"
+	ideology = fascism_ideology
+	traits = {
+		#the_general_of_finland
+	}
+}
+
+1939.1.1 = {
+	set_politics = {
+		ruling_party = neutrality
+		last_election = "1936.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = {
+		democratic = 25
+		fascism = 20
+		communism = 5
+		neutrality = 50
+	}
+}
+

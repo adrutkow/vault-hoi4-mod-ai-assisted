@@ -1,0 +1,30 @@
+add_namespace = speedland
+
+country_event = {
+	id = speedland.1
+	title = speedland.1.t
+	desc = speedland.1.d
+	picture = GFX_report_event_polish_tanks_01
+	
+	is_triggered_only = yes
+	option = {
+		name = speedland.1.a
+		ai_chance = { factor = 10 }
+		add_ideas = fascist_influence
+		add_state_claim = 198
+		add_state_claim = 199
+		add_state_claim = 201
+	}
+	option = {
+		name = speedland.1.b
+		ai_chance = { factor = 10 }
+		add_opinion_modifier = { target = SOV modifier = medium_increase }
+	}
+}
+
+country_event = {
+    id = speedland.debug
+    title = speedland.debug.t
+    desc = speedland.debug.d
+    is_triggered_only = yes
+}

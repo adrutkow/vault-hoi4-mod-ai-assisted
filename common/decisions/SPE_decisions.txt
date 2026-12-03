@@ -1,0 +1,48 @@
+SPE_faith_decisions_category = {
+    #TODO: Currently visible for everyone, is nono
+    SPE_recruit_holy_militia = {
+        icon = infiltrate_state
+        available = {
+            original_tag = SPE
+        }
+        available = {
+            check_variable = { SPE_faith > 49 }
+        }
+        days_re_enable = 90
+        complete_effect = {
+            subtract_from_variable = {
+                var = SPE_faith
+                value = 50
+            }
+            division_template = { 
+                name = "Peasant Militia"
+                division_names_group = POL_INF_01
+                is_locked = yes
+                regiments = { 
+                    infantry = { x = 0 y = 0 }
+                    infantry = { x = 1 y = 0 }
+                    infantry = { x = 2 y = 0 }
+                    infantry = { x = 3 y = 0 }
+
+                    infantry = { x = 0 y = 1 }
+                    infantry = { x = 1 y = 1 }
+                }
+                support = {
+                    
+                }
+            }
+			random_owned_controlled_state = {
+				hidden_effect = {
+					create_unit = { 
+						division = "name = \"We love god\" division_template = \"Peasant Militia\" start_experience_factor = 0.5"
+						owner = ROOT
+					}
+					create_unit = { 
+						division = "name = \"We love god\" division_template = \"Peasant Militia\" start_experience_factor = 0.5"
+						owner = ROOT
+					}
+				}
+			}
+        }
+    }
+}

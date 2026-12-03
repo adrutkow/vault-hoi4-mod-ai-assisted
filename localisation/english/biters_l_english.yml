@@ -1,0 +1,42 @@
+﻿l_english:
+ # CHARACTERS
+ BIT_biter:0 "Biter"
+ BIT_big_biter:0 "Big Biter"
+ BIT_behemoth_biter:0 "Behemoth biter"
+ BIT_kfc_biter:0 "KFC Biter"
+ BIT_spitter:0 "Spitter"
+ BIT_big_spitter:0 "Big Spitter"
+ BIT_behemoth_spitter:0 "Behemoth Spitter"
+ BIT_gay_spitter:0 "Gay Spitter"
+
+ # NATION NAME
+ BIT_fascism:0 "Biters"
+ BIT_fascism_DEF:0 "Biters"
+ BIT_democratic:0 "Biters"
+ BIT_democratic_DEF:0 "Biters"
+ BIT_neutrality:0 "Biters"
+ BIT_neutrality_DEF:0 "Biters"
+ BIT_communism:0 "Communist Biters"
+ BIT_communism_DEF:0 "Communist Biters"
+ BIT:0 "Biters"
+ BIT_DEF:0 "Biters"
+ BIT_ADJ:0 "Biter"
+ BIT_fascism_ADJ:0 "Biter"
+ BIT_democratic_ADJ:0 "Biter"
+ BIT_neutrality_ADJ:0 "Biter"
+ BIT_communism_ADJ:0 "Biter"
+ BIT_subject:0 "$OVERLORDADJ$ $BIT$"
+ BIT_subject_DEF:0 "$OVERLORDADJ$ $BIT$"
+
+ # TRAITS
+ trait_bit_biter:0 "Biter trait"
+
+ # EVENTS
+ biters.1.t:0 "This pollution stinks!"
+ biters.1.d:0 "RARGRGHHHHHHHHHH"
+ biters.1.a:0 "RAHHHHHHHHHHHH!!!"
+ biters.1.b:0 "Hold up..."
+
+ # FOCUSES
+ BIT_national_focus:0 "Biter focus"
+ BIT_national_focus_desc:0 "Description"

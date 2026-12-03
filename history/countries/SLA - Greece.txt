@@ -1,0 +1,130 @@
+﻿capital = 731
+set_oob = SLA_1936
+
+
+
+# set_oob = SLA_1936_air_bba
+# Starting tech
+set_technology = {
+		infantry_weapons = 1
+	tech_mountaineers = 1
+	tech_support = 1		
+	tech_engineers = 1
+	tech_recon = 1
+	gw_artillery = 1
+}
+
+recruit_character = SLA_llias_mamalakis
+recruit_character = SLA_alexander_the_great
+recruit_character = SLA_demetri_kafes 
+#TODO: add laterrecruit_character = SLA_gus_maroulis
+recruit_character = SLA_dimitrios_holevas
+recruit_character = SLA_aristotle_onassis
+recruit_character = SLA_sophoklis_venizelos
+recruit_character = SLA_father_dimistrios
+recruit_character = SLA_georgios_papandreou
+recruit_character = SLA_ioannis_metaxas
+recruit_character = SLA_anastasis_slav_papadopoulos
+#recruit_character = SLA_greek_mafioso
+recruit_character = SLA_mr_panos
+recruit_character = SLA_markos_seferlis
+recruit_character = SLA_akira_toriyama
+#TODO: add laterrecruit_character = GRE_pot
+#TODO: add laterrecruit_character = GRE_fascist_guy
+#TODO: add laterrecruit_character = GRE_ai2
+#TODO: add laterrecruit_character = GRE_nt
+#TODO: add laterrecruit_character = GRE_aco2
+
+
+set_convoys = 20
+set_research_slots = 1
+
+
+1939.1.1 = {
+	
+	#generic focuses
+	complete_national_focus = army_effort
+	complete_national_focus = equipment_effort
+	complete_national_focus = motorization_effort
+	complete_national_focus = aviation_effort
+	complete_national_focus = naval_effort
+	complete_national_focus = large_navy
+	complete_national_focus = industrial_effort
+	complete_national_focus = construction_effort
+	complete_national_focus = production_effort
+	
+	set_technology = {
+		tech_support = 1
+		tech_recon = 1
+		support_weapons = 1
+		gw_artillery = 1
+
+		#electronics
+		electronic_mechanical_engineering = 1
+		radio = 1
+		radio_detection = 1
+		mechanical_computing = 1
+		computing_machine = 1
+
+		#industry
+		basic_machine_tools = 1
+		improved_machine_tools = 1
+		advanced_machine_tools = 1
+		construction1 = 1
+		construction2 = 1
+		dispersed_industry = 1
+		dispersed_industry2 = 1
+	}
+}
+
+
+set_politics = {
+	ruling_party = fascism
+	last_election = "1936.1.1"
+	election_frequency = 48
+	elections_allowed = no
+}
+
+set_popularities = {
+	democratic = 20
+	fascism = 50
+	communism = 10
+	neutrality = 20
+}
+
+ add_ideas = {
+vault_reperations_sla
+ greek_cocaine
+ first_vault_war_1
+ mafia_problems
+ #TODO: add latera_nation_in_ruin
+ destroyed_military
+ blown_up_schools
+ time_of_great_catastrophe
+}
+
+create_country_leader = {
+	name = "Anas 'Slav' Papadopoulos"
+	desc = "The Greek guy himself"
+	picture = "Anas.dds"
+	ideology = fascism_ideology
+	traits = {
+		ethnarch
+	}
+}
+
+1939.1.1 = {
+	set_politics = {
+		ruling_party = neutrality
+		last_election = "1936.1.1"
+		election_frequency = 48
+		elections_allowed = no
+	}
+	set_popularities = {
+		democratic = 25
+		fascism = 20
+		communism = 5
+		neutrality = 50
+	}
+}
+

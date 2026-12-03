@@ -1,0 +1,19 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			SPE = {
+				every_owned_state = {
+					limit = {
+						SPE_polish_mosque > 0
+					}
+					owner = {
+						add_to_variable = {
+							var = SPE_faith
+							value = 1
+						}
+					}
+				}
+			}
+		}
+	}
+}

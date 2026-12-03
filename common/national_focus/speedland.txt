@@ -1,0 +1,987 @@
+focus_tree = {
+	id = speedland_focus
+	
+	country = {
+		factor = 0
+		
+		modifier = {
+			add = 10
+			tag = SPE
+		}
+	}
+	default = no
+
+	############################
+	####  INDUSTRY SECTION  ####
+	############################
+
+	focus = {
+		id = SPE_industry_efforts
+		icon = GFX_focus_generic_industry_investment
+		x = 41
+		y = 0
+		cost = 5
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_automation_1
+		icon = GFX_focus_automation_1
+		relative_position_id = SPE_industry_efforts
+		
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = SPE_industry_efforts
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+
+	focus = {
+		id = SPE_electronics
+		icon = GFX_focus_electronics
+		relative_position_id = SPE_automation_1
+		
+		x = -2
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = SPE_automation_1
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_mining_drill_1
+		icon = GFX_focus_mining_drill_1
+		relative_position_id = SPE_automation_1
+		
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = SPE_automation_1
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_automation_2
+		icon = GFX_focus_automation_2
+		relative_position_id = SPE_automation_1
+		
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = {
+			focus = SPE_automation_1
+		}
+	
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_advanced_circuits
+		icon = GFX_focus_advanced_circuits
+		relative_position_id = SPE_automation_2
+		
+		x = -2
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = SPE_automation_2
+		}
+		prerequisite = {
+			focus = SPE_electronics
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_automation_3
+		icon = GFX_focus_automation_3
+		relative_position_id = SPE_automation_1
+		
+		x = 0
+		y = 4
+		cost = 5
+		prerequisite = {
+			focus = SPE_automation_2
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_processing_units
+		icon = GFX_focus_processing_units
+		relative_position_id = SPE_automation_3
+		
+		x = -2
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = SPE_automation_3
+		}
+		prerequisite = {
+			focus = SPE_advanced_circuits
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+
+	focus = {
+		id = SPE_quantum_processing
+		icon = GFX_focus_quantum_processing
+		relative_position_id = SPE_processing_units
+		
+		x = -1
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = SPE_processing_units
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_mining_drill_2
+		icon = GFX_focus_mining_drill_2
+		relative_position_id = SPE_automation_3
+		
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = {
+			focus = SPE_automation_3
+		}
+		prerequisite = {
+			focus = SPE_mining_drill_1
+		}
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+
+	############################
+	####  MILITARY SECTION  ####
+	############################
+
+	#TODO: make it give cheaper doctrine or whatever
+	focus = {
+		id = SPE_war_efforts
+		icon = GFX_focus_SWI_issue_war_bonds
+		x = 33
+		y = 0
+		cost = 5
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	#TODO: idk
+	focus = {
+		id = SPE_weaponize_strawberry_elephant
+		icon = GFX_focus_weaponize_strawberry_elephant
+		relative_position_id = SPE_war_efforts
+		x = -3
+		y = 1
+		prerequisite = {
+			focus = SPE_war_efforts
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	#TODO: make it give +10% defense or something
+	focus = {
+		id = SPE_gun_turrets
+		icon = GFX_focus_gun_turrets
+		relative_position_id = SPE_war_efforts
+		x = -2
+		y = 2
+		prerequisite = {
+			focus = SPE_military_1
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_armor_1
+		icon = GFX_focus_armor_1
+		relative_position_id = SPE_war_efforts
+		x = 2
+		y = 2
+		prerequisite = {
+			focus = SPE_military_1
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+			set_technology = {
+        		SPE_power_armor1_tech = 1
+    		}
+		}
+	}
+
+	focus = {
+		id = SPE_military_1
+		icon = GFX_focus_military_1
+		relative_position_id = SPE_war_efforts
+		x = 0
+		y = 1
+		prerequisite = {
+			focus = SPE_war_efforts
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_military_2
+		icon = GFX_focus_military_1
+		relative_position_id = SPE_war_efforts
+		x = 0
+		y = 3
+		prerequisite = {
+			focus = SPE_war_efforts
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_armor_2
+		icon = GFX_focus_armor_2
+		relative_position_id = SPE_war_efforts
+		x = 2
+		y = 5
+		prerequisite = {
+			focus = SPE_armor_1
+		}
+		prerequisite = {
+			focus = SPE_military_2
+		}
+		prerequisite = {
+			focus = SPE_advanced_circuits
+		}
+
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_technology = {
+        		SPE_power_armor2_tech = 1
+    		}
+		}
+	}
+
+
+	focus = {
+		id = SPE_armor_3
+		icon = GFX_focus_armor_3
+		relative_position_id = SPE_war_efforts
+		x = 2
+		y = 7
+		prerequisite = {
+			focus = SPE_armor_2
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+			set_technology = {
+        		SPE_power_armor3_tech = 1
+    		}
+		}
+	}
+
+	focus = {
+		id = SPE_rocketry
+		icon = GFX_focus_rocketry
+		relative_position_id = SPE_war_efforts
+		x = -2
+		y = 4
+		prerequisite = {
+			focus = SPE_military_2
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+
+	focus = {
+		id = SPE_military_3
+		icon = GFX_focus_military_1
+		relative_position_id = SPE_war_efforts
+		x = 0
+		y = 5
+		prerequisite = {
+			focus = SPE_war_efforts
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_stronger_explosives
+		icon = GFX_focus_stronger_explosives
+		relative_position_id = SPE_war_efforts
+		x = -2
+		y = 6
+		prerequisite = {
+			focus = SPE_military_3
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_mech_armor
+		icon = GFX_focus_mech_armor
+		relative_position_id = SPE_war_efforts
+		x = 2
+		y = 9
+		prerequisite = {
+			focus = SPE_armor_3
+		}
+		prerequisite = {
+			focus = SPE_military_3
+		}
+		prerequisite = {
+			focus = SPE_processing_units
+		}
+		cost = 5
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	############################
+	#### DIPLOMACY SECTION  ####
+	############################
+
+	focus = {
+		id = SPE_ally_lean_kingdom
+		icon = GFX_focus_generic_ally_leankingdom
+		x = 48
+		y = 0
+		cost = 5
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			
+		}
+	}
+
+	focus = {
+		id = SPE_ally_antonland
+		icon = GFX_focus_generic_ally_antonland
+		relative_position_id = SPE_ally_lean_kingdom
+		x = 2
+		y = 0
+		cost = 5
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			
+		}
+	}
+
+
+	focus = {
+		id = SPE_ally_poland
+		icon = GFX_focus_generic_ally_antonland
+		relative_position_id = SPE_ally_lean_kingdom
+		x = 4
+		y = 0
+		cost = 5
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			annex_country = {
+				target = POL
+				transfer_troops = yes
+			}
+			set_cosmetic_tag = SPEPOL
+
+			if = {
+				limit = {
+					10 = {
+						is_owned_by = SPE
+					}
+				}
+				set_capital = {
+					state = 10
+				}
+			}
+		}
+	}
+
+	############################
+	#### BAKUGANBOT SECTION ####
+	############################
+
+	#minion cloning army
+	#bob the minion
+	#Build polish mosques
+	#power armor equipment,  engineer company equivalent
+	focus = {
+		id = SPE_investigate_bakuganbot
+		icon = GFX_focus_SPE_bakuganbot
+		x = 9
+		y = 0
+		cost = 5
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_bakuganbot_investigated
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_reject_unholy_technology
+		icon = GFX_focus_SPE_bakuganbot
+		relative_position_id = SPE_investigate_bakuganbot
+
+		mutually_exclusive = { focus = SPE_investigate_bakuganbot }
+
+		x = 13
+		y = 0
+		cost = 5
+
+		ai_will_do = {
+			factor = 10
+		}
+		completion_reward = {
+			set_variable = {
+				var = SPE_god_path
+				value = 1
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_establish_holy_orders
+		icon = GFX_focus_SPE_bakuganbot
+		x = -4
+		y = 1
+		cost = 10
+		relative_position_id = SPE_reject_unholy_technology
+
+		prerequisite = {
+			focus = SPE_reject_unholy_technology
+		}
+
+		completion_reward = {
+			# Create the template used by the decision.
+			division_template = {
+				name = "Holy Militia"
+				priority = 1
+				is_locked = yes
+
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+				}
+			}
+			custom_effect_tooltip = SPE_unlock_holy_recruitment_tt
+		}
+	}
+
+
+	focus = {
+		id = SPE_make_religion_mandatory
+		icon = GFX_focus_SPE_bakuganbot
+		relative_position_id = SPE_reject_unholy_technology
+		x = -2
+		y = 1
+		cost = 10
+		relative_position_id = SPE_reject_unholy_technology
+		prerequisite = {
+			focus = SPE_reject_unholy_technology
+		}
+
+	}
+
+	focus = {
+		id = SPE_study_polish_mosques
+		icon = GFX_focus_SPE_polish_losque
+		relative_position_id = SPE_follow_allah
+		x = 0
+		y = 1
+		cost = 10
+		prerequisite = {
+			focus = SPE_reject_unholy_technology
+		}
+		completion_reward = {
+			set_technology = {
+				SPE_polish_mosque_construction = 1
+			}
+			custom_effect_tooltip = SPE_ct_focus_study_polish_mosques
+		}
+	}
+
+
+	focus = {
+		id = SPE_seek_jesus
+		icon = GFX_focus_SPE_bakuganbot
+		mutually_exclusive = { focus = SPE_follow_allah }
+		relative_position_id = SPE_reject_unholy_technology
+		x = 0
+		y = 1
+		cost = 10
+		prerequisite = {
+			focus = SPE_reject_unholy_technology
+		}
+		completion_reward = {
+			add_to_variable = {
+				var = SPE_faith
+				value = 25
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_follow_allah
+		icon = GFX_focus_SPE_follow_allah
+		relative_position_id = SPE_reject_unholy_technology
+		x = 2
+		y = 1
+		cost = 10
+		prerequisite = {
+			focus = SPE_reject_unholy_technology
+		}
+		completion_reward = {
+			unlock_decision_category_tooltip = SPE_faith_decisions_category
+			add_to_variable = {
+				var = SPE_faith
+				value = 50
+			}
+			custom_effect_tooltip = SPE_ct_gain_50_faith
+		}
+	}
+
+	focus = {
+		id = SPE_mass_produce_praying_mats
+		icon = GFX_focus_SPE_bakuganbot
+		x = 2
+		y = 1
+		cost = 10
+		relative_position_id = SPE_follow_allah
+		prerequisite = {
+			focus = SPE_follow_allah
+		}
+		completion_reward = {
+			add_to_variable = {
+				var = SPE_faith
+				value = 50
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_start_bakuganbot_repairs
+		icon = GFX_focus_SPE_bakuganbot
+		x = -3
+		y = 1
+		cost = 5
+		relative_position_id = SPE_investigate_bakuganbot
+		prerequisite = { focus = SPE_investigate_bakuganbot }
+		mutually_exclusive = { focus = SPE_salvage_bakuganbot_parts }
+
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+			add_ideas = SPE_bakuganbot_repairs_1
+		}
+	}
+
+	focus = {
+		id = SPE_bakuganbot_repair_ai_module
+		icon = GFX_focus_module_3
+		relative_position_id = SPE_start_bakuganbot_repairs
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_start_bakuganbot_repairs }
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = SPE_bakuganbot_repair_automation_module
+		icon = GFX_focus_module_2
+		relative_position_id = SPE_start_bakuganbot_repairs
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_start_bakuganbot_repairs }
+		mutually_exclusive = {
+			focus = SPE_bakuganbot_repair_ai_module 
+			focus = SPE_bakuganbot_repair_weapons_module
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = SPE_bakuganbot_automation_module
+		}
+	}
+
+	focus = {
+		id = SPE_bakuganbot_repair_weapons_module
+		icon = GFX_focus_module_1
+		relative_position_id = SPE_start_bakuganbot_repairs
+		x = -2
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_start_bakuganbot_repairs }
+		mutually_exclusive = {
+			focus = SPE_bakuganbot_repair_ai_module
+			focus = SPE_bakuganbot_repair_automation_module
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = SPE_bakuganbot_weapons_module
+		}
+	}
+
+	focus = {
+		id = SPE_bakuganbot_finish_repairs
+		icon = GFX_goal_generic_production
+		relative_position_id = SPE_start_bakuganbot_repairs
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = {
+			focus = SPE_bakuganbot_repair_weapons_module
+			focus = SPE_bakuganbot_repair_ai_module
+			focus = SPE_bakuganbot_repair_automation_module
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = SPE_bakuganbot_repairs_2
+		}
+	}
+
+	focus = {
+		id = SPE_salvage_bakuganbot_parts
+		icon = GFX_goal_generic_construction2
+		x = 3
+		y = 1
+		cost = 5
+		relative_position_id = SPE_investigate_bakuganbot
+		prerequisite = { focus = SPE_investigate_bakuganbot }
+		mutually_exclusive = { focus = SPE_start_bakuganbot_repairs }
+		
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			#activate_mission = POL_four_year_plan_mission
+			set_variable = {
+				var = POL_investments_var
+				value = 1
+			}
+			add_tech_bonus = {
+				name = SPE_the_four_year_plan
+				bonus = 1.0
+				uses = 1
+				category = construction_tech
+			}
+			add_timed_idea = {
+				idea = POL_four_year_plan_idea
+				days = 1460
+			}
+		}
+	}
+
+	focus = {
+		id = SPE_bakuganbot_extract_steel
+		icon = GFX_focus_generic_steel
+		relative_position_id = SPE_salvage_bakuganbot_parts
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_salvage_bakuganbot_parts }
+		mutually_exclusive = {
+			focus = SPE_bakuganbot_extract_chromium 
+			focus = SPE_bakuganbot_extract_aluminum
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = SPE_bakuganbot_extract_aluminum
+		icon = GFX_focus_generic_aluminum
+		relative_position_id = SPE_salvage_bakuganbot_parts
+		x = -2
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_salvage_bakuganbot_parts }
+		mutually_exclusive = {
+			focus = SPE_bakuganbot_extract_chromium 
+			focus = SPE_bakuganbot_extract_steel 
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = SPE_bakuganbot_extract_chromium
+		icon = GFX_focus_generic_chromium
+		relative_position_id = SPE_salvage_bakuganbot_parts
+		x = 2
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_salvage_bakuganbot_parts }
+		mutually_exclusive = {
+			focus = SPE_bakuganbot_extract_aluminum 
+			focus = SPE_bakuganbot_extract_steel 
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id =  SPE_bakuganbot_finish_salvage
+		icon = GFX_goal_generic_production
+		relative_position_id = SPE_salvage_bakuganbot_parts
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = {
+			focus = SPE_bakuganbot_extract_aluminum
+			focus = SPE_bakuganbot_extract_chromium
+			focus = SPE_bakuganbot_extract_steel
+		}
+		ai_will_do = {
+			factor = 10
+		}
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_ideas = SPE_bakuganbot_repairs_2
+		}
+	}
+
+}

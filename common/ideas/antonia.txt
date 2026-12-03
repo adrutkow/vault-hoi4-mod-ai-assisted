@@ -1,0 +1,160 @@
+ideas = {
+
+	country = { 
+
+		new_age_1 = {
+				picture = CHL_ligas_patrioticas
+			allowed = {
+				tag = sal
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+
+				  consumer_goods_factor = 0.1
+				  political_power_gain = 0.01
+
+				  
+			}
+		}
+
+		new_age_2 = {
+				picture = CHL_ligas_patrioticas
+			allowed = {
+				tag = sal
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+
+				  consumer_goods_factor = 0.2
+				  political_power_gain = 0.02
+				  production_speed_buildings_factor = 0.05
+
+				  
+			}
+		}
+
+		new_age_3 = {
+				picture = CHL_ligas_patrioticas
+			allowed = {
+				tag = sal
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+
+				  consumer_goods_factor = 0.25
+				  political_power_gain = 0.05
+				  production_speed_buildings_factor = 0.1
+
+				  
+			}
+		}
+
+		new_age_4 = {
+				picture = CHL_ligas_patrioticas
+			allowed = {
+				tag = sal
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+
+				  consumer_goods_factor = 0.13
+				  political_power_gain = 0.1
+				  production_speed_buildings_factor = 0.5
+				  weekly_manpower = 1
+
+				  
+			}
+		}
+		new_age_5 = {
+				picture = CHL_ligas_patrioticas
+			allowed = {
+				tag = sal
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+
+				  consumer_goods_factor = -0.1
+				  political_power_gain = 0.5
+				  production_speed_buildings_factor = 1
+				  weekly_manpower = 100
+
+				  
+			}
+		}
+
+
+
+	}
+}
+
+

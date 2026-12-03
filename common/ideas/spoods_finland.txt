@@ -1,0 +1,103 @@
+ideas = {
+
+	country = { 
+
+        vault_reperations_light = {
+				picture = SOV_second_five_year_plan
+			allowed = {
+				tag = spo
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+
+				  consumer_goods_factor = -0.2
+				  production_speed_buildings_factor = 0.2
+			}
+		}
+		
+		vault_reperations_mid = {
+				picture = SOV_second_five_year_plan
+			allowed = {
+				tag= spo
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+
+				  consumer_goods_factor = -0.4
+				  production_speed_buildings_factor = 0.4
+			}
+		}
+		
+		vault_reperations_harsh = {
+				picture = SOV_second_five_year_plan
+			allowed = {
+				tag= spo
+			}
+			available = {
+			
+			}
+			cancel ={
+			
+			}
+
+			allowed_civil_war = {
+				always = yes
+			}
+
+		
+				
+			removal_cost = -1
+				
+			modifier = {
+
+				  consumer_goods_factor = -1
+				  production_speed_buildings_factor = 1
+			}
+		}
+		
+		
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+    }
+}

@@ -1,0 +1,29 @@
+add_namespace = biters
+
+country_event = {
+	id = biters.1
+	title = biters.1.t
+	desc = biters.1.d
+	picture = GFX_report_event_polish_tanks_01
+	
+	is_triggered_only = yes
+	option = {
+		name = biters.1.a
+		ai_chance = { factor = 100 }
+		declare_war_on = {
+			target = SPE
+			type = annex_everything
+		}
+	}
+	option = {
+		name = biters.1.b
+		ai_chance = { factor = 10 }
+	}
+}
+
+country_event = {
+    id = biters.debug
+    title = biters.debug.t
+    desc = biters.debug.d
+    is_triggered_only = yes
+}

@@ -1,0 +1,40 @@
+defined_text = {
+    name = GetSPEFaithValue
+    text = {
+        trigger = {
+            check_variable = {
+                var = SPE_faith
+                value = 100
+                compare = greater_than
+            }
+        }
+        localization_key = SPE_FAITH_MORE_THAN_100
+    }
+    text = {
+        localization_key = SPE_FAITH_LESS_THAN_100
+    }
+}
+
+defined_text = { 
+	name = GetNenikikamenDesc
+	text = {
+		trigger = {
+			original_tag = GRE
+			NOT = {
+				has_government = fascism
+				has_country_leader = { 
+					character = GRE_georgios_kosmidis
+					ruling_only = yes
+				}
+			}
+		}
+		localization_key = GRE_NENIKIKAMEN_FOCUS_DESCRIPTION_STANDARD
+	}
+	text = {
+		trigger = {
+			original_tag = GRE
+			has_government = fascism
+		}
+		localization_key = GRE_NENIKIKAMEN_FOCUS_DESCRIPTION_BYZANTINE
+	}
+}

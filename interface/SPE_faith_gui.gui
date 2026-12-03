@@ -1,0 +1,31 @@
+guiTypes = {		
+	containerWindowType = {
+		name = "SPE_faith_window"
+		position = { x= 970 y = 5}
+		clipping = no
+		size = { width=56 height=28 }
+		Orientation = UPPER_LEFT
+		background = {
+			name = "SPE_faith_bg"
+			quadTextureSprite ="GFX_tiled_generic_bg_1"
+		}
+		iconType = {
+			name ="SPE_faith_icon"
+			spriteType = "GFX_icon_faith"
+			position = { x= 5 y = 7 }
+			Orientation = "UPPER_LEFT"
+			alwaystransparent = yes
+		}
+		instantTextBoxType = {
+			name = "SPE_faith_text"
+			position = { x= 23 y = 5 }
+			font = "hoi_18mbs"
+			text = "SPE_FAITH_DISPLAY"
+			format = left
+			maxWidth = 30
+			maxHeight = 24
+			fixedsize = yes
+			alwaystransparent = yes
+		}
+	}
+}

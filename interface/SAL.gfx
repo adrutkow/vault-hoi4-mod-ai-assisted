@@ -1,0 +1,28 @@
+spriteTypes = {
+	# With transparency, save file with DXT5
+
+	#########################
+	#		CHARACTERS		#
+	#########################
+
+	# Joyrge Joyd
+    spriteType = {
+        name = GFX_SAL_joyrge_joyd
+        texturefile = gfx/leaders/SAL/portrait_SAL_joyge_joyd.dds
+    }
+    spriteType = {
+        name = GFX_idea_SAL_joyrge_joyd
+        texturefile = gfx/interface/SAL/idea_SAL_joyrge_joyd.dds
+    }
+
+    # Antosha
+    spriteType = {
+        name = GFX_SAL_antosha
+        texturefile = gfx/leaders/SAL/portrait_SAL_antosha.dds
+    }
+    spriteType = {
+        name = GFX_idea_SAL_antosha
+        texturefile = gfx/interface/SAL/idea_SAL_antosha.dds
+    }
+
+}
