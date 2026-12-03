@@ -1,0 +1,21 @@
+SLA_ease_reconstruction_burden = {
+	if = {
+		limit = { has_idea = first_vault_war_1 }
+		swap_ideas = { remove_idea = first_vault_war_1 add_idea = first_vault_war_2 }
+	}
+	else_if = {
+		limit = { has_idea = first_vault_war_2 }
+		swap_ideas = { remove_idea = first_vault_war_2 add_idea = first_vault_war_3 }
+	}
+}
+
+SLA_ease_recovery_crisis = {
+	if = {
+		limit = { has_idea = time_of_great_catastrophe }
+		swap_ideas = { remove_idea = time_of_great_catastrophe add_idea = time_of_great_catastrophe_2 }
+	}
+	else_if = {
+		limit = { has_idea = time_of_great_catastrophe_2 }
+		swap_ideas = { remove_idea = time_of_great_catastrophe_2 add_idea = time_of_great_catastrophe_3 }
+	}
+}

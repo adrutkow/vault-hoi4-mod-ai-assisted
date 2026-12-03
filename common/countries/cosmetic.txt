@@ -12,3 +12,18 @@ DUB_monarchist = {
 	color = rgb { 52 75 126 }
 	color_ui = rgb { 52 75 126 }
 }
+
+SLA_crown = {
+	color = rgb { 100 60 180 }
+	color_ui = rgb { 100 60 180 }
+}
+
+SLA_dem_monarchy = {
+	color = rgb { 108 70 170 }
+	color_ui = rgb { 108 70 170 }
+}
+
+SLA_greater_greece = {
+	color = rgb { 112 54 146 }
+	color_ui = rgb { 112 54 146 }
+}

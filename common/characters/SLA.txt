@@ -1,610 +1,271 @@
-characters={
+characters = {
+	SLA_anastasis_slav_papadopoulos = {
+		name = "Anastasis 'Slav' Papadopoulos"
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_anas }
+			army = {
+				large = GFX_portrait_SLA_anas_marshal
+				small = GFX_idea_generic_political_advisor_europe_2
+			}
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = anastasis_slav_papadopoulos
+			allowed = { original_tag = SLA }
+			ledger = army
+			cost = 150
+			traits = { army_chief_offensive_2 }
+		}
+		field_marshal = {
+			traits = { infantry_officer media_personality inspirational_leader }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+		}
+		country_leader = {
+			ideology = fascism_ideology
+			traits = { SLA_reconstruction_marshal }
+		}
+	}
 
+	SLA_mr_panos = {
+		name = "Mr. Panos"
+		portraits = {
+			army = {
+				large = GFX_portrait_gre_charalambos_katsimitros
+				small = GFX_portrait_GRE_charalambos_katsimitros_small
+			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = panos
+			allowed = { original_tag = SLA }
+			ledger = army
+			traits = { army_infantry_2 }
+		}
+		corps_commander = {
+			traits = { trait_mountaineer hill_fighter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+		}
+	}
 
-	SLA_llias_mamalakis={
-		name="Ilias Mamalakis 'Greek Mafioso'"
-		portraits={
-			civilian={
-				large="GFX_portrait_gre_konstantinos_demertzis"
+	SLA_llias_mamalakis = {
+		name = "Ilias Mamalakis, the Greek Mafioso"
+		portraits = {
+			civilian = { large = GFX_portrait_gre_konstantinos_demertzis }
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_5
 			}
 		}
-		
-		advisor={
-		  
-		    cost = 150
-				slot = political_advisor
-				idea_token = llias_mamalakis
-				allowed = {
-					original_tag = SLA
-					
-				}
-				available = {
-					has_government = fascism
-				}
-				traits = {
-					mafioso_trait 
-				}
-			}
-         corps_commander={
-			traits={ inflexible_strategist trait_cautious war_hero trickster trait_mountaineer hill_fighter}
-			skill=3
-			attack_skill=1
-			defense_skill=4
-			planning_skill=1
-			logistics_skill=3
-			legacy_id=304
+		advisor = {
+			slot = political_advisor
+			idea_token = llias_mamalakis
+			allowed = { original_tag = SLA }
+			available = { has_completed_focus = mafia }
+			traits = { mafioso_trait }
 		}
-	
 	}
-	
-	SLA_alexander_the_great={
-		name="Alexader The Great"
-		portraits={
-			army={
-				large="GFX_portrait_alexander_the_great"
-				small="GFX_portrait_sla_alexander_the_great_small"
-			}
-		}
-		
-			field_marshal={
-			traits={ trait_mountaineer hill_fighter brilliant_strategist inflexible_strategist}
-			skill=9
-			attack_skill=9
-			defense_skill=9
-			planning_skill=9
-			logistics_skill=9
-			legacy_id=304
-		}
-		
-	advisor={
-	
-	# portraits={
-	# 		civilian={
-	# 			small="GFX_portrait_sla_alexander_the_great_small"
-	# 		}
-	# 	}
-	
-				slot = army_chief
-				idea_token = SLA_alexander_the_great
-				ledger = army
-				name = "Alexader The Great"
-				allowed = {
-					original_tag = SLA
-					
-				}
-				available = {
-					
-				}
-				traits = {
-					army_chief_offensive_3
-				}
-				cost = 300
-				ai_will_do = {
-					factor = 1.000
-				}
-			}
-		
-		
-		
-		country_leader={
-			ideology=fascism_ideology
-			traits={ basileus  }
-			expire="1965.1.1.1"
-			id=-1
-		}
-		
-		
-		
-		
-	}
-	
-	SLA_anastasis_slav_papadopoulos={
-		name="Anastasis 'Slav' Papadopoulos"
-		portraits={
-			civilian={
-				large="GFX_portrait_gre_konstantinos_demertzis"
-			}
-		}
-		
-			field_marshal={
-			traits={ infantry_officer media_personality war_hero inspirational_leader}
-			skill=3
-			attack_skill=5
-			defense_skill=5
-			planning_skill=1
-			logistics_skill=1
-			legacy_id=304
-		}
-		
-	advisor={
-				slot = army_chief
-				idea_token = anastasis_slav_papadopoulos
-				ledger = army
-				name = "Anastasis 'Slav' Papadopoulos"
-				allowed = {
-					original_tag = SLA
-					
-				}
-				available = {
-					
-				}
-				traits = {
-					army_chief_offensive_2
-				}
-				cost = 200
-				ai_will_do = {
-					factor = 1.000
-				}
-			}
-			
-		country_leader={
-			name = "Anas 'Slav' Papadopoulos"
-	        desc = "The Greek guy himself"
-        	#picture = "Anas.dds"
-	       ideology = fascism_ideology
-		   
-	      traits = {
-		   basileus
-	     }
-		  
-		}
-					
-	}
-	
 
-	
-	SLA_mr_panos={
-		name="Mr. Panos"
-		portraits={
-			army={
-				large="GFX_portrait_gre_charalambos_katsimitros"
-				small=GFX_portrait_GRE_charalambos_katsimitros_small
+	SLA_alexander_the_great = {
+		name = "Alexander the Great"
+		portraits = {
+			army = {
+				large = GFX_portrait_alexander_the_great
+				small = GFX_portrait_sla_alexander_the_great_small
 			}
 		}
-		
-		advisor={
-				slot = high_command
-				idea_token = panos
-				ledger = army
-				name = "Mr. Panos"
-				allowed = {
-					original_tag = SLA
-					
-				}
-				available = {
-					
-				}
-				traits = {
-					army_infantry_2
-				}
-				cost = 200
-				ai_will_do = {
-					factor = 1.000
-				}
-			}
-		
-		corps_commander={
-			traits={ brilliant_strategist trait_reckless media_personality trait_mountaineer hill_fighter}
-			skill=3
-			attack_skill=4
-			defense_skill=1
-			planning_skill=2
-			logistics_skill=2
-			legacy_id=304
+		advisor = {
+			slot = army_chief
+			idea_token = SLA_alexander_the_great
+			allowed = { original_tag = SLA }
+			ledger = army
+			cost = 200
+			traits = { army_chief_offensive_3 }
+		}
+		field_marshal = {
+			traits = { trait_mountaineer hill_fighter brilliant_strategist }
+			skill = 4
+			attack_skill = 4
+			defense_skill = 3
+			planning_skill = 4
+			logistics_skill = 2
 		}
 	}
-	
-	    SLA_ioannis_metaxas={
-		    name="Ioannis Metaxas"
-		portraits={
-				civilian={
-					large=GFX_portrait_GRE_ioannis_metaxas
-				}
-			}
-			advisor={
-				slot = political_advisor
-				idea_token = SLA_ioannis_metaxas
-				allowed = {
-					original_tag = SLA
-					
-				}
-				
-				traits = {
-					metaxismic_economics_trait
-				}
-				
-			}
-			
-			
-		}
-		
-		SLA_akira_toriyama={
-		    name="Akira Toriyama"
-		portraits={
-				civilian={
-					large=GFX_portrait_GRE_ioannis_metaxas
-				}
-			}
-			advisor={
-				slot = political_advisor
-				idea_token = SLA_ioannis_metaxas
-				allowed = {
-					original_tag = SLA
-					
-				}
-				
-				traits = {
-					creator_of_dragonball_trait
-				}
-				
-			}
-			
-			
-		}
-		
-		  SLA_markos_seferlis={
-		    name="Markos Seferlis"
-		     portraits={
-				civilian={
-					large=GFX_portrait_GRE_ioannis_metaxas
-				}
-			}
-			advisor={
-				slot = political_advisor
-				idea_token = SLA_ioannis_metaxas
-				allowed = {
-					original_tag = SLA
-					
-				}
-				
-				traits = {
-					popular_figurehead
-				}
-				
-			}
-			
-			
-		}
-		
-		 SLA_grim={
-		    name="Grim"
-		portraits={
-				civilian={
-					large=GFX_portrait_GRE_ioannis_metaxas
-				}
-			}
-			advisor={
-				slot = political_advisor
-				idea_token = SLA_ioannis_metaxas
-				allowed = {
-					original_tag = SLA
-					
-				}
-				cost = 200
-				traits = {
-					schizo_trait
-				}
-				
-			}
-			
-			
-		}
-		 SLA_cat={
-		    name="Dubstep Cat"
-		portraits={
-				civilian={
-					large=GFX_portrait_GRE_ioannis_metaxas
-				}
-			}
-			
-			advisor={
-				slot = high_command
-				idea_token = cat
-				ledger = army
-				name = "Dubstep Cat"
-				allowed = {
-					original_tag = SLA
-					
-				}
-				available = {
-					
-				}
-				traits = {
-					army_artillery_2
-				}
-				cost = 200
-				ai_will_do = {
-					factor = 1.000
-				}
-			}
-			
-			
-		}
-		
-		SLA_bor={
-		    name="Tsar Boris"
-		portraits={
-				civilian={
-					large=GFX_portrait_GRE_ioannis_metaxas
-				}
-			}
-			
-			advisor={
-				slot = high_command
-				idea_token = bor
-				ledger = army
-				
-				allowed = {
-					original_tag = SLA
-					
-				}
-				available = {
-					
-				}
-				traits = {
-					army_cavalry_3
-				}
-				cost = 200
-				ai_will_do = {
-					factor = 1.000
-				}
-			}
-			
-			
-		}
-		
-		 SLA_ata={
-		    name="Mustafa Kemal Atatürk"
-		portraits={
-				civilian={
-					large=GFX_portrait_GRE_ioannis_metaxas
-				}
-			}
-			advisor={
-				cost = 200
-				slot = political_advisor
-				idea_token = SLA_ata
-				allowed = {
-					original_tag = SLA
-					
-				}
-				
-				traits = {
-					father_of_the_turks
-				}
-				
-			}
-			
-			
-		}
-		
-		 SLA_atag={
-		    name="Mustafa Kemal Atagreek"
-		portraits={
-				civilian={
-					large=GFX_portrait_GRE_ioannis_metaxas
-				}
-			}
-			advisor={
-				cost = 200
-				slot = political_advisor
-				idea_token = SLA_atag
-				allowed = {
-					original_tag = SLA
-					
-				}
-				
-				traits = {
-					father_of_the_greeks
-				}
-				
-			}
-			
-			
-		}
-		
-	    SLA_demetri_kafes ={
-		name="Demetri Kafes"
-		portraits={
-			army={
-				small="GFX_idea_generic_political_advisor_europe_5"
+
+	SLA_aristotle_onassis = {
+		name = "Aristotle Onassis"
+		portraits = {
+			civilian = { large = GFX_portrait_gre_emmanouil_tsouderos }
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_3
 			}
 		}
-		advisor={
-			slot = political_advisor
-			idea_token = SLA_demetri_kafes 
-			allowed = {
-				original_tag = SLA
-				
-			}
-			traits = {
-				compassionate_gentleman 
-			}
-		  }
-	    }
-		
-	SLA_emmanouil_tsouderos={
-		name="Emmanouil Tsouderos"
-		portraits={
-			army={
-				small="GFX_idea_gre_emmanouil_tsouderos"
-			}
-			civilian={
-				large="GFX_portrait_gre_emmanouil_tsouderos" #Can become country leader later
-			}
-		}
-		advisor={
-			slot = political_advisor
-			idea_token = SLA_gus_maroulis
-			allowed = {
-				original_tag = SLA
-				
-			}
-			traits = {
-				financial_expert 
-			}
-			
-		}
-	}
-		
-	SLA_dimitrios_holevas={
-		name="Dimitros Holevas"
-		portraits={
-			army={
-				small="GFX_idea_gre_dimitrios_holevas"
-			}
-		}
-		advisor={
-			slot = political_advisor
-			idea_token = SLA_dimitrios_holevas
-			
-			
-			traits = {
-				marxist_priest 
-			}
-		}
-	}	
-		
-	SLA_aristotle_onassis={
-		name="Aristotle Onassis"
-		portraits={
-			army={
-				small="GFX_idea_gre_aristotle_onassis"
-			}
-			civilian = {
-				large = GFX_portrait_SLA_aristotle_onassis #Can become country leader later
-			}
-		}
-		advisor={
+		advisor = {
 			slot = political_advisor
 			idea_token = SLA_aristotle_onassis
-			allowed = {
-				original_tag = SLA
-				
-			}
-			
-			
-			traits = {
-				gifted_shipping_magnate 
-			}
+			allowed = { original_tag = SLA }
+			traits = { gifted_shipping_magnate }
 		}
-	}	
-		
-		SLA_evripidis_bakirtris={
-		name="Evripidis Bakirtris"
-		portraits={
-			army={
-				small="GFX_idea_generic_political_advisor_europe_3"
-			}
-		}
-		advisor={
-			slot = political_advisor
-			idea_token = SLA_evripidis_bakirtris
-			allowed = {
-				original_tag = SLA
-				
-			}
-			traits = {
-				war_industrialist 
-			}
-		}
-	}	
-		
-	SLA_sophoklis_venizelos={
-		name="Sophoklis Venizelos"
-		portraits={
-			army={
-				small="GFX_idea_gre_sophoklis_venizelos"
-			}
-		}
-		advisor={
-			slot = political_advisor
-			idea_token = SLA_sophoklis_venizelos
-			allowed = {
-				original_tag = SLA
-				
-			}
-			
-			
-			traits = {
-				backroom_backstabber 
-			}
-		}
-	}	
-		
-	SLA_father_dimistrios={
-		name="Father Dimistrios"
-		portraits={
-			army={
-				small="GFX_idea_gre_father_dimistrios"
-			}
-		}
-		advisor={
-			slot = political_advisor
-			idea_token = SLA_father_dimistrios
-			allowed = {
-				original_tag = SLA
-				
-			}
-			available = {
-				has_intelligence_agency = yes 
-			}
-			traits = {
-				head_of_intelligence 
-			}
-		}		
-	}	
-		
-	SLA_georgios_papandreou={
-		
-		
-			
-			name="Georgios Papandreou"
-			portraits={
-				army={
-					small="GFX_idea_generic_political_advisor_europe_2"
-				}
-			}
-			advisor={
-				slot = political_advisor
-				idea_token = SLA_georgios_papandreou
-				allowed = {
-					original_tag = SLA
-					
-				}
-				traits = {
-					silent_workhorse 
-				}
-			}
-		
-	}	
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
-		
 	}
 
-   
+	SLA_dimitrios_holevas = {
+		name = "Dimitrios Holevas"
+		portraits = {
+			civilian = { large = GFX_portrait_gre_konstantinos_demertzis }
+			army = {
+				small = GFX_idea_gre_dimitrios_holevas
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SLA_dimitrios_holevas
+			allowed = { original_tag = SLA }
+			traits = { marxist_priest }
+		}
+	}
 
+	SLA_ioannis_metaxas = {
+		name = "Ioannis Metaxas"
+		portraits = {
+			civilian = { large = GFX_portrait_GRE_ioannis_metaxas }
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_5
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SLA_ioannis_metaxas
+			allowed = { original_tag = SLA }
+			traits = { metaxismic_economics_trait }
+		}
+	}
+
+	SLA_markos_seferlis = {
+		name = "Markos Seferlis"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SLA_markos_seferlis
+			allowed = { original_tag = SLA }
+			traits = { popular_figurehead }
+		}
+	}
+
+	SLA_akira_toriyama = {
+		name = "Akira Toriyama"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SLA_akira_toriyama
+			allowed = { original_tag = SLA }
+			available = { has_completed_focus = steal_akira_toriyama }
+			traits = { creator_of_dragonball_trait }
+		}
+	}
+
+	SLA_demetri_kafes = {
+		name = "Demetri Kafes"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_5
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SLA_demetri_kafes
+			allowed = { original_tag = SLA }
+			traits = { compassionate_gentleman }
+		}
+	}
+
+	SLA_emmanouil_tsouderos = {
+		name = "Emmanouil Tsouderos"
+		portraits = {
+			civilian = { large = GFX_portrait_gre_emmanouil_tsouderos }
+			army = {
+				small = GFX_idea_gre_emmanouil_tsouderos
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SLA_emmanouil_tsouderos
+			allowed = { original_tag = SLA }
+			traits = { financial_expert }
+		}
+	}
+
+	SLA_evripidis_bakirtris = {
+		name = "Evripidis Bakirtris"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_3
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SLA_evripidis_bakirtris
+			allowed = { original_tag = SLA }
+			traits = { war_industrialist }
+		}
+	}
+
+	SLA_sophoklis_venizelos = {
+		name = "Sophoklis Venizelos"
+		portraits = {
+			army = {
+				small = GFX_idea_gre_sophoklis_venizelos
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SLA_sophoklis_venizelos
+			allowed = { original_tag = SLA }
+			traits = { backroom_backstabber }
+		}
+	}
+
+	SLA_father_dimistrios = {
+		name = "Father Dimistrios"
+		portraits = {
+			army = {
+				small = GFX_idea_gre_father_dimistrios
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SLA_father_dimistrios
+			allowed = { original_tag = SLA }
+			available = { has_intelligence_agency = yes }
+			traits = { head_of_intelligence }
+		}
+	}
+
+	SLA_georgios_papandreou = {
+		name = "Georgios Papandreou"
+		portraits = {
+			army = {
+				small = GFX_idea_generic_political_advisor_europe_2
+			}
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SLA_georgios_papandreou
+			allowed = { original_tag = SLA }
+			traits = { silent_workhorse }
+		}
+	}
+}

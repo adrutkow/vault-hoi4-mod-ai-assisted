@@ -1,0 +1,300 @@
+add_namespace = lean_kingdom
+
+country_event = {
+	id = lean_kingdom.1
+	title = lean_kingdom.1.t
+	desc = lean_kingdom.1.d
+	is_triggered_only = yes
+
+	option = { name = lean_kingdom.1.a }
+}
+
+country_event = {
+	id = lean_kingdom.2
+	title = lean_kingdom.2.t
+	desc = lean_kingdom.2.d
+	is_triggered_only = yes
+
+	option = { name = lean_kingdom.2.a }
+}
+
+country_event = {
+	id = lean_kingdom.10
+	title = lean_kingdom.10.t
+	desc = lean_kingdom.10.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = DUB }
+
+	option = {
+		name = lean_kingdom.10.b
+		ai_chance = { factor = 1 }
+		SLA = { country_event = { id = lean_kingdom.2 } }
+	}
+
+	option = {
+		name = lean_kingdom.10.a
+		trigger = {
+			SLA_can_accept_offer = yes
+		}
+		ai_chance = { factor = 8 }
+		add_timed_idea = { idea = SLA_cartoon_coproduction days = 365 }
+		SLA = { add_timed_idea = { idea = SLA_cartoon_coproduction days = 365 } }
+		SLA = { country_event = { id = lean_kingdom.1 } }
+	}
+}
+
+country_event = {
+	id = lean_kingdom.11
+	title = lean_kingdom.11.t
+	desc = lean_kingdom.11.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = lean_kingdom.11.b
+		ai_chance = { factor = 1 }
+		SLA = { country_event = { id = lean_kingdom.2 } }
+	}
+
+	option = {
+		name = lean_kingdom.11.a
+		trigger = {
+			SLA_can_accept_offer = yes
+		}
+		ai_chance = { factor = 8 }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = SLA }
+		SLA = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 producer = SAL }
+			add_opinion_modifier = { target = SAL modifier = medium_increase }
+		}
+		SLA = { country_event = { id = lean_kingdom.1 } }
+	}
+}
+
+country_event = {
+	id = lean_kingdom.12
+	title = lean_kingdom.12.t
+	desc = lean_kingdom.12.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = GLO }
+
+	option = {
+		name = lean_kingdom.12.b
+		ai_chance = { factor = 1 }
+		SLA = { country_event = { id = lean_kingdom.2 } }
+	}
+
+	option = {
+		name = lean_kingdom.12.a
+		trigger = {
+			SLA_can_accept_offer = yes
+			controls_state = 808
+			SLA_lean_lake_open = yes
+		}
+		ai_chance = { factor = 8 }
+		diplomatic_relation = { country = SLA relation = docking_rights active = yes }
+		add_timed_idea = { idea = SLA_riga_freight_spirit days = 365 }
+		SLA = {
+			diplomatic_relation = { country = GLO relation = docking_rights active = yes }
+			add_timed_idea = { idea = SLA_riga_freight_spirit days = 365 }
+		}
+		SLA = { country_event = { id = lean_kingdom.1 } }
+	}
+}
+
+country_event = {
+	id = lean_kingdom.13
+	title = lean_kingdom.13.t
+	desc = lean_kingdom.13.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = GOG }
+
+	option = {
+		name = lean_kingdom.13.b
+		ai_chance = { factor = 1 }
+		SLA = { country_event = { id = lean_kingdom.2 } }
+	}
+
+	option = {
+		name = lean_kingdom.13.a
+		trigger = {
+			SLA_can_accept_offer = yes
+		}
+		ai_chance = { factor = 8 }
+		add_tech_bonus = { name = SLA_gogapolis_exhibition bonus = 0.35 uses = 1 category = industry }
+		SLA = { add_tech_bonus = { name = SLA_gogapolis_exhibition bonus = 0.35 uses = 1 category = industry } }
+		SLA = { country_event = { id = lean_kingdom.1 } }
+	}
+}
+
+country_event = {
+	id = lean_kingdom.14
+	title = lean_kingdom.14.t
+	desc = lean_kingdom.14.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = BIT }
+
+	option = {
+		name = lean_kingdom.14.b
+		ai_chance = { factor = 1 }
+		SLA = { country_event = { id = lean_kingdom.2 } }
+	}
+
+	option = {
+		name = lean_kingdom.14.a
+		trigger = {
+			SLA_can_accept_offer = yes
+			SLA_lean_lake_open = yes
+		}
+		ai_chance = { factor = 8 }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = SLA }
+		SLA = { 47 = { add_resource = { type = steel amount = 4 } } }
+		SLA = { country_event = { id = lean_kingdom.1 } }
+	}
+}
+
+country_event = {
+	id = lean_kingdom.15
+	title = lean_kingdom.15.t
+	desc = lean_kingdom.15.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SPO }
+
+	option = {
+		name = lean_kingdom.15.b
+		ai_chance = { factor = 1 }
+		SLA = { country_event = { id = lean_kingdom.2 } }
+	}
+
+	option = {
+		name = lean_kingdom.15.a
+		trigger = {
+			SLA_can_accept_offer = yes
+			SLA_lean_lake_open = yes
+		}
+		ai_chance = { factor = 8 }
+		add_timed_idea = { idea = SLA_winter_barrels days = 365 }
+		SLA = { add_timed_idea = { idea = SLA_winter_barrels days = 365 } }
+		SLA = { country_event = { id = lean_kingdom.1 } }
+	}
+}
+
+country_event = {
+	id = lean_kingdom.20
+	title = lean_kingdom.20.t
+	desc = lean_kingdom.20.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = lean_kingdom.20.b
+		ai_chance = { factor = 1 }
+		SLA = { country_event = { id = lean_kingdom.2 } }
+	}
+
+	option = {
+		name = lean_kingdom.20.a
+		trigger = {
+			SLA_can_accept_offer = yes
+			SLA_can_join_vault_pact = yes
+			SLA = { SLA_vault_pact_open = yes }
+		}
+		ai_chance = { factor = 4 }
+		set_country_flag = SLA_joined_vault_pact
+		SLA = { add_to_faction = ROOT }
+		SLA = { country_event = { id = lean_kingdom.1 } }
+	}
+}
+
+country_event = {
+	id = lean_kingdom.31
+	title = lean_kingdom.31.t
+	desc = lean_kingdom.31.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = ENG }
+
+	option = {
+		name = lean_kingdom.31.b
+		ai_chance = { factor = 1 }
+		SLA = { country_event = { id = lean_kingdom.2 } }
+	}
+
+	option = {
+		name = lean_kingdom.31.a
+		trigger = {
+			SLA_can_accept_offer = yes
+			owns_state = 183
+			controls_state = 183
+			has_war = no
+			SLA = { is_subject = no }
+		}
+		ai_chance = { factor = 0 modifier = { add = 3 is_in_faction_with = SLA } }
+		SLA = { transfer_state = 183 }
+		SLA = { country_event = { id = lean_kingdom.1 } }
+	}
+}
+
+country_event = {
+	id = lean_kingdom.32
+	title = lean_kingdom.32.t
+	desc = lean_kingdom.32.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = ITA }
+
+	option = {
+		name = lean_kingdom.32.b
+		ai_chance = { factor = 1 }
+		SLA = { country_event = { id = lean_kingdom.2 } }
+	}
+
+	option = {
+		name = lean_kingdom.32.a
+		trigger = {
+			SLA_can_accept_offer = yes
+			owns_state = 164
+			controls_state = 164
+			has_war = no
+			SLA = { is_subject = no }
+		}
+		ai_chance = { factor = 0 modifier = { add = 3 is_in_faction_with = SLA } }
+		SLA = { transfer_state = 164 }
+		SLA = { country_event = { id = lean_kingdom.1 } }
+	}
+}
+
+country_event = {
+	id = lean_kingdom.33
+	title = lean_kingdom.33.t
+	desc = lean_kingdom.33.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = GRE }
+
+	option = {
+		name = lean_kingdom.33.b
+		ai_chance = { factor = 1 }
+		SLA = { country_event = { id = lean_kingdom.2 } }
+	}
+
+	option = {
+		name = lean_kingdom.33.a
+		trigger = {
+			SLA_can_accept_offer = yes
+			owns_state = 731
+			controls_state = 731
+			has_war = no
+			SLA = { is_subject = no }
+		}
+		ai_chance = { factor = 0 modifier = { add = 3 is_in_faction_with = SLA } }
+		SLA = { transfer_state = 731 }
+		SLA = { country_event = { id = lean_kingdom.1 } }
+	}
+}

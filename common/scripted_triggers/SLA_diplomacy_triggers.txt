@@ -1,0 +1,21 @@
+# Evaluated from the country receiving a proposal.
+SLA_can_accept_offer = {
+	country_exists = SLA
+	has_capitulated = no
+	NOT = { has_war_with = SLA }
+	SLA = { has_capitulated = no }
+}
+
+SLA_vault_pact_open = {
+	has_country_flag = SLA_founded_vault_pact
+	is_faction_leader = yes
+	has_war = no
+	has_capitulated = no
+}
+
+SLA_can_join_vault_pact = {
+	is_subject = no
+	is_in_faction = no
+	has_war = no
+	has_capitulated = no
+}

@@ -1,0 +1,38 @@
+SLA_lean_lake_category = {
+	SLA_auction_lean_cargo = {
+		icon = generic_industry
+		available = {
+			SLA_lean_lake_open = yes
+			NOT = { has_country_flag = SLA_lean_cargo_allocated }
+		}
+		cost = 0
+		days_re_enable = 180
+		complete_effect = {
+			set_country_flag = { flag = SLA_lean_cargo_allocated value = 1 days = 180 }
+			add_political_power = 20
+			if = {
+				limit = { has_idea = SLA_automated_lean_lake }
+				add_political_power = 10
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	SLA_issue_guard_cargo = {
+		icon = generic_industry
+		available = {
+			SLA_lean_lake_open = yes
+			NOT = { has_country_flag = SLA_lean_cargo_allocated }
+		}
+		cost = 0
+		days_re_enable = 180
+		complete_effect = {
+			set_country_flag = { flag = SLA_lean_cargo_allocated value = 1 days = 180 }
+			add_timed_idea = { idea = SLA_guard_cargo days = 180 }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 4 has_war = yes }
+		}
+	}
+}

@@ -1,3758 +1,1462 @@
-﻿focus_tree = {
+focus_tree = {
 	id = slavgreece_focus
-	
 	country = {
 		factor = 0
-		
-		modifier = {
-			add = 10
-			tag = SLA
-		}
+		modifier = { add = 10 original_tag = SLA }
 	}
-	
 	default = no
-	
-	continuous_focus_position = { x = 100 y = 3000 }
+	continuous_focus_position = { x = 70 y = 1100 }
+	initial_show_position = { focus = time_to_rebuild }
+	shortcut = { name = SLA_jump_recovery target = time_to_rebuild }
+	shortcut = { name = SLA_jump_guard target = Greek_guard }
+	shortcut = { name = SLA_jump_politics target = greece_will_rise_again }
+	shortcut = { name = SLA_jump_diplomacy target = SLA_vault_trade_desk }
+	shortcut = { name = SLA_jump_aegean target = SLA_aegean_desk }
 
-
-	focus = {
-		id = increase_ouzo_production
-		icon = GFX_focus_AFG_afghan_bank
-		
-		x = 9
-		y = 0
-		#relative_position_id = AST_empower_the_workers
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 3
-		#prerequisite = { focus = AST_workers_paradise }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		   add_timed_idea = { idea = ouzo days = 320 }
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add laterGER = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
+	# Postwar reconstruction
 
 	focus = {
 		id = time_to_rebuild
 		icon = GFX_goal_generic_construct_infrastructure
-		
-		x = 3
+		x = 6
 		y = 0
-		#relative_position_id = AST_empower_the_workers
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 1.5
-		#prerequisite = { focus = AST_workers_paradise }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		  add_research_slot = 1
-		  
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = infrastructure
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-				
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = infrastructure
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-				
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = infrastructure
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-				
-			}
-		
-		}
-		
-		#ai_will_do = {
-		#	factor = 1
-		#	modifier = {
-		#		GER = { has_government = communism }
-		#		factor = 1
-		#	}
-		#}
-		
-	}
-	focus = {
-		id = build_an_economy
-		icon = GFX_focus_generic_industry_1
-		
-		x = 4
-		y = 1
-		relative_position_id = time_to_rebuild
-		
-		available = {
-			#NOT = { is_in_faction_with = GRM }
-		}
-			bypass = {
-		}
-		
 		cost = 5
-		prerequisite = { focus = time_to_rebuild }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			 	random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
-				
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
-			}
-				random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
-			}
-			
+			add_political_power = 55
+			add_stability = 0.04
+			SLA_ease_reconstruction_burden = yes
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 12 }
 	}
-		
-		
-		
+
 	focus = {
 		id = build_roads
 		icon = GFX_goal_generic_construct_infrastructure
-		
 		x = 2
 		y = 1
-		relative_position_id = time_to_rebuild
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 3.6
+		cost = 5
 		prerequisite = { focus = time_to_rebuild }
-		
-	
-
+		available = {
+			SLA_lean_lake_open = yes
+		}
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			
-			 random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = infrastructure
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-				
-			}
-			
-			 	   random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = infrastructure
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-				
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = infrastructure
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-				
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = infrastructure
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-				
-			}
-			
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
+			47 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 		}
-		
+		ai_will_do = { factor = 3 }
 	}
+
 	focus = {
 		id = build_rails
 		icon = GFX_focus_generic_railroad
-		
-		x = -2
-		y = 1
-		relative_position_id = time_to_rebuild
-		
+		x = 2
+		y = 2
+		cost = 5
+		prerequisite = { focus = build_roads }
 		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
+			SLA_lean_lake_open = yes
 		}
-			bypass = {
-
-		}
-		
-		cost = 3.6
-		prerequisite = { focus = time_to_rebuild }
-		
-	
-
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			
-			 build_railway = {
-       level = 5
-       build_only_on_allied = yes
-    
-       #start_province = 11965
-       #target_province = 11905
-	  
-       path = { 11965 4078 7096 3988 1109 976 11895 9916 9805 3914 841 9837 936 10163 11818 3936 9930 11774 11905  }
-       
-       }
-			
-			
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
+			build_railway = {
+				level = 1
+				start_province = 4109
+				target_province = 976
+				build_only_on_allied = yes
 			}
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SLA }
 		}
-		
+		ai_will_do = { factor = 3 }
 	}
+
 	focus = {
 		id = upgrade_rails
-		icon = GFX_focus_POL_warsaw_main_station
-		
-		x = 0
-		y = 1
-		relative_position_id = build_rails
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 3.6
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 2
+		y = 3
+		cost = 5
 		prerequisite = { focus = build_rails }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			
-			 build_railway = {
-       level = 5
-       build_only_on_allied = yes
-    
-       start_province = 4109
-       target_province = 3526
-	  
-       #path = { 11965 4078 7096 3988 1109 976 11895 9916 9805 3914 841 9837 936 10163 11818 3936 9930 11774 11905  }
-       
-       }
-			184= {
-			add_building_construction = {
-				type = supply_node
-				level = 1
-				instant_build = yes
-				province =  11905
-			} 
-			
-			184= {
-			add_building_construction = {
-				type = supply_node
-				level = 1
-				instant_build = yes
-				province =  9930
-			} 
-			
-		   }
-		   185= {
-			add_building_construction = {
-				type = supply_node
-				level = 1
-				instant_build = yes
-				province =  841
-			} 
-		   }
-		   731= {
-			add_building_construction = {
-				type = supply_node
-				level = 1
-				instant_build = yes
-				province =  3526
-			} 
-		   }
-			
-		}
-		}
-	}
-	focus = {
-		id = build_an_army
-		icon = GFX_goal_generic_construct_mil_factory
-		
-		x = -4
-		y = 1
-		relative_position_id = time_to_rebuild
-		
 		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
+			SLA_lean_lake_open = yes
 		}
-			bypass = {
+		cancel_if_invalid = yes
+		completion_reward = {
+			build_railway = {
+				level = 2
+				start_province = 4109
+				target_province = 976
+				build_only_on_allied = yes
+			}
+			add_ideas = SLA_reliable_freight
+		}
+		ai_will_do = { factor = 3 }
+	}
 
-		}
-		
+	focus = {
+		id = build_an_economy
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 6
+		y = 1
 		cost = 5
 		prerequisite = { focus = time_to_rebuild }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			 	random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-				
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-				random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-			}
-			
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-		focus = {
-		id = resource
-		icon = GFX_focus_generic_steel
-		
-		x = 0
-		y = 1
-		relative_position_id = build_an_army
-		
 		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
+			SLA_lean_lake_open = yes
 		}
-			bypass = {
-
-		}
-		
-		cost = 5
-		prerequisite = { focus = build_an_army }
-		
-	
-
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			731 = {
-             add_resource = {
-		        type = steel
-	           	amount = 64
-	                    }                  
-			}
-			 
-			 731 = {
-             add_resource = {
-		        type = tungsten
-	           	amount = 48
-	                    }                  
-			}
-			 
-			 731 = {
-             add_resource = {
-		        type = aluminium
-	           	amount = 48
-	                    }                  
-			}
-			 731 = {
-             add_resource = {
-		        type = chromium
-	           	amount = 24
-	                    }                  
+			47 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 9 }
 	}
-		focus = {
-		id = uno
-		icon = GFX_goal_generic_construction2
-		
-		mutually_exclusive = { focus = dos }
-		
-		x = -1
-		y = 1
-		relative_position_id = war_reconstruction_effort
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
 
-		}
-		
-		cost = 7.2
-		prerequisite = { focus = war_reconstruction_effort }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			
-			add_tech_bonus = {
-				name = industrializacion
-				bonus = 1.0
-				uses = 4
-				category = industry
-			}
-			
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = dos
-		icon = GFX_goal_generic_construction2
-		
-		mutually_exclusive = { focus = uno }
-		
-		x = 1
-		y = 1
-		relative_position_id = war_reconstruction_effort
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 7.2
-		prerequisite = { focus = war_reconstruction_effort }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			add_tech_bonus = {
-				name = industrializacion
-				bonus = 10.0
-				uses = 1
-				category = industry
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
 	focus = {
 		id = clear_space_for_factories
 		icon = GFX_goal_generic_construction2
-		
-		x = 0
-		y = 1
-		relative_position_id = build_roads
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 3.6
+		x = 4
+		y = 2
+		cost = 5
 		prerequisite = { focus = build_roads }
-		
-	
-
+		prerequisite = { focus = build_an_economy }
+		available = {
+			SLA_lean_lake_open = yes
+		}
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			random_owned_controlled_state = {
-             add_extra_state_shared_building_slots = 10 }
-			 
-			 random_owned_controlled_state = {
-             add_extra_state_shared_building_slots = 10 }
-			 
-			 random_owned_controlled_state = {
-             add_extra_state_shared_building_slots = 10 }
+			47 = { add_extra_state_shared_building_slots = 2 }
+			add_political_power = 20
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 3 }
 	}
+
 	focus = {
 		id = war_reconstruction_effort
 		icon = GFX_goal_generic_construction
-		
-		x = 0
-		y = 1
-		relative_position_id = build_an_economy
-		
-		
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
+		x = 6
+		y = 2
 		cost = 5
 		prerequisite = { focus = build_an_economy }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			
-			swap_ideas = {
-			remove_idea = first_vault_war_1    
-			add_idea = first_vault_war_2            
-			}
-			
-			
-	  
-         }
-
-    
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
+			SLA_ease_reconstruction_burden = yes
+			add_stability = 0.03
 		}
-		
+		ai_will_do = { factor = 9 }
 	}
+
 	focus = {
-		id = fix
-		icon = GFX_goal_generic_construction
-		
-		x = 1
-		y = 1
-		relative_position_id = resource
-		
-		
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 7.2
-		prerequisite = { focus = resource }
-		mutually_exclusive = { focus = mafia }
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			
-             swap_ideas = {
-			remove_idea = mafia_problems    
-			add_idea = mafia_problems_2          
-			}
-			recruit_character = SLA_ioannis_metaxas
-
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-	}
-	focus = {
-		id = mafia
-		icon = GFX_goal_generic_construction
-		
-		x = -1
-		y = 1
-		relative_position_id = resource
-		
-		
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 7.2
-		prerequisite = { focus = resource }
-		mutually_exclusive = { focus = fix }
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			
-			#swap_ideas = {
-			#remove_idea = mafia_problems    
-			#add_idea = corruption_1           
-			#}
-			
-			
-			custom_effect_tooltip = "Cooperating with the mafia may have future negative consequences..."
-         custom_effect_tooltip = " ."
-			  
-			
-			#TODO: add laterrecruit_character = SLA_greek_mafioso
-			recruit_character = SLA_llias_mamalakis
-			remove_ideas = {mafia_problems} 
-
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-	}
-	focus = {
-		id = steal_akira_toriyama
-		icon = GFX_focus_jap_showa_restoration
-		
-		x = 0
-		y = 1
-		relative_position_id = mafia
-		
-		
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
+		id = uno
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 5
+		y = 3
 		cost = 5
-		prerequisite = { focus = mafia}
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			
-             
-			recruit_character = SLA_akira_toriyama
-
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-	}
-	focus = {
-		id = buy_rights_to_dragonball
-		icon = GFX_focus_chi_collaboration_with_the_japanese
-		
-		x = 0
-		y = 1
-		relative_position_id = fix
-		
-		
-		
+		prerequisite = { focus = war_reconstruction_effort }
 		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
+			SLA_lean_lake_open = yes
 		}
-			bypass = {
-
-		}
-		
-		cost = 5
-		prerequisite = { focus = fix}
-		
-	
-
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			
-            add_ideas = { dragon_ball }
-
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
+			47 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 		}
+		ai_will_do = { factor = 3 }
 	}
+
+	focus = {
+		id = dos
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 8
+		y = 3
+		cost = 5
+		prerequisite = { focus = war_reconstruction_effort }
+		available = {
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			47 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
 	focus = {
 		id = build_an_economy_2
-		icon = GFX_focus_generic_industry_2
-		
-		x = 1
-		y = 1
-		relative_position_id = uno
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
+		icon = GFX_goal_generic_production
+		x = 6
+		y = 4
 		cost = 5
-		prerequisite = { focus = uno focus = dos}
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		prerequisite = { focus = uno }
+		prerequisite = { focus = dos }
 		completion_reward = {
-			 	random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
-				
-			}
-			random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
-			}
-				random_owned_controlled_state = {
-				limit = {
-					free_building_slots = {
-						building = industrial_complex
-						size > 1
-						include_locked = yes
-					}
-				}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
-			}
-			
-			
-			swap_ideas = {
-			remove_idea = first_vault_war_2    
-			add_idea = first_vault_war_3            
-			}
-			
-			
-			
-			
-			
-			
+			remove_ideas = { first_vault_war_1 first_vault_war_2 first_vault_war_3 vault_reperations_sla }
+			add_ideas = SLA_reopened_works
+			add_political_power = 30
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 8 }
 	}
-	
-	focus = {
-		id = build_schools
-		icon = GFX_focus_hol_the_foundations_of_defense
-		
-		x = 0
-		y = 1
-		relative_position_id = time_to_rebuild
-		
-		
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
 
-		}
-		
+	focus = {
+		id = increase_ouzo_production
+		icon = GFX_goal_generic_production
+		x = 10
+		y = 1
 		cost = 5
 		prerequisite = { focus = time_to_rebuild }
-		mutually_exclusive = { focus = realistic_education }
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			
-			
-			swap_ideas = {
-			remove_idea = blown_up_schools   
-			add_idea = lack_of_schools           
-			}
-            add_political_power = 100
-			
-			
-
+			add_ideas = ouzo
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 3 }
 	}
-	
+
+	focus = {
+		id = SLA_lake_pump_station
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 10
+		y = 2
+		cost = 5
+		prerequisite = { focus = increase_ouzo_production }
+		available = {
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			47 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = SLA }
+			unlock_decision_category_tooltip = SLA_lean_lake_category
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_automated_bottling
+		icon = GFX_goal_generic_production
+		x = 12
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_lake_pump_station }
+		prerequisite = { focus = SLA_speedland_machinery }
+		available = {
+			SPE_SLA_lean_deal_operating = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SLA_automated_bottlers
+			add_tech_bonus = { name = SLA_bottler_tools bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_lakeside_workshops
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 10
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_lake_pump_station }
+		available = {
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			47 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# Schools, cartoons and the old rackets
+
+	focus = {
+		id = build_schools
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 15
+		y = 1
+		cost = 5
+		prerequisite = { focus = time_to_rebuild }
+		completion_reward = {
+			if = {
+				limit = { has_idea = blown_up_schools }
+				swap_ideas = { remove_idea = blown_up_schools add_idea = lack_of_schools }
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 8 }
+	}
+
 	focus = {
 		id = greek_computers
 		icon = GFX_goal_generic_radar
-		
-		x = 0
-		y = 1
-		relative_position_id = build_schools
-		
-		
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 3.6
+		x = 15
+		y = 2
+		cost = 5
 		prerequisite = { focus = build_schools }
-		mutually_exclusive = { focus = realistic_education }
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			
-			
-			add_tech_bonus = {
-				name = greek_pc
-				bonus = 10.0
-				uses = 1
-				technology = mechanical_computing
+			if = {
+				limit = { has_idea = lack_of_schools }
+				swap_ideas = { remove_idea = lack_of_schools add_idea = underpaid_schools }
 			}
+			add_tech_bonus = { name = SLA_greek_electronics bonus = 0.5 uses = 1 category = electronics }
 		}
-            
-			
-
-		
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 3 }
 	}
-	
+
 	focus = {
 		id = greek_history_classes
-		icon = GFX_focus_GRE_resurrecting_the_megali_idea
-		
-		x = 0
-		y = 1
-		relative_position_id = greek_computers
-		
-		
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
+		icon = GFX_goal_generic_political_pressure
+		x = 15
+		y = 3
 		cost = 5
 		prerequisite = { focus = greek_computers }
-		mutually_exclusive = { focus = realistic_education }
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			
-			
-			swap_ideas = {
-			remove_idea = lack_of_schools   
-			add_idea = underpaid_schools           
-			}
-            
-			
-
+			add_political_power = 25
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 3 }
 	}
-	
+
 	focus = {
 		id = nationalist_education
-		icon = GFX_focus_research2
-		
-		x = -1
-		y = 1
-		relative_position_id = greek_history_classes
-		
-		
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 7.2
+		icon = GFX_goal_generic_national_unity
+		x = 14
+		y = 4
+		cost = 5
 		prerequisite = { focus = greek_history_classes }
 		mutually_exclusive = { focus = realistic_education }
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			add_research_slot = 1
-			add_ideas = {orthodox_education}
-			
-			
-
+			add_ideas = orthodox_education
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 3 }
 	}
-		focus = {
-		id = realistic_education
-		icon = GFX_focus_research2
-		
-		
-		
-		x = 1
-		y = 1
-		relative_position_id = greek_history_classes
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
 
-		}
-		
-		cost = 7.2
+	focus = {
+		id = realistic_education
+		icon = GFX_goal_generic_radar
+		x = 16
+		y = 4
+		cost = 5
 		prerequisite = { focus = greek_history_classes }
 		mutually_exclusive = { focus = nationalist_education }
-	 
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			add_research_slot = 1
-			add_ideas = { atheist_education }
-			
-			
-
+			add_ideas = atheist_education
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 3 }
 	}
+
 	focus = {
 		id = fix_the_school_crisis
 		icon = GFX_focus_research2
-		
-		x = -1
-		y = 1
-		relative_position_id = realistic_education
-		
-		
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 5
-		prerequisite = { focus = realistic_education focus = nationalist_education }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			
-			remove_ideas = {underpaid_schools}
-			
-
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	
-	
-	#POLITICAL
-	
-
-	focus = {
-		id = greece_will_rise_again
-		icon = GFX_focus_AFG_afghan_bank #TODO: add laterGFX_goal_league
-		
 		x = 15
-		y = 0
-		#relative_position_id = AST_empower_the_workers
-		
-		available = {
-			NOT = { is_in_faction_with = USA }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 2.1
-		#prerequisite = { focus = AST_workers_paradise }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			
-			add_ideas = {partial_economic_mobilisation}
-			army_experience = 100
-			
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				JAP = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = bring_albania_into_the_fold
-		icon = GFX_focus_ITA_albanian_fascist_militia
-		
-		x = 0
-		y = 1
-		relative_position_id = greece_will_rise_again
-		
-		available = {
-			#TODO: add laterNOT = { is_in_faction_with = GRM }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 6
-		prerequisite = { focus = greece_will_rise_again }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			create_wargoal = {
-				target = SPE #TODO: add laterDUB
-				type = puppet_wargoal_focus
-				expire = 0 
-			}
-			
-			swap_ideas = {
-			remove_idea = time_of_great_catastrophe  
-			add_idea = time_of_great_catastrophe_2            
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = alb_intergrate
-		icon = GFX_focus_generic_befriend_albania
-		mutually_exclusive = { focus = alb_genocide }
-		x = -1
-		y = 1
-		relative_position_id = bring_albania_into_the_fold
-		
-		available = {
-			is_subject = no
-			has_full_control_of_state = 44
-			has_full_control_of_state = 805
-			OR = {
-				#TODO: add laterDUB = { has_capitulated = yes }
-				#TODO: add laterDUB = { is_subject_of = SLA }
-				NOT = {
-					any_country = {
-						original_tag = SPE #TODO: add later DUB
-						exists = yes
-					}
-				}
-				owns_state = 44
-			}
-		}
+		y = 5
 		cost = 5
-		prerequisite = { focus = bring_albania_into_the_fold }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		prerequisite = { focus = nationalist_education focus = realistic_education }
 		completion_reward = {
-		
-		 add_stability = 0.05
-		recruit_character = SLA_cat
-		 add_state_core = 44
-		 add_state_core = 805
-		 
-		  44 = {add_manpower = 1000000}
-		  805 = {add_manpower = 500000}
-		  
+			remove_ideas = { blown_up_schools lack_of_schools underpaid_schools }
+			add_ideas = greek_history_schools
+			add_research_slot = 1
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 9 }
 	}
+
 	focus = {
-		id = alb_genocide
-		icon = GFX_focus_GRE_bedrock_of_balkan_stability
-		mutually_exclusive = { focus = alb_intergrate }
-		x = 1
-		y = 1
-		relative_position_id = bring_albania_into_the_fold
-		
-		available = {
-			is_subject = no
-			has_full_control_of_state = 44
-			has_full_control_of_state = 805
-			OR = {
-				#TODO: add laterDUB = { has_capitulated = yes }
-				#TODO: add laterDUB = { is_subject_of = SLA }
-				NOT = {
-					any_country = {
-						original_tag = SPE #TODO: add laterDUB
-						exists = yes
-					}
-				}
-				owns_state = 44
-			}
-		}
-		
-		cost = 5
-		prerequisite = { focus = bring_albania_into_the_fold }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		  add_country_leader_trait = GER_der_fuhrer #TODO: add laterbane_of_albania
-		
-		 44 = {add_manpower = -1000000}
-		  805 = {add_manpower = -500000}
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = bring_macedonia_into_the_fold
-		icon = GFX_focus_GRE_following_in_the_footsteps_of_giants
-		
-		x = 1
-		y = 1
-		relative_position_id = alb_intergrate
-		
-		
-		
-		cost = 10
-		prerequisite = { focus = alb_intergrate focus = alb_genocide }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		create_wargoal = {
-				target = SPE #TODO: add laterGRM
-				type = puppet_wargoal_focus
-				expire = 0 
-			}
-			swap_ideas = {
-			remove_idea = time_of_great_catastrophe_2  
-			add_idea = time_of_great_catastrophe_3            
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = rebuild_albania
-		icon = GFX_focus_generic_befriend_albania
-		
-		x = -2
-		y = 0
-		relative_position_id =  bring_macedonia_into_the_fold
-		
-		
-		
-		cost = 5
-		prerequisite = { focus = alb_intergrate  }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-			44 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 10
-				add_building_construction = {
-					type = industrial_complex
-					level = 2
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-		805 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 10
-				add_building_construction = {
-					type = arms_factory
-					level = 2
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-		
-		
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = colonize_albania
-		icon = GFX_focus_usa_guarantee_the_american_dream
-		
-		x = 2
-		y = 0
-		relative_position_id =  bring_macedonia_into_the_fold
-		
-		
-		
-		cost = 10
-		prerequisite = { focus = alb_genocide }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-         add_state_core = 44
-		 add_state_core = 805
-		 
-		  44 = {add_manpower = 25000}
-		  805 = {add_manpower = 10000}
-		  
-		
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = mac_intergrate
-		icon = GFX_focus_GRE_an_orthodox_state
-		mutually_exclusive = { focus = mac_genocide }
-		x = -1
-		y = 1
-		relative_position_id = bring_macedonia_into_the_fold
-		
-		available = {
-			is_subject = no
-			has_full_control_of_state = 106
-			
-			OR = {
-				MAC = { has_capitulated = yes }
-				MAC = { is_subject_of = SLA }
-				NOT = {
-					any_country = {
-						original_tag = MAC
-						exists = yes
-					}
-				}
-				owns_state = 106
-			}
-		}
-		
-		cost = 5
-		prerequisite = { focus = bring_macedonia_into_the_fold }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		  
-		  
-		   recruit_character =  SLA_grim
-		  add_stability = 0.05
-		  add_state_core = 106
-	      106 = {add_manpower = 2000000}
-		 
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = mac_genocide
-		icon = GFX_focus_GRE_bedrock_of_balkan_stability
-		mutually_exclusive = { focus = mac_intergrate }
-		x = 1
-		y = 1
-		relative_position_id = bring_macedonia_into_the_fold
-		
-		available = {
-			is_subject = no
-			has_full_control_of_state = 106
-			
-			OR = {
-				MAC = { has_capitulated = yes }
-				MAC = { is_subject_of = SLA }
-				NOT = {
-					any_country = {
-						original_tag = MAC
-						exists = yes
-					}
-				}
-				owns_state = 106
-			}
-		}
-		
-		cost = 5
-		prerequisite = { focus = bring_macedonia_into_the_fold }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			add_country_leader_trait = restorer_of_macedonia
-	     	106 = {add_manpower = -1000000}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = rebuild_mac
-		icon = GFX_focus_generic_befriend_greece
-		
-		x = -1
-		y = 1
-		relative_position_id =  mac_intergrate
-		
-		
-		
-		cost = 5
-		prerequisite = { focus = mac_intergrate }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-		106 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 20
-				add_building_construction = {
-					type = industrial_complex
-					level = 5
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = colonize_mac
-		icon = GFX_focus_usa_guarantee_the_american_dream
-		
-		x = 1
-		y = 1
-		relative_position_id =  mac_genocide
-		
-		
-		
-		cost = 10
-		prerequisite = { focus = mac_genocide }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-         add_state_core = 106
-		 106 = {add_manpower = 500000}
-		 
-		  
-		
-		
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = greece_reclaim_its_glory
-		icon = GFX_focus_generic_attack_bulgaria
-		
-		x = -1
-		y = 1
-		relative_position_id = mac_genocide
-		
-		available = {
-			NOT = { is_in_faction_with = BUL }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		prerequisite = { focus = mac_genocide focus = mac_intergrate }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			create_wargoal = {
-				target = BUL
-				type = puppet_wargoal_focus
-				expire = 0 
-			}
-			remove_ideas = {time_of_great_catastrophe_3 } 
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = bul_intergrate
-		icon = GFX_focus_generic_befriend_bulgaria
-		mutually_exclusive = { focus = bul_genocide }
-		x = -1
-		y = 1
-		relative_position_id = greece_reclaim_its_glory
-		
-		available = {
-			is_subject = no
-			has_full_control_of_state = 212
-			
-			OR = {
-				BUL = { has_capitulated = yes }
-				BUL = { is_subject_of = SLA }
-				NOT = {
-					any_country = {
-						original_tag = BUL
-						exists = yes
-					}
-				}
-				owns_state = 212
-			}
-		}
-		
-		cost = 5
-		prerequisite = { focus = greece_reclaim_its_glory }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			
-			recruit_character =  SLA_bor
-			add_stability = 0.05
-		    add_state_core = 212
-			add_state_core = 45
-			add_state_core = 801
-			add_state_core = 211
-		    212 = {add_manpower = 1000000}
-			45 = {add_manpower = 2000000}
-			801 = {add_manpower = 1000000}
-			211 = {add_manpower = 1000000}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = bul_genocide
-		icon = GFX_focus_GRE_bedrock_of_balkan_stability
-		mutually_exclusive = { focus = bul_intergrate }
-		x = 1
-		y = 1
-		relative_position_id = greece_reclaim_its_glory
-		
-		
-		available = {
-			is_subject = no
-			has_full_control_of_state = 212
-			
-			OR = {
-				BUL = { has_capitulated = yes }
-				BUL = { is_subject_of = SLA }
-				NOT = {
-					any_country = {
-						original_tag = BUL
-						exists = yes
-					}
-				}
-				owns_state = 212
-			}
-		}
-		
-		cost = 5
-		prerequisite = { focus = greece_reclaim_its_glory }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			
-			add_country_leader_trait = the_bulgar_slayer
-	     	212 = {add_manpower = -1000000}
-			45 = {add_manpower = -2000000}
-			801 = {add_manpower = -1000000}
-			211 = {add_manpower = -1000000}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	
-	focus = {
-		id = rebuild_bul
-		icon = GFX_focus_BUL_promote_bulgarian_nationalism
-		
-		x = -1
-		y = 1
-		relative_position_id =  bul_intergrate
-		
-		
-		
-		cost = 10
-		prerequisite = { focus = bul_intergrate }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-	
-			
-			212 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 5
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			45 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 5
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			801 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 5
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}}
-			211 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 5
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}}
-			
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = colonize_bul
-		icon = GFX_focus_usa_guarantee_the_american_dream
-		
-		x = 1
-		y = 1
-		relative_position_id =  bul_genocide
-		
-		
-		
-		cost = 10
-		prerequisite = { focus = bul_genocide }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-            add_state_core = 212
-			add_state_core = 45
-			add_state_core = 801
-			add_state_core = 211
-		    212 = {add_manpower = 100000}
-			45 = {add_manpower = 200000}
-			801 = {add_manpower = 100000}
-			211 = {add_manpower = 100000}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	
-	focus = {
-		id = the_inevitable
-		icon = GFX_focus_generic_attack_turkey
-		
-		x = 0
+		id = fix
+		icon = GFX_goal_generic_political_pressure
+		x = 18
 		y = 2
-		relative_position_id = greece_reclaim_its_glory
-		
-		available = {
-			is_subject = no
-		}
-		
-		cost = 10
-		prerequisite = { focus = bul_intergrate focus = bul_genocide}
-		
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			create_wargoal = {
-				target = TUR
-				type = puppet_wargoal_focus
-				expire = 0 
-			}
-			add_ideas = {victorious_spirit_1}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = tur_intergrate
-		icon = GFX_focus_generic_befriend_turkey
-		mutually_exclusive = { focus = tur_genocide }
-		x = -1
-		y = 1
-		relative_position_id = the_inevitable
-		
-		available = {
-			is_subject = no
-			has_full_control_of_state = 49
-			
-			OR = {
-				TUR = { has_capitulated = yes }
-				TUR = { is_subject_of = SLA }
-				NOT = {
-					any_country = {
-						original_tag = TUR
-						exists = yes
-					}
-				}
-				owns_state = 49
-			}
-		}
-		
 		cost = 5
-		prerequisite = { focus = the_inevitable }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		prerequisite = { focus = war_reconstruction_effort }
+		mutually_exclusive = { focus = mafia }
 		completion_reward = {
-		
-		  
-		  recruit_character =  SLA_ata
-			add_stability = 0.05
-		    add_state_core = 341
-			add_state_core = 797
-			add_state_core = 347
-			add_state_core = 340
-			add_state_core = 339
-			add_state_core = 342
-			add_state_core = 343
-			add_state_core = 49 
-			add_state_core = 346 
-			add_state_core = 345
-			add_state_core = 344
-			add_state_core = 348
-			add_state_core = 798
-			add_state_core = 356
-			add_state_core = 355
-			add_state_core = 349
-			add_state_core = 354
-			add_state_core = 353 
-			add_state_core = 350
-			add_state_core = 352
-			add_state_core = 800
-		  
-		  341 = {add_manpower = 300000}
-			797 = {add_manpower = 10000000}
-			347 = {add_manpower = 500000}
-			340 = {add_manpower = 1000000}
-			339 = {add_manpower = 1000000}
-			342 = {add_manpower = 300000}
-			343 = {add_manpower = 1000000}
-			49 = {add_manpower = 500000}
-			346 = {add_manpower = 800000}
-			345 = {add_manpower = 400000}
-			344 = {add_manpower = 1000000}
-			348 = {add_manpower = 800000}
-			798 = {add_manpower = 500000}
-			356 = {add_manpower = 800000}
-			355 = {add_manpower = 1000000}
-			349 = {add_manpower = 500000}
-			354 = {add_manpower = 1000000}
-			353 = {add_manpower = 500000}
-			350 = {add_manpower = 500000}
-			352 = {add_manpower = 200000}
-			800 = {add_manpower = 300000}
+			remove_ideas = { mafia_problems mafia_problems_2 mafia_problems_3 }
+			add_political_power = 35
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 3 }
 	}
+
 	focus = {
-		id = tur_genocide
-		icon = GFX_focus_GRE_bedrock_of_balkan_stability
-		mutually_exclusive = { focus = tur_intergrate }
-		x = 1
-		y = 1
-		relative_position_id = the_inevitable
-		
-		available = {
-			is_subject = no
-			has_full_control_of_state = 49
-			
-			OR = {
-				TUR = { has_capitulated = yes }
-				TUR = { is_subject_of = SLA }
-				NOT = {
-					any_country = {
-						original_tag = TUR
-						exists = yes
-					}
-				}
-				owns_state = 49
-			}
-		}
-		
+		id = mafia
+		icon = GFX_goal_generic_political_pressure
+		x = 21
+		y = 2
 		cost = 5
-		prerequisite = { focus = the_inevitable }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		prerequisite = { focus = war_reconstruction_effort }
+		mutually_exclusive = { focus = fix }
 		completion_reward = {
-			
-		add_country_leader_trait = basileus 
-		add_country_leader_trait = father_of_the_greeks
-		
-	     	341 = {add_manpower = -300000}
-			797 = {add_manpower = -1000000}
-			347 = {add_manpower = -500000}
-			340 = {add_manpower = -1000000}
-			339 = {add_manpower = -1000000}
-			342 = {add_manpower = -300000}
-			343 = {add_manpower = -1000000}
-			49 = {add_manpower = -500000}
-			346 = {add_manpower = -800000}
-			345 = {add_manpower = -400000}
-			344 = {add_manpower = -1000000}
-			348 = {add_manpower = -800000}
-			798 = {add_manpower = -500000}
-			356 = {add_manpower = -800000}
-			355 = {add_manpower = -1000000}
-			349 = {add_manpower = -500000}
-			354 = {add_manpower = -1000000}
-			353 = {add_manpower = -500000}
-			350 = {add_manpower = -500000}
-			352 = {add_manpower = -200000}
-			800 = {add_manpower = -300000}
-			
-			
-			
+			remove_ideas = { mafia_problems mafia_problems_2 mafia_problems_3 }
+			add_ideas = corruption_1
+			add_political_power = 55
+			custom_effect_tooltip = SLA_unlock_mamalakis_tt
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 2 }
 	}
+
 	focus = {
-		id = rebuild_tur
-		icon = GFX_focus_TUR_pivot_to_the_past
-		
-		x = -1
-		y = 1
-		relative_position_id =  tur_intergrate
-		
-		
-		
-		cost = 20
-		prerequisite = { focus = tur_intergrate }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-			341 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			797 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 50
-				add_building_construction = {
-					type = industrial_complex
-					level = 10
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			347 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			340 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			339 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			342 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			343 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			49 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			346 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			345 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			344 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			348 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			798 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			356 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			355 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			349 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			354 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			353 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			350 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			352 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-			800 = {
-				#limit = {
-				#	free_building_slots = {
-				#		building = industrial_complex
-				#		size > 1
-				#		include_locked = yes
-				#	}
-				#}
-				add_extra_state_shared_building_slots = 2
-				add_building_construction = {
-					type = industrial_complex
-					level = 1
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 5
-					instant_build = yes
-				}
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = colonize_tur
-		icon = GFX_focus_TUR_misak_i_milli
-		
-		x = 1
-		y = 1
-		relative_position_id =  tur_genocide
-		
-		
-		
-		cost = 20
-		prerequisite = { focus = tur_genocide }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		
-           add_state_core = 341
-			add_state_core = 797
-			add_state_core = 347
-			add_state_core = 340
-			add_state_core = 339
-			add_state_core = 342
-			add_state_core = 343
-			add_state_core = 49 
-			add_state_core = 346 
-			add_state_core = 345
-			add_state_core = 344
-			add_state_core = 348
-			add_state_core = 798
-			add_state_core = 356
-			add_state_core = 355
-			add_state_core = 349
-			add_state_core = 354
-			add_state_core = 353 
-			add_state_core = 350
-			add_state_core = 352
-			add_state_core = 800
-		  
-		  341 = {add_manpower = 30000}
-			797 = {add_manpower = 1000000}
-			347 = {add_manpower = 50000}
-			340 = {add_manpower = 100000}
-			339 = {add_manpower = 100000}
-			342 = {add_manpower = 30000}
-			343 = {add_manpower = 100000}
-			49 = {add_manpower = 50000}
-			346 = {add_manpower = 80000}
-			345 = {add_manpower = 40000}
-			344 = {add_manpower = 100000}
-			348 = {add_manpower = 80000}
-			798 = {add_manpower = 50000}
-			356 = {add_manpower = 80000}
-			355 = {add_manpower = 100000}
-			349 = {add_manpower = 50000}
-			354 = {add_manpower = 100000}
-			353 = {add_manpower = 50000}
-			350 = {add_manpower = 50000}
-			352 = {add_manpower = 20000}
-			800 = {add_manpower = 30000}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = change_ataturks_name
-		icon = GFX_focus_generic_befriend_turkey
-	
-		x = -3
-		y = 1
-		relative_position_id = tur_intergrate
-		
-		available = {
-			
-		}
-		
+		id = buy_rights_to_dragonball
+		icon = GFX_goal_generic_propaganda
+		x = 18
+		y = 3
 		cost = 5
-		prerequisite = { focus = tur_intergrate}
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		prerequisite = { focus = fix }
 		completion_reward = {
-		
-		  
-		  recruit_character =  SLA_atag
-			
+			add_ideas = dragon_ball
+			add_stability = 0.02
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 3 }
 	}
-	focus = {
-		id = ask_for_cyprus
-		icon = GFX_focus_generic_befriend_cyprus
-		
-		x = -4
-		y = 1
-		relative_position_id = greece_reclaim_its_glory
-		
-		available = {
-			NOT = { is_in_faction_with = BUL }
-		
-		}
-			bypass = {
 
-		}
-		
+	focus = {
+		id = steal_akira_toriyama
+		icon = GFX_goal_generic_propaganda
+		x = 21
+		y = 3
 		cost = 5
-		prerequisite = { focus = greece_reclaim_its_glory }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		prerequisite = { focus = mafia }
 		completion_reward = {
-			every_state = { 
-    limit = { is_owned_by = ENG  is_core_of = SLA }
-    SLA = { transfer_state = PREV }
-}
+			add_ideas = dragon_ball
+			custom_effect_tooltip = SLA_unlock_toriyama_tt
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 3 }
 	}
-	
+
 	focus = {
-			id = ask_for_rodos
-			icon = GFX_focus_ITA_italian_irredentism
-			
-			x = 0
-			y = 1
-			relative_position_id = ask_for_cyprus
-			
-			available = {
-				NOT = { is_in_faction_with = BUL }
-			
-			}
-				bypass = {
-
-			}
-			
-			cost = 5
-			prerequisite = { focus = ask_for_cyprus }
-			
-		
-
-			cancel_if_invalid = yes
-			continue_if_invalid = no
-			available_if_capitulated = no
-
-			completion_reward = {
-				#TODO: not sure what to do with this
-				#every_state = { 
-				#limit = { is_owned_by = ALI  is_core_of = SLA }
-				#SLA = { transfer_state = PREV }
-			}
-			ai_will_do = {
-				factor = 1
-				modifier = {
-					BUL = { has_government = communism }
-					factor = 1
-				}
-			}
-	}
-	
-	
-	focus = {
-		id = rebuild_the_colossus
-		icon = GFX_focus_generic_africa_infrastructure #GFX_goal_colossus #TODO: used to be GFX_goal_colossus
-		
-		x = 0
-		y = 1
-		relative_position_id = ask_for_rodos
-		
-		available = {
-			NOT = { is_in_faction_with = BUL }
-		
-		}
-			bypass = {
-
-		}
-		
+		id = SLA_animal_animation_studio
+		icon = GFX_goal_generic_propaganda
+		x = 20
+		y = 4
 		cost = 5
-		prerequisite = { focus = ask_for_rodos }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		prerequisite = { focus = buy_rights_to_dragonball focus = steal_akira_toriyama }
 		completion_reward = {
-			add_ideas = {new_colossus_of_rhodes}
+			add_ideas = SLA_animation_studio
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 3 }
 	}
-	
+
 	focus = {
-		id = balkan_supremacy
-		icon = GFX_focus_GRE_resurrecting_the_megali_idea
-		
-		x = -1
-		y = 1
-		relative_position_id = tur_genocide
-		
-		available = {
-			NOT = { is_in_faction_with = BUL }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		prerequisite = { focus = tur_genocide focus = tur_intergrate }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			swap_ideas = {
-			remove_idea = victorious_spirit_1
-			add_idea = victorious_spirit_2           
-			}
-			set_province_name = { id = 9833 name = "Constantinople"}
-			set_province_name = { id = 11842 name = "Adrianople"}
-			set_province_name = { id = 4112 name = "Smyrna"}
-			set_province_name = { id = 914 name = "Argyrokastro"}
-			
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = upgrade_thesaloniki
-		icon = GFX_focus_GRE_resurrecting_the_megali_idea
-		
-		x = -1
-		y = 1
-		relative_position_id = balkan_supremacy
-		
-		mutually_exclusive = { focus = move_to_constantinople }
-		
-		available = {
-			NOT = { is_in_faction_with = BUL }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		prerequisite = { focus = balkan_supremacy }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			731 = {
-				add_extra_state_shared_building_slots = 100
-				add_building_construction = {
-					type = industrial_complex
-					level = 10
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = arms_factory
-					level = 10
-					instant_build = yes
-				}
-			}
-			
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = move_to_constantinople
-		icon = GFX_focus_GRE_resurrecting_the_megali_idea
-		
-		x = 1
-		y = 1
-		relative_position_id = balkan_supremacy
-		
-		mutually_exclusive = { focus = upgrade_thesaloniki }
-		
-		available = {
-			NOT = { is_in_faction_with = BUL }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		prerequisite = { focus = balkan_supremacy }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			
-			set_capital = {state = 797}
-			797 = {
-			
-				add_extra_state_shared_building_slots = 100
-				add_building_construction = {
-					type = industrial_complex
-					level = 10
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = arms_factory
-					level = 10
-					instant_build = yes
-				}
-				add_building_construction = {
-					type = infrastructure
-					level = 10
-					instant_build = yes
-				}
-			}
-			
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-		focus = {
-		id = revive_byz
-		icon = GFX_focus_GRE_reviving_the_double_headed_eagle
-		
-		mutually_exclusive = { focus = finish_what_alexander_started }
-		
-		x = 0
-		y = 1
-		relative_position_id = move_to_constantinople
-		
-		available = {
-			NOT = { is_in_faction_with = BUL }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 20
-		prerequisite = { focus = move_to_constantinople focus = upgrade_thesaloniki }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			 add_country_leader_trait = bynzantine_bureaucrat_trait
-			set_cosmetic_tag = BYZ_SLA
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-		focus = {
-		id = finish_what_alexander_started
-		icon = GFX_focus_GRE_a_land_of_mountains
-		
-		
-	
-		x = -2
-		y = 1
-		relative_position_id = move_to_constantinople
-			mutually_exclusive = { focus = revive_byz }
-		available = {
-			NOT = { is_in_faction_with = BUL }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 20
-		prerequisite = { focus = move_to_constantinople focus = upgrade_thesaloniki } 
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-		add_country_leader_trait = macedonian_general_trait
-			recruit_character = SLA_alexander_the_great
-			set_cosmetic_tag = MAC_SLA
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				BUL = { has_government = communism }
-				factor = 1
-			}
-		}
-	}
-	
-	
-	focus = {
-		id = second_vault_war
-		icon = GFX_focus_generic_attack_romania
-		
-		mutually_exclusive = { focus = vault_pact }
-		
-		x = 6
-		y = 1
-		relative_position_id = greece_reclaim_its_glory
-		
-		available = {
-			NOT = { is_in_faction_with = POP }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		prerequisite = { focus = greece_reclaim_its_glory }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			create_wargoal = {
-				target = POP
-				type = puppet_wargoal_focus
-				expire = 0 
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				POP = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = vault_pact
-		icon = GFX_focus_invite_romania
-		
-		mutually_exclusive = { focus = second_vault_war }
-		
-		x = 4
-		y = 1
-		relative_position_id = greece_reclaim_its_glory
-		
-		available = {
-			NOT = { is_in_faction_with = POP }
-		
-		}
-			bypass = {
-
-		}
-		
+		id = SLA_quay_to_quay
+		icon = GFX_goal_generic_propaganda
+		x = 20
+		y = 5
 		cost = 5
-		prerequisite = { focus = greece_reclaim_its_glory }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			create_faction = "Vault Pact"
-			Add_to_faction = POP
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				POP = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = invite_rus_to_vault_pact
-		icon = GFX_focus_chi_mission_to_the_soviet_union
-		
-		
-		
-		x = 0
-		y = 1
-		relative_position_id = vault_pact
-		
+		prerequisite = { focus = SLA_animal_animation_studio }
+		prerequisite = { focus = SLA_vault_trade_desk }
 		available = {
-			NOT = { is_in_faction_with = SAL }
-		
+			country_exists = DUB
+			NOT = { has_war_with = DUB }
 		}
-			bypass = {
-
-		}
-		
-		cost = 5
-		prerequisite = { focus = vault_pact }
-		
-	
-
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			Add_to_faction = SAL
+			DUB = { country_event = { id = lean_kingdom.10 } }
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				POP = { has_government = communism }
-				factor = 1
-			}
-		}
-		
+		ai_will_do = { factor = 3 }
 	}
+
+	# Guard and coast
+
 	focus = {
-		id = invite_fin_to_vault_pact
-		icon = GFX_focus_EST_national_pride_in_finland
-		
-		
-		
-		x = 0
-		y = 1
-		relative_position_id = invite_rus_to_vault_pact
-		
-		available = {
-			NOT = { is_in_faction_with = SPO }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 5
-		prerequisite = { focus = invite_rus_to_vault_pact }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			Add_to_faction = SPO
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				POP = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = attack_the_gremlin_of_moscow
-		icon = GFX_focus_SOV_the_defense_of_moscow
-		
-		
-		
-		x = 0
-		y = 1
-		relative_position_id = second_vault_war
-		
-		available = {
-			NOT = { is_in_faction_with = SAL }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		prerequisite = { focus = second_vault_war }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			create_wargoal = {
-				target = SAL
-				type = puppet_wargoal_focus
-				expire = 0 
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				POP = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	focus = {
-		id = attack_jess_server
-		icon = GFX_focus_AST_squander_bug
-		
-		
-		
-		x = 0
-		y = 1
-		relative_position_id = attack_the_gremlin_of_moscow
-		
-		available = {
-			NOT = { is_in_faction_with = POP }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
-		prerequisite = { focus = attack_the_gremlin_of_moscow }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			create_wargoal = {
-				#TODO: used to be LIL, removed for error
-				target = GER
-				type = puppet_wargoal_focus
-				expire = 0 
-			}
-		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				POP = { has_government = communism }
-				factor = 1
-			}
-		}
-		
-	}
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	
-	#MILITARY#
-	
-focus = {
-		id = invent_furry_porn
-		icon = GFX_focus_AST_squander_bug
-		
-		
-		
-		x = -1
+		id = build_an_army
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 26
 		y = 0
-		#relative_position_id = attack_the_gremlin_of_moscow
-		
+		cost = 5
 		available = {
-			NOT = { is_in_faction_with = DUB }
-		
+			SLA_lean_lake_open = yes
 		}
-			bypass = {
-
-		}
-		
-		cost = 100
-		#prerequisite = { focus = attack_the_gremlin_of_moscow }
-		
-	
-
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-		   add_ideas = { furry_porn }
-		}
-
-		
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				POP = { has_government = communism }
-				factor = 1
+			47 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
+			army_experience = 15
+			remove_ideas = destroyed_military
 		}
-		
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = resource
+		icon = GFX_focus_generic_steel
+		x = 24
+		y = 1
+		cost = 5
+		prerequisite = { focus = build_an_army }
+		available = {
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			47 = { add_resource = { type = steel amount = 8 } }
+			add_tech_bonus = { name = SLA_excavation bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 3 }
 	}
 
 	focus = {
 		id = Greek_guard
-		icon = GFX_focus_GRE_reviving_the_spartan_warrior_spirit
-		
-		x = 25
-		y = 0
-		#relative_position_id = AST_empower_the_workers
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 4
-		#prerequisite = { focus = AST_workers_paradise }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		icon = GFX_goal_generic_army_doctrines
+		x = 27
+		y = 1
+		cost = 5
+		prerequisite = { focus = build_an_army }
 		completion_reward = {
-		
-		 
-	division_template = {
+			division_template = {
 				name = "Greek Guard"
-				division_names_group = GRE_INF_01
-	
 				regiments = {
 					mountaineers = { x = 0 y = 0 }
-	                mountaineers = { x = 0 y = 1 }
-		            mountaineers = { x = 0 y = 2 }
-	             	mountaineers = { x = 1 y = 0 }
-		            mountaineers = { x = 1 y = 1 }
-		            mountaineers = { x = 1 y = 2 }
-		            mountaineers = { x = 2 y = 0 }
-		            mountaineers = { x = 2 y = 1 }
-		            mountaineers = { x = 2 y = 2 }
-	               	mountaineers = { x = 0 y = 3 }
+					mountaineers = { x = 0 y = 1 }
+					mountaineers = { x = 0 y = 2 }
+					mountaineers = { x = 1 y = 0 }
+					mountaineers = { x = 1 y = 1 }
+					mountaineers = { x = 1 y = 2 }
 				}
-				support = {
-		engineer = { x = 0 y = 0 }
-		artillery = { x = 0 y = 1 }
+				support = { engineer = { x = 0 y = 0 } }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 600 producer = SLA }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = SLA }
+			add_ideas = SLA_mountain_guard
+			army_experience = 20
+		}
+		ai_will_do = { factor = 8 }
 	}
-		}		
-			
-			731 = {
-				
-				
-				create_unit = {
-					division = "division_template = \"Greek Guard\" start_experience_factor = 0.6 start_equipment_factor = 1.0"
-					owner = SLA
-					count = 2
+
+	focus = {
+		id = SLA_repair_the_shore_batteries
+		icon = GFX_goal_generic_fortify_city
+		x = 30
+		y = 1
+		cost = 5
+		prerequisite = { focus = build_an_army }
+		available = {
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			47 = {
+				add_building_construction = { type = coastal_bunker level = 2 province = 4109 instant_build = yes }
+			}
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_guard_munitions
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 25
+		y = 2
+		cost = 5
+		prerequisite = { focus = resource }
+		prerequisite = { focus = Greek_guard }
+		available = {
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			47 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = SLA_guard_rifles bonus = 0.5 uses = 1 category = infantry_weapons }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_mule_columns
+		icon = GFX_goal_generic_army_doctrines
+		x = 28
+		y = 2
+		cost = 5
+		prerequisite = { focus = Greek_guard }
+		completion_reward = {
+			add_ideas = SLA_mule_supply
+			army_experience = 15
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_escort_contracts
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 30
+		y = 2
+		cost = 5
+		prerequisite = { focus = SLA_repair_the_shore_batteries }
+		available = {
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			47 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			navy_experience = 25
+			add_ideas = SLA_aegean_escorts
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_staff_college
+		icon = GFX_goal_generic_army_doctrines
+		x = 27
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_mule_columns }
+		prerequisite = { focus = SLA_guard_munitions }
+		completion_reward = {
+			army_experience = 30
+			add_ideas = SLA_staff_college_spirit
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# The political settlement
+
+	focus = {
+		id = greece_will_rise_again
+		icon = GFX_goal_generic_national_unity
+		x = 37
+		y = 0
+		cost = 5
+		completion_reward = {
+			add_political_power = 50
+			SLA_ease_recovery_crisis = yes
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	focus = {
+		id = SLA_renew_the_mandate
+		icon = GFX_goal_generic_political_pressure
+		x = 33
+		y = 1
+		cost = 5
+		prerequisite = { focus = greece_will_rise_again }
+		mutually_exclusive = { focus = SLA_restore_the_crown focus = SLA_parliamentary_crown focus = SLA_workers_assembly }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			promote_character = { character = SLA_anastasis_slav_papadopoulos ideology = fascism_ideology }
+			add_party_popularity = { ideology = fascism popularity = 0.25 }
+			add_ideas = SLA_emergency_mandate
+			SLA_ease_recovery_crisis = yes
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_restore_the_crown
+		icon = GFX_goal_generic_political_pressure
+		x = 36
+		y = 1
+		cost = 5
+		prerequisite = { focus = greece_will_rise_again }
+		mutually_exclusive = { focus = SLA_renew_the_mandate focus = SLA_parliamentary_crown focus = SLA_workers_assembly }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			add_country_leader_role = {
+				character = SLA_anastasis_slav_papadopoulos
+				promote_leader = yes
+				country_leader = {
+					ideology = oligarchism
+					traits = { SLA_chartered_king }
 				}
 			}
-		
-		
-	
-		
-		
-		#ai_will_do = {
-		#	factor = 1
-		#	modifier = {
-		#		GER = { has_government = communism }
-		#		factor = 1
-		#	}
-		#}
+			add_party_popularity = { ideology = neutrality popularity = 0.25 }
+			set_cosmetic_tag = SLA_crown
+			add_ideas = SLA_crown_council
+			SLA_ease_recovery_crisis = yes
+		}
+		ai_will_do = { factor = 2 }
 	}
-	
-}		
 
-}s
+	focus = {
+		id = SLA_parliamentary_crown
+		icon = GFX_goal_generic_political_pressure
+		x = 39
+		y = 1
+		cost = 5
+		prerequisite = { focus = greece_will_rise_again }
+		mutually_exclusive = { focus = SLA_renew_the_mandate focus = SLA_restore_the_crown focus = SLA_workers_assembly }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_country_leader_role = {
+				character = SLA_aristotle_onassis
+				promote_leader = yes
+				country_leader = {
+					ideology = conservatism
+					traits = { SLA_shipping_reformer }
+				}
+			}
+			add_party_popularity = { ideology = democratic popularity = 0.25 }
+			set_cosmetic_tag = SLA_dem_monarchy
+			add_ideas = SLA_parliamentary_budget
+			SLA_ease_recovery_crisis = yes
+		}
+		ai_will_do = { factor = 2 }
+	}
 
+	focus = {
+		id = SLA_workers_assembly
+		icon = GFX_goal_generic_political_pressure
+		x = 42
+		y = 1
+		cost = 5
+		prerequisite = { focus = greece_will_rise_again }
+		mutually_exclusive = { focus = SLA_renew_the_mandate focus = SLA_restore_the_crown focus = SLA_parliamentary_crown }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			add_country_leader_role = {
+				character = SLA_dimitrios_holevas
+				promote_leader = yes
+				country_leader = {
+					ideology = marxism
+					traits = { SLA_parish_organizer }
+				}
+			}
+			add_party_popularity = { ideology = communism popularity = 0.25 }
+			add_ideas = SLA_cooperative_charter
+			SLA_ease_recovery_crisis = yes
+		}
+		ai_will_do = { factor = 2 }
+	}
 
+	focus = {
+		id = SLA_close_the_emergency
+		icon = GFX_goal_generic_national_unity
+		x = 37
+		y = 2
+		cost = 5
+		prerequisite = { focus = SLA_renew_the_mandate focus = SLA_restore_the_crown focus = SLA_parliamentary_crown focus = SLA_workers_assembly }
+		prerequisite = { focus = build_schools }
+		completion_reward = {
+			remove_ideas = { time_of_great_catastrophe time_of_great_catastrophe_2 time_of_great_catastrophe_3 }
+			add_stability = 0.04
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 6 }
+	}
 
+	focus = {
+		id = SLA_home_rule_charter
+		icon = GFX_goal_generic_construction
+		x = 37
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_close_the_emergency }
+		completion_reward = {
+			add_ideas = SLA_municipal_charters
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	# The Vault courts
 
+	focus = {
+		id = SLA_vault_trade_desk
+		icon = GFX_goal_generic_improve_relations
+		x = 51
+		y = 0
+		cost = 5
+		completion_reward = {
+			add_political_power = 35
+		}
+		ai_will_do = { factor = 6 }
+	}
 
+	focus = {
+		id = SLA_speedland_machinery
+		icon = GFX_goal_generic_scientific_exchange
+		x = 45
+		y = 1
+		cost = 5
+		prerequisite = { focus = SLA_vault_trade_desk }
+		available = {
+			country_exists = SPE
+			NOT = { has_war_with = SPE }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_tech_bonus = { name = SLA_speedland_automation bonus = 0.35 uses = 1 category = industry }
+			add_opinion_modifier = { target = SPE modifier = medium_increase }
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = SLA_settled_rice_quotas
+		icon = GFX_goal_generic_production
+		x = 45
+		y = 2
+		cost = 5
+		prerequisite = { focus = SLA_speedland_machinery }
+		available = {
+			has_global_flag = SPE_SLA_rice_settled
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_timed_idea = { idea = SLA_rice_ration_book days = 365 }
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = SLA_antonland_works
+		icon = GFX_focus_generic_ally_antonland
+		x = 48
+		y = 1
+		cost = 5
+		prerequisite = { focus = SLA_vault_trade_desk }
+		available = {
+			country_exists = SAL
+			NOT = { has_war_with = SAL }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SAL = { country_event = { id = lean_kingdom.11 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = SLA_riga_freight
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 51
+		y = 1
+		cost = 5
+		prerequisite = { focus = SLA_vault_trade_desk }
+		available = {
+			SLA_lean_lake_open = yes
+			country_exists = GLO
+			NOT = { has_war_with = GLO }
+			GLO = { controls_state = 808 }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			GLO = { country_event = { id = lean_kingdom.12 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = SLA_gogapolis_exhibition
+		icon = GFX_focus_generic_ally_leankingdom
+		x = 54
+		y = 1
+		cost = 5
+		prerequisite = { focus = SLA_vault_trade_desk }
+		available = {
+			country_exists = GOG
+			NOT = { has_war_with = GOG }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			GOG = { country_event = { id = lean_kingdom.13 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = SLA_biter_breakwaters
+		icon = GFX_goal_generic_improve_relations
+		x = 57
+		y = 1
+		cost = 5
+		prerequisite = { focus = SLA_vault_trade_desk }
+		available = {
+			SLA_lean_lake_open = yes
+			country_exists = BIT
+			NOT = { has_war_with = BIT }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			BIT = { country_event = { id = lean_kingdom.14 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = SLA_spoodapolian_winter_kegs
+		icon = GFX_goal_generic_improve_relations
+		x = 60
+		y = 1
+		cost = 5
+		prerequisite = { focus = SLA_vault_trade_desk }
+		available = {
+			country_exists = SPO
+			NOT = { has_war_with = SPO }
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPO = { country_event = { id = lean_kingdom.15 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = vault_pact
+		icon = GFX_goal_generic_major_alliance
+		x = 51
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_vault_trade_desk }
+		prerequisite = { focus = SLA_close_the_emergency }
+		mutually_exclusive = { focus = second_vault_war }
+		available = {
+			is_subject = no
+			is_in_faction = no
+			has_war = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			create_faction = SLA_vault_pact_name
+			set_country_flag = SLA_founded_vault_pact
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = second_vault_war
+		icon = GFX_goal_generic_army_doctrines
+		x = 56
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_vault_trade_desk }
+		prerequisite = { focus = SLA_close_the_emergency }
+		mutually_exclusive = { focus = vault_pact }
+		completion_reward = {
+			add_ideas = SLA_armed_neutrality
+			add_war_support = 0.05
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = invite_rus_to_vault_pact
+		icon = GFX_goal_generic_major_alliance
+		x = 47
+		y = 4
+		cost = 5
+		prerequisite = { focus = vault_pact }
+		available = {
+			SLA_vault_pact_open = yes
+			country_exists = SAL
+			SAL = { SLA_can_join_vault_pact = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SAL = { country_event = { id = lean_kingdom.20 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = invite_fin_to_vault_pact
+		icon = GFX_goal_generic_major_alliance
+		x = 50
+		y = 4
+		cost = 5
+		prerequisite = { focus = vault_pact }
+		available = {
+			SLA_vault_pact_open = yes
+			country_exists = SPO
+			SPO = { SLA_can_join_vault_pact = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPO = { country_event = { id = lean_kingdom.20 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = SLA_invite_gogapolis
+		icon = GFX_goal_generic_major_alliance
+		x = 53
+		y = 4
+		cost = 5
+		prerequisite = { focus = vault_pact }
+		available = {
+			SLA_vault_pact_open = yes
+			country_exists = GOG
+			GOG = { SLA_can_join_vault_pact = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			GOG = { country_event = { id = lean_kingdom.20 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
 
+	focus = {
+		id = SLA_invite_riga
+		icon = GFX_goal_generic_major_alliance
+		x = 56
+		y = 4
+		cost = 5
+		prerequisite = { focus = vault_pact }
+		available = {
+			SLA_vault_pact_open = yes
+			country_exists = GLO
+			GLO = { SLA_can_join_vault_pact = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			GLO = { country_event = { id = lean_kingdom.20 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_joint_staff_offices
+		icon = GFX_goal_generic_army_doctrines
+		x = 51
+		y = 5
+		cost = 5
+		prerequisite = { focus = invite_rus_to_vault_pact focus = invite_fin_to_vault_pact focus = SLA_invite_gogapolis focus = SLA_invite_riga }
+		available = {
+			SLA_vault_pact_open = yes
+			any_other_country = {
+				has_country_flag = SLA_joined_vault_pact
+				is_in_faction_with = SLA
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 25
+			add_ideas = SLA_joint_staff
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# Aegean diplomacy and regional ambitions
+
+	focus = {
+		id = SLA_aegean_desk
+		icon = GFX_goal_generic_improve_relations
+		x = 68
+		y = 0
+		cost = 5
+		completion_reward = {
+			add_political_power = 30
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = bring_albania_into_the_fold
+		icon = GFX_goal_generic_demand_territory
+		x = 63
+		y = 1
+		cost = 7
+		prerequisite = { focus = SLA_aegean_desk }
+		prerequisite = { focus = Greek_guard }
+		available = {
+			date > 1937.1.1
+			is_subject = no
+			country_exists = ALB
+			ALB = { owns_state = 44 is_subject = no }
+			NOT = { is_in_faction_with = ALB }
+			NOT = { has_war_with = ALB }
+			NOT = { has_non_aggression_pact_with = ALB }
+			NOT = { has_wargoal_against = ALB }
+		}
+		cancel_if_invalid = yes
+		bypass = {
+			owns_state = 44
+		}
+		completion_reward = {
+			add_state_claim = 44
+			create_wargoal = { type = take_state_focus target = ALB generator = { 44 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = alb_intergrate
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 63
+		y = 2
+		cost = 7
+		prerequisite = { focus = bring_albania_into_the_fold }
+		available = {
+			owns_state = 44
+			controls_state = 44
+			NOT = { has_war_with = ALB }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_state_core = 44
+			44 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = bring_macedonia_into_the_fold
+		icon = GFX_goal_generic_demand_territory
+		x = 66
+		y = 1
+		cost = 7
+		prerequisite = { focus = SLA_aegean_desk }
+		prerequisite = { focus = Greek_guard }
+		available = {
+			date > 1937.1.1
+			is_subject = no
+			country_exists = YUG
+			YUG = { owns_state = 106 is_subject = no }
+			NOT = { is_in_faction_with = YUG }
+			NOT = { has_war_with = YUG }
+			NOT = { has_non_aggression_pact_with = YUG }
+			NOT = { has_wargoal_against = YUG }
+		}
+		cancel_if_invalid = yes
+		bypass = {
+			owns_state = 106
+		}
+		completion_reward = {
+			add_state_claim = 106
+			create_wargoal = { type = take_state_focus target = YUG generator = { 106 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = mac_intergrate
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 66
+		y = 2
+		cost = 7
+		prerequisite = { focus = bring_macedonia_into_the_fold }
+		available = {
+			owns_state = 106
+			controls_state = 106
+			NOT = { has_war_with = YUG }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_state_core = 106
+			106 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = greece_reclaim_its_glory
+		icon = GFX_goal_generic_demand_territory
+		x = 69
+		y = 1
+		cost = 7
+		prerequisite = { focus = SLA_aegean_desk }
+		prerequisite = { focus = Greek_guard }
+		available = {
+			date > 1937.1.1
+			is_subject = no
+			country_exists = BUL
+			BUL = { owns_state = 212 is_subject = no }
+			NOT = { is_in_faction_with = BUL }
+			NOT = { has_war_with = BUL }
+			NOT = { has_non_aggression_pact_with = BUL }
+			NOT = { has_wargoal_against = BUL }
+		}
+		cancel_if_invalid = yes
+		bypass = {
+			owns_state = 212
+		}
+		completion_reward = {
+			add_state_claim = 212
+			create_wargoal = { type = take_state_focus target = BUL generator = { 212 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = bul_intergrate
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 69
+		y = 2
+		cost = 7
+		prerequisite = { focus = greece_reclaim_its_glory }
+		available = {
+			owns_state = 212
+			controls_state = 212
+			NOT = { has_war_with = BUL }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_state_core = 212
+			212 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = the_inevitable
+		icon = GFX_goal_generic_demand_territory
+		x = 72
+		y = 1
+		cost = 7
+		prerequisite = { focus = SLA_aegean_desk }
+		prerequisite = { focus = Greek_guard }
+		available = {
+			date > 1937.1.1
+			is_subject = no
+			country_exists = TUR
+			TUR = { owns_state = 797 is_subject = no }
+			NOT = { is_in_faction_with = TUR }
+			NOT = { has_war_with = TUR }
+			NOT = { has_non_aggression_pact_with = TUR }
+			NOT = { has_wargoal_against = TUR }
+		}
+		cancel_if_invalid = yes
+		bypass = {
+			owns_state = 797
+		}
+		completion_reward = {
+			add_state_claim = 797
+			create_wargoal = { type = take_state_focus target = TUR generator = { 797 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = tur_intergrate
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 72
+		y = 2
+		cost = 7
+		prerequisite = { focus = the_inevitable }
+		available = {
+			owns_state = 797
+			controls_state = 797
+			NOT = { has_war_with = TUR }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_state_core = 797
+			797 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = ask_for_cyprus
+		icon = GFX_goal_generic_improve_relations
+		x = 76
+		y = 1
+		cost = 5
+		prerequisite = { focus = SLA_aegean_desk }
+		available = {
+			country_exists = ENG
+			NOT = { has_war_with = ENG }
+			ENG = { owns_state = 183 controls_state = 183 }
+		}
+		cancel_if_invalid = yes
+		bypass = {
+			owns_state = 183
+		}
+		completion_reward = {
+			ENG = { country_event = { id = lean_kingdom.31 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = ask_for_rodos
+		icon = GFX_goal_generic_improve_relations
+		x = 79
+		y = 1
+		cost = 5
+		prerequisite = { focus = SLA_aegean_desk }
+		available = {
+			country_exists = ITA
+			NOT = { has_war_with = ITA }
+			ITA = { owns_state = 164 controls_state = 164 }
+		}
+		cancel_if_invalid = yes
+		bypass = {
+			owns_state = 164
+		}
+		completion_reward = {
+			ITA = { country_event = { id = lean_kingdom.32 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = rebuild_the_colossus
+		icon = GFX_goal_generic_construction2
+		x = 79
+		y = 2
+		cost = 5
+		prerequisite = { focus = ask_for_rodos }
+		available = {
+			owns_state = 164
+			controls_state = 164
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = new_colossus_of_rhodes
+			164 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = balkan_supremacy
+		icon = GFX_goal_generic_national_unity
+		x = 68
+		y = 3
+		cost = 7
+		prerequisite = { focus = SLA_close_the_emergency }
+		prerequisite = { focus = alb_intergrate focus = mac_intergrate focus = bul_intergrate focus = tur_intergrate }
+		available = {
+			has_war = no
+			is_subject = no
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_cosmetic_tag = SLA_greater_greece
+			add_ideas = victorious_spirit_1
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_thessaloniki_accord
+		icon = GFX_goal_generic_improve_relations
+		x = 63
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_aegean_desk }
+		available = {
+			country_exists = GRE
+			NOT = { has_war_with = GRE }
+			GRE = { owns_state = 731 controls_state = 731 }
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		bypass = { owns_state = 731 }
+		completion_reward = {
+			GRE = { country_event = { id = lean_kingdom.33 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = upgrade_thesaloniki
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 65
+		y = 4
+		cost = 5
+		prerequisite = { focus = SLA_thessaloniki_accord }
+		available = {
+			owns_state = 731
+			controls_state = 731
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_state_core = 731
+			731 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			731 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = move_to_constantinople
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 72
+		y = 4
+		cost = 5
+		prerequisite = { focus = balkan_supremacy }
+		prerequisite = { focus = tur_intergrate }
+		available = {
+			owns_state = 797
+			controls_state = 797
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_capital = { state = 797 }
+			797 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = revive_byz
+		icon = GFX_goal_generic_political_pressure
+		x = 72
+		y = 5
+		cost = 5
+		prerequisite = { focus = move_to_constantinople }
+		mutually_exclusive = { focus = finish_what_alexander_started }
+		available = {
+			owns_state = 797
+			controls_state = 797
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SLA_byzantine_chanceries
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = finish_what_alexander_started
+		icon = GFX_goal_generic_army_doctrines
+		x = 66
+		y = 5
+		cost = 5
+		prerequisite = { focus = balkan_supremacy }
+		prerequisite = { focus = mac_intergrate }
+		mutually_exclusive = { focus = revive_byz }
+		available = {
+			owns_state = 106
+			controls_state = 106
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = SLA_alexander_the_great
+			army_experience = 30
+			add_ideas = SLA_alexanders_staff
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+}
