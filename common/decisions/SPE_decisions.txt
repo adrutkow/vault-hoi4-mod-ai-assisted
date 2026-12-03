@@ -1,45 +1,127 @@
-SPE_faith_decisions_category = {
-    SPE_recruit_holy_militia = {
-        icon = infiltrate_state
-        available = {
-            any_owned_state = { is_controlled_by = ROOT }
-            check_variable = { SPE_faith > 49 }
-        }
-        days_re_enable = 90
-        complete_effect = {
-            subtract_from_variable = {
-                var = SPE_faith
-                value = 50
-            }
-            division_template = { 
-                name = "Peasant Militia"
-                division_names_group = POL_INF_01
-                is_locked = yes
-                regiments = { 
-                    infantry = { x = 0 y = 0 }
-                    infantry = { x = 1 y = 0 }
-                    infantry = { x = 2 y = 0 }
-                    infantry = { x = 3 y = 0 }
-
-                    infantry = { x = 0 y = 1 }
-                    infantry = { x = 1 y = 1 }
-                }
-                support = {
-                    
-                }
-            }
-			random_owned_controlled_state = {
-				hidden_effect = {
-					create_unit = { 
-						division = "name = \"We love god\" division_template = \"Peasant Militia\" start_experience_factor = 0.5"
-						owner = ROOT
-					}
-					create_unit = { 
-						division = "name = \"We love god\" division_template = \"Peasant Militia\" start_experience_factor = 0.5"
-						owner = ROOT
-					}
+SPE_pollution_decisions_category = {
+	SPE_clean_the_fumes = {
+		icon = generic_industry
+		cost = 35
+		days_re_enable = 120
+		available = { check_variable = { SPE_pollution > 24 } }
+		complete_effect = {
+			SPE_change_pollution = { AMOUNT = -25 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { SPE_pollution < 65 }
+					SPE_can_face_biters = no
 				}
 			}
-        }
-    }
+		}
+	}
+}
+
+SPE_faith_decisions_category = {
+	SPE_recruit_holy_militia = {
+		icon = infiltrate_state
+		cost = 25
+		days_re_enable = 120
+		visible = { has_completed_focus = SPE_establish_holy_orders }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SPE_faith_50_tt
+				check_variable = { SPE_faith > 49 }
+			}
+			any_owned_state = { is_controlled_by = SPE }
+		}
+		complete_effect = {
+			SPE_change_faith = { AMOUNT = -50 }
+			SPE_ensure_holy_militia = yes
+			random_owned_controlled_state = {
+				create_unit = {
+					division = "name = \"Holy Militia Volunteers\" division_template = \"Holy Militia\" start_equipment_factor = 0.6"
+					owner = SPE
+				}
+			}
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_war = no }
+		}
+	}
+
+	SPE_parish_relief = {
+		icon = generic_political_discourse
+		days_re_enable = 180
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SPE_faith_30_tt
+				check_variable = { SPE_faith > 29 }
+			}
+			has_stability < 0.90
+		}
+		complete_effect = {
+			SPE_change_faith = { AMOUNT = -30 }
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	SPE_clean_air_vigil = {
+		icon = generic_industry
+		days_re_enable = 120
+		visible = { has_completed_focus = SPE_make_religion_mandatory }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SPE_faith_30_tt
+				check_variable = { SPE_faith > 29 }
+			}
+			check_variable = { SPE_pollution > 19 }
+		}
+		complete_effect = {
+			SPE_change_faith = { AMOUNT = -30 }
+			SPE_change_pollution = { AMOUNT = -20 }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = {
+				factor = 0
+				OR = {
+					check_variable = { SPE_pollution < 60 }
+					SPE_can_face_biters = no
+				}
+			}
+		}
+	}
+}
+
+SPE_baltic_diplomacy_category = {
+	SPE_reopen_warsaw_talks = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = {
+			has_completed_focus = SPE_ally_poland
+			NOT = { has_country_flag = SPE_warsaw_pact_signed }
+		}
+		available = {
+			SPE_can_offer_warsaw_pact = yes
+			NOT = { has_country_flag = SPE_warsaw_talks_cooldown }
+		}
+		complete_effect = { SPE_request_warsaw_pact = yes }
+		ai_will_do = { factor = 1 }
+	}
+
+	SPE_reopen_berlin_talks = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = {
+			has_completed_focus = SPE_ally_germany
+			NOT = { has_country_flag = SPE_berlin_pact_signed }
+		}
+		available = {
+			SPE_can_offer_berlin_pact = yes
+			NOT = { has_country_flag = SPE_berlin_talks_cooldown }
+		}
+		complete_effect = { SPE_request_berlin_pact = yes }
+		ai_will_do = { factor = 1 }
+	}
 }

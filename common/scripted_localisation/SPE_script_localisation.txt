@@ -1,20 +1,3 @@
-defined_text = {
-    name = GetSPEFaithValue
-    text = {
-        trigger = {
-            check_variable = {
-                var = SPE_faith
-                value = 100
-                compare = greater_than
-            }
-        }
-        localization_key = SPE_FAITH_MORE_THAN_100
-    }
-    text = {
-        localization_key = SPE_FAITH_LESS_THAN_100
-    }
-}
-
 defined_text = { 
 	name = GetNenikikamenDesc
 	text = {

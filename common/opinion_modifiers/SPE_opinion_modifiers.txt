@@ -1,10 +1,6 @@
 opinion_modifiers = {
-	BIT_hates_SPE = {
-		value = -2000
-	}
-
-	SPE_hates_BIT = {
-		value = -2000
+	SPE_biter_cloud_grievance = {
+		value = -40
 	}
 
 	SPE_likes_SAL = {
@@ -17,10 +13,6 @@ opinion_modifiers = {
 
 	SPE_likes_GLO = {
 		value = 1
-	}
-
-	SPE_hates_FRA = {
-		value = -999999
 	}
 
 	SPE_hates_BEL = {

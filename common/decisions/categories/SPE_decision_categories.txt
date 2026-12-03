@@ -1,4 +1,15 @@
+SPE_pollution_decisions_category = {
+	visible_when_empty = yes
+	allowed = { original_tag = SPE }
+	visible = { has_completed_focus = SPE_industry_efforts }
+}
+
 SPE_faith_decisions_category = {
-    allowed = { original_tag = SPE }
-    visible = { has_completed_focus = SPE_follow_allah }
+	allowed = { original_tag = SPE }
+	visible = { SPE_has_chosen_faith = yes }
+}
+
+SPE_baltic_diplomacy_category = {
+	allowed = { original_tag = SPE }
+	visible = { has_completed_focus = SPE_baltic_crossroads }
 }

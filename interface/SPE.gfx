@@ -262,12 +262,12 @@ spriteTypes = {
 
 	spriteType = {
 		name = "GFX_SPE_infantry_weapons2_medium"
-		texturefile = "gfx/interface/SPE/spe_improved_infantry_weapons.dds"
+		texturefile = "gfx/interface/SPE/aspe_improved_infantry_weapons.dds"
 	}
 
 	spriteType = {
 		name = "GFX_SPE_infantry_weapons3_medium"
-		texturefile = "gfx/interface/SPE/spe_advanced_infantry_weapons.dds"
+		texturefile = "gfx/interface/SPE/aspe_advanced_infantry_weapons.dds"
 	}
 
     spriteType = {
@@ -291,7 +291,7 @@ spriteTypes = {
     }
 
 	spriteType = {
-    	name = "GFX_unit_power_armor_infantry_icon_medium"
+		name = "GFX_unit_SPE_power_armor_infantry_icon_medium"
     	texturefile = "gfx/interface/SPE/unit_power_armor_icon.dds"
 		noOfFrames = 2
 	}
@@ -303,13 +303,13 @@ spriteTypes = {
 	}
 
 	spriteType = {
-    	name = "GFX_unit_power_armor_infantry_icon_medium_white"
+		name = "GFX_unit_SPE_power_armor_infantry_icon_medium_white"
     	texturefile = "gfx/interface/SPE/onmap_unit_power_armor_icon.dds"
 		noOfFrames = 2
 	}
 
 	spriteType = {
-		name = "GFX_unit_power_armor_infantry_icon_small"
+		name = "GFX_unit_SPE_power_armor_infantry_icon_small"
 		texturefile = "gfx/interface/SPE/unit_powerarmor_icon_small.dds"
 		legacy_lazy_load = no
 		noOfFrames = 2

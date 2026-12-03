@@ -1,19 +1,17 @@
 ﻿capital = 85
 oob = "SPE_1936"
-# Starting tech
+set_research_slots = 2
+add_ideas = limited_conscription
+
 set_technology = {
-	infantry_weapons = 0
+	infantry_weapons = 1
+	infantry_weapons1 = 1
+	tech_support = 1
+	basic_train = 1
 }
 
-set_variable = {
-    var = SPE_faith
-    value = 67
-}
-
-create_wargoal = {
-    type = annex_everything
-    target = BIT
-}
+set_variable = { var = SPE_faith value = 0 }
+set_variable = { var = SPE_pollution value = 0 }
 
 recruit_character = SPE_adam_the_first
 recruit_character = SPE_krzyk_brzeszczykiewicz
@@ -25,11 +23,6 @@ recruit_character = SPE_remag_torio
 
 set_convoys = 20
 
-
-add_opinion_modifier = {
-	target = BIT
-	modifier = SPE_hates_BIT
-}
 
 add_opinion_modifier = {
 	target = SAL
@@ -57,11 +50,6 @@ add_opinion_modifier = {
 }
 
 add_opinion_modifier = {
-	target = FRA
-	modifier = SPE_hates_FRA
-}
-
-add_opinion_modifier = {
 	target = BEL
 	modifier = SPE_hates_BEL
 }
@@ -72,17 +60,6 @@ add_opinion_modifier = {
 }
 
 1939.1.1 = {
-	
-	#generic focuses
-	complete_national_focus = army_effort
-	complete_national_focus = equipment_effort
-	complete_national_focus = motorization_effort
-	complete_national_focus = aviation_effort
-	complete_national_focus = naval_effort
-	complete_national_focus = large_navy
-	complete_national_focus = industrial_effort
-	complete_national_focus = construction_effort
-	complete_national_focus = production_effort
 	
 	set_technology = {
 		tech_support = 1

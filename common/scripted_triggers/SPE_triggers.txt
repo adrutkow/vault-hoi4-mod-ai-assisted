@@ -1,0 +1,77 @@
+SPE_has_chosen_faith = {
+	has_completed_focus = SPE_reject_unholy_technology
+}
+
+# These triggers are evaluated in Speedland's scope, including from treaty events.
+SPE_can_face_biters = {
+	country_exists = BIT
+	has_capitulated = no
+	NOR = {
+		has_war_with = BIT
+		has_truce_with = BIT
+		is_in_faction_with = BIT
+		is_subject_of = BIT
+	}
+	BIT = {
+		has_capitulated = no
+		NOT = { is_subject_of = SPE }
+	}
+}
+
+SPE_can_offer_warsaw_pact = {
+	is_subject = no
+	has_capitulated = no
+	NOR = {
+		has_war_with = POL
+		is_in_faction_with = GER
+	}
+	country_exists = POL
+	POL = {
+		is_subject = no
+		has_capitulated = no
+		NOT = { is_in_faction_with = GER }
+	}
+}
+
+SPE_can_offer_berlin_pact = {
+	is_subject = no
+	has_capitulated = no
+	NOR = {
+		has_war_with = GER
+		is_in_faction_with = POL
+	}
+	country_exists = GER
+	GER = {
+		is_subject = no
+		has_capitulated = no
+		NOT = { is_in_faction_with = POL }
+	}
+}
+
+SPE_can_form_polish_union = {
+	SPE_can_offer_warsaw_pact = yes
+	has_country_flag = SPE_warsaw_pact_signed
+	POL = { has_war = no controls_state = 10 }
+	has_war = no
+	OR = {
+		is_in_faction_with = POL
+		POL = { is_in_faction = no }
+	}
+}
+
+SPE_can_form_german_union = {
+	SPE_can_offer_berlin_pact = yes
+	has_country_flag = SPE_berlin_pact_signed
+	has_war = no
+	is_in_faction_with = GER
+	GER = { has_war = no }
+	num_of_factories > 34
+	num_of_factories > GER.num_of_factories
+}
+
+SPE_is_polish_union = {
+	OR = {
+		has_country_flag = SPE_polish_union_formed
+		has_cosmetic_tag = SPEPOL
+	}
+}

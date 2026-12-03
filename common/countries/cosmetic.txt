@@ -1,4 +1,9 @@
 SPEPOL = {
-	color = rgb { 153 0 0}
-	color_ui = rbg { 0 255 255}
+	color = rgb { 153 0 0 }
+	color_ui = rgb { 153 0 0 }
+}
+
+SPE_imperial = {
+	color = rgb { 171 122 42 }
+	color_ui = rgb { 171 122 42 }
 }

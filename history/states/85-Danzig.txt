@@ -8,6 +8,7 @@ state = {
 	history = {
 
 		owner = SPE
+		add_core_of = SPE
 		controller = SPE
 
 		victory_points = {

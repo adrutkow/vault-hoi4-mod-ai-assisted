@@ -32,10 +32,10 @@
  trait_bit_biter:0 "Biter trait"
 
  # EVENTS
- biters.1.t:0 "This pollution stinks!"
- biters.1.d:0 "RARGRGHHHHHHHHHH"
- biters.1.a:0 "RAHHHHHHHHHHHH!!!"
- biters.1.b:0 "Hold up..."
+ biters.1.t:0 "The Cloud Has Reached Every Nest"
+ biters.1.d:0 "The water tastes of the coastal works. A warning and a raid have done nothing to stop the cloud. The nests can attack the factories or wait for the wind to turn."
+ biters.1.a:0 "Tear down the factories!"
+ biters.1.b:0 "Hold the nests back for now."
 
  # FOCUSES
  BIT_national_focus:0 "Biter focus"

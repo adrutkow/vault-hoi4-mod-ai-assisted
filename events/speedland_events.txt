@@ -1,30 +1,201 @@
 add_namespace = speedland
 
 country_event = {
-	id = speedland.1
-	title = speedland.1.t
-	desc = speedland.1.d
-	picture = GFX_report_event_polish_tanks_01
-	
+	id = speedland.2
+	title = speedland.2.t
+	desc = speedland.2.d
 	is_triggered_only = yes
+
 	option = {
-		name = speedland.1.a
-		ai_chance = { factor = 10 }
-		add_ideas = fascist_influence
-		add_state_claim = 198
-		add_state_claim = 199
-		add_state_claim = 201
+		name = speedland.2.a
+		trigger = { SPE = { SPE_can_offer_warsaw_pact = yes } }
+		ai_chance = { factor = 9 }
+		SPE = {
+			SPE_sign_baltic_pact = {
+				PARTNER = POL
+				LEADER = SPE
+				INVITEE = POL
+				FACTION = SPE_warsaw_pact_name
+			}
+			set_country_flag = SPE_warsaw_pact_signed
+			country_event = { id = speedland.3 }
+		}
 	}
+
 	option = {
-		name = speedland.1.b
-		ai_chance = { factor = 10 }
-		add_opinion_modifier = { target = SOV modifier = medium_increase }
+		name = speedland.2.b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				SPE = { SPE_can_offer_warsaw_pact = yes }
+			}
+		}
+		SPE = { country_event = { id = speedland.4 } }
 	}
 }
 
 country_event = {
-    id = speedland.debug
-    title = speedland.debug.t
-    desc = speedland.debug.d
-    is_triggered_only = yes
+	id = speedland.3
+	title = speedland.3.t
+	desc = speedland.3.d
+	is_triggered_only = yes
+	option = { name = speedland.3.a }
+}
+
+country_event = {
+	id = speedland.4
+	title = speedland.4.t
+	desc = speedland.4.d
+	is_triggered_only = yes
+	option = { name = speedland.4.a }
+}
+
+country_event = {
+	id = speedland.5
+	title = speedland.5.t
+	desc = speedland.5.d
+	is_triggered_only = yes
+
+	option = {
+		name = speedland.5.a
+		trigger = { SPE = { SPE_can_form_polish_union = yes } }
+		ai_chance = { factor = 1 }
+		SPE = {
+			SPE_integrate_partner = { PARTNER = POL COSMETIC_TAG = SPEPOL }
+			set_country_flag = SPE_polish_union_formed
+			if = {
+				limit = { owns_state = 10 controls_state = 10 }
+				set_capital = { state = 10 }
+			}
+			add_stability = 0.05
+			country_event = { id = speedland.6 }
+		}
+	}
+
+	option = {
+		name = speedland.5.b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				SPE = { SPE_can_form_polish_union = yes }
+			}
+		}
+		SPE = { country_event = { id = speedland.7 } }
+	}
+}
+
+country_event = {
+	id = speedland.6
+	title = speedland.6.t
+	desc = speedland.6.d
+	is_triggered_only = yes
+	option = { name = speedland.6.a }
+}
+
+country_event = {
+	id = speedland.7
+	title = speedland.7.t
+	desc = speedland.7.d
+	is_triggered_only = yes
+	option = { name = speedland.7.a }
+}
+
+country_event = {
+	id = speedland.8
+	title = speedland.8.t
+	desc = speedland.8.d
+	is_triggered_only = yes
+
+	option = {
+		name = speedland.8.a
+		trigger = { SPE = { SPE_can_offer_berlin_pact = yes } }
+		ai_chance = { factor = 9 }
+		SPE = {
+			SPE_sign_baltic_pact = {
+				PARTNER = GER
+				LEADER = GER
+				INVITEE = SPE
+				FACTION = SPE_berlin_pact_name
+			}
+			set_country_flag = SPE_berlin_pact_signed
+			country_event = { id = speedland.3 }
+		}
+	}
+
+	option = {
+		name = speedland.8.b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				SPE = { SPE_can_offer_berlin_pact = yes }
+			}
+		}
+		SPE = { country_event = { id = speedland.4 } }
+	}
+}
+
+country_event = {
+	id = speedland.9
+	title = speedland.9.t
+	desc = speedland.9.d
+	is_triggered_only = yes
+
+	option = {
+		name = speedland.9.a
+		trigger = { SPE = { SPE_can_form_german_union = yes } }
+		ai_chance = { factor = 4 }
+		SPE = {
+			SPE_integrate_partner = { PARTNER = GER COSMETIC_TAG = SPE_imperial }
+			add_stability = 0.05
+			country_event = { id = speedland.10 }
+		}
+	}
+
+	option = {
+		name = speedland.9.b
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				SPE = { SPE_can_form_german_union = yes }
+			}
+		}
+		SPE = { country_event = { id = speedland.7 } }
+	}
+}
+
+country_event = {
+	id = speedland.10
+	title = speedland.10.t
+	desc = speedland.10.d
+	is_triggered_only = yes
+	option = { name = speedland.10.a }
+}
+
+country_event = {
+	id = speedland.20
+	title = speedland.20.t
+	desc = speedland.20.d
+	is_triggered_only = yes
+	option = { name = speedland.20.a }
+}
+
+country_event = {
+	id = speedland.21
+	title = speedland.21.t
+	desc = speedland.21.d
+	is_triggered_only = yes
+	immediate = { add_timed_idea = { idea = SPE_biter_raids days = 60 } }
+	option = { name = speedland.21.a }
+}
+
+country_event = {
+	id = speedland.22
+	title = speedland.22.t
+	desc = speedland.22.d
+	is_triggered_only = yes
+	option = { name = speedland.22.a }
 }

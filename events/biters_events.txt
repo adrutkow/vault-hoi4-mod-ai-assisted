@@ -4,26 +4,33 @@ country_event = {
 	id = biters.1
 	title = biters.1.t
 	desc = biters.1.d
-	picture = GFX_report_event_polish_tanks_01
-	
 	is_triggered_only = yes
+
 	option = {
 		name = biters.1.a
-		ai_chance = { factor = 100 }
-		declare_war_on = {
-			target = SPE
-			type = annex_everything
+		trigger = {
+			SPE = {
+				SPE_can_face_biters = yes
+				check_variable = { SPE_pollution > 89 }
+			}
 		}
+		ai_chance = { factor = 10 }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = BIT }
+		declare_war_on = { target = SPE type = annex_everything }
+		SPE = { country_event = { id = speedland.22 } }
 	}
+
 	option = {
 		name = biters.1.b
-		ai_chance = { factor = 10 }
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 0
+				SPE = {
+					SPE_can_face_biters = yes
+					check_variable = { SPE_pollution > 89 }
+				}
+			}
+		}
 	}
-}
-
-country_event = {
-    id = biters.debug
-    title = biters.debug.t
-    desc = biters.debug.d
-    is_triggered_only = yes
 }

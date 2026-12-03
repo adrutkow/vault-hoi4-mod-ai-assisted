@@ -1,0 +1,92 @@
+SPE_change_pollution = {
+	add_to_variable = { var = SPE_pollution value = $AMOUNT$ }
+	clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+}
+
+SPE_change_faith = {
+	add_to_variable = { var = SPE_faith value = $AMOUNT$ }
+	clamp_variable = { var = SPE_faith min = 0 max = 150 }
+}
+
+# Do not pull either signatory out of an existing faction. If they cannot share
+# one, mutual guarantees and military access still make the treaty useful.
+SPE_sign_baltic_pact = {
+	give_military_access = $PARTNER$
+	$PARTNER$ = { give_military_access = SPE }
+	if = {
+		limit = {
+			is_in_faction = no
+			$PARTNER$ = { is_in_faction = no }
+		}
+		$LEADER$ = {
+			create_faction = $FACTION$
+			add_to_faction = $INVITEE$
+		}
+	}
+	else_if = {
+		limit = {
+			is_in_faction = no
+			$PARTNER$ = { is_faction_leader = yes }
+		}
+		$PARTNER$ = { add_to_faction = SPE }
+	}
+	else_if = {
+		limit = {
+			is_faction_leader = yes
+			$PARTNER$ = { is_in_faction = no }
+		}
+		add_to_faction = $PARTNER$
+	}
+	if = {
+		limit = { NOT = { is_in_faction_with = $PARTNER$ } }
+		give_guarantee = $PARTNER$
+		$PARTNER$ = { give_guarantee = SPE }
+	}
+}
+
+SPE_integrate_partner = {
+	if = {
+		limit = {
+			is_in_faction_with = $PARTNER$
+			$PARTNER$ = { is_faction_leader = yes }
+		}
+		set_faction_leader = yes
+	}
+	$PARTNER$ = {
+		every_owned_state = {
+			limit = { is_core_of = $PARTNER$ }
+			add_core_of = SPE
+		}
+	}
+	annex_country = { target = $PARTNER$ transfer_troops = yes }
+	set_cosmetic_tag = $COSMETIC_TAG$
+}
+
+SPE_request_warsaw_pact = {
+	set_country_flag = { flag = SPE_warsaw_talks_cooldown days = 180 }
+	POL = { country_event = { id = speedland.2 } }
+}
+
+SPE_request_berlin_pact = {
+	set_country_flag = { flag = SPE_berlin_talks_cooldown days = 180 }
+	GER = { country_event = { id = speedland.8 } }
+}
+
+SPE_ensure_holy_militia = {
+	if = {
+		limit = { NOT = { has_template = "Holy Militia" } }
+		division_template = {
+			name = "Holy Militia"
+			priority = 1
+			is_locked = yes
+			regiments = {
+				infantry = { x = 0 y = 0 }
+				infantry = { x = 0 y = 1 }
+				infantry = { x = 0 y = 2 }
+				infantry = { x = 1 y = 0 }
+				infantry = { x = 1 y = 1 }
+				infantry = { x = 1 y = 2 }
+			}
+		}
+	}
+}

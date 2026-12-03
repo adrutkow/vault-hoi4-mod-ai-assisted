@@ -1,9 +1,9 @@
 focus_tree = {
 	id = speedland_focus
-	
+
 	country = {
 		factor = 0
-		
+
 		modifier = {
 			add = 10
 			tag = SPE
@@ -23,12 +23,13 @@ focus_tree = {
 		cost = 5
 
 		ai_will_do = {
-			factor = 10
+			factor = 5
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
+			unlock_decision_category_tooltip = SPE_pollution_decisions_category
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -37,7 +38,7 @@ focus_tree = {
 		id = SPE_automation_1
 		icon = GFX_focus_automation_1
 		relative_position_id = SPE_industry_efforts
-		
+
 		x = 0
 		y = 1
 		cost = 5
@@ -46,22 +47,23 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			factor = 10
+			factor = 5
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
+			add_ideas = SPE_burner_assemblers
+			SPE_change_pollution = { AMOUNT = 5 }
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 		}
 	}
-
 
 	focus = {
 		id = SPE_electronics
 		icon = GFX_focus_electronics
 		relative_position_id = SPE_automation_1
-		
+
 		x = -2
 		y = 1
 		cost = 5
@@ -70,13 +72,10 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			factor = 10
+			factor = 3
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			add_tech_bonus = { name = SPE_electronics bonus = 0.5 uses = 1 category = electronics }
 		}
 	}
 
@@ -84,7 +83,7 @@ focus_tree = {
 		id = SPE_mining_drill_1
 		icon = GFX_focus_mining_drill_1
 		relative_position_id = SPE_automation_1
-		
+
 		x = 2
 		y = 1
 		cost = 5
@@ -93,13 +92,10 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			factor = 10
+			factor = 3
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			capital_scope = { add_resource = { type = steel amount = 8 } }
 		}
 	}
 
@@ -107,22 +103,20 @@ focus_tree = {
 		id = SPE_automation_2
 		icon = GFX_focus_automation_2
 		relative_position_id = SPE_automation_1
-		
+
 		x = 0
 		y = 2
-		cost = 5
+		cost = 7
 		prerequisite = {
 			focus = SPE_automation_1
 		}
-	
+
 		ai_will_do = {
-			factor = 10
+			factor = 3
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			swap_ideas = { remove_idea = SPE_burner_assemblers add_idea = SPE_electric_assemblers }
+			SPE_change_pollution = { AMOUNT = 8 }
 		}
 	}
 
@@ -130,7 +124,7 @@ focus_tree = {
 		id = SPE_advanced_circuits
 		icon = GFX_focus_advanced_circuits
 		relative_position_id = SPE_automation_2
-		
+
 		x = -2
 		y = 1
 		cost = 5
@@ -142,13 +136,10 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			factor = 10
+			factor = 3
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			add_tech_bonus = { name = SPE_advanced_circuits bonus = 0.75 uses = 1 category = electronics }
 		}
 	}
 
@@ -156,21 +147,23 @@ focus_tree = {
 		id = SPE_automation_3
 		icon = GFX_focus_automation_3
 		relative_position_id = SPE_automation_1
-		
+
 		x = 0
 		y = 4
-		cost = 5
+		cost = 10
 		prerequisite = {
 			focus = SPE_automation_2
 		}
 
 		ai_will_do = {
-			factor = 10
+			factor = 3
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
+			swap_ideas = { remove_idea = SPE_electric_assemblers add_idea = SPE_assembly_network }
+			SPE_change_pollution = { AMOUNT = 12 }
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
 		}
 	}
@@ -179,7 +172,7 @@ focus_tree = {
 		id = SPE_processing_units
 		icon = GFX_focus_processing_units
 		relative_position_id = SPE_automation_3
-		
+
 		x = -2
 		y = 1
 		cost = 5
@@ -191,37 +184,31 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			factor = 10
+			factor = 3
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			add_tech_bonus = { name = SPE_processing_units bonus = 0.5 uses = 1 category = industry }
+			add_stability = 0.03
 		}
 	}
-
 
 	focus = {
 		id = SPE_quantum_processing
 		icon = GFX_focus_quantum_processing
 		relative_position_id = SPE_processing_units
-		
+
 		x = -1
 		y = 1
-		cost = 5
+		cost = 10
 		prerequisite = {
 			focus = SPE_processing_units
 		}
 
 		ai_will_do = {
-			factor = 10
+			factor = 3
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			add_research_slot = 1
 		}
 	}
 
@@ -229,7 +216,7 @@ focus_tree = {
 		id = SPE_mining_drill_2
 		icon = GFX_focus_mining_drill_2
 		relative_position_id = SPE_automation_3
-		
+
 		x = 2
 		y = 1
 		cost = 5
@@ -241,22 +228,21 @@ focus_tree = {
 		}
 
 		ai_will_do = {
-			factor = 10
+			factor = 3
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
+			capital_scope = {
+				add_resource = { type = steel amount = 6 }
+				add_resource = { type = aluminium amount = 6 }
 			}
+			SPE_change_pollution = { AMOUNT = 5 }
 		}
 	}
-
 
 	############################
 	####  MILITARY SECTION  ####
 	############################
 
-	#TODO: make it give cheaper doctrine or whatever
 	focus = {
 		id = SPE_war_efforts
 		icon = GFX_focus_SWI_issue_war_bonds
@@ -265,17 +251,15 @@ focus_tree = {
 		cost = 5
 
 		ai_will_do = {
-			factor = 10
+			factor = 4
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			army_experience = 15
+			add_war_support = 0.05
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 300 producer = SPE }
 		}
 	}
 
-	#TODO: idk
 	focus = {
 		id = SPE_weaponize_strawberry_elephant
 		icon = GFX_focus_weaponize_strawberry_elephant
@@ -287,17 +271,14 @@ focus_tree = {
 		}
 		cost = 5
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			add_timed_idea = { idea = SPE_strawberry_corps days = 365 }
+			add_manpower = 2000
 		}
 	}
 
-	#TODO: make it give +10% defense or something
 	focus = {
 		id = SPE_gun_turrets
 		icon = GFX_focus_gun_turrets
@@ -309,12 +290,17 @@ focus_tree = {
 		}
 		cost = 5
 		ai_will_do = {
-			factor = 10
+			factor = 4
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
+			add_ideas = SPE_gun_turret_grid
+			if = {
+				limit = { owns_state = 85 controls_state = 85 }
+				85 = { add_building_construction = { type = bunker level = 1 province = 362 instant_build = yes } }
+			}
+			if = {
+				limit = { owns_state = 807 controls_state = 807 }
+				807 = { add_building_construction = { type = bunker level = 1 province = 3295 instant_build = yes } }
 			}
 		}
 	}
@@ -330,16 +316,20 @@ focus_tree = {
 		}
 		cost = 5
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
+			set_technology = { SPE_power_armor1_tech = 1 }
+			division_template = {
+				name = "Power Armor Detachment"
+				regiments = {
+					SPE_power_armor_infantry = { x = 0 y = 0 }
+					SPE_power_armor_infantry = { x = 0 y = 1 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+				}
 			}
-			set_technology = {
-        		SPE_power_armor1_tech = 1
-    		}
+			add_equipment_to_stockpile = { type = SPE_power_armor_equipment_1 amount = 40 producer = SPE }
 		}
 	}
 
@@ -354,13 +344,11 @@ focus_tree = {
 		}
 		cost = 5
 		ai_will_do = {
-			factor = 10
+			factor = 4
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			army_experience = 10
+			add_tech_bonus = { name = SPE_military_1 bonus = 0.5 uses = 1 category = infantry_weapons }
 		}
 	}
 
@@ -371,17 +359,18 @@ focus_tree = {
 		x = 0
 		y = 3
 		prerequisite = {
-			focus = SPE_war_efforts
+			focus = SPE_military_1
 		}
 		cost = 5
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
+			army_experience = 10
 		}
 	}
 
@@ -401,17 +390,15 @@ focus_tree = {
 			focus = SPE_advanced_circuits
 		}
 
-		cost = 5
+		cost = 7
+		available = { date > 1937.1.1 }
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		completion_reward = {
-			set_technology = {
-        		SPE_power_armor2_tech = 1
-    		}
+			set_technology = { SPE_power_armor2_tech = 1 }
 		}
 	}
-
 
 	focus = {
 		id = SPE_armor_3
@@ -422,18 +409,13 @@ focus_tree = {
 		prerequisite = {
 			focus = SPE_armor_2
 		}
-		cost = 5
+		cost = 7
+		available = { date > 1939.1.1 }
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
-			set_technology = {
-        		SPE_power_armor3_tech = 1
-    		}
+			set_technology = { SPE_power_armor3_tech = 1 }
 		}
 	}
 
@@ -448,16 +430,12 @@ focus_tree = {
 		}
 		cost = 5
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			add_tech_bonus = { name = SPE_rocketry bonus = 0.75 uses = 1 category = rocketry }
 		}
 	}
-
 
 	focus = {
 		id = SPE_military_3
@@ -466,17 +444,15 @@ focus_tree = {
 		x = 0
 		y = 5
 		prerequisite = {
-			focus = SPE_war_efforts
+			focus = SPE_military_2
 		}
 		cost = 5
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			army_experience = 25
+			add_ideas = SPE_standardized_arsenals
 		}
 	}
 
@@ -491,13 +467,11 @@ focus_tree = {
 		}
 		cost = 5
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			add_tech_bonus = { name = SPE_stronger_explosives bonus = 0.5 uses = 1 category = artillery }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 36 producer = SPE }
 		}
 	}
 
@@ -518,13 +492,10 @@ focus_tree = {
 		}
 		cost = 5
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			add_ideas = SPE_power_armor_logistics
 		}
 	}
 
@@ -538,86 +509,412 @@ focus_tree = {
 		x = 48
 		y = 0
 		cost = 5
-
-		ai_will_do = {
-			factor = 10
-		}
 		completion_reward = {
-			
+			add_political_power = 35
+			add_timed_idea = { idea = SPE_vault_trade days = 365 }
+			if = {
+				limit = { country_exists = GOG NOT = { has_war_with = GOG } }
+				add_opinion_modifier = { target = GOG modifier = medium_increase }
+				GOG = { add_opinion_modifier = { target = SPE modifier = medium_increase } }
+			}
 		}
+		ai_will_do = { factor = 1 }
 	}
 
 	focus = {
 		id = SPE_ally_antonland
 		icon = GFX_focus_generic_ally_antonland
-		relative_position_id = SPE_ally_lean_kingdom
-		x = 2
-		y = 0
+		x = 48
+		y = 1
 		cost = 5
-
-		ai_will_do = {
-			factor = 10
-		}
+		prerequisite = { focus = SPE_ally_lean_kingdom }
+		available = { country_exists = SAL NOT = { has_war_with = SAL } }
+		cancel_if_invalid = yes
 		completion_reward = {
-			
+			give_military_access = SAL
+			add_opinion_modifier = { target = SAL modifier = medium_increase }
+			SAL = {
+				give_military_access = SPE
+				add_opinion_modifier = { target = SPE modifier = medium_increase }
+			}
+			add_war_support = 0.03
 		}
+		ai_will_do = { factor = 1 }
 	}
 
+	focus = {
+		id = SPE_baltic_crossroads
+		icon = GFX_goal_generic_major_alliance
+		x = 55
+		y = 0
+		cost = 4
+		completion_reward = { add_political_power = 40 }
+		ai_will_do = { factor = 5 }
+	}
 
 	focus = {
 		id = SPE_ally_poland
-		icon = GFX_focus_generic_ally_antonland
-		relative_position_id = SPE_ally_lean_kingdom
-		x = 4
-		y = 0
-		cost = 5
+		icon = GFX_goal_generic_major_alliance
+		x = 52
+		y = 1
+		cost = 4
+		prerequisite = { focus = SPE_baltic_crossroads }
+		mutually_exclusive = { focus = SPE_ally_germany }
+		available = {
+			is_subject = no
+			NOR = {
+				has_war_with = POL
+				is_in_faction_with = GER
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 20
+			if = {
+				limit = { SPE_can_offer_warsaw_pact = yes }
+				SPE_request_warsaw_pact = yes
+			}
+		}
+		ai_will_do = { factor = 8 }
+	}
 
-		ai_will_do = {
-			factor = 10
+	focus = {
+		id = SPE_arms_for_warsaw
+		icon = GFX_goal_generic_small_arms
+		x = 52
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPE_ally_poland }
+		available = { NOT = { has_war_with = POL } }
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 15
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 300 producer = SPE }
+			if = {
+				limit = { country_exists = POL }
+				POL = {
+					add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = SPE }
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SPE_defend_poland
+		icon = GFX_goal_generic_defence
+		x = 49
+		y = 3
+		cost = 1
+		prerequisite = { focus = SPE_arms_for_warsaw }
+		cancel_if_invalid = yes
+		available = {
+			country_exists = POL
+			POL = { has_war_with = GER }
+			NOR = {
+				is_in_faction_with = GER
+				has_war_with = POL
+			}
 		}
 		completion_reward = {
-			annex_country = {
-				target = POL
-				transfer_troops = yes
-			}
-			set_cosmetic_tag = SPEPOL
-
 			if = {
-				limit = {
-					10 = {
-						is_owned_by = SPE
+				limit = { NOT = { has_war_with = GER } }
+				add_to_war = { targeted_alliance = POL enemy = GER single_target_only = yes }
+			}
+			add_timed_idea = { idea = SPE_baltic_defenders days = 365 }
+			POL = { add_timed_idea = { idea = SPE_baltic_defenders days = 365 } }
+		}
+		ai_will_do = { factor = 15 }
+	}
+
+	focus = {
+		id = SPE_polish_union
+		icon = GFX_goal_generic_national_unity
+		x = 52
+		y = 3
+		cost = 10
+		prerequisite = { focus = SPE_arms_for_warsaw }
+		cancel_if_invalid = yes
+		available = {
+			date > 1938.1.1
+			SPE_can_form_polish_union = yes
+		}
+		completion_reward = {
+			POL = { country_event = { id = speedland.5 } }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = SPE_stop_berlin
+		icon = GFX_goal_generic_dangerous_deal
+		x = 55
+		y = 3
+		cost = 5
+		prerequisite = { focus = SPE_arms_for_warsaw }
+		prerequisite = { focus = SPE_war_efforts }
+		cancel_if_invalid = yes
+		available = {
+			country_exists = GER
+			date > 1938.6.1
+			NOR = {
+				is_in_faction_with = GER
+				has_war_with = GER
+				has_wargoal_against = GER
+			}
+		}
+		completion_reward = { create_wargoal = { type = annex_everything target = GER } }
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = SPE_restore_poland
+		icon = GFX_goal_generic_national_unity
+		x = 49
+		y = 5
+		cost = 5
+		prerequisite = { focus = SPE_arms_for_warsaw }
+		cancel_if_invalid = yes
+		available = {
+			has_war = no
+			owns_state = 10
+			controls_state = 10
+			10 = { is_core_of = POL }
+			NOR = {
+				country_exists = POL
+				SPE_is_polish_union = yes
+			}
+		}
+		completion_reward = {
+			custom_effect_tooltip = SPE_restore_poland_tt
+			hidden_effect = {
+				# Release Polish cores, except for Speedland's home states.
+				every_owned_state = {
+					limit = {
+						is_core_of = POL
+						is_core_of = SPE
+						NOT = { state = 10 }
 					}
+					set_state_flag = SPE_keep_home_state
+					remove_core_of = POL
 				}
-				set_capital = {
-					state = 10
+				release = POL
+				every_owned_state = {
+					limit = { has_state_flag = SPE_keep_home_state }
+					add_core_of = POL
+					clr_state_flag = SPE_keep_home_state
+				}
+				if = {
+					limit = { POL = { is_subject_of = SPE } }
+					end_puppet = POL
+				}
+				POL = { set_capital = { state = 10 } }
+			}
+			SPE_sign_baltic_pact = {
+				PARTNER = POL
+				LEADER = SPE
+				INVITEE = POL
+				FACTION = SPE_warsaw_pact_name
+			}
+			set_country_flag = SPE_warsaw_pact_signed
+			add_stability = 0.05
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPE_a_free_polish_baltic
+		icon = GFX_goal_generic_major_alliance
+		x = 53
+		y = 5
+		cost = 5
+		prerequisite = { focus = SPE_arms_for_warsaw }
+		cancel_if_invalid = yes
+		available = {
+			OR = {
+				controls_state = 64
+				AND = {
+					country_exists = GER
+					has_war_with = GER
+					GER = { has_capitulated = yes }
+				}
+				AND = {
+					date > 1939.1.1
+					NOT = { country_exists = GER }
 				}
 			}
 		}
+		completion_reward = {
+			add_stability = 0.07
+			add_political_power = 50
+			add_ideas = SPE_free_baltic
+			if = {
+				limit = { SPE_is_polish_union = yes }
+				every_owned_state = {
+					limit = { is_core_of = POL }
+					add_core_of = SPE
+				}
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_ally_germany
+		icon = GFX_goal_generic_major_alliance
+		x = 58
+		y = 1
+		cost = 4
+		prerequisite = { focus = SPE_baltic_crossroads }
+		mutually_exclusive = { focus = SPE_ally_poland }
+		available = { SPE_can_offer_berlin_pact = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPE_request_berlin_pact = yes
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 is_historical_focus_on = yes }
+		}
+	}
+
+	focus = {
+		id = SPE_berlin_arms_deal
+		icon = GFX_goal_generic_small_arms
+		x = 58
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPE_ally_germany }
+		available = {
+			has_country_flag = SPE_berlin_pact_signed
+			country_exists = GER
+			NOT = { has_war_with = GER }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 500 producer = GER }
+			add_tech_bonus = { name = SPE_berlin_arms_deal bonus = 0.5 uses = 1 category = infantry_weapons }
+			add_timed_idea = { idea = SPE_german_tooling days = 365 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SPE_back_germany_against_poland
+		icon = GFX_goal_generic_major_war
+		x = 61
+		y = 3
+		cost = 1
+		prerequisite = { focus = SPE_berlin_arms_deal }
+		cancel_if_invalid = yes
+		available = {
+			country_exists = GER
+			country_exists = POL
+			GER = { has_war_with = POL }
+			NOR = {
+				has_war_with = GER
+				is_in_faction_with = POL
+			}
+		}
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_war_with = POL } }
+				add_to_war = { targeted_alliance = GER enemy = POL single_target_only = yes }
+			}
+			add_timed_idea = { idea = SPE_german_tooling days = 365 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SPE_eastern_campaign
+		icon = GFX_goal_generic_dangerous_deal
+		x = 58
+		y = 3
+		cost = 5
+		prerequisite = { focus = SPE_berlin_arms_deal }
+		prerequisite = { focus = SPE_war_efforts }
+		cancel_if_invalid = yes
+		available = {
+			date > 1938.6.1
+			country_exists = POL
+			NOR = {
+				has_war_with = GER
+				is_in_faction_with = POL
+				has_war_with = POL
+				has_wargoal_against = POL
+			}
+		}
+		completion_reward = { create_wargoal = { type = annex_everything target = POL } }
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = SPE_settle_the_east
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 58
+		y = 4
+		cost = 5
+		prerequisite = { focus = SPE_berlin_arms_deal }
+		cancel_if_invalid = yes
+		available = {
+			country_exists = GER
+			NOT = { has_war_with = GER }
+			OR = {
+				controls_state = 10
+				GER = { controls_state = 10 }
+			}
+			OR = {
+				NOT = { country_exists = POL }
+				POL = { has_capitulated = yes }
+			}
+		}
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_ideas = SPE_berlin_production_board
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPE_merge_with_germany
+		icon = GFX_goal_generic_national_unity
+		x = 58
+		y = 5
+		cost = 10
+		prerequisite = { focus = SPE_settle_the_east }
+		cancel_if_invalid = yes
+		available = {
+			date > 1940.1.1
+			SPE_can_form_german_union = yes
+		}
+		completion_reward = {
+			GER = { country_event = { id = speedland.9 } }
+		}
+		ai_will_do = { factor = 1 }
 	}
 
 	############################
 	#### BAKUGANBOT SECTION ####
 	############################
 
-	#minion cloning army
-	#bob the minion
-	#Build polish mosques
-	#power armor equipment,  engineer company equivalent
 	focus = {
 		id = SPE_investigate_bakuganbot
 		icon = GFX_focus_SPE_bakuganbot
 		x = 9
 		y = 0
 		cost = 5
+		mutually_exclusive = { focus = SPE_reject_unholy_technology }
 
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_bakuganbot_investigated
-				value = 1
-			}
+			add_political_power = 25
+			add_tech_bonus = { name = SPE_investigate_bakuganbot bonus = 0.5 uses = 1 category = electronics }
 		}
 	}
 
@@ -633,13 +930,11 @@ focus_tree = {
 		cost = 5
 
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		completion_reward = {
-			set_variable = {
-				var = SPE_god_path
-				value = 1
-			}
+			SPE_change_faith = { AMOUNT = 20 }
+			unlock_decision_category_tooltip = SPE_faith_decisions_category
 		}
 	}
 
@@ -648,7 +943,7 @@ focus_tree = {
 		icon = GFX_focus_SPE_bakuganbot
 		x = -4
 		y = 1
-		cost = 10
+		cost = 5
 		relative_position_id = SPE_reject_unholy_technology
 
 		prerequisite = {
@@ -656,39 +951,29 @@ focus_tree = {
 		}
 
 		completion_reward = {
-			# Create the template used by the decision.
-			division_template = {
-				name = "Holy Militia"
-				priority = 1
-				is_locked = yes
-
-				regiments = {
-					infantry = { x = 0 y = 0 }
-					infantry = { x = 0 y = 1 }
-					infantry = { x = 0 y = 2 }
-
-					infantry = { x = 1 y = 0 }
-					infantry = { x = 1 y = 1 }
-					infantry = { x = 1 y = 2 }
-				}
-			}
+			SPE_ensure_holy_militia = yes
+			SPE_change_faith = { AMOUNT = 10 }
 			custom_effect_tooltip = SPE_unlock_holy_recruitment_tt
 		}
 	}
-
 
 	focus = {
 		id = SPE_make_religion_mandatory
 		icon = GFX_focus_SPE_bakuganbot
 		relative_position_id = SPE_reject_unholy_technology
 		x = -2
-		y = 1
-		cost = 10
-		relative_position_id = SPE_reject_unholy_technology
+		y = 3
+		cost = 5
 		prerequisite = {
-			focus = SPE_reject_unholy_technology
+			focus = SPE_seek_jesus
+			focus = SPE_follow_allah
 		}
 
+		completion_reward = {
+			SPE_change_faith = { AMOUNT = 20 }
+			add_stability = -0.02
+			custom_effect_tooltip = SPE_unlock_vigil_tt
+		}
 	}
 
 	focus = {
@@ -697,18 +982,18 @@ focus_tree = {
 		relative_position_id = SPE_follow_allah
 		x = 0
 		y = 1
-		cost = 10
+		cost = 5
 		prerequisite = {
-			focus = SPE_reject_unholy_technology
+			focus = SPE_follow_allah
 		}
 		completion_reward = {
-			set_technology = {
-				SPE_polish_mosque_construction = 1
+			set_technology = { SPE_polish_mosque_construction = 1 }
+			capital_scope = {
+				add_building_construction = { type = SPE_polish_mosque level = 1 instant_build = yes }
 			}
 			custom_effect_tooltip = SPE_ct_focus_study_polish_mosques
 		}
 	}
-
 
 	focus = {
 		id = SPE_seek_jesus
@@ -717,53 +1002,46 @@ focus_tree = {
 		relative_position_id = SPE_reject_unholy_technology
 		x = 0
 		y = 1
-		cost = 10
+		cost = 5
 		prerequisite = {
 			focus = SPE_reject_unholy_technology
 		}
 		completion_reward = {
-			add_to_variable = {
-				var = SPE_faith
-				value = 25
-			}
+			SPE_change_faith = { AMOUNT = 15 }
+			add_stability = 0.04
 		}
 	}
 
 	focus = {
 		id = SPE_follow_allah
 		icon = GFX_focus_SPE_follow_allah
+		mutually_exclusive = { focus = SPE_seek_jesus }
 		relative_position_id = SPE_reject_unholy_technology
 		x = 2
 		y = 1
-		cost = 10
+		cost = 5
 		prerequisite = {
 			focus = SPE_reject_unholy_technology
 		}
 		completion_reward = {
-			unlock_decision_category_tooltip = SPE_faith_decisions_category
-			add_to_variable = {
-				var = SPE_faith
-				value = 50
-			}
-			custom_effect_tooltip = SPE_ct_gain_50_faith
+			SPE_change_faith = { AMOUNT = 15 }
+			add_war_support = 0.04
 		}
 	}
 
 	focus = {
 		id = SPE_mass_produce_praying_mats
 		icon = GFX_focus_SPE_bakuganbot
-		x = 2
+		x = 0
 		y = 1
-		cost = 10
-		relative_position_id = SPE_follow_allah
+		cost = 5
+		relative_position_id = SPE_study_polish_mosques
 		prerequisite = {
-			focus = SPE_follow_allah
+			focus = SPE_study_polish_mosques
 		}
 		completion_reward = {
-			add_to_variable = {
-				var = SPE_faith
-				value = 50
-			}
+			SPE_change_faith = { AMOUNT = 20 }
+			add_ideas = SPE_praying_mat_workshops
 		}
 	}
 
@@ -778,11 +1056,10 @@ focus_tree = {
 		mutually_exclusive = { focus = SPE_salvage_bakuganbot_parts }
 
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_research_slot = 1
 			add_ideas = SPE_bakuganbot_repairs_1
 		}
 	}
@@ -795,12 +1072,16 @@ focus_tree = {
 		y = 1
 		cost = 5
 		prerequisite = { focus = SPE_start_bakuganbot_repairs }
+		mutually_exclusive = {
+			focus = SPE_bakuganbot_repair_weapons_module
+			focus = SPE_bakuganbot_repair_automation_module
+		}
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_research_slot = 1
+			add_ideas = SPE_bakuganbot_ai_module
 		}
 	}
 
@@ -813,11 +1094,11 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = SPE_start_bakuganbot_repairs }
 		mutually_exclusive = {
-			focus = SPE_bakuganbot_repair_ai_module 
+			focus = SPE_bakuganbot_repair_ai_module
 			focus = SPE_bakuganbot_repair_weapons_module
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
@@ -838,7 +1119,7 @@ focus_tree = {
 			focus = SPE_bakuganbot_repair_automation_module
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
@@ -859,11 +1140,12 @@ focus_tree = {
 			focus = SPE_bakuganbot_repair_automation_module
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = SPE_bakuganbot_repairs_2
+			swap_ideas = { remove_idea = SPE_bakuganbot_repairs_1 add_idea = SPE_bakuganbot_repairs_2 }
+			SPE_change_pollution = { AMOUNT = 8 }
 		}
 	}
 
@@ -876,27 +1158,14 @@ focus_tree = {
 		relative_position_id = SPE_investigate_bakuganbot
 		prerequisite = { focus = SPE_investigate_bakuganbot }
 		mutually_exclusive = { focus = SPE_start_bakuganbot_repairs }
-		
+
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			#activate_mission = POL_four_year_plan_mission
-			set_variable = {
-				var = POL_investments_var
-				value = 1
-			}
-			add_tech_bonus = {
-				name = SPE_the_four_year_plan
-				bonus = 1.0
-				uses = 1
-				category = construction_tech
-			}
-			add_timed_idea = {
-				idea = POL_four_year_plan_idea
-				days = 1460
-			}
+			add_tech_bonus = { name = SPE_salvage_bakuganbot_parts bonus = 0.75 uses = 1 category = construction_tech }
+			add_stability = 0.03
 		}
 	}
 
@@ -909,15 +1178,15 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = SPE_salvage_bakuganbot_parts }
 		mutually_exclusive = {
-			focus = SPE_bakuganbot_extract_chromium 
+			focus = SPE_bakuganbot_extract_chromium
 			focus = SPE_bakuganbot_extract_aluminum
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_research_slot = 1
+			capital_scope = { add_resource = { type = steel amount = 12 } }
 		}
 	}
 
@@ -930,15 +1199,15 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = SPE_salvage_bakuganbot_parts }
 		mutually_exclusive = {
-			focus = SPE_bakuganbot_extract_chromium 
-			focus = SPE_bakuganbot_extract_steel 
+			focus = SPE_bakuganbot_extract_chromium
+			focus = SPE_bakuganbot_extract_steel
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_research_slot = 1
+			capital_scope = { add_resource = { type = aluminium amount = 10 } }
 		}
 	}
 
@@ -951,20 +1220,20 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = SPE_salvage_bakuganbot_parts }
 		mutually_exclusive = {
-			focus = SPE_bakuganbot_extract_aluminum 
-			focus = SPE_bakuganbot_extract_steel 
+			focus = SPE_bakuganbot_extract_aluminum
+			focus = SPE_bakuganbot_extract_steel
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_research_slot = 1
+			capital_scope = { add_resource = { type = chromium amount = 8 } }
 		}
 	}
 
 	focus = {
-		id =  SPE_bakuganbot_finish_salvage
+		id = SPE_bakuganbot_finish_salvage
 		icon = GFX_goal_generic_production
 		relative_position_id = SPE_salvage_bakuganbot_parts
 		x = 0
@@ -976,12 +1245,125 @@ focus_tree = {
 			focus = SPE_bakuganbot_extract_steel
 		}
 		ai_will_do = {
-			factor = 10
+			factor = 2
 		}
 		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_RESEARCH }
 		completion_reward = {
-			add_ideas = SPE_bakuganbot_repairs_2
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_ideas = SPE_salvage_foundries
 		}
 	}
 
+	focus = {
+		id = SPE_parish_network
+		icon = GFX_focus_SPE_bakuganbot
+		relative_position_id = SPE_seek_jesus
+		x = 0
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_seek_jesus }
+		completion_reward = {
+			SPE_change_faith = { AMOUNT = 20 }
+			add_ideas = SPE_parish_network_idea
+			custom_effect_tooltip = SPE_faith_weekly_parishes_tt
+		}
+	}
+
+	focus = {
+		id = SPE_install_scrubbers
+		icon = GFX_focus_advanced_oil_processing
+		relative_position_id = SPE_automation_2
+		x = 4
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_automation_2 }
+		completion_reward = {
+			SPE_change_pollution = { AMOUNT = -15 }
+			custom_effect_tooltip = SPE_scrubbers_weekly_tt
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 4 check_variable = { SPE_pollution > 44 } }
+		}
+	}
+
+	focus = {
+		id = SPE_efficiency_modules
+		icon = GFX_focus_module_2
+		relative_position_id = SPE_install_scrubbers
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPE_automation_3 }
+		prerequisite = { focus = SPE_install_scrubbers }
+		mutually_exclusive = { focus = SPE_overclock_assemblers }
+		completion_reward = {
+			add_ideas = SPE_efficiency_modules_idea
+			custom_effect_tooltip = SPE_efficiency_weekly_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_overclock_assemblers
+		icon = GFX_focus_automation_3
+		relative_position_id = SPE_automation_3
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPE_automation_3 }
+		mutually_exclusive = { focus = SPE_efficiency_modules }
+		completion_reward = {
+			add_ideas = SPE_overclocked_assemblers
+			custom_effect_tooltip = SPE_overclock_weekly_tt
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = SPE_biter_perimeter
+		icon = GFX_focus_gun_turrets
+		relative_position_id = SPE_gun_turrets
+		x = -2
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_gun_turrets }
+		completion_reward = {
+			add_ideas = SPE_biter_perimeter_idea
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = SPE }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 5 check_variable = { SPE_pollution > 54 } }
+		}
+	}
+
+	focus = {
+		id = SPE_biter_reclamation
+		icon = GFX_goal_generic_construction2
+		relative_position_id = SPE_biter_perimeter
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPE_biter_perimeter }
+		available = {
+			owns_state = 5
+			owns_state = 763
+			NOT = { has_war_with = BIT }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPE_change_pollution = { AMOUNT = -30 }
+			add_state_core = 5
+			add_state_core = 763
+			763 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

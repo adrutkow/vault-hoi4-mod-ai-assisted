@@ -1,17 +1,14 @@
 buildings = {
-    SPE_polish_mosque = {
-        base_cost = 6000
-
-        level_cap = {
-			province_max = 2
-        }
-        per_level_extra_cost = 0
-
-        value = 5
-        icon_frame = 20
-        show_on_map = 0
-        has_destroyed_mesh = no
-        infrastructure = no
-        disabled_in_dmz = yes
-    }
+	SPE_polish_mosque = {
+		base_cost = 4500
+		level_cap = {
+			state_max = 1
+			shares_slots = no
+		}
+		icon_frame = 20
+		show_on_map = 0
+		has_destroyed_mesh = no
+		infrastructure = no
+		disabled_in_dmz = yes
+	}
 }

@@ -8,6 +8,8 @@ state = {
 	history = {
 
 		owner = SPE
+		add_core_of = SPE
+		add_core_of = POL
 
 		victory_points = {
 			9263 5 # Gdynia

@@ -1,16 +1,113 @@
 on_actions = {
 	on_weekly = {
 		effect = {
-			SPE = {
-				every_owned_state = {
-					limit = {
-						SPE_polish_mosque > 0
+			# The on-action runs once per country. Only tick Speedland in its own scope.
+			if = {
+				limit = { tag = SPE }
+				if = {
+					limit = { SPE_has_chosen_faith = yes }
+					add_to_variable = { var = SPE_faith value = 1 }
+					if = {
+						limit = { has_completed_focus = SPE_parish_network }
+						add_to_variable = { var = SPE_faith value = 1 }
 					}
-					owner = {
-						add_to_variable = {
-							var = SPE_faith
-							value = 1
+					if = {
+						limit = {
+							has_completed_focus = SPE_follow_allah
+							any_owned_state = {
+								is_controlled_by = SPE
+								non_damaged_building_level = {
+									building = SPE_polish_mosque
+									level = 1
+								}
+							}
 						}
+						add_to_variable = { var = SPE_faith value = 1 }
+					}
+					clamp_variable = { var = SPE_faith min = 0 max = 150 }
+				}
+
+				# The highest completed assembler tier supplies the base emission rate.
+				if = {
+					limit = { has_completed_focus = SPE_automation_3 }
+					add_to_variable = { var = SPE_pollution value = 3 }
+				}
+				else_if = {
+					limit = { has_completed_focus = SPE_automation_2 }
+					add_to_variable = { var = SPE_pollution value = 2 }
+				}
+				else_if = {
+					limit = { has_completed_focus = SPE_automation_1 }
+					add_to_variable = { var = SPE_pollution value = 1 }
+				}
+				else = {
+					subtract_from_variable = { var = SPE_pollution value = 1 }
+				}
+				if = {
+					limit = {
+						has_completed_focus = SPE_automation_1
+						num_of_military_factories > 9
+					}
+					add_to_variable = { var = SPE_pollution value = 1 }
+				}
+				if = {
+					limit = { has_completed_focus = SPE_overclock_assemblers }
+					add_to_variable = { var = SPE_pollution value = 1 }
+				}
+				if = {
+					limit = { has_completed_focus = SPE_install_scrubbers }
+					subtract_from_variable = { var = SPE_pollution value = 2 }
+				}
+				if = {
+					limit = { has_completed_focus = SPE_efficiency_modules }
+					subtract_from_variable = { var = SPE_pollution value = 1 }
+				}
+				clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+
+				if = {
+					limit = {
+						country_exists = BIT
+						check_variable = { SPE_pollution > 34 }
+						NOT = { has_country_flag = SPE_biter_grievance_active }
+					}
+					set_country_flag = SPE_biter_grievance_active
+					BIT = { add_opinion_modifier = { target = SPE modifier = SPE_biter_cloud_grievance } }
+				}
+				else_if = {
+					limit = {
+						country_exists = BIT
+						check_variable = { SPE_pollution < 25 }
+						has_country_flag = SPE_biter_grievance_active
+					}
+					clr_country_flag = SPE_biter_grievance_active
+					BIT = { remove_opinion_modifier = { target = SPE modifier = SPE_biter_cloud_grievance } }
+				}
+
+				if = {
+					limit = { SPE_can_face_biters = yes }
+					if = {
+						limit = {
+							check_variable = { SPE_pollution > 34 }
+							NOT = { has_country_flag = SPE_biter_warning_seen }
+						}
+						set_country_flag = SPE_biter_warning_seen
+						country_event = { id = speedland.20 }
+					}
+					else_if = {
+						limit = {
+							check_variable = { SPE_pollution > 69 }
+							NOT = { has_country_flag = SPE_biter_raid_seen }
+						}
+						set_country_flag = SPE_biter_raid_seen
+						country_event = { id = speedland.21 }
+					}
+					else_if = {
+						limit = {
+							check_variable = { SPE_pollution > 99 }
+							NOT = { has_country_flag = SPE_biter_cooldown }
+						}
+						set_country_flag = { flag = SPE_biter_cooldown days = 180 }
+						BIT = { country_event = { id = biters.1 } }
 					}
 				}
 			}

@@ -18,12 +18,7 @@ characters = {
 			allowed = {
 				original_tag = SPE
 			}
-			available = {
-
-			}
-			traits = {
-				
-			}
+			traits = { trait_spe_adam }
 			ai_will_do = {
 				factor = 1.000
 			}
@@ -63,9 +58,6 @@ characters = {
 			allowed = {
 				original_tag = SPE
 			}
-			available = {
-
-			}
 			traits = {
 				trait_spe_krzyk
 			}
@@ -88,14 +80,10 @@ characters = {
 		}
 		advisor = {
 			cost = 100
-			slot = theorist
+			slot = political_advisor
 			idea_token = SPE_leon_whitefungus
-			ledger = army
 			allowed = {
 				original_tag = SPE
-			}
-			available = {
-
 			}
 			traits = {
 				trait_spe_leon
@@ -119,14 +107,10 @@ characters = {
 		}
 		advisor = {
 			cost = 100
-			slot = theorist
+			slot = political_advisor
 			idea_token = SPE_musta_hardgas
-			ledger = army
 			allowed = {
 				original_tag = SPE
-			}
-			available = {
-
 			}
 			traits = {
 				trait_spe_musta
@@ -149,14 +133,11 @@ characters = {
 			ideology = centrism
 		}
 		advisor = {
-			cost = 200
+			cost = 150
 			slot = political_advisor
 			idea_token = SPE_eintevan_torio
 			allowed = {
 				original_tag = SPE
-			}
-			available = {
-
 			}
 			traits = {
 				trait_spe_eintevan
@@ -179,15 +160,13 @@ characters = {
 			ideology = theocracy
 		}
 		advisor = {
-			cost = 200
+			cost = 100
 			slot = political_advisor
 			idea_token = SPE_remag_torio
 			allowed = {
 				original_tag = SPE
 			}
-			available = {
-
-			}
+			available = { SPE_has_chosen_faith = yes }
 			traits = {
 				trait_spe_remag
 			}
@@ -214,9 +193,6 @@ characters = {
 			idea_token = SPE_dietz_nutoriosus
 			allowed = {
 				original_tag = SPE
-			}
-			available = {
-
 			}
 			traits = {
 				trait_spe_dietz

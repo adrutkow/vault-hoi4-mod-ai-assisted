@@ -1,8 +1,10 @@
 capital = 763
 oob = "BIT_1936"
+add_ideas = limited_conscription
 # Starting tech
 set_technology = {
-	infantry_weapons = 0
+	infantry_weapons = 1
+	infantry_weapons1 = 1
 }
 
 recruit_character = BIT_biter
@@ -15,11 +17,6 @@ recruit_character = BIT_behemoth_spitter
 recruit_character = BIT_gay_spitter
 
 set_convoys = 20
-
-add_opinion_modifier = {
-	target = SPE
-	modifier = BIT_hates_SPE
-}
 
 1939.1.1 = {
 	
@@ -84,12 +81,5 @@ set_popularities = {
 		fascism = 20
 		communism = 5
 		neutrality = 50
-	}
-}
-
-
-1937.1.1 = {
-	country_event = {
-		id = biters.1
 	}
 }
