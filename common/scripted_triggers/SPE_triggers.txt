@@ -6,12 +6,10 @@ SPE_has_chosen_faith = {
 SPE_can_face_biters = {
 	country_exists = BIT
 	has_capitulated = no
-	NOR = {
-		has_war_with = BIT
-		has_truce_with = BIT
-		is_in_faction_with = BIT
-		is_subject_of = BIT
-	}
+	NOT = { has_war_with = BIT }
+	NOT = { has_war_together_with = BIT }
+	NOT = { is_in_faction_with = BIT }
+	NOT = { is_subject_of = BIT }
 	BIT = {
 		has_capitulated = no
 		NOT = { is_subject_of = SPE }
@@ -21,10 +19,8 @@ SPE_can_face_biters = {
 SPE_can_offer_warsaw_pact = {
 	is_subject = no
 	has_capitulated = no
-	NOR = {
-		has_war_with = POL
-		is_in_faction_with = GER
-	}
+	NOT = { has_war_with = POL }
+	NOT = { is_in_faction_with = GER }
 	country_exists = POL
 	POL = {
 		is_subject = no
@@ -36,10 +32,8 @@ SPE_can_offer_warsaw_pact = {
 SPE_can_offer_berlin_pact = {
 	is_subject = no
 	has_capitulated = no
-	NOR = {
-		has_war_with = GER
-		is_in_faction_with = POL
-	}
+	NOT = { has_war_with = GER }
+	NOT = { is_in_faction_with = POL }
 	country_exists = GER
 	GER = {
 		is_subject = no

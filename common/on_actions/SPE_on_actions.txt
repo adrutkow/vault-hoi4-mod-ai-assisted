@@ -82,33 +82,40 @@ on_actions = {
 					clr_country_flag = SPE_biter_grievance_active
 					BIT = { remove_opinion_modifier = { target = SPE modifier = SPE_biter_cloud_grievance } }
 				}
+			}
+		}
+	}
 
+	on_daily = {
+		effect = {
+			if = {
+				limit = { tag = SPE country_exists = BIT has_capitulated = no }
 				if = {
-					limit = { SPE_can_face_biters = yes }
-					if = {
-						limit = {
-							check_variable = { SPE_pollution > 34 }
-							NOT = { has_country_flag = SPE_biter_warning_seen }
-						}
-						set_country_flag = SPE_biter_warning_seen
-						country_event = { id = speedland.20 }
+					limit = {
+						check_variable = { SPE_pollution > 34 }
+						NOT = { has_country_flag = SPE_biter_warning_seen }
 					}
-					else_if = {
-						limit = {
-							check_variable = { SPE_pollution > 69 }
-							NOT = { has_country_flag = SPE_biter_raid_seen }
-						}
-						set_country_flag = SPE_biter_raid_seen
-						country_event = { id = speedland.21 }
+					set_country_flag = SPE_biter_warning_seen
+					country_event = { id = speedland.20 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SPE_pollution > 69 }
+						NOT = { has_country_flag = SPE_biter_raid_seen }
+						BIT = { has_capitulated = no }
+						NOT = { is_in_faction_with = BIT }
 					}
-					else_if = {
-						limit = {
-							check_variable = { SPE_pollution > 99 }
-							NOT = { has_country_flag = SPE_biter_cooldown }
-						}
-						set_country_flag = { flag = SPE_biter_cooldown days = 180 }
-						BIT = { country_event = { id = biters.1 } }
+					set_country_flag = SPE_biter_raid_seen
+					country_event = { id = speedland.21 }
+				}
+				else_if = {
+					limit = {
+						check_variable = { SPE_pollution > 99 }
+						SPE_can_face_biters = yes
+						NOT = { has_country_flag = SPE_biter_cooldown }
 					}
+					set_country_flag = { flag = SPE_biter_cooldown days = 180 }
+					BIT = { country_event = { id = biters.1 } }
 				}
 			}
 		}
