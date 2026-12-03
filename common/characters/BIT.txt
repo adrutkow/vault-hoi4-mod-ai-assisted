@@ -175,9 +175,6 @@ characters = {
 				small = GFX_idea_BIT_big_spitter
 			}
 		}
-		country_leader = {
-			ideology = theocracy
-		}
 		advisor = {
 			cost = 200
 			slot = political_advisor
@@ -204,9 +201,6 @@ characters = {
 				large = GFX_BIT_behemoth_spitter
 				small = GFX_idea_BIT_behemoth_spitter
 			}
-		}
-		country_leader = {
-			ideology = theocracy
 		}
 		advisor = {
 			cost = 150
@@ -235,9 +229,6 @@ characters = {
 				large = GFX_BIT_gay_spitter
 				small = GFX_idea_BIT_gay_spitter
 			}
-		}
-		country_leader = {
-			ideology = theocracy
 		}
 		advisor = {
 			cost = 250

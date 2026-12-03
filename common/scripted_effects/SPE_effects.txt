@@ -1,65 +1,109 @@
-SPE_change_pollution = {
-	add_to_variable = { var = SPE_pollution value = $AMOUNT$ }
-	clamp_variable = { var = SPE_pollution min = 0 max = 100 }
-}
-
-SPE_change_faith = {
-	add_to_variable = { var = SPE_faith value = $AMOUNT$ }
-	clamp_variable = { var = SPE_faith min = 0 max = 150 }
-}
-
 # Do not pull either signatory out of an existing faction. If they cannot share
 # one, mutual guarantees and military access still make the treaty useful.
-SPE_sign_baltic_pact = {
-	give_military_access = $PARTNER$
-	$PARTNER$ = { give_military_access = SPE }
+SPE_sign_warsaw_pact = {
+	give_military_access = POL
+	POL = { give_military_access = SPE }
 	if = {
 		limit = {
 			is_in_faction = no
-			$PARTNER$ = { is_in_faction = no }
+			POL = { is_in_faction = no }
 		}
-		$LEADER$ = {
-			create_faction = $FACTION$
-			add_to_faction = $INVITEE$
+		SPE = {
+			create_faction = SPE_warsaw_pact_name
+			add_to_faction = POL
 		}
 	}
 	else_if = {
 		limit = {
 			is_in_faction = no
-			$PARTNER$ = { is_faction_leader = yes }
+			POL = { is_faction_leader = yes }
 		}
-		$PARTNER$ = { add_to_faction = SPE }
+		POL = { add_to_faction = SPE }
 	}
 	else_if = {
 		limit = {
 			is_faction_leader = yes
-			$PARTNER$ = { is_in_faction = no }
+			POL = { is_in_faction = no }
 		}
-		add_to_faction = $PARTNER$
+		add_to_faction = POL
 	}
 	if = {
-		limit = { NOT = { is_in_faction_with = $PARTNER$ } }
-		give_guarantee = $PARTNER$
-		$PARTNER$ = { give_guarantee = SPE }
+		limit = { NOT = { is_in_faction_with = POL } }
+		give_guarantee = POL
+		POL = { give_guarantee = SPE }
 	}
 }
 
-SPE_integrate_partner = {
+SPE_integrate_warsaw = {
 	if = {
 		limit = {
-			is_in_faction_with = $PARTNER$
-			$PARTNER$ = { is_faction_leader = yes }
+			is_in_faction_with = POL
+			POL = { is_faction_leader = yes }
 		}
 		set_faction_leader = yes
 	}
-	$PARTNER$ = {
+	POL = {
 		every_owned_state = {
-			limit = { is_core_of = $PARTNER$ }
+			limit = { is_core_of = POL }
 			add_core_of = SPE
 		}
 	}
-	annex_country = { target = $PARTNER$ transfer_troops = yes }
-	set_cosmetic_tag = $COSMETIC_TAG$
+	annex_country = { target = POL transfer_troops = yes }
+	set_cosmetic_tag = SPEPOL
+}
+
+# Do not pull either signatory out of an existing faction. If they cannot share
+# one, mutual guarantees and military access still make the treaty useful.
+SPE_sign_berlin_pact = {
+	give_military_access = GER
+	GER = { give_military_access = SPE }
+	if = {
+		limit = {
+			is_in_faction = no
+			GER = { is_in_faction = no }
+		}
+		GER = {
+			create_faction = SPE_berlin_pact_name
+			add_to_faction = SPE
+		}
+	}
+	else_if = {
+		limit = {
+			is_in_faction = no
+			GER = { is_faction_leader = yes }
+		}
+		GER = { add_to_faction = SPE }
+	}
+	else_if = {
+		limit = {
+			is_faction_leader = yes
+			GER = { is_in_faction = no }
+		}
+		add_to_faction = GER
+	}
+	if = {
+		limit = { NOT = { is_in_faction_with = GER } }
+		give_guarantee = GER
+		GER = { give_guarantee = SPE }
+	}
+}
+
+SPE_integrate_berlin = {
+	if = {
+		limit = {
+			is_in_faction_with = GER
+			GER = { is_faction_leader = yes }
+		}
+		set_faction_leader = yes
+	}
+	GER = {
+		every_owned_state = {
+			limit = { is_core_of = GER }
+			add_core_of = SPE
+		}
+	}
+	annex_country = { target = GER transfer_troops = yes }
+	set_cosmetic_tag = SPE_imperial
 }
 
 SPE_request_warsaw_pact = {

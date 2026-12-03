@@ -97,10 +97,10 @@ spriteTypes = {
 		texturefile = "gfx/interface/SPE/focus_SPE_embrace_allah.dds"
 	}
 
-	# Ally Lean Kingdom
+	# Vault Trade Circuit
 	spriteType = {
 		name = GFX_focus_generic_ally_leankingdom
-		texturefile = "gfx/interface/focus_invite_leankingdom.dds"
+		texturefile = "gfx/interface/focus_invite_gogapolis.dds"
 	}
 
 	# Ally Antonland

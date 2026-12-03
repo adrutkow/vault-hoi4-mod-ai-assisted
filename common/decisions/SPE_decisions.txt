@@ -5,7 +5,7 @@ SPE_pollution_decisions_category = {
 		days_re_enable = 120
 		available = { check_variable = { SPE_pollution > 24 } }
 		complete_effect = {
-			SPE_change_pollution = { AMOUNT = -25 }
+			subtract_from_variable = { var = SPE_pollution value = 25 }
 		}
 		ai_will_do = {
 			factor = 1
@@ -34,7 +34,7 @@ SPE_faith_decisions_category = {
 			any_owned_state = { is_controlled_by = SPE }
 		}
 		complete_effect = {
-			SPE_change_faith = { AMOUNT = -50 }
+			subtract_from_variable = { var = SPE_faith value = 50 }
 			SPE_ensure_holy_militia = yes
 			random_owned_controlled_state = {
 				create_unit = {
@@ -60,7 +60,7 @@ SPE_faith_decisions_category = {
 			has_stability < 0.90
 		}
 		complete_effect = {
-			SPE_change_faith = { AMOUNT = -30 }
+			subtract_from_variable = { var = SPE_faith value = 30 }
 			add_stability = 0.03
 		}
 		ai_will_do = { factor = 1 }
@@ -78,8 +78,8 @@ SPE_faith_decisions_category = {
 			check_variable = { SPE_pollution > 19 }
 		}
 		complete_effect = {
-			SPE_change_faith = { AMOUNT = -30 }
-			SPE_change_pollution = { AMOUNT = -20 }
+			subtract_from_variable = { var = SPE_faith value = 30 }
+			subtract_from_variable = { var = SPE_pollution value = 20 }
 		}
 		ai_will_do = {
 			factor = 1

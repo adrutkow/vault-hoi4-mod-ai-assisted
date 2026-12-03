@@ -690,12 +690,7 @@ focus_tree = {
 				}
 				POL = { set_capital = { state = 10 } }
 			}
-			SPE_sign_baltic_pact = {
-				PARTNER = POL
-				LEADER = SPE
-				INVITEE = POL
-				FACTION = SPE_warsaw_pact_name
-			}
+			SPE_sign_warsaw_pact = yes
 			set_country_flag = SPE_warsaw_pact_signed
 			add_stability = 0.05
 		}

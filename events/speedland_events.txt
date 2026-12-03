@@ -11,12 +11,7 @@ country_event = {
 		trigger = { SPE = { SPE_can_offer_warsaw_pact = yes } }
 		ai_chance = { factor = 9 }
 		SPE = {
-			SPE_sign_baltic_pact = {
-				PARTNER = POL
-				LEADER = SPE
-				INVITEE = POL
-				FACTION = SPE_warsaw_pact_name
-			}
+			SPE_sign_warsaw_pact = yes
 			set_country_flag = SPE_warsaw_pact_signed
 			country_event = { id = speedland.3 }
 		}
@@ -62,7 +57,7 @@ country_event = {
 		trigger = { SPE = { SPE_can_form_polish_union = yes } }
 		ai_chance = { factor = 1 }
 		SPE = {
-			SPE_integrate_partner = { PARTNER = POL COSMETIC_TAG = SPEPOL }
+			SPE_integrate_warsaw = yes
 			set_country_flag = SPE_polish_union_formed
 			if = {
 				limit = { owns_state = 10 controls_state = 10 }
@@ -113,12 +108,7 @@ country_event = {
 		trigger = { SPE = { SPE_can_offer_berlin_pact = yes } }
 		ai_chance = { factor = 9 }
 		SPE = {
-			SPE_sign_baltic_pact = {
-				PARTNER = GER
-				LEADER = GER
-				INVITEE = SPE
-				FACTION = SPE_berlin_pact_name
-			}
+			SPE_sign_berlin_pact = yes
 			set_country_flag = SPE_berlin_pact_signed
 			country_event = { id = speedland.3 }
 		}
@@ -148,7 +138,7 @@ country_event = {
 		trigger = { SPE = { SPE_can_form_german_union = yes } }
 		ai_chance = { factor = 4 }
 		SPE = {
-			SPE_integrate_partner = { PARTNER = GER COSMETIC_TAG = SPE_imperial }
+			SPE_integrate_berlin = yes
 			add_stability = 0.05
 			country_event = { id = speedland.10 }
 		}

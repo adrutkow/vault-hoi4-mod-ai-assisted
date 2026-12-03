@@ -156,9 +156,6 @@ characters = {
 				small = GFX_idea_SPE_remag_torio
 			}
 		}
-		country_leader = {
-			ideology = theocracy
-		}
 		advisor = {
 			cost = 100
 			slot = political_advisor
@@ -183,9 +180,6 @@ characters = {
 				large = GFX_SPE_dietz_nutoriosus
 				small = GFX_idea_SPE_dietz_nutoriosus
 			}
-		}
-		country_leader = {
-			ideology = theocracy
 		}
 		advisor = {
 			cost = 150
