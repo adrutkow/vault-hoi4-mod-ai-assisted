@@ -1,0 +1,28 @@
+division_template = {
+	name = "Gogapolitan Guard"
+
+	regiments = {
+		infantry = { x = 0 y = 0 }
+		infantry = { x = 0 y = 1 }
+		infantry = { x = 0 y = 2 }
+		infantry = { x = 1 y = 0 }
+		infantry = { x = 1 y = 1 }
+		infantry = { x = 1 y = 2 }
+	}
+}
+
+units = {
+	division = {
+		name = "First Gogapolitan Guard"
+		location = 476
+		division_template = "Gogapolitan Guard"
+		start_equipment_factor = 1.0
+	}
+
+	division = {
+		name = "Second Gogapolitan Guard"
+		location = 3457
+		division_template = "Gogapolitan Guard"
+		start_equipment_factor = 1.0
+	}
+}

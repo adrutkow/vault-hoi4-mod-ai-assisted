@@ -7,5 +7,39 @@ ideas = {
 				stability_factor = -0.10
 			}
 		}
+
+		GOG_overnight_legions = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				mobilization_speed = 0.10
+				army_org_factor = 0.05
+			}
+		}
+
+		GOG_provincial_road_crews = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				production_speed_infrastructure_factor = 0.10
+			}
+		}
+
+		GOG_public_works_charter = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.10
+			}
+		}
+
+		GOG_guard_charter = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				army_core_defence_factor = 0.05
+			}
+		}
 	}
 }

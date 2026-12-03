@@ -3,4 +3,14 @@ leader_traits = {
 		random = no
 		political_power_factor = 0.10
 	}
+
+	GOG_founder_in_a_day = {
+		random = no
+		stability_factor = 0.05
+	}
+
+	GOG_surveyor_of_the_forum = {
+		random = no
+		production_speed_buildings_factor = 0.05
+	}
 }

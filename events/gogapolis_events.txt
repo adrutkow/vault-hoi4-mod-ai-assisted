@@ -1,0 +1,80 @@
+add_namespace = gogapolis
+
+country_event = {
+	id = gogapolis.1
+	title = gogapolis.1.t
+	desc = gogapolis.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = gogapolis.1.a
+		add_ideas = GOG_public_works_charter
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = gogapolis.1.b
+		add_ideas = GOG_guard_charter
+		ai_chance = { factor = 2 }
+	}
+}
+
+country_event = {
+	id = gogapolis.2
+	title = gogapolis.2.t
+	desc = gogapolis.2.d
+	is_triggered_only = yes
+
+	option = {
+		name = gogapolis.2.a
+		trigger = {
+			owns_state = 192
+			controls_state = 192
+			GOG = { has_political_power > 49 }
+			NOT = { has_war_with = GOG }
+		}
+		GOG = {
+			add_political_power = -50
+			transfer_state = 192
+			country_event = { id = gogapolis.3 }
+		}
+		add_political_power = 50
+		ai_chance = {
+			factor = 1
+			modifier = {
+				factor = 6
+				is_in_faction_with = GOG
+			}
+		}
+	}
+
+	option = {
+		name = gogapolis.2.b
+		GOG = {
+			country_event = { id = gogapolis.4 }
+		}
+		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = gogapolis.3
+	title = gogapolis.3.t
+	desc = gogapolis.3.d
+	is_triggered_only = yes
+
+	option = {
+		name = gogapolis.3.a
+	}
+}
+
+country_event = {
+	id = gogapolis.4
+	title = gogapolis.4.t
+	desc = gogapolis.4.d
+	is_triggered_only = yes
+
+	option = {
+		name = gogapolis.4.a
+	}
+}

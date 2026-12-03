@@ -1,4 +1,6 @@
 capital = 198
+oob = "GOG_1936"
+set_research_slots = 2
 
 set_politics = {
 	ruling_party = neutrality
@@ -16,3 +18,5 @@ set_technology = {
 
 recruit_character = GOG_goga
 recruit_character = GOG_allus_earus
+recruit_character = GOG_livia_quintana
+recruit_character = GOG_marcus_vallo

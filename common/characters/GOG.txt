@@ -3,6 +3,7 @@ characters = {
 		name = GOG_goga
 		country_leader = {
 			ideology = oligarchism
+			traits = { GOG_founder_in_a_day }
 		}
 	}
 
@@ -16,6 +17,44 @@ characters = {
 			allowed = { original_tag = GOG }
 			available = { has_completed_focus = GOG_envoys_with_maps }
 			traits = { GOG_chief_messenger }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GOG_livia_quintana = {
+		name = GOG_livia_quintana
+
+		advisor = {
+			slot = political_advisor
+			idea_token = GOG_livia_quintana
+			cost = 100
+			allowed = { original_tag = GOG }
+			available = { has_completed_focus = GOG_office_of_roads }
+			traits = { GOG_surveyor_of_the_forum }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GOG_marcus_vallo = {
+		name = GOG_marcus_vallo
+
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 1
+		}
+
+		advisor = {
+			slot = army_chief
+			ledger = army
+			idea_token = GOG_marcus_vallo
+			cost = 100
+			allowed = { original_tag = GOG }
+			available = { has_completed_focus = GOG_drill_the_legions }
+			traits = { army_chief_defensive_1 }
 			ai_will_do = { factor = 1 }
 		}
 	}

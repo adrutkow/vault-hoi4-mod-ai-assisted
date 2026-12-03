@@ -50,20 +50,18 @@ focus_tree = {
 		y = 2
 		cost = 10
 		prerequisite = { focus = GOG_built_in_a_day }
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 201
+			owns_state = 202
+			owns_state = 203
+		}
 		completion_reward = {
-			if = {
-				limit = { owns_state = 201 }
-				add_state_core = 201
-			}
-			if = {
-				limit = { owns_state = 202 }
-				add_state_core = 202
-			}
-			if = {
-				limit = { owns_state = 203 }
-				add_state_core = 203
-			}
+			add_state_core = 201
+			add_state_core = 202
+			add_state_core = 203
 			remove_ideas = GOG_overnight_administration
+			add_ideas = GOG_overnight_legions
 		}
 	}
 
@@ -102,6 +100,9 @@ focus_tree = {
 				transfer_state = 201
 			}
 			add_state_core = 201
+			201 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -125,6 +126,10 @@ focus_tree = {
 				transfer_state = 202
 			}
 			add_state_core = 202
+			202 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
 		}
 	}
 
@@ -148,6 +153,7 @@ focus_tree = {
 				transfer_state = 203
 			}
 			add_state_core = 203
+			add_ideas = GOG_provincial_road_crews
 		}
 	}
 
@@ -164,6 +170,7 @@ focus_tree = {
 		completion_reward = {
 			add_stability = 0.05
 			add_political_power = 50
+			country_event = { id = gogapolis.1 }
 		}
 	}
 
@@ -221,6 +228,11 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 25
 			add_manpower = 2500
+			add_equipment_to_stockpile = {
+				type = infantry_equipment
+				amount = 500
+				producer = GOG
+			}
 		}
 	}
 
@@ -233,6 +245,7 @@ focus_tree = {
 		prerequisite = { focus = GOG_muster_the_guard }
 		completion_reward = {
 			army_experience = 25
+			custom_effect_tooltip = GOG_unlock_marcus_tt
 			add_tech_bonus = {
 				name = GOG_drill_the_legions
 				bonus = 0.5
@@ -259,6 +272,160 @@ focus_tree = {
 			if = {
 				limit = { country_exists = ROM }
 				ROM = { add_opinion_modifier = { target = GOG modifier = medium_increase } }
+			}
+		}
+	}
+
+	focus = {
+		id = GOG_office_of_roads
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 2
+		y = 4
+		cost = 5
+		prerequisite = { focus = GOG_workshops_of_the_forum }
+		completion_reward = {
+			custom_effect_tooltip = GOG_unlock_livia_tt
+			add_tech_bonus = {
+				name = GOG_office_of_roads
+				bonus = 0.5
+				uses = 1
+				category = industry
+			}
+		}
+	}
+
+	focus = {
+		id = GOG_forum_academy
+		icon = GFX_goal_generic_scientific_exchange
+		x = 0
+		y = 5
+		cost = 10
+		prerequisite = { focus = GOG_arsenal_of_the_guard }
+		prerequisite = { focus = GOG_office_of_roads }
+		completion_reward = {
+			add_research_slot = 1
+		}
+	}
+
+	focus = {
+		id = GOG_guard_the_crossings
+		icon = GFX_goal_generic_fortify_city
+		x = 12
+		y = 3
+		cost = 5
+		prerequisite = { focus = GOG_drill_the_legions }
+		completion_reward = {
+			add_war_support = 0.05
+			capital_scope = {
+				add_building_construction = { type = anti_air_building level = 2 instant_build = yes }
+			}
+		}
+	}
+
+	focus = {
+		id = GOG_the_second_legion
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 12
+		y = 4
+		cost = 5
+		prerequisite = { focus = GOG_guard_the_crossings }
+		completion_reward = {
+			army_experience = 15
+			capital_scope = {
+				create_unit = {
+					division = "name = \"Legio II Forensis\" division_template = \"Gogapolitan Guard\" start_equipment_factor = 1.0"
+					owner = GOG
+				}
+			}
+		}
+	}
+
+	focus = {
+		id = GOG_allus_at_the_black_sea
+		icon = GFX_goal_generic_improve_relations
+		x = 15
+		y = 6
+		cost = 5
+		prerequisite = { focus = GOG_a_place_in_the_forum }
+		prerequisite = { focus = GOG_envoys_with_maps }
+		cancel_if_invalid = yes
+		bypass = { owns_state = 192 }
+		available = {
+			has_political_power > 49
+			192 = {
+				owner = {
+					controls_state = 192
+					is_subject = no
+					NOT = { has_war_with = GOG }
+				}
+			}
+		}
+		completion_reward = {
+			add_state_claim = 192
+			192 = {
+				owner = { country_event = { id = gogapolis.2 } }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = GOG_the_southern_standard
+		icon = GFX_goal_generic_demand_territory
+		x = 12
+		y = 6
+		cost = 5
+		prerequisite = { focus = GOG_a_place_in_the_forum }
+		prerequisite = { focus = GOG_the_second_legion }
+		cancel_if_invalid = yes
+		available = {
+			NOT = { owns_state = 192 }
+			192 = {
+				owner = {
+					NOT = { is_in_faction_with = GOG }
+					NOT = { has_war_with = GOG }
+				}
+			}
+		}
+		completion_reward = {
+			add_state_claim = 192
+			192 = {
+				owner = { save_event_target_as = GOG_odessa_owner }
+			}
+			create_wargoal = {
+				type = take_state_focus
+				target = event_target:GOG_odessa_owner
+				generator = { 192 }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
+		id = GOG_a_forum_by_the_sea
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 15
+		y = 8
+		cost = 5
+		prerequisite = {
+			focus = GOG_allus_at_the_black_sea
+			focus = GOG_the_southern_standard
+		}
+		cancel_if_invalid = yes
+		available = {
+			owns_state = 192
+			controls_state = 192
+		}
+		completion_reward = {
+			add_state_core = 192
+			192 = {
+				add_extra_state_shared_building_slots = 2
+				add_building_construction = { type = dockyard level = 2 instant_build = yes }
+			}
+			add_equipment_to_stockpile = {
+				type = convoy_1
+				amount = 15
+				producer = GOG
 			}
 		}
 	}
