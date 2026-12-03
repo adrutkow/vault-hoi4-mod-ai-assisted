@@ -2,77 +2,79 @@ characters = {
 	GLO_youssef = {
 		name = GLO_youssef
 		portraits = {
-			civilian = {
-				large = GFX_GLO_youssef
-				small = GFX_idea_GLO_youssef
-			}
+			civilian = { large = GFX_GLO_youssef small = GFX_idea_GLO_youssef }
+			army = { small = GFX_idea_GLO_youssef }
 		}
 		country_leader = {
 			ideology = oligarchism
+			traits = { GLO_keeper_of_the_ledger }
 		}
 		advisor = {
 			cost = 100
-			slot = theorist
+			slot = political_advisor
 			idea_token = GLO_youssef
-			ledger = army
-			allowed = {
-				original_tag = GLO
-			}
-			available = {
-
-			}
-			traits = {
-				
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
+			allowed = { original_tag = GLO }
+			available = { has_completed_focus = GLO_call_the_harbor_council }
+			traits = { GLO_merchant_mediator }
 		}
 	}
 
 	GLO_liz = {
 		name = GLO_liz
 		portraits = {
-			army = {
-				large = GFX_GLO_liz
-				small = GFX_idea_GLO_liz
-			}
-			civilian = {
-				large = GFX_GLO_liz
-			}
+			army = { large = GFX_GLO_liz small = GFX_idea_GLO_liz }
+			civilian = { large = GFX_GLO_liz small = GFX_idea_GLO_liz }
 		}
-
 		field_marshal = {
 			traits = { thorough_planner }
-			skill=4
-			attack_skill=4
-			defense_skill=2
-			planning_skill=4
-			logistics_skill=3
+			skill = 4
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 3
 		}
-
 		country_leader = {
-			ideology = nazism
+			ideology = fascism_ideology
+			traits = { GLO_iron_harbor_marshal }
 		}
-
 		advisor = {
-			cost = 100
-			slot = theorist
-			idea_token = GLO_liz
+			cost = 125
+			slot = army_chief
 			ledger = army
-			allowed = {
-				original_tag = GLO
-			}
-			available = {
-
-			}
-			traits = {
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
+			idea_token = GLO_liz
+			allowed = { original_tag = GLO }
+			available = { has_completed_focus = GLO_liz_staff_college }
+			traits = { army_chief_offensive_2 }
 		}
 	}
 
-}
+	GLO_elza_dzintara = {
+		name = GLO_elza_dzintara
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_5 }
+		}
+		advisor = {
+			cost = 75
+			slot = political_advisor
+			idea_token = GLO_elza_dzintara
+			allowed = { original_tag = GLO }
+			available = { has_completed_focus = GLO_amber_assays }
+			traits = { GLO_amber_appraiser_trait }
+		}
+	}
 
+	GLO_maris_veja = {
+		name = GLO_maris_veja
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_3 }
+		}
+		advisor = {
+			cost = 100
+			slot = political_advisor
+			idea_token = GLO_maris_veja
+			allowed = { original_tag = GLO }
+			available = { has_completed_focus = GLO_convoy_screen_drills }
+			traits = { GLO_convoy_master_trait }
+		}
+	}
+}

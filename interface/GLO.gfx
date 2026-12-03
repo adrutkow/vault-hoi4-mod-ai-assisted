@@ -1,59 +1,34 @@
 spriteTypes = {
-	# With transparency, save file with DXT5
-
-	#########################
-	#		CHARACTERS		#
-	#########################
-
-	
-	# Youssef
-    spriteType = {
-        name = GFX_GLO_youssef
-        texturefile = gfx/leaders/GLO/portrait_GLO_youssef.dds
-    }
-    spriteType = {
-        name = GFX_idea_GLO_youssef
-        texturefile = gfx/interface/GLO/idea_GLO_youssef.dds
-    }
-
-	# Liz
-    spriteType = {
-        name = GFX_GLO_liz
-        texturefile = gfx/leaders/GLO/portrait_GLO_liz.dds
-    }
-    spriteType = {
-        name = GFX_idea_GLO_liz
-        texturefile = gfx/interface/GLO/idea_GLO_liz.dds
-    }
-
-	#########################
-	#		 FOCUSES  		#
-	#########################
-
-	# Repair bakuganBot
-	#spriteType = {
-	#	name = GFX_focus_SPE_bakuganbot
-	#	texturefile = "gfx/interface/SPE/focus_SPE_bakuganbot.dds"
-	#}
-
-	#########################
-	#		 ICONS  		#
-	#########################
-
-	#spriteType = {
-	#	name = "GFX_icon_faith"
-	#	texturefile = "gfx/icons/faith_20x20.dds"
-	#	legacy_lazy_load = no
-	#}
-
-	#########################
-	#		  MISC			#
-	#########################
-
-	#spriteType = {
-	#	name = "GFX_SPE_infantry_weapons0_medium"
-	#	texturefile = "gfx/interface/SPE/spe_infantry_weapons0.dds"
-	#}
-
-
+	spriteType = {
+		name = GFX_GLO_youssef
+		texturefile = "gfx/leaders/GLO/portrait_GLO_youssef.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GLO_youssef
+		texturefile = "gfx/interface/GLO/idea_GLO_youssef.dds"
+	}
+	spriteType = {
+		name = GFX_GLO_liz
+		texturefile = "gfx/leaders/GLO/portrait_GLO_liz.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GLO_liz
+		texturefile = "gfx/interface/GLO/idea_GLO_liz.dds"
+	}
+	spriteType = {
+		name = GFX_focus_GLO_port_charter
+		texturefile = "gfx/interface/focus_invite_youssef.dds"
+	}
+	spriteType = {
+		name = GFX_focus_GLO_speedland_route
+		texturefile = "gfx/interface/focus_invite_speedland.dds"
+	}
+	spriteType = {
+		name = GFX_focus_GLO_lean_route
+		texturefile = "gfx/interface/focus_invite_leankingdom.dds"
+	}
+	spriteType = {
+		name = GFX_focus_GLO_gogapolis_route
+		texturefile = "gfx/interface/focus_invite_gogapolis.dds"
+	}
 }

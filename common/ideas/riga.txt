@@ -1,0 +1,246 @@
+ideas = {
+	country = {
+		GLO_free_port_tradition = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.06
+				trade_opinion_factor = 0.1
+			}
+		}
+
+		GLO_icebound_warehouses = {
+			picture = generic_naval_manufacturer_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.06
+				winter_attrition_factor = -0.05
+			}
+		}
+
+		GLO_amber_bourse = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.13
+				consumer_goods_factor = -0.035
+			}
+		}
+
+		GLO_daugava_credit = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.07
+				political_power_gain = 0.045
+			}
+		}
+
+		GLO_deep_harbor_contracts = {
+			picture = generic_naval_manufacturer_1
+			removal_cost = -1
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.09
+				trade_opinion_factor = 0.08
+			}
+		}
+
+		GLO_seaborne_trade = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.045
+				consumer_goods_factor = -0.04
+			}
+		}
+
+		GLO_harbor_reserves = {
+			picture = GLO_liz
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.09
+				army_defence_factor = 0.035
+			}
+		}
+
+		GLO_marine_drills = {
+			picture = GLO_liz
+			removal_cost = -1
+			modifier = {
+				naval_invasion_planning_bonus_speed = 0.10
+				special_forces_cap = 0.05
+			}
+		}
+
+		GLO_escorted_convoys = {
+			picture = generic_naval_manufacturer_1
+			removal_cost = -1
+			modifier = {
+				convoy_escort_efficiency = 0.09
+				industrial_capacity_dockyard = 0.05
+			}
+		}
+
+		GLO_staff_college_spirit = {
+			picture = GLO_liz
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.07
+				experience_gain_army_factor = 0.08
+			}
+		}
+
+		GLO_war_risk_insurance = {
+			picture = generic_naval_manufacturer_1
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.08
+				production_speed_dockyard_factor = 0.06
+			}
+		}
+
+		GLO_merchant_cabinet = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.045
+				production_speed_industrial_complex_factor = 0.07
+			}
+		}
+
+		GLO_elected_assembly = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.045
+				political_power_gain = 0.065
+			}
+		}
+
+		GLO_dockworkers_commons = {
+			picture = GLO_liz
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.06
+				conscription_factor = 0.09
+			}
+		}
+
+		GLO_iron_harbor_command = {
+			picture = GLO_liz
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.09
+				production_speed_arms_factory_factor = 0.08
+			}
+		}
+
+		GLO_model_free_city_spirit = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.07
+				stability_factor = 0.035
+				army_defence_factor = 0.05
+			}
+		}
+
+		GLO_baltic_union_administration = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.045
+				production_speed_infrastructure_factor = 0.08
+			}
+		}
+
+		GLO_speedland_bearings = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.07
+			}
+		}
+
+		GLO_lean_lake_charter = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.035
+				supply_consumption_factor = -0.025
+			}
+		}
+
+		GLO_winter_ice_service = {
+			picture = generic_naval_manufacturer_1
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.07
+				industrial_capacity_dockyard = 0.04
+			}
+		}
+
+		GLO_regulated_scrap_exchange = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+				production_lack_of_resource_penalty_factor = -0.045
+			}
+		}
+
+		GLO_merchant_relief = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.065
+				stability_factor = 0.025
+			}
+		}
+
+		GLO_joint_cargo_policy = {
+			picture = generic_naval_manufacturer_1
+			removal_cost = -1
+			modifier = {
+				convoy_escort_efficiency = 0.06
+				industrial_capacity_dockyard = 0.045
+			}
+		}
+
+		GLO_french_settlement_spirit = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.12
+				consumer_goods_factor = -0.04
+			}
+		}
+
+		GLO_replacement_suppliers = {
+			picture = GLO_youssef
+			removal_cost = -1
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.06
+				trade_opinion_factor = 0.07
+			}
+		}
+
+		GLO_coalition_convoy_staff = {
+			picture = GLO_liz
+			removal_cost = -1
+			modifier = {
+				convoy_escort_efficiency = 0.1
+				supply_consumption_factor = -0.04
+			}
+		}
+
+		GLO_western_operations = {
+			picture = GLO_liz
+			removal_cost = -1
+			modifier = {
+				convoy_escort_efficiency = 0.05
+				planning_speed = 0.055
+			}
+		}
+	}
+}

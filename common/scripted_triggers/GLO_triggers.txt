@@ -1,0 +1,170 @@
+# A port beyond the Daugava cannot replace Riga's warehouses and ledger.
+GLO_home_port_open = {
+	tag = GLO
+	owns_state = 808
+	controls_state = 808
+	has_capitulated = no
+}
+
+GLO_is_vault_partner = {
+	OR = {
+		tag = SPE
+		tag = SAL
+		tag = SLA
+		tag = DUB
+		tag = BIT
+		tag = SPO
+		tag = GOG
+	}
+}
+
+# Evaluated from the trading partner. Existing inbound freight deals count too.
+GLO_active_trade_partner = {
+	GLO_is_vault_partner = yes
+	has_capitulated = no
+	NOT = { has_war_with = GLO }
+	NOT = { is_embargoing = GLO }
+	NOT = { is_embargoed_by = GLO }
+	OR = {
+		has_country_flag = GLO_trade_route_signed
+		AND = { tag = DUB has_country_flag = DUB_riga_docking_signed }
+		AND = { tag = BIT has_country_flag = BIT_riga_shipping_signed }
+		AND = { tag = SLA has_idea = SLA_riga_freight_spirit }
+	}
+}
+
+GLO_can_accept_trade_route = {
+	GLO_is_vault_partner = yes
+	country_exists = GLO
+	GLO = { GLO_home_port_open = yes }
+	has_capitulated = no
+	NOT = { has_war_with = GLO }
+	NOT = { is_embargoing = GLO }
+	NOT = { is_embargoed_by = GLO }
+	NOT = { has_country_flag = GLO_trade_route_signed }
+}
+
+GLO_baltic_delegate = {
+	OR = { tag = LAT tag = EST tag = LIT }
+}
+
+# Evaluated from the country receiving a Baltic accession proposal.
+GLO_can_accept_accession = {
+	GLO_baltic_delegate = yes
+	country_exists = GLO
+	GLO = {
+		GLO_home_port_open = yes
+		is_subject = no
+		has_war = no
+	}
+	has_capitulated = no
+	has_war = no
+	is_faction_leader = no
+	OR = { is_subject = no is_subject_of = GLO }
+	OR = { is_in_faction = no is_in_faction_with = GLO }
+	# The offer covers the member's own homeland only.
+	any_owned_state = { is_core_of = PREV }
+	all_owned_state = { is_core_of = PREV is_controlled_by = PREV }
+}
+
+# Evaluated from Riga after annexations by consent or peace conferences.
+GLO_controls_the_baltic_union = {
+	GLO_home_port_open = yes
+	is_subject = no
+	has_war = no
+	custom_trigger_tooltip = {
+		tooltip = GLO_baltic_cores_required_tt
+		any_owned_state = { is_core_of = LAT is_controlled_by = GLO }
+		any_owned_state = { is_core_of = EST is_controlled_by = GLO }
+		any_owned_state = { is_core_of = LIT is_controlled_by = GLO }
+	}
+}
+
+# Personal diplomacy with France can still end while the wider war continues.
+GLO_french_dispute_open = {
+	country_exists = FRA
+	has_capitulated = no
+	FRA = { has_capitulated = no }
+	NOT = { has_war_with = FRA }
+	NOT = { is_in_faction_with = FRA }
+	NOT = { has_war_together_with = FRA }
+}
+
+GLO_can_contest_france = {
+	GLO_french_dispute_open = yes
+	is_subject = no
+	NOT = { has_truce_with = FRA }
+	NOT = { has_non_aggression_pact_with = FRA }
+	NOT = { has_country_flag = GLO_french_refund_truce }
+}
+
+# Evaluated from the country asked to coordinate with Riga.
+GLO_can_pledge_daugava_pact = {
+	GLO_is_vault_partner = yes
+	country_exists = GLO
+	country_exists = FRA
+	is_subject = no
+	has_capitulated = no
+	NOT = { has_war_with = GLO }
+	NOT = { is_in_faction_with = FRA }
+	NOT = { has_war_together_with = FRA }
+	FRA = { has_capitulated = no }
+	GLO = {
+		is_subject = no
+		has_capitulated = no
+		has_completed_focus = GLO_call_the_daugava_congress
+		NOT = { is_in_faction_with = FRA }
+		NOT = { has_war_together_with = FRA }
+	}
+}
+
+GLO_active_daugava_signatory = {
+	has_country_flag = GLO_daugava_signatory
+	GLO_can_pledge_daugava_pact = yes
+}
+
+GLO_can_fight_france_for_pact = {
+	GLO_active_daugava_signatory = yes
+	NOT = { has_truce_with = FRA }
+	NOT = { has_non_aggression_pact_with = FRA }
+	NOT = {
+		any_enemy_country = {
+			has_country_flag = GLO_french_front_member
+			has_war_with = FRA
+		}
+	}
+}
+
+GLO_can_receive_front_call = {
+	GLO_can_fight_france_for_pact = yes
+	NOT = { has_war_with = FRA }
+	GLO = { has_war_with = FRA }
+}
+
+GLO_can_join_league = {
+	GLO_active_daugava_signatory = yes
+	is_in_faction = no
+	has_war = no
+	GLO = {
+		has_country_flag = GLO_daugava_league_founded
+		is_faction_leader = yes
+		has_war = no
+	}
+}
+
+GLO_can_open_french_front = {
+	GLO_home_port_open = yes
+	GLO_can_contest_france = yes
+	date > 1938.1.1
+	any_other_country = { GLO_can_fight_france_for_pact = yes }
+}
+
+GLO_french_account_closed = {
+	GLO_home_port_open = yes
+	has_country_flag = GLO_fought_france
+	OR = {
+		NOT = { country_exists = FRA }
+		FRA = { has_capitulated = yes }
+		FRA = { is_subject_of = GLO }
+	}
+}

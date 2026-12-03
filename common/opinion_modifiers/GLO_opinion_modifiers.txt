@@ -1,0 +1,6 @@
+opinion_modifiers = {
+	GLO_french_customs_grievance = { value = -55 }
+	GLO_french_boycott_opinion = { value = -35 }
+	GLO_vault_shipping_agreement = { value = 25 }
+	GLO_daugava_cooperation = { value = 30 }
+}

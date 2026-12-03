@@ -1,0 +1,15 @@
+GLO_trade_reserves_category = {
+	visible_when_empty = yes
+	allowed = { original_tag = GLO }
+	visible = { tag = GLO }
+}
+
+GLO_baltic_charter_category = {
+	allowed = { original_tag = GLO }
+	visible = { tag = GLO has_completed_focus = GLO_baltic_maritime_charter }
+}
+
+GLO_daugava_pact_category = {
+	allowed = { original_tag = GLO }
+	visible = { tag = GLO has_completed_focus = GLO_call_the_daugava_congress }
+}

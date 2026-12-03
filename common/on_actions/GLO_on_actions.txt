@@ -1,0 +1,24 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { tag = GLO }
+				GLO_update_trade_ledger = yes
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = GLO
+					country_exists = FRA
+					has_war_with = FRA
+					NOT = { has_country_flag = GLO_fought_france }
+				}
+				GLO_record_french_war = yes
+			}
+		}
+	}
+}

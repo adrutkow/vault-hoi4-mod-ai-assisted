@@ -1,0 +1,72 @@
+GLO_update_trade_ledger = {
+	set_variable = { var = GLO_active_trade_routes value = 0 }
+	set_variable = { var = GLO_weekly_trade_income value = 0 }
+	if = {
+		limit = { GLO_home_port_open = yes }
+		every_other_country = {
+			limit = { GLO_active_trade_partner = yes }
+			GLO = { add_to_variable = { var = GLO_active_trade_routes value = 1 } }
+		}
+		set_variable = { var = GLO_weekly_trade_income value = GLO_active_trade_routes }
+		add_to_variable = { var = GLO_weekly_trade_income value = 2 }
+		if = {
+			limit = { has_completed_focus = GLO_bonded_warehouses }
+			add_to_variable = { var = GLO_weekly_trade_income value = 1 }
+		}
+		if = {
+			limit = { has_completed_focus = GLO_silk_road_trading }
+			add_to_variable = { var = GLO_weekly_trade_income value = 1 }
+		}
+		if = {
+			limit = { has_completed_focus = GLO_a_vault_clearinghouse }
+			add_to_variable = { var = GLO_weekly_trade_income value = 1 }
+		}
+		if = {
+			limit = {
+				has_war = yes
+				NOT = { has_completed_focus = GLO_insured_convoys }
+			}
+			subtract_from_variable = { var = GLO_weekly_trade_income value = 2 }
+		}
+		if = {
+			limit = {
+				country_exists = FRA
+				is_embargoed_by = FRA
+				NOT = { has_completed_focus = GLO_replace_french_suppliers }
+			}
+			subtract_from_variable = { var = GLO_weekly_trade_income value = 1 }
+		}
+		clamp_variable = { var = GLO_weekly_trade_income min = 0 max = 12 }
+		add_to_variable = { var = GLO_trade_reserves value = GLO_weekly_trade_income }
+		clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+	}
+}
+
+# Called in the receiving country when it signs a charter from Riga.
+GLO_register_trade_route = {
+	set_country_flag = GLO_trade_route_signed
+	add_opinion_modifier = { target = GLO modifier = GLO_vault_shipping_agreement }
+	GLO = {
+		add_opinion_modifier = { target = PREV modifier = GLO_vault_shipping_agreement }
+		country_event = { id = riga.17 }
+	}
+}
+
+# Riga can fight as its own side, or share a front with a consenting partner.
+GLO_record_french_war = {
+	set_country_flag = GLO_fought_france
+	set_country_flag = GLO_french_front_member
+	if = {
+		limit = { NOT = { has_country_flag = GLO_french_war_supplies_received } }
+		set_country_flag = GLO_french_war_supplies_received
+		add_timed_idea = { idea = GLO_coalition_convoy_staff days = 180 }
+	}
+}
+
+# Evaluated from the prospective Baltic member.
+GLO_send_baltic_accession = {
+	set_country_flag = GLO_baltic_offer_seen
+	set_country_flag = { flag = GLO_baltic_offer_pending value = 1 days = 21 }
+	set_country_flag = { flag = GLO_baltic_offer_cooldown value = 1 days = 180 }
+	country_event = { id = riga.20 }
+}

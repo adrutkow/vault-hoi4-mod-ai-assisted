@@ -1,0 +1,50 @@
+leader_traits = {
+	GLO_keeper_of_the_ledger = {
+		random = no
+		sprite = 13
+		stability_factor = 0.035
+		trade_opinion_factor = 0.12
+	}
+
+	GLO_merchant_mediator = {
+		random = no
+		sprite = 13
+		trade_opinion_factor = 0.10
+		political_power_gain = 0.045
+	}
+
+	GLO_elected_speaker = {
+		random = no
+		sprite = 13
+		stability_factor = 0.04
+		political_power_gain = 0.055
+	}
+
+	GLO_dockworkers_steward = {
+		random = no
+		sprite = 13
+		industrial_capacity_dockyard = 0.07
+		conscription_factor = 0.07
+	}
+
+	GLO_iron_harbor_marshal = {
+		random = no
+		sprite = 13
+		planning_speed = 0.08
+		war_support_factor = 0.04
+	}
+
+	GLO_amber_appraiser_trait = {
+		random = no
+		sprite = 13
+		local_resources_steel_factor = 0.10
+		consumer_goods_factor = -0.035
+	}
+
+	GLO_convoy_master_trait = {
+		random = no
+		sprite = 13
+		industrial_capacity_dockyard = 0.05
+		convoy_escort_efficiency = 0.075
+	}
+}

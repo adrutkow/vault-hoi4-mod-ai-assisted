@@ -1,74 +1,26 @@
 division_template = {
-    name = "Riga Recruit"
-
+	name = "Riga Recruit"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
-		infantry = { x = 0 y = 2 }
 		infantry = { x = 1 y = 0 }
 		infantry = { x = 1 y = 1 }
-		infantry = { x = 1 y = 2 }
-		infantry = { x = 2 y = 0 }
-		infantry = { x = 2 y = 1 }
-		infantry = { x = 2 y = 2 }
-	}
-	support = {
-        recon = { x = 0 y = 0 }
 	}
 }
 
 units = {
-    division = {
-        name = "Riga Recruit"
-        location = 334
-        division_template = "Riga Recruit"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
-
-    division = {
-        name = "Riga Recruit"
-        location = 389
-        division_template = "Riga Recruit"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
-
-    division = {
-        name = "Riga Recruit"
-        location = 389
-        division_template = "Riga Recruit"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
-
-    division = {
-        name = "Riga Recruit"
-        location = 3295
-        division_template = "Riga Recruit"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
-
-    division = {
-        name = "Riga Recruit"
-        location = 3295
-        division_template = "Riga Recruit"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
-
-    division = {
-        name = "Riga Recruit"
-        location = 3324
-        division_template = "Riga Recruit"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
+	division = {
+		name = "1st Daugava Port Guard"
+		location = 9340
+		division_template = "Riga Recruit"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "2nd Riga Customs Guard"
+		location = 9240
+		division_template = "Riga Recruit"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.85
+	}
 }

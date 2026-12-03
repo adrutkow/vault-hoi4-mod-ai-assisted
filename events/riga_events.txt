@@ -1,0 +1,515 @@
+add_namespace = riga
+
+country_event = {
+	id = riga.10
+	title = riga.10.t
+	desc = riga.10.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SPE }
+
+	option = {
+		name = riga.10.b
+		if = {
+			limit = { country_exists = GLO }
+			GLO = { country_event = { id = riga.18 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = riga.10.a
+		trigger = {
+			GLO_can_accept_trade_route = yes
+		}
+		add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = GLO }
+		subtract_from_variable = { var = SPE_pollution value = 8 }
+		clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+		GLO = { add_timed_idea = { idea = GLO_speedland_bearings days = 365 } }
+		GLO_register_trade_route = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = riga.11
+	title = riga.11.t
+	desc = riga.11.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = riga.11.b
+		if = {
+			limit = { country_exists = GLO }
+			GLO = { country_event = { id = riga.18 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = riga.11.a
+		trigger = {
+			GLO_can_accept_trade_route = yes
+		}
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 producer = GLO }
+		GLO = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SAL }
+			add_tech_bonus = { name = GLO_antonian_timber bonus = 0.3 uses = 1 category = industry }
+		}
+		GLO_register_trade_route = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = riga.12
+	title = riga.12.t
+	desc = riga.12.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SLA }
+
+	option = {
+		name = riga.12.b
+		if = {
+			limit = { country_exists = GLO }
+			GLO = { country_event = { id = riga.18 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = riga.12.a
+		trigger = {
+			GLO_can_accept_trade_route = yes
+			SLA_lean_lake_open = yes
+		}
+		add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = GLO }
+		GLO = { add_timed_idea = { idea = GLO_lean_lake_charter days = 365 } }
+		GLO_register_trade_route = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = riga.13
+	title = riga.13.t
+	desc = riga.13.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = DUB }
+
+	option = {
+		name = riga.13.b
+		if = {
+			limit = { country_exists = GLO }
+			GLO = { country_event = { id = riga.18 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = riga.13.a
+		trigger = {
+			GLO_can_accept_trade_route = yes
+		}
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 producer = GLO }
+		add_political_power = 15
+		GLO = { add_stability = 0.02 }
+		GLO_register_trade_route = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = riga.14
+	title = riga.14.t
+	desc = riga.14.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = BIT }
+
+	option = {
+		name = riga.14.b
+		if = {
+			limit = { country_exists = GLO }
+			GLO = { country_event = { id = riga.18 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = riga.14.a
+		trigger = {
+			GLO_can_accept_trade_route = yes
+		}
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = GLO }
+		GLO = {
+			808 = { add_resource = { type = steel amount = 5 days = 365 } }
+			add_timed_idea = { idea = GLO_regulated_scrap_exchange days = 365 }
+		}
+		GLO_register_trade_route = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = riga.15
+	title = riga.15.t
+	desc = riga.15.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SPO }
+
+	option = {
+		name = riga.15.b
+		if = {
+			limit = { country_exists = GLO }
+			GLO = { country_event = { id = riga.18 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = riga.15.a
+		trigger = {
+			GLO_can_accept_trade_route = yes
+		}
+		add_timed_idea = { idea = GLO_winter_ice_service days = 365 }
+		GLO = { add_timed_idea = { idea = GLO_winter_ice_service days = 365 } }
+		GLO_register_trade_route = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = riga.16
+	title = riga.16.t
+	desc = riga.16.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = GOG }
+
+	option = {
+		name = riga.16.b
+		if = {
+			limit = { country_exists = GLO }
+			GLO = { country_event = { id = riga.18 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = riga.16.a
+		trigger = {
+			GLO_can_accept_trade_route = yes
+		}
+		add_tech_bonus = { name = GLO_gogapolis_pavilion bonus = 0.35 uses = 1 category = industry }
+		GLO = { add_tech_bonus = { name = GLO_gogapolis_pavilion bonus = 0.35 uses = 1 category = industry } }
+		if = {
+			limit = { has_completed_focus = GOG_envoys_with_maps }
+			add_political_power = 15
+			GLO = { add_political_power = 15 }
+		}
+		GLO_register_trade_route = yes
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = riga.17
+	title = riga.17.t
+	desc = riga.17.d
+	is_triggered_only = yes
+
+	option = { name = riga.17.a }
+}
+
+country_event = {
+	id = riga.18
+	title = riga.18.t
+	desc = riga.18.d
+	is_triggered_only = yes
+
+	option = { name = riga.18.a }
+}
+
+country_event = {
+	id = riga.20
+	title = riga.20.t
+	desc = riga.20.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { GLO_baltic_delegate = yes }
+
+	option = {
+		name = riga.20.b
+		clr_country_flag = GLO_baltic_offer_pending
+		if = {
+			limit = { country_exists = GLO }
+			GLO = { country_event = { id = riga.22 } }
+		}
+		ai_chance = { factor = 6 }
+	}
+
+	option = {
+		name = riga.20.a
+		trigger = {
+			has_country_flag = GLO_baltic_offer_pending
+			GLO_can_accept_accession = yes
+		}
+		clr_country_flag = GLO_baltic_offer_pending
+		every_owned_state = { add_core_of = GLO }
+		GLO = {
+			annex_country = { target = ROOT transfer_troops = yes }
+			add_stability = 0.025
+			country_event = { id = riga.21 }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 8 is_in_faction_with = GLO }
+			modifier = { factor = 7 is_subject_of = GLO }
+		}
+	}
+}
+
+country_event = {
+	id = riga.21
+	title = riga.21.t
+	desc = riga.21.d
+	is_triggered_only = yes
+
+	option = { name = riga.21.a }
+}
+
+country_event = {
+	id = riga.22
+	title = riga.22.t
+	desc = riga.22.d
+	is_triggered_only = yes
+
+	option = { name = riga.22.a }
+}
+
+country_event = {
+	id = riga.30
+	title = riga.30.t
+	desc = riga.30.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = FRA }
+
+	option = {
+		name = riga.30.b
+		if = {
+			limit = { country_exists = GLO }
+			GLO = {
+				clr_country_flag = GLO_french_claim_pending
+				set_country_flag = GLO_french_claim_rejected
+				country_event = { id = riga.32 }
+			}
+		}
+		ai_chance = { factor = 6 }
+	}
+
+	option = {
+		name = riga.30.a
+		trigger = {
+			country_exists = GLO
+			GLO = { GLO_french_dispute_open = yes has_country_flag = GLO_french_claim_pending }
+			NOT = { has_political_power < 35 }
+		}
+		add_political_power = -35
+		set_truce = { target = GLO days = 180 }
+		GLO = {
+			clr_country_flag = GLO_french_claim_pending
+			set_country_flag = GLO_french_claim_repaid
+			set_country_flag = { flag = GLO_french_refund_truce value = 1 days = 180 }
+			add_to_variable = { var = GLO_trade_reserves value = 25 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			country_event = { id = riga.31 }
+		}
+		ai_chance = { factor = 2 }
+	}
+}
+
+country_event = {
+	id = riga.31
+	title = riga.31.t
+	desc = riga.31.d
+	is_triggered_only = yes
+
+	option = { name = riga.31.a }
+}
+
+country_event = {
+	id = riga.32
+	title = riga.32.t
+	desc = riga.32.d
+	is_triggered_only = yes
+
+	option = { name = riga.32.a }
+}
+
+country_event = {
+	id = riga.33
+	title = riga.33.t
+	desc = riga.33.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = riga.33.b
+		clr_country_flag = GLO_pledge_reply_pending
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = riga.33.a
+		trigger = {
+			has_country_flag = GLO_pledge_reply_pending
+			GLO_can_pledge_daugava_pact = yes
+			NOT = { has_country_flag = GLO_daugava_signatory }
+		}
+		clr_country_flag = GLO_pledge_reply_pending
+		set_country_flag = GLO_daugava_signatory
+		add_opinion_modifier = { target = GLO modifier = GLO_daugava_cooperation }
+		GLO = {
+			add_opinion_modifier = { target = ROOT modifier = GLO_daugava_cooperation }
+			country_event = { id = riga.36 }
+		}
+		ai_chance = {
+			factor = 8
+			modifier = { factor = 2 GLO_active_trade_partner = yes }
+		}
+	}
+}
+
+country_event = {
+	id = riga.34
+	title = riga.34.t
+	desc = riga.34.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = riga.34.b
+		clr_country_flag = GLO_front_reply_pending
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = riga.34.a
+		trigger = {
+			has_country_flag = GLO_front_reply_pending
+			GLO_can_receive_front_call = yes
+		}
+		clr_country_flag = GLO_front_reply_pending
+		add_to_war = {
+			targeted_alliance = GLO
+			enemy = FRA
+			hostility_reason = asked_to_join
+			single_target_only = yes
+		}
+		if = {
+			limit = { has_war_with = FRA }
+			set_country_flag = GLO_french_front_member
+			GLO = { country_event = { id = riga.37 } }
+		}
+		ai_chance = {
+			factor = 4
+			modifier = { factor = 3 is_in_faction_with = GLO }
+			modifier = { factor = 0.2 num_divisions < 7 }
+		}
+	}
+
+	option = {
+		name = riga.34.c
+		trigger = {
+			has_country_flag = GLO_front_reply_pending
+			GLO_can_receive_front_call = yes
+			NOT = { has_country_flag = GLO_sent_french_front_aid }
+		}
+		clr_country_flag = GLO_front_reply_pending
+		set_country_flag = GLO_sent_french_front_aid
+		GLO = {
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 300 producer = ROOT }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = ROOT }
+			country_event = { id = riga.38 }
+		}
+		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = riga.35
+	title = riga.35.t
+	desc = riga.35.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = riga.35.b
+		clr_country_flag = GLO_league_reply_pending
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = riga.35.a
+		trigger = {
+			has_country_flag = GLO_league_reply_pending
+			GLO_can_join_league = yes
+		}
+		clr_country_flag = GLO_league_reply_pending
+		GLO = {
+			add_to_faction = ROOT
+			country_event = { id = riga.39 }
+		}
+		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = riga.36
+	title = riga.36.t
+	desc = riga.36.d
+	is_triggered_only = yes
+
+	option = { name = riga.36.a }
+}
+
+country_event = {
+	id = riga.37
+	title = riga.37.t
+	desc = riga.37.d
+	is_triggered_only = yes
+
+	option = { name = riga.37.a }
+}
+
+country_event = {
+	id = riga.38
+	title = riga.38.t
+	desc = riga.38.d
+	is_triggered_only = yes
+
+	option = { name = riga.38.a }
+}
+
+country_event = {
+	id = riga.39
+	title = riga.39.t
+	desc = riga.39.d
+	is_triggered_only = yes
+
+	option = { name = riga.39.a }
+}

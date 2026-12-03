@@ -1,32 +1,25 @@
+state = {
+	id = 808
+	name = "STATE_808"
+	manpower = 420250
+	state_category = city
+	buildings_max_level_factor = 1.0
+	resources = { steel = 3 }
 
-state={
-	id=808
-	name="STATE_808"
-	resources={
-		steel=1.000
-	}
-
-	history={
+	history = {
 		owner = GLO
-		victory_points = {
-			9340 5 
-		}
+		add_core_of = GLO
+		victory_points = { 9340 5 }
 		buildings = {
-			infrastructure = 3 #was: 5
+			infrastructure = 3
 			arms_factory = 1
 			industrial_complex = 4
+			dockyard = 1
 			air_base = 3
-			9340 = {
-				naval_base = 3
-			}
+			9340 = { naval_base = 3 }
 		}
-		add_core_of = GLO
 	}
 
-	provinces={
-		9240 9340 10323 
-	}
-	manpower=420250
-	buildings_max_level_factor=1.000
-	state_category=city
+	provinces = { 9240 9340 10323 }
+	local_supplies = 2.0
 }

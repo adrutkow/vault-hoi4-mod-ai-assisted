@@ -1,0 +1,367 @@
+GLO_trade_reserves_category = {
+	GLO_book_silk_road_metals = {
+		icon = generic_industry
+		cost = 0
+		visible = { has_completed_focus = GLO_silk_road_trading }
+		available = {
+			GLO_home_port_open = yes
+			NOT = { has_country_flag = GLO_current_cargo_booked }
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_20_tt
+				check_variable = { GLO_trade_reserves > 19 }
+			}
+		}
+		complete_effect = {
+			set_country_flag = { flag = GLO_current_cargo_booked value = 1 days = 120 }
+			subtract_from_variable = { var = GLO_trade_reserves value = 20 }
+			808 = {
+				add_resource = { type = steel amount = 10 days = 120 }
+				add_resource = { type = aluminium amount = 6 days = 120 }
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	GLO_book_the_spice_route = {
+		icon = generic_industry
+		cost = 0
+		visible = { has_completed_focus = GLO_the_deep_harbor_market }
+		available = {
+			GLO_home_port_open = yes
+			NOT = { has_country_flag = GLO_current_cargo_booked }
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_25_tt
+				check_variable = { GLO_trade_reserves > 24 }
+			}
+		}
+		complete_effect = {
+			set_country_flag = { flag = GLO_current_cargo_booked value = 1 days = 120 }
+			subtract_from_variable = { var = GLO_trade_reserves value = 25 }
+			808 = {
+				add_resource = { type = tungsten amount = 6 days = 120 }
+				add_resource = { type = chromium amount = 6 days = 120 }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	GLO_order_oil_casks = {
+		icon = generic_industry
+		cost = 0
+		visible = { has_completed_focus = GLO_bunker_oil_tanks }
+		available = {
+			GLO_home_port_open = yes
+			NOT = { has_country_flag = GLO_current_cargo_booked }
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_25_tt
+				check_variable = { GLO_trade_reserves > 24 }
+			}
+		}
+		complete_effect = {
+			set_country_flag = { flag = GLO_current_cargo_booked value = 1 days = 120 }
+			subtract_from_variable = { var = GLO_trade_reserves value = 25 }
+			808 = { add_resource = { type = oil amount = 8 days = 120 } }
+			add_fuel = 4000
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	GLO_auction_amber_cargo = {
+		icon = generic_industry
+		cost = 0
+		days_re_enable = 120
+		visible = { has_completed_focus = GLO_the_amber_exchange }
+		available = {
+			GLO_home_port_open = yes
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_20_tt
+				check_variable = { GLO_trade_reserves > 19 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = GLO_trade_reserves value = 20 }
+			add_political_power = 35
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 check_variable = { GLO_trade_reserves < 50 } }
+		}
+	}
+
+	GLO_open_merchant_relief = {
+		icon = generic_industry
+		cost = 0
+		days_re_enable = 180
+		visible = { has_completed_focus = GLO_amber_bank }
+		available = {
+			GLO_home_port_open = yes
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_25_tt
+				check_variable = { GLO_trade_reserves > 24 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = GLO_trade_reserves value = 25 }
+			add_timed_idea = { idea = GLO_merchant_relief days = 120 }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 has_war = no }
+		}
+	}
+
+	GLO_buy_rifles_for_the_guards = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		days_re_enable = 150
+		visible = { has_completed_focus = GLO_volunteer_watch }
+		available = {
+			GLO_home_port_open = yes
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_30_tt
+				check_variable = { GLO_trade_reserves > 29 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = GLO_trade_reserves value = 30 }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 320 producer = GLO }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = GLO }
+			add_manpower = 1000
+		}
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 0 has_war = no }
+		}
+	}
+}
+
+GLO_baltic_charter_category = {
+	GLO_renew_baltic_accession = {
+		icon = generic_political_discourse
+		targets = { LAT EST LIT }
+		cost = 25
+		target_trigger = { FROM = { has_country_flag = GLO_baltic_offer_seen } }
+		available = {
+			GLO_home_port_open = yes
+			FROM = {
+				GLO_can_accept_accession = yes
+				NOT = { has_country_flag = GLO_baltic_offer_pending }
+				NOT = { has_country_flag = GLO_baltic_offer_cooldown }
+			}
+		}
+		complete_effect = { FROM = { GLO_send_baltic_accession = yes } }
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 FROM = { NOT = { is_subject_of = GLO } NOT = { is_in_faction_with = GLO } } }
+		}
+	}
+
+	GLO_press_a_baltic_claim = {
+		icon = generic_prepare_civil_war
+		targets = { LAT EST LIT }
+		cost = 40
+		days_re_enable = 180
+		visible = { has_completed_focus = GLO_frontier_staff }
+		target_trigger = { FROM = { NOT = { is_subject_of = GLO } } }
+		available = {
+			GLO_home_port_open = yes
+			is_subject = no
+			date > 1937.1.1
+			NOT = { has_war_with = FROM }
+			NOT = { has_war_together_with = FROM }
+			NOT = { is_in_faction_with = FROM }
+			NOT = { has_non_aggression_pact_with = FROM }
+			NOT = { has_truce_with = FROM }
+			NOT = { has_wargoal_against = FROM }
+			FROM = {
+				is_subject = no
+				has_capitulated = no
+				NOT = { has_country_flag = GLO_baltic_offer_pending }
+			}
+		}
+		complete_effect = {
+			create_wargoal = { type = puppet_wargoal_focus target = FROM }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}
+
+GLO_daugava_pact_category = {
+	GLO_ask_to_sign_the_daugava_pledge = {
+		icon = generic_political_discourse
+		targets = { SPE SAL SLA DUB BIT SPO GOG }
+		cost = 15
+		target_trigger = {
+			FROM = {
+				GLO_can_pledge_daugava_pact = yes
+				NOT = { has_country_flag = GLO_daugava_signatory }
+			}
+		}
+		available = {
+			FROM = {
+				GLO_can_pledge_daugava_pact = yes
+				NOT = { has_country_flag = GLO_daugava_signatory }
+				NOT = { has_country_flag = GLO_pledge_reply_pending }
+				NOT = { has_country_flag = GLO_pledge_offer_cooldown }
+			}
+		}
+		complete_effect = {
+			FROM = {
+				set_country_flag = { flag = GLO_pledge_reply_pending value = 1 days = 21 }
+				set_country_flag = { flag = GLO_pledge_offer_cooldown value = 1 days = 180 }
+				country_event = { id = riga.33 }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	GLO_invite_a_league_member = {
+		icon = generic_political_discourse
+		targets = { SPE SAL SLA DUB BIT SPO GOG }
+		cost = 25
+		visible = { has_country_flag = GLO_daugava_league_founded }
+		target_trigger = { FROM = { GLO_can_join_league = yes } }
+		available = {
+			FROM = {
+				GLO_can_join_league = yes
+				NOT = { has_country_flag = GLO_league_reply_pending }
+				NOT = { has_country_flag = GLO_league_offer_cooldown }
+			}
+		}
+		complete_effect = {
+			FROM = {
+				set_country_flag = { flag = GLO_league_reply_pending value = 1 days = 21 }
+				set_country_flag = { flag = GLO_league_offer_cooldown value = 1 days = 180 }
+				country_event = { id = riga.35 }
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	GLO_launch_the_french_campaign = {
+		icon = generic_prepare_civil_war
+		cost = 50
+		visible = { has_completed_focus = GLO_plan_the_french_front }
+		available = {
+			GLO_can_open_french_front = yes
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_30_tt
+				check_variable = { GLO_trade_reserves > 29 }
+			}
+		}
+		complete_effect = {
+			declare_war_on = { target = FRA type = puppet_wargoal_focus }
+			if = {
+				limit = { has_war_with = FRA }
+				subtract_from_variable = { var = GLO_trade_reserves value = 30 }
+				GLO_record_french_war = yes
+			}
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 date < 1939.9.1 }
+			modifier = { factor = 0 has_war = yes }
+			modifier = { factor = 0 num_divisions < 6 }
+			modifier = { factor = 0 FRA = { has_war = no } }
+			modifier = {
+				factor = 0
+				NOT = {
+					any_other_country = {
+						GLO_can_fight_france_for_pact = yes
+						num_divisions > 11
+					}
+				}
+			}
+		}
+	}
+
+	GLO_join_a_vault_french_front = {
+		icon = generic_prepare_civil_war
+		targets = { SPE SAL SLA DUB BIT SPO GOG }
+		cost = 25
+		visible = { has_completed_focus = GLO_plan_the_french_front }
+		target_trigger = { FROM = { GLO_active_daugava_signatory = yes has_war_with = FRA } }
+		available = {
+			GLO_home_port_open = yes
+			GLO_can_contest_france = yes
+			NOT = { has_war_with = FROM }
+			FROM = {
+				GLO_can_fight_france_for_pact = yes
+				has_war_with = FRA
+			}
+		}
+		complete_effect = {
+			add_to_war = {
+				targeted_alliance = FROM
+				enemy = FRA
+				hostility_reason = asked_to_join
+				single_target_only = yes
+			}
+			if = {
+				limit = { has_war_with = FRA }
+				FROM = { set_country_flag = GLO_french_front_member }
+				GLO_record_french_war = yes
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 num_divisions < 5 }
+			modifier = { factor = 0 has_war = yes }
+		}
+	}
+
+	GLO_call_a_partner_to_the_french_front = {
+		icon = generic_political_discourse
+		targets = { SPE SAL SLA DUB BIT SPO GOG }
+		cost = 15
+		visible = { has_war_with = FRA }
+		target_trigger = { FROM = { GLO_can_receive_front_call = yes } }
+		available = {
+			FROM = {
+				GLO_can_receive_front_call = yes
+				NOT = { has_country_flag = GLO_front_reply_pending }
+				NOT = { has_country_flag = GLO_front_offer_cooldown }
+			}
+		}
+		complete_effect = {
+			FROM = {
+				set_country_flag = { flag = GLO_front_reply_pending value = 1 days = 21 }
+				set_country_flag = { flag = GLO_front_offer_cooldown value = 1 days = 150 }
+				country_event = { id = riga.34 }
+			}
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	GLO_finance_a_vault_french_front = {
+		icon = generic_industry
+		targets = { SPE SAL SLA DUB BIT SPO GOG }
+		cost = 0
+		visible = { has_completed_focus = GLO_war_cargo_to_the_west }
+		target_trigger = { FROM = { GLO_active_daugava_signatory = yes has_war_with = FRA } }
+		available = {
+			GLO_home_port_open = yes
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_25_tt
+				check_variable = { GLO_trade_reserves > 24 }
+			}
+			FROM = {
+				GLO_active_daugava_signatory = yes
+				has_war_with = FRA
+				NOT = { has_country_flag = GLO_financed_french_front }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = GLO_trade_reserves value = 25 }
+			FROM = {
+				set_country_flag = { flag = GLO_financed_french_front value = 1 days = 180 }
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 400 producer = GLO }
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = GLO }
+			}
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 check_variable = { GLO_trade_reserves < 55 } }
+		}
+	}
+}

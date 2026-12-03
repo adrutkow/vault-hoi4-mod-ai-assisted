@@ -1,0 +1,1575 @@
+focus_tree = {
+	id = riga_focus
+	country = {
+		factor = 0
+		modifier = { add = 10 tag = GLO }
+	}
+	default = no
+	initial_show_position = { focus = GLO_register_manifests }
+	continuous_focus_position = { x = 70 y = 1160 }
+	shortcut = { name = GLO_jump_trade target = GLO_register_manifests }
+	shortcut = { name = GLO_jump_guard target = GLO_secure_the_quays }
+	shortcut = { name = GLO_jump_politics target = GLO_call_the_harbor_council }
+	shortcut = { name = GLO_jump_baltic target = GLO_an_argument_over_the_map }
+	shortcut = { name = GLO_jump_vault target = GLO_the_foreign_quay }
+	shortcut = { name = GLO_jump_france target = GLO_the_french_manifest }
+
+	# Trade, industry and resources
+
+	focus = {
+		id = GLO_register_manifests
+		icon = GFX_focus_GLO_port_charter
+		x = 8
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 35
+			add_to_variable = { var = GLO_trade_reserves value = 12 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = GLO_bonded_warehouses
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 4
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_register_manifests }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			custom_effect_tooltip = GLO_one_trade_income_tt
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	focus = {
+		id = GLO_amber_assays
+		icon = GFX_idea_GLO_youssef
+		x = 8
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_register_manifests }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 10 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			custom_effect_tooltip = GLO_unlock_appraiser_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_reorganize_dockyards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 13
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_register_manifests }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = GLO }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = GLO_silk_road_trading
+		icon = GFX_focus_GLO_port_charter
+		x = 4
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_bonded_warehouses }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 10 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			custom_effect_tooltip = GLO_silk_road_tt
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = GLO_sort_foreign_scrap
+		icon = GFX_focus_generic_steel
+		x = 8
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_amber_assays }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_resource = { type = steel amount = 6 }
+				add_resource = { type = aluminium amount = 5 }
+			}
+			add_tech_bonus = { name = GLO_scrap_processing bonus = 0.35 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_deepwater_quays
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 13
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_reorganize_dockyards }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_building_construction = { type = naval_base level = 2 province = 9340 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 18 producer = GLO }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_winter_warehousing
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 17
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_reorganize_dockyards }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GLO_icebound_warehouses
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = GLO }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_insured_convoys
+		icon = GFX_goal_generic_navy_cruiser
+		x = 4
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_silk_road_trading }
+		prerequisite = { focus = GLO_deepwater_quays }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = GLO }
+			navy_experience = 12
+			custom_effect_tooltip = GLO_trading_at_war_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_machine_tools_for_the_yards
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 8
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_sort_foreign_scrap }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_tech_bonus = { name = GLO_quayside_tooling bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = GLO_the_amber_exchange
+		icon = GFX_idea_GLO_youssef
+		x = 11
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_amber_assays }
+		prerequisite = { focus = GLO_silk_road_trading }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GLO_amber_bourse
+			custom_effect_tooltip = GLO_auction_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_bunker_oil_tanks
+		icon = GFX_goal_generic_oil_refinery
+		x = 15
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_deepwater_quays }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = fuel_silo level = 1 instant_build = yes }
+			}
+			add_fuel = 4000
+			custom_effect_tooltip = GLO_oil_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_research_the_trade_routes
+		icon = GFX_focus_research2
+		x = 5
+		y = 4
+		cost = 7
+		prerequisite = { focus = GLO_insured_convoys }
+		prerequisite = { focus = GLO_machine_tools_for_the_yards }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			GLO_home_port_open = yes
+			custom_trigger_tooltip = {
+				tooltip = GLO_reserves_30_tt
+				check_variable = { GLO_trade_reserves > 29 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			subtract_from_variable = { var = GLO_trade_reserves value = 30 }
+			add_research_slot = 1
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = GLO_amber_bank
+		icon = GFX_idea_GLO_youssef
+		x = 9
+		y = 4
+		cost = 5
+		prerequisite = { focus = GLO_the_amber_exchange }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GLO_daugava_credit
+			custom_effect_tooltip = GLO_relief_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_the_deep_harbor_market
+		icon = GFX_focus_GLO_port_charter
+		x = 13
+		y = 4
+		cost = 5
+		prerequisite = { focus = GLO_the_amber_exchange }
+		prerequisite = { focus = GLO_deepwater_quays }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GLO_deep_harbor_contracts
+			add_to_variable = { var = GLO_trade_reserves value = 10 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			custom_effect_tooltip = GLO_rare_metals_unlock_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GLO_trade_without_borders
+		icon = GFX_focus_GLO_port_charter
+		x = 9
+		y = 5
+		cost = 5
+		prerequisite = { focus = GLO_amber_bank }
+		prerequisite = { focus = GLO_the_deep_harbor_market }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GLO_seaborne_trade
+			add_stability = 0.035
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# The guard and the convoy fleet
+
+	focus = {
+		id = GLO_secure_the_quays
+		icon = GFX_idea_GLO_liz
+		x = 29
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = GLO_harbor_reserves
+			add_manpower = 1800
+			army_experience = 10
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	focus = {
+		id = GLO_river_garrison
+		icon = GFX_goal_generic_fortify_city
+		x = 25
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_secure_the_quays }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_building_construction = { type = bunker level = 1 province = 9240 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 240 producer = GLO }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_riga_marines
+		icon = GFX_idea_GLO_liz
+		x = 29
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_secure_the_quays }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			set_technology = { marines = 1 tech_engineers = 1 }
+			division_template = {
+				name = "Daugava Marines"
+				regiments = {
+					marine = { x = 0 y = 0 }
+					marine = { x = 0 y = 1 }
+					marine = { x = 1 y = 0 }
+					marine = { x = 1 y = 1 }
+				}
+				support = { engineer = { x = 0 y = 0 } }
+			}
+			add_ideas = GLO_marine_drills
+			add_manpower = 1500
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_an_escort_fleet
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 34
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_secure_the_quays }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			navy_experience = 25
+			add_tech_bonus = { name = GLO_escort_designs bonus = 0.5 uses = 1 category = dd_tech }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = GLO_forts_of_daugava
+		icon = GFX_goal_generic_fortify_city
+		x = 23
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_river_garrison }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_building_construction = { type = coastal_bunker level = 2 province = 9340 instant_build = yes }
+			}
+			808 = {
+				add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_volunteer_watch
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 26
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_river_garrison }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 2200
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = GLO }
+			custom_effect_tooltip = GLO_rifles_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_convoy_screen_drills
+		icon = GFX_goal_generic_navy_cruiser
+		x = 33
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_an_escort_fleet }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_ideas = GLO_escorted_convoys
+			navy_experience = 20
+			custom_effect_tooltip = GLO_unlock_convoy_master_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_listening_posts
+		icon = GFX_goal_generic_radar
+		x = 37
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_an_escort_fleet }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_building_construction = { type = radar_station level = 1 instant_build = yes }
+			}
+			navy_experience = 10
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_liz_staff_college
+		icon = GFX_idea_GLO_liz
+		x = 28
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_riga_marines }
+		prerequisite = { focus = GLO_volunteer_watch }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 24
+			add_ideas = GLO_staff_college_spirit
+			custom_effect_tooltip = GLO_unlock_liz_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_war_risk_clauses
+		icon = GFX_focus_GLO_port_charter
+		x = 34
+		y = 4
+		cost = 5
+		prerequisite = { focus = GLO_convoy_screen_drills }
+		prerequisite = { focus = GLO_insured_convoys }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_ideas = GLO_war_risk_insurance
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = GLO }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_the_river_to_the_sea
+		icon = GFX_goal_generic_major_war
+		x = 30
+		y = 4
+		cost = 5
+		prerequisite = { focus = GLO_liz_staff_college }
+		prerequisite = { focus = GLO_convoy_screen_drills }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 20
+			navy_experience = 20
+			add_war_support = 0.04
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# Four governments of the harbor
+
+	focus = {
+		id = GLO_call_the_harbor_council
+		icon = GFX_idea_GLO_youssef
+		x = 48
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 45
+			custom_effect_tooltip = GLO_unlock_youssef_tt
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	focus = {
+		id = GLO_merchant_charter
+		icon = GFX_idea_GLO_youssef
+		x = 42
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_call_the_harbor_council }
+		mutually_exclusive = { focus = GLO_free_port_assembly focus = GLO_red_quays focus = GLO_iron_harbor }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			promote_character = GLO_youssef
+			add_popularity = { ideology = neutrality popularity = 0.45 }
+			add_ideas = GLO_merchant_cabinet
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GLO_free_port_assembly
+		icon = GFX_idea_GLO_youssef
+		x = 46
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_call_the_harbor_council }
+		mutually_exclusive = { focus = GLO_merchant_charter focus = GLO_red_quays focus = GLO_iron_harbor }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_country_leader_role = {
+				character = GLO_youssef
+				promote_leader = yes
+				country_leader = {
+					ideology = centrism
+					traits = { GLO_elected_speaker }
+				}
+			}
+			add_popularity = { ideology = democratic popularity = 0.45 }
+			add_ideas = GLO_elected_assembly
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_red_quays
+		icon = GFX_idea_GLO_liz
+		x = 50
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_call_the_harbor_council }
+		mutually_exclusive = { focus = GLO_merchant_charter focus = GLO_free_port_assembly focus = GLO_iron_harbor }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			add_country_leader_role = {
+				character = GLO_liz
+				promote_leader = yes
+				country_leader = {
+					ideology = socialism
+					traits = { GLO_dockworkers_steward }
+				}
+			}
+			add_popularity = { ideology = communism popularity = 0.45 }
+			add_ideas = GLO_dockworkers_commons
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_iron_harbor
+		icon = GFX_idea_GLO_liz
+		x = 54
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_call_the_harbor_council }
+		mutually_exclusive = { focus = GLO_merchant_charter focus = GLO_free_port_assembly focus = GLO_red_quays }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			promote_character = GLO_liz
+			add_popularity = { ideology = fascism popularity = 0.45 }
+			add_ideas = GLO_iron_harbor_command
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_private_warehousing
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 42
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_merchant_charter }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { var = GLO_trade_reserves value = 10 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_a_vote_at_the_exchange
+		icon = GFX_idea_GLO_youssef
+		x = 46
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_free_port_assembly }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 45
+			add_stability = 0.025
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_shift_committee
+		icon = GFX_idea_GLO_liz
+		x = 50
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_red_quays }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 2500
+			add_tech_bonus = { name = GLO_shift_workshops bonus = 0.4 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_nationalize_the_berths
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 54
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_iron_harbor }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			add_war_support = 0.035
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_the_merchant_court
+		icon = GFX_focus_GLO_port_charter
+		x = 42
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_private_warehousing }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 20 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_a_constitution_for_the_quays
+		icon = GFX_goal_generic_national_unity
+		x = 46
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_a_vote_at_the_exchange }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.04
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_labor_pool
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 50
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_shift_committee }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_manpower = 1500
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_liz_shipbuilding_plan
+		icon = GFX_idea_GLO_liz
+		x = 54
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_nationalize_the_berths }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = GLO }
+			navy_experience = 12
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_pay_out_the_dividends
+		icon = GFX_focus_GLO_port_charter
+		x = 48
+		y = 4
+		cost = 5
+		prerequisite = { focus = GLO_the_merchant_court focus = GLO_a_constitution_for_the_quays focus = GLO_labor_pool focus = GLO_liz_shipbuilding_plan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 45
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# A city-state or a Baltic federation
+
+	focus = {
+		id = GLO_an_argument_over_the_map
+		icon = GFX_goal_generic_political_pressure
+		x = 67
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 35
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = GLO_keep_the_city_free
+		icon = GFX_focus_GLO_port_charter
+		x = 61
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_an_argument_over_the_map }
+		mutually_exclusive = { focus = GLO_baltic_maritime_charter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 12 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = GLO_baltic_maritime_charter
+		icon = GFX_goal_generic_major_alliance
+		x = 71
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_an_argument_over_the_map }
+		mutually_exclusive = { focus = GLO_keep_the_city_free }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 25
+			unlock_decision_category_tooltip = GLO_baltic_charter_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_one_harbor_world_market
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 61
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_keep_the_city_free }
+		prerequisite = { focus = GLO_bonded_warehouses }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_to_variable = { var = GLO_trade_reserves value = 10 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_model_free_city
+		icon = GFX_focus_GLO_port_charter
+		x = 61
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_one_harbor_world_market }
+		prerequisite = { focus = GLO_secure_the_quays }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GLO_model_free_city_spirit
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_manpower = 1800
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_register_free_city
+		icon = GFX_goal_generic_national_unity
+		x = 61
+		y = 4
+		cost = 5
+		prerequisite = { focus = GLO_model_free_city }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.035
+			add_to_variable = { var = GLO_trade_reserves value = 24 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_tech_bonus = { name = GLO_free_city_school bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_offer_a_daugava_seat
+		icon = GFX_goal_generic_improve_relations
+		x = 65
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_baltic_maritime_charter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = LAT
+			LAT = {
+				GLO_can_accept_accession = yes
+				NOT = { has_country_flag = GLO_baltic_offer_pending }
+				NOT = { has_country_flag = GLO_baltic_offer_cooldown }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			LAT = { GLO_send_baltic_accession = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_the_northern_harbors
+		icon = GFX_goal_generic_improve_relations
+		x = 69
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_baltic_maritime_charter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = EST
+			EST = {
+				GLO_can_accept_accession = yes
+				NOT = { has_country_flag = GLO_baltic_offer_pending }
+				NOT = { has_country_flag = GLO_baltic_offer_cooldown }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			EST = { GLO_send_baltic_accession = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_a_chair_for_lithuania
+		icon = GFX_goal_generic_improve_relations
+		x = 73
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_baltic_maritime_charter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = LIT
+			LIT = {
+				GLO_can_accept_accession = yes
+				NOT = { has_country_flag = GLO_baltic_offer_pending }
+				NOT = { has_country_flag = GLO_baltic_offer_cooldown }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			LIT = { GLO_send_baltic_accession = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_frontier_staff
+		icon = GFX_idea_GLO_liz
+		x = 77
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_baltic_maritime_charter }
+		prerequisite = { focus = GLO_secure_the_quays }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 25
+			custom_effect_tooltip = GLO_baltic_claims_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_baltic_constitution
+		icon = GFX_goal_generic_national_unity
+		x = 71
+		y = 3
+		cost = 7
+		prerequisite = { focus = GLO_baltic_maritime_charter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_controls_the_baltic_union = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			every_owned_state = {
+				limit = {
+					is_controlled_by = GLO
+					OR = { is_core_of = LAT is_core_of = EST is_core_of = LIT }
+				}
+				add_core_of = GLO
+			}
+			set_cosmetic_tag = GLO_baltic
+			add_political_power = 60
+			add_ideas = GLO_baltic_union_administration
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = GLO_north_south_network
+		icon = GFX_focus_generic_railroad
+		x = 71
+		y = 4
+		cost = 5
+		prerequisite = { focus = GLO_baltic_constitution }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 15 producer = GLO }
+			add_tech_bonus = { name = GLO_baltic_freight_industry bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# Vault trade delegation
+
+	focus = {
+		id = GLO_the_foreign_quay
+		icon = GFX_focus_GLO_port_charter
+		x = 89
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 35
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = GLO_order_speedland_bearings
+		icon = GFX_focus_GLO_speedland_route
+		x = 80
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_the_foreign_quay }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+			country_exists = SPE
+			SPE = { GLO_can_accept_trade_route = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPE = { country_event = { id = riga.10 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_charter_antonian_timber
+		icon = GFX_focus_generic_ally_antonland
+		x = 83
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_the_foreign_quay }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+			country_exists = SAL
+			SAL = { GLO_can_accept_trade_route = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SAL = { country_event = { id = riga.11 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_buy_lean_barrels
+		icon = GFX_focus_GLO_lean_route
+		x = 86
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_the_foreign_quay }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+			country_exists = SLA
+			SLA = { GLO_can_accept_trade_route = yes }
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SLA = { country_event = { id = riga.12 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_open_the_meowl_counter
+		icon = GFX_focus_DUB_meowl_pops
+		x = 89
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_the_foreign_quay }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+			country_exists = DUB
+			DUB = { GLO_can_accept_trade_route = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			DUB = { country_event = { id = riga.13 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_sort_the_biter_cargo
+		icon = GFX_idea_BIT_biter
+		x = 92
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_the_foreign_quay }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+			country_exists = BIT
+			BIT = { GLO_can_accept_trade_route = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			BIT = { country_event = { id = riga.14 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_share_the_ice_charts
+		icon = GFX_goal_generic_navy_cruiser
+		x = 95
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_the_foreign_quay }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+			country_exists = SPO
+			SPO = { GLO_can_accept_trade_route = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPO = { country_event = { id = riga.15 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_gogapolis_pavilion
+		icon = GFX_focus_GLO_gogapolis_route
+		x = 98
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_the_foreign_quay }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+			country_exists = GOG
+			GOG = { GLO_can_accept_trade_route = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			GOG = { country_event = { id = riga.16 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_baltic_trade_congress
+		icon = GFX_focus_GLO_port_charter
+		x = 86
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_the_foreign_quay }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+			custom_trigger_tooltip = {
+				tooltip = GLO_two_active_routes_tt
+				check_variable = { GLO_active_trade_routes > 1 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 20 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = GLO_joint_cargo_insurance
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 91
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_baltic_trade_congress }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GLO_joint_cargo_policy
+			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = GLO }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_a_vault_clearinghouse
+		icon = GFX_focus_GLO_port_charter
+		x = 87
+		y = 5
+		cost = 5
+		prerequisite = { focus = GLO_baltic_trade_congress }
+		prerequisite = { focus = GLO_amber_bank }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 35
+			custom_effect_tooltip = GLO_one_trade_income_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# The French dispute and the Daugava Pact
+
+	focus = {
+		id = GLO_the_french_manifest
+		icon = GFX_goal_generic_political_pressure
+		x = 110
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 20
+			if = {
+				limit = { GLO_french_dispute_open = yes }
+				set_country_flag = { flag = GLO_french_claim_pending value = 1 days = 21 }
+				FRA = { country_event = { id = riga.30 } }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GLO_settle_the_french_manifest
+		icon = GFX_goal_generic_improve_relations
+		x = 104
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_the_french_manifest }
+		mutually_exclusive = { focus = GLO_boycott_french_manifests }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			NOT = { has_country_flag = GLO_french_claim_pending }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 30
+			add_stability = 0.025
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_boycott_french_manifests
+		icon = GFX_goal_generic_political_pressure
+		x = 112
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_the_french_manifest }
+		mutually_exclusive = { focus = GLO_settle_the_french_manifest }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+			is_subject = no
+			country_exists = FRA
+			NOT = { is_in_faction_with = FRA }
+			NOT = { has_country_flag = GLO_french_claim_pending }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			send_embargo = FRA
+			add_opinion_modifier = { target = FRA modifier = GLO_french_boycott_opinion }
+			FRA = { add_opinion_modifier = { target = GLO modifier = GLO_french_boycott_opinion } }
+			if = {
+				limit = { has_country_flag = GLO_french_claim_rejected }
+				FRA = { send_embargo = GLO }
+			}
+			add_war_support = 0.035
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GLO_back_to_the_french_market
+		icon = GFX_goal_generic_improve_relations
+		x = 104
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_settle_the_french_manifest }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+			country_exists = FRA
+			FRA = { has_capitulated = no }
+			NOT = { has_war_with = FRA }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			remove_opinion_modifier = { target = FRA modifier = GLO_french_customs_grievance }
+			add_ideas = GLO_french_settlement_spirit
+			add_to_variable = { var = GLO_trade_reserves value = 12 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_call_the_daugava_congress
+		icon = GFX_goal_generic_major_alliance
+		x = 110
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_boycott_french_manifests }
+		prerequisite = { focus = GLO_the_foreign_quay }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_home_port_open = yes
+			country_exists = FRA
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 45
+			unlock_decision_category_tooltip = GLO_daugava_pact_category
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = GLO_replace_french_suppliers
+		icon = GFX_focus_GLO_port_charter
+		x = 116
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_boycott_french_manifests }
+		prerequisite = { focus = GLO_silk_road_trading }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GLO_replacement_suppliers
+			custom_effect_tooltip = GLO_avoid_french_embargo_penalty_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_found_the_daugava_league
+		icon = GFX_goal_generic_major_alliance
+		x = 106
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_call_the_daugava_congress }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			is_in_faction = no
+			has_war = no
+			any_other_country = {
+				GLO_active_daugava_signatory = yes
+				is_in_faction = no
+				has_war = no
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_rule = { can_create_factions = yes }
+			create_faction = GLO_daugava_league_name
+			set_country_flag = GLO_daugava_league_founded
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_plan_the_french_front
+		icon = GFX_idea_GLO_liz
+		x = 111
+		y = 4
+		cost = 5
+		prerequisite = { focus = GLO_call_the_daugava_congress }
+		prerequisite = { focus = GLO_liz_staff_college focus = GLO_convoy_screen_drills }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 20
+			navy_experience = 20
+			custom_effect_tooltip = GLO_french_campaign_unlock_tt
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = GLO_war_cargo_to_the_west
+		icon = GFX_goal_generic_production
+		x = 116
+		y = 4
+		cost = 5
+		prerequisite = { focus = GLO_call_the_daugava_congress }
+		prerequisite = { focus = GLO_replace_french_suppliers }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = GLO_finance_french_front_tt
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = GLO }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_the_convoy_staff
+		icon = GFX_goal_generic_navy_cruiser
+		x = 111
+		y = 5
+		cost = 5
+		prerequisite = { focus = GLO_plan_the_french_front }
+		prerequisite = { focus = GLO_convoy_screen_drills }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		completion_reward = {
+			add_ideas = GLO_western_operations
+			navy_experience = 25
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_close_the_french_ledger
+		icon = GFX_focus_GLO_port_charter
+		x = 111
+		y = 6
+		cost = 5
+		prerequisite = { focus = GLO_plan_the_french_front }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			GLO_french_account_closed = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.045
+			add_political_power = 65
+			add_to_variable = { var = GLO_trade_reserves value = 25 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+}

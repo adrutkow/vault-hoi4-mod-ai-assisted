@@ -32,3 +32,8 @@ BIT_theocracy = {
 	color = rgb { 131 103 61 }
 	color_ui = rgb { 131 103 61 }
 }
+
+GLO_baltic = {
+	color = rgb { 26 116 171 }
+	color_ui = rgb { 26 116 171 }
+}
