@@ -31,4 +31,53 @@ spriteTypes = {
 		name = GFX_focus_GLO_gogapolis_route
 		texturefile = "gfx/interface/focus_invite_gogapolis.dds"
 	}
+
+	spriteType = {
+		name = GFX_GLO_twilight_sparkle
+		texturefile = "gfx/leaders/GLO/portrait_GLO_twilight_sparkle.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GLO_twilight_sparkle
+		texturefile = "gfx/interface/GLO/idea_GLO_twilight_sparkle.dds"
+	}
+	spriteType = {
+		name = GFX_focus_GLO_twilight_sparkle
+		texturefile = "gfx/interface/GLO/focus_GLO_twilight_sparkle.dds"
+	}
+	spriteType = {
+		name = GFX_GLO_rarity
+		texturefile = "gfx/leaders/GLO/portrait_GLO_rarity.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GLO_rarity
+		texturefile = "gfx/interface/GLO/idea_GLO_rarity.dds"
+	}
+	spriteType = {
+		name = GFX_focus_GLO_rarity
+		texturefile = "gfx/interface/GLO/focus_GLO_rarity.dds"
+	}
+	spriteType = {
+		name = GFX_GLO_applejack
+		texturefile = "gfx/leaders/GLO/portrait_GLO_applejack.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GLO_applejack
+		texturefile = "gfx/interface/GLO/idea_GLO_applejack.dds"
+	}
+	spriteType = {
+		name = GFX_focus_GLO_applejack
+		texturefile = "gfx/interface/GLO/focus_GLO_applejack.dds"
+	}
+	spriteType = {
+		name = GFX_GLO_rainbow_dash
+		texturefile = "gfx/leaders/GLO/portrait_GLO_rainbow_dash.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GLO_rainbow_dash
+		texturefile = "gfx/interface/GLO/idea_GLO_rainbow_dash.dds"
+	}
+	spriteType = {
+		name = GFX_focus_GLO_rainbow_dash
+		texturefile = "gfx/interface/GLO/focus_GLO_rainbow_dash.dds"
+	}
 }

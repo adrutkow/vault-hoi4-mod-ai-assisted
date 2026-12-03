@@ -1,0 +1,102 @@
+bookmarks = {
+	bookmark = {
+		name = VAULT_1936_NAME
+		desc = VAULT_1936_DESC
+		date = 1936.1.1.12
+		picture = "GFX_select_date_1936"
+		default_country = SPE
+		default = yes
+		sort_unplayed_first = no
+		scrollable_country_list = yes
+
+		GER = {
+			history = GER_GATHERING_STORM_DESC
+			ideology = fascism
+		}
+
+		ENG = {
+			history = ENG_GATHERING_STORM_DESC
+			ideology = democratic
+		}
+
+		SOV = {
+			history = SOV_GATHERING_STORM_DESC
+			ideology = communism
+		}
+
+		USA = {
+			history = USA_GATHERING_STORM_DESC
+			ideology = democratic
+		}
+
+		JAP = {
+			history = JAP_GATHERING_STORM_DESC
+			ideology = fascism
+		}
+
+		FRA = {
+			history = FRA_GATHERING_STORM_DESC
+			ideology = democratic
+		}
+
+		ITA = {
+			history = ITA_GATHERING_STORM_DESC
+			ideology = fascism
+		}
+
+		SPE = {
+			minor = yes
+			history = VAULT_1936_SPE_DESC
+			ideology = neutrality
+		}
+
+		BIT = {
+			minor = yes
+			history = VAULT_1936_BIT_DESC
+			ideology = neutrality
+		}
+
+		DUB = {
+			minor = yes
+			history = VAULT_1936_DUB_DESC
+			ideology = neutrality
+		}
+
+		GOG = {
+			minor = yes
+			history = VAULT_1936_GOG_DESC
+			ideology = neutrality
+		}
+
+		GLO = {
+			minor = yes
+			history = VAULT_1936_GLO_DESC
+			ideology = neutrality
+		}
+
+		SLA = {
+			minor = yes
+			history = VAULT_1936_SLA_DESC
+			ideology = fascism
+		}
+
+		SAL = {
+			minor = yes
+			history = VAULT_1936_SAL_DESC
+			ideology = fascism
+		}
+
+		SPO = {
+			minor = yes
+			history = VAULT_1936_SPO_DESC
+			ideology = fascism
+		}
+
+		"---" = {
+			minor = yes
+			history = VAULT_1936_OTHER_DESC
+		}
+
+		effect = { randomize_weather = 12345 }
+	}
+}

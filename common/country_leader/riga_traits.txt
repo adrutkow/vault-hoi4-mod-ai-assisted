@@ -47,4 +47,31 @@ leader_traits = {
 		industrial_capacity_dockyard = 0.05
 		convoy_escort_efficiency = 0.075
 	}
+
+	GLO_starlight_navigation = {
+		random = no
+		sprite = 13
+		research_speed_factor = 0.04
+	}
+
+	GLO_carousel_broker = {
+		random = no
+		sprite = 13
+		trade_opinion_factor = 0.15
+		consumer_goods_factor = -0.035
+	}
+
+	GLO_orchard_quartermaster = {
+		random = no
+		sprite = 13
+		supply_consumption_factor = -0.04
+		stability_factor = 0.02
+	}
+
+	GLO_weather_patrol_chief = {
+		random = no
+		sprite = 13
+		air_mission_efficiency = 0.06
+		air_accidents_factor = -0.12
+	}
 }

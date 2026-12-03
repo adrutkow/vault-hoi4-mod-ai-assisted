@@ -242,5 +242,23 @@ ideas = {
 				planning_speed = 0.055
 			}
 		}
+
+		GLO_friendship_house = {
+			picture = GLO_twilight_sparkle
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.025
+				trade_opinion_factor = 0.05
+			}
+		}
+
+		GLO_friendship_exhibits = {
+			picture = GLO_rarity
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.015
+				trade_opinion_factor = 0.08
+			}
+		}
 	}
 }

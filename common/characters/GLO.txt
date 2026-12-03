@@ -77,4 +77,69 @@ characters = {
 			traits = { GLO_convoy_master_trait }
 		}
 	}
+
+	GLO_twilight_sparkle = {
+		name = GLO_twilight_sparkle
+		portraits = {
+			civilian = { large = GFX_GLO_twilight_sparkle small = GFX_idea_GLO_twilight_sparkle }
+			army = { large = GFX_GLO_twilight_sparkle small = GFX_idea_GLO_twilight_sparkle }
+		}
+		advisor = {
+			cost = 100
+			slot = political_advisor
+			idea_token = GLO_twilight_sparkle
+			allowed = { original_tag = GLO }
+			available = { has_completed_focus = GLO_twilight_navigation_school }
+			traits = { GLO_starlight_navigation }
+		}
+	}
+
+	GLO_rarity = {
+		name = GLO_rarity
+		portraits = {
+			civilian = { large = GFX_GLO_rarity small = GFX_idea_GLO_rarity }
+			army = { large = GFX_GLO_rarity small = GFX_idea_GLO_rarity }
+		}
+		advisor = {
+			cost = 100
+			slot = political_advisor
+			idea_token = GLO_rarity
+			allowed = { original_tag = GLO }
+			available = { has_completed_focus = GLO_rarity_silk_salon }
+			traits = { GLO_carousel_broker }
+		}
+	}
+
+	GLO_applejack = {
+		name = GLO_applejack
+		portraits = {
+			civilian = { large = GFX_GLO_applejack small = GFX_idea_GLO_applejack }
+			army = { large = GFX_GLO_applejack small = GFX_idea_GLO_applejack }
+		}
+		advisor = {
+			cost = 100
+			slot = political_advisor
+			idea_token = GLO_applejack
+			allowed = { original_tag = GLO }
+			available = { has_completed_focus = GLO_applejack_harbor_cooperative }
+			traits = { GLO_orchard_quartermaster }
+		}
+	}
+
+	GLO_rainbow_dash = {
+		name = GLO_rainbow_dash
+		portraits = {
+			civilian = { large = GFX_GLO_rainbow_dash small = GFX_idea_GLO_rainbow_dash }
+			army = { large = GFX_GLO_rainbow_dash small = GFX_idea_GLO_rainbow_dash }
+		}
+		advisor = {
+			cost = 125
+			slot = air_chief
+			ledger = air
+			idea_token = GLO_rainbow_dash
+			allowed = { original_tag = GLO }
+			available = { has_completed_focus = GLO_rainbow_weather_patrol }
+			traits = { GLO_weather_patrol_chief }
+		}
+	}
 }

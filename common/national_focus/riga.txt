@@ -13,6 +13,7 @@ focus_tree = {
 	shortcut = { name = GLO_jump_baltic target = GLO_an_argument_over_the_map }
 	shortcut = { name = GLO_jump_vault target = GLO_the_foreign_quay }
 	shortcut = { name = GLO_jump_france target = GLO_the_french_manifest }
+	shortcut = { name = GLO_jump_equestria target = GLO_equestrian_delegation }
 
 	# Trade, industry and resources
 
@@ -1570,6 +1571,123 @@ focus_tree = {
 			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
 		}
 		ai_will_do = { factor = 7 }
+	}
+
+	# The Equestrian delegation
+	focus = {
+		id = GLO_equestrian_delegation
+		icon = GFX_focus_GLO_port_charter
+		x = 128
+		y = 0
+		cost = 5
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 25
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_twilight_navigation_school
+		icon = GFX_focus_GLO_twilight_sparkle
+		x = 122
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_equestrian_delegation }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = GLO_twilight_sparkle
+			add_tech_bonus = { name = GLO_twilight_navigation_school bonus = 0.4 uses = 1 category = electronics }
+			custom_effect_tooltip = GLO_unlock_twilight_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GLO_rarity_silk_salon
+		icon = GFX_focus_GLO_rarity
+		x = 126
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_equestrian_delegation }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+			has_completed_focus = GLO_silk_road_trading
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = GLO_rarity
+			add_to_variable = { var = GLO_trade_reserves value = 10 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			custom_effect_tooltip = GLO_one_trade_income_tt
+			custom_effect_tooltip = GLO_unlock_rarity_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GLO_applejack_harbor_cooperative
+		icon = GFX_focus_GLO_applejack
+		x = 130
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_equestrian_delegation }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = GLO_applejack
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = GLO }
+			add_manpower = 1600
+			custom_effect_tooltip = GLO_unlock_applejack_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GLO_rainbow_weather_patrol
+		icon = GFX_focus_GLO_rainbow_dash
+		x = 134
+		y = 1
+		cost = 5
+		prerequisite = { focus = GLO_equestrian_delegation }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = GLO_rainbow_dash
+			air_experience = 25
+			808 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			custom_effect_tooltip = GLO_unlock_rainbow_dash_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GLO_friendship_fair
+		icon = GFX_focus_GLO_port_charter
+		x = 128
+		y = 2
+		cost = 5
+		prerequisite = { focus = GLO_twilight_navigation_school }
+		prerequisite = { focus = GLO_rarity_silk_salon }
+		prerequisite = { focus = GLO_applejack_harbor_cooperative }
+		prerequisite = { focus = GLO_rainbow_weather_patrol }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GLO_friendship_house
+			every_other_country = {
+				limit = { GLO_active_trade_partner = yes }
+				country_event = { id = riga_ponies.1 }
+			}
+		}
+		ai_will_do = { factor = 4 }
 	}
 
 }
