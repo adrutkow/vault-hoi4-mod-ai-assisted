@@ -5,23 +5,7 @@ country_event = {
 	title = biters.1.t
 	desc = biters.1.d
 	is_triggered_only = yes
-
-	option = {
-		name = biters.1.a
-		trigger = {
-			SPE = {
-				SPE_can_face_biters = yes
-				check_variable = { SPE_pollution > 89 }
-			}
-		}
-		ai_chance = { factor = 10 }
-		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = BIT }
-		declare_war_on = { target = SPE type = annex_everything }
-		if = {
-			limit = { has_war_with = SPE }
-			SPE = { country_event = { id = speedland.22 } }
-		}
-	}
+	timeout_days = 7
 
 	option = {
 		name = biters.1.b
@@ -29,11 +13,486 @@ country_event = {
 			factor = 1
 			modifier = {
 				factor = 0
-				SPE = {
-					SPE_can_face_biters = yes
-					check_variable = { SPE_pollution > 89 }
-				}
+				BIT_can_confront_speedland = yes
+				NOT = { has_country_flag = BIT_ultimatum_pending }
+				SPE = { check_variable = { SPE_pollution > 89 } }
 			}
 		}
 	}
+
+	option = {
+		name = biters.1.a
+		trigger = {
+			BIT_can_confront_speedland = yes
+			NOT = { has_country_flag = BIT_ultimatum_pending }
+			SPE = { check_variable = { SPE_pollution > 89 } }
+		}
+		BIT_start_pollution_war = yes
+		ai_chance = { factor = 10 }
+	}
+}
+
+country_event = {
+	id = biters.2
+	title = biters.2.t
+	desc = biters.2.d
+	is_triggered_only = yes
+
+	option = { name = biters.2.a }
+}
+
+country_event = {
+	id = biters.3
+	title = biters.3.t
+	desc = biters.3.d
+	is_triggered_only = yes
+
+	option = {
+		name = biters.3.a
+		add_to_variable = { var = BIT_evolution value = 5 }
+		clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+	}
+}
+
+country_event = {
+	id = biters.4
+	title = biters.4.t
+	desc = biters.4.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SPE }
+
+	option = {
+		name = biters.4.b
+		if = {
+			limit = { country_exists = BIT BIT = { has_country_flag = BIT_ultimatum_pending } }
+			BIT = { clr_country_flag = BIT_ultimatum_pending }
+			if = {
+				limit = { SPE_can_face_biters = yes check_variable = { SPE_pollution > 34 } }
+				BIT = {
+					set_country_flag = { flag = BIT_ultimatum_defied value = 1 days = 180 }
+					country_event = { id = biters.6 }
+				}
+			}
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = biters.4.a
+		trigger = {
+			SPE_can_face_biters = yes
+			BIT = { has_country_flag = BIT_ultimatum_pending }
+			NOT = { has_political_power < 35 }
+		}
+		add_political_power = -35
+		subtract_from_variable = { var = SPE_pollution value = 30 }
+		clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+		add_timed_idea = { idea = SPE_biter_cleanup_program days = 180 }
+		set_country_flag = { flag = SPE_biter_clean_air_truce value = 1 days = 180 }
+		set_truce = { target = BIT days = 180 }
+		BIT = {
+			clr_country_flag = BIT_ultimatum_pending
+			clr_country_flag = BIT_ultimatum_defied
+			country_event = { id = biters.5 }
+		}
+		ai_chance = {
+			factor = 5
+			modifier = { factor = 0.3 has_completed_focus = SPE_overclock_assemblers }
+		}
+	}
+}
+
+country_event = {
+	id = biters.5
+	title = biters.5.t
+	desc = biters.5.d
+	is_triggered_only = yes
+
+	option = { name = biters.5.a }
+}
+
+country_event = {
+	id = biters.6
+	title = biters.6.t
+	desc = biters.6.d
+	is_triggered_only = yes
+
+	option = { name = biters.6.a }
+}
+
+country_event = {
+	id = biters.10
+	title = biters.10.t
+	desc = biters.10.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = DUB }
+
+	option = {
+		name = biters.10.b
+		if = {
+			limit = { country_exists = BIT }
+			BIT = { country_event = { id = biters.31 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = biters.10.a
+		trigger = {
+			BIT_can_accept_trade_offer = yes
+		}
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = BIT }
+		BIT = { add_timed_idea = { idea = BIT_meowl_first_aid days = 365 } }
+		BIT = { BIT_register_gate_agreement = yes }
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = biters.11
+	title = biters.11.t
+	desc = biters.11.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SLA }
+
+	option = {
+		name = biters.11.b
+		if = {
+			limit = { country_exists = BIT }
+			BIT = { country_event = { id = biters.31 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = biters.11.a
+		trigger = {
+			BIT_can_accept_trade_offer = yes
+			SLA_lean_lake_open = yes
+		}
+		add_tech_bonus = { name = BIT_lean_filters bonus = 0.35 uses = 1 category = industry }
+		BIT = { add_timed_idea = { idea = BIT_lake_filter_baskets days = 365 } }
+		BIT = { BIT_register_gate_agreement = yes }
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = biters.12
+	title = biters.12.t
+	desc = biters.12.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = GLO }
+
+	option = {
+		name = biters.12.b
+		if = {
+			limit = { country_exists = BIT }
+			BIT = { country_event = { id = biters.31 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = biters.12.a
+		trigger = {
+			BIT_can_accept_trade_offer = yes
+			controls_state = 808
+			BIT = { owns_state = 763 controls_state = 763 }
+		}
+		diplomatic_relation = { country = BIT relation = docking_rights active = yes }
+		add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = BIT }
+		BIT = {
+			diplomatic_relation = { country = GLO relation = docking_rights active = yes }
+			add_timed_idea = { idea = BIT_riga_shipping_spirit days = 365 }
+			set_country_flag = BIT_riga_shipping_signed
+		}
+		BIT = { BIT_register_gate_agreement = yes }
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = biters.13
+	title = biters.13.t
+	desc = biters.13.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SPO }
+
+	option = {
+		name = biters.13.b
+		if = {
+			limit = { country_exists = BIT }
+			BIT = { country_event = { id = biters.31 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = biters.13.a
+		trigger = {
+			BIT_can_accept_trade_offer = yes
+		}
+		add_timed_idea = { idea = BIT_winter_stores days = 365 }
+		BIT = { add_timed_idea = { idea = BIT_winter_stores days = 365 } }
+		BIT = { BIT_register_gate_agreement = yes }
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = biters.14
+	title = biters.14.t
+	desc = biters.14.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = GOG }
+
+	option = {
+		name = biters.14.b
+		if = {
+			limit = { country_exists = BIT }
+			BIT = { country_event = { id = biters.31 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = biters.14.a
+		trigger = {
+			BIT_can_accept_trade_offer = yes
+		}
+		add_tech_bonus = { name = BIT_gogapolis_builder_exchange bonus = 0.35 uses = 1 category = industry }
+		BIT = { add_tech_bonus = { name = BIT_gogapolis_builder_exchange bonus = 0.35 uses = 1 category = industry } }
+		if = {
+			limit = { has_completed_focus = GOG_envoys_with_maps }
+			add_political_power = 15
+			BIT = { add_political_power = 15 }
+		}
+		BIT = { BIT_register_gate_agreement = yes }
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = biters.15
+	title = biters.15.t
+	desc = biters.15.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = biters.15.b
+		if = {
+			limit = { country_exists = BIT }
+			BIT = { country_event = { id = biters.31 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = biters.15.a
+		trigger = {
+			BIT_can_accept_trade_offer = yes
+		}
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = BIT }
+		BIT = { add_timed_idea = { idea = BIT_antonian_timber_works days = 365 } }
+		BIT = { BIT_register_gate_agreement = yes }
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = biters.20
+	title = biters.20.t
+	desc = biters.20.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = biters.20.b
+		clr_global_flag = BIT_bucket_offer_pending
+		if = {
+			limit = { country_exists = BIT }
+			BIT = { country_event = { id = biters.23 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = biters.20.a
+		trigger = {
+			BIT_kfc_can_negotiate = yes
+			has_global_flag = BIT_bucket_offer_pending
+			NOT = { has_global_flag = BIT_kfc_compact_signed }
+		}
+		BIT_sign_bucket_supply_compact = yes
+		BIT = { country_event = { id = biters.22 } }
+		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = biters.21
+	title = biters.21.t
+	desc = biters.21.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = BIT }
+
+	option = {
+		name = biters.21.b
+		clr_global_flag = BIT_bucket_offer_pending
+		if = {
+			limit = { country_exists = SAL }
+			SAL = { country_event = { id = biters.23 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = biters.21.a
+		trigger = {
+			BIT_kfc_can_negotiate = yes
+			has_global_flag = BIT_bucket_offer_pending
+			NOT = { has_global_flag = BIT_kfc_compact_signed }
+		}
+		BIT_sign_bucket_supply_compact = yes
+		SAL = { country_event = { id = biters.22 } }
+		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = biters.22
+	title = biters.22.t
+	desc = biters.22.d
+	is_triggered_only = yes
+
+	option = { name = biters.22.a }
+}
+
+country_event = {
+	id = biters.23
+	title = biters.23.t
+	desc = biters.23.d
+	is_triggered_only = yes
+
+	option = { name = biters.23.a }
+}
+
+country_event = {
+	id = biters.30
+	title = biters.30.t
+	desc = biters.30.d
+	is_triggered_only = yes
+
+	option = { name = biters.30.a }
+}
+
+country_event = {
+	id = biters.31
+	title = biters.31.t
+	desc = biters.31.d
+	is_triggered_only = yes
+
+	option = { name = biters.31.a }
+}
+
+country_event = {
+	id = biters.24
+	title = biters.24.t
+	desc = biters.24.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = biters.24.b
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = biters.24.a
+		trigger = {
+			BIT_kfc_can_invite_second_front = yes
+			BIT = { NOT = { has_country_flag = BIT_antonian_help_arranged } }
+		}
+		add_to_war = {
+			targeted_alliance = BIT
+			enemy = SPE
+			hostility_reason = asked_to_join
+			single_target_only = yes
+		}
+		if = {
+			limit = { has_war_with = SPE }
+			BIT = { set_country_flag = BIT_antonian_help_arranged }
+		}
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 6 is_in_faction_with = BIT }
+		}
+	}
+
+	option = {
+		name = biters.24.c
+		trigger = {
+			BIT_kfc_can_invite_second_front = yes
+			BIT = { NOT = { has_country_flag = BIT_antonian_help_arranged } }
+		}
+		BIT = {
+			set_country_flag = BIT_antonian_help_arranged
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = SAL }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = SAL }
+		}
+		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = biters.25
+	title = biters.25.t
+	desc = biters.25.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = biters.25.b
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = biters.25.a
+		trigger = { BIT_kfc_can_raise_bucket_banner = yes }
+		BIT = {
+			set_rule = { can_create_factions = yes }
+			create_faction = BIT_bucket_banner_name
+			add_to_faction = SAL
+			country_event = { id = biters.26 }
+		}
+		ai_chance = { factor = 8 }
+	}
+}
+
+country_event = {
+	id = biters.26
+	title = biters.26.t
+	desc = biters.26.d
+	is_triggered_only = yes
+
+	option = { name = biters.26.a }
 }

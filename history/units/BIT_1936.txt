@@ -1,6 +1,5 @@
 division_template = {
-    name = "Biters"
-
+	name = "Biters"
 	regiments = {
 		infantry = { x = 0 y = 0 }
 		infantry = { x = 0 y = 1 }
@@ -9,61 +8,42 @@ division_template = {
 		infantry = { x = 1 y = 1 }
 		infantry = { x = 1 y = 2 }
 	}
-
 }
 
 units = {
-    division = {
-        name = "Biters"
-        location = 11245
-        division_template = "Biters"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
-
-    division = {
-        name = "Biters"
-        location = 266
-        division_template = "Biters"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
-
-    division = {
-        name = "Biters"
-        location = 395
-        division_template = "Biters"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
-
-    division = {
-        name = "Biters"
-        location = 395
-        division_template = "Biters"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
-
-    division = {
-        name = "Biters"
-        location = 266
-        division_template = "Biters"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
-
-    division = {
-        name = "Biters"
-        location = 11245
-        division_template = "Biters"
-
-		start_experience_factor = 0.3
-		start_equipment_factor = 0.8
-    }
+	division = {
+		name = "First Königsberg Brood"
+		location = 6332
+		division_template = "Biters"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "Harbor Nest Guards"
+		location = 395
+		division_template = "Biters"
+		start_experience_factor = 0.25
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "Allenstein Foragers"
+		location = 6375
+		division_template = "Biters"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "Southern Burrow Patrol"
+		location = 266
+		division_template = "Biters"
+		start_experience_factor = 0.20
+		start_equipment_factor = 0.90
+	}
+	division = {
+		name = "Border Scouts"
+		location = 11245
+		division_template = "Biters"
+		start_experience_factor = 0.30
+		start_equipment_factor = 0.85
+	}
 }

@@ -1,10 +1,36 @@
 capital = 763
 oob = "BIT_1936"
-add_ideas = limited_conscription
-# Starting tech
+
+set_convoys = 24
+set_research_slots = 2
+set_stability = 0.55
+set_war_support = 0.45
+
 set_technology = {
 	infantry_weapons = 1
 	infantry_weapons1 = 1
+	tech_support = 1
+	basic_train = 1
+}
+
+set_variable = { var = BIT_evolution value = 10 }
+
+set_politics = {
+	ruling_party = neutrality
+	last_election = "1936.1.1"
+	elections_allowed = no
+}
+
+set_popularities = {
+	neutrality = 65
+	fascism = 20
+	communism = 10
+	democratic = 5
+}
+
+add_ideas = {
+	limited_conscription
+	BIT_scattered_broods
 }
 
 recruit_character = BIT_biter
@@ -16,70 +42,12 @@ recruit_character = BIT_big_spitter
 recruit_character = BIT_behemoth_spitter
 recruit_character = BIT_gay_spitter
 
-set_convoys = 20
-
 1939.1.1 = {
-	
-	#generic focuses
-	complete_national_focus = army_effort
-	complete_national_focus = equipment_effort
-	complete_national_focus = motorization_effort
-	complete_national_focus = aviation_effort
-	complete_national_focus = naval_effort
-	complete_national_focus = large_navy
-	complete_national_focus = industrial_effort
-	complete_national_focus = construction_effort
-	complete_national_focus = production_effort
-	
 	set_technology = {
-		tech_support = 1
-		tech_recon = 1
-		support_weapons = 1
+		tech_engineers = 1
 		gw_artillery = 1
-
-		#electronics
-		electronic_mechanical_engineering = 1
-		radio = 1
-		radio_detection = 1
-		mechanical_computing = 1
-		computing_machine = 1
-
-		#industry
 		basic_machine_tools = 1
-		improved_machine_tools = 1
-		advanced_machine_tools = 1
 		construction1 = 1
-		construction2 = 1
-		dispersed_industry = 1
-		dispersed_industry2 = 1
-	}
-}
-
-set_politics = {
-	ruling_party = neutrality
-	last_election = "1936.1.1"
-	election_frequency = 48
-	elections_allowed = no
-}
-
-set_popularities = {
-	democratic = 9
-	fascism = 10
-	communism = 1
-	neutrality = 80
-}
-
-1939.1.1 = {
-	set_politics = {
-		ruling_party = neutrality
-		last_election = "1936.1.1"
-		election_frequency = 48
-		elections_allowed = no
-	}
-	set_popularities = {
-		democratic = 25
-		fascism = 20
-		communism = 5
-		neutrality = 50
+		electronic_mechanical_engineering = 1
 	}
 }

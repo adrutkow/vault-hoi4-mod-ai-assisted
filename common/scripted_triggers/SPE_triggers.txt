@@ -10,9 +10,12 @@ SPE_can_face_biters = {
 	NOT = { has_war_together_with = BIT }
 	NOT = { is_in_faction_with = BIT }
 	NOT = { is_subject_of = BIT }
+	NOT = { has_truce_with = BIT }
+	NOT = { has_non_aggression_pact_with = BIT }
+	NOT = { has_country_flag = SPE_biter_clean_air_truce }
 	BIT = {
 		has_capitulated = no
-		NOT = { is_subject_of = SPE }
+		is_subject = no
 	}
 }
 

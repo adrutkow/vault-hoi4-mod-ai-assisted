@@ -1,0 +1,115 @@
+# The cloud augments natural evolution while at least one original nest is secure.
+BIT_accumulate_evolution = {
+	if = {
+		limit = { BIT_nests_survive = yes }
+		add_to_variable = { var = BIT_evolution value = 1 }
+		if = {
+			limit = {
+				country_exists = SPE
+				SPE = { check_variable = { SPE_pollution > 34 } }
+			}
+			add_to_variable = { var = BIT_evolution value = 1 }
+		}
+		if = {
+			limit = {
+				country_exists = SPE
+				SPE = { check_variable = { SPE_pollution > 69 } }
+			}
+			add_to_variable = { var = BIT_evolution value = 1 }
+		}
+		if = {
+			limit = { has_completed_focus = BIT_molt_laboratories }
+			add_to_variable = { var = BIT_evolution value = 1 }
+		}
+		clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+	}
+}
+
+# The first raid is dispatched by Speedland's existing 70-point threshold.
+BIT_launch_border_raid = {
+	set_country_flag = { flag = BIT_border_raid_cooldown value = 1 days = 120 }
+	SPE = {
+		set_country_flag = SPE_biter_raid_seen
+		country_event = { id = speedland.21 }
+	}
+}
+
+BIT_send_clean_air_terms = {
+	set_country_flag = { flag = BIT_ultimatum_pending value = 1 days = 21 }
+	set_country_flag = { flag = BIT_ultimatum_cooldown value = 1 days = 150 }
+	SPE = { country_event = { id = biters.4 } }
+}
+
+# Both the automatic 100-point event and the prepared offensive use this effect.
+BIT_start_pollution_war = {
+	declare_war_on = { target = SPE type = annex_everything }
+	if = {
+		limit = { has_war_with = SPE }
+		if = {
+			limit = { NOT = { has_country_flag = BIT_first_offensive_mobilized } }
+			set_country_flag = BIT_first_offensive_mobilized
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = BIT }
+			add_timed_idea = { idea = BIT_opening_swarm days = 120 }
+		}
+		if = {
+			limit = { SPE = { owns_state = 85 } }
+			add_state_claim = 85
+		}
+		if = {
+			limit = { SPE = { owns_state = 807 } }
+			add_state_claim = 807
+		}
+		set_country_flag = BIT_pollution_campaign_started
+		SPE = { country_event = { id = speedland.22 } }
+	}
+}
+
+BIT_register_gate_agreement = {
+	add_to_variable = { var = BIT_gate_agreements value = 1 }
+	country_event = { id = biters.30 }
+}
+
+# Both initiators use the same lock, so the two capitals cannot sign twice.
+BIT_send_bucket_offer = {
+	set_global_flag = { flag = BIT_bucket_offer_pending value = 1 days = 21 }
+	set_global_flag = { flag = BIT_bucket_offer_cooldown value = 1 days = 120 }
+	if = {
+		limit = { tag = SAL }
+		BIT = { country_event = { id = biters.21 } }
+	}
+	else = {
+		SAL = { country_event = { id = biters.20 } }
+	}
+}
+
+BIT_sign_bucket_supply_compact = {
+	set_global_flag = BIT_kfc_compact_signed
+	clr_global_flag = BIT_bucket_offer_pending
+	BIT = {
+		give_military_access = SAL
+		add_ideas = BIT_bucket_supply_compact
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = BIT }
+	}
+	SAL = {
+		give_military_access = BIT
+		add_ideas = BIT_bucket_supply_compact
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 75 producer = SAL }
+	}
+}
+
+BIT_update_bucket_compact = {
+	if = {
+		limit = {
+			BIT_bucket_compact_operating = yes
+			NOT = { has_idea = BIT_bucket_supply_compact }
+		}
+		add_ideas = BIT_bucket_supply_compact
+	}
+	else_if = {
+		limit = {
+			BIT_bucket_compact_operating = no
+			has_idea = BIT_bucket_supply_compact
+		}
+		remove_ideas = BIT_bucket_supply_compact
+	}
+}

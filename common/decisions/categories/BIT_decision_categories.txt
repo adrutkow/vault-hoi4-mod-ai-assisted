@@ -1,0 +1,25 @@
+BIT_evolution_category = {
+	visible_when_empty = yes
+	allowed = { original_tag = BIT }
+	visible = { tag = BIT }
+}
+
+BIT_cloud_category = {
+	visible_when_empty = yes
+	allowed = { original_tag = BIT }
+	visible = { tag = BIT country_exists = SPE }
+}
+
+BIT_bucket_category = {
+	allowed = {
+		OR = { original_tag = BIT original_tag = SAL }
+	}
+	visible = {
+		country_exists = SAL
+		country_exists = BIT
+		OR = {
+			AND = { tag = BIT has_completed_focus = BIT_send_bucket_delegation }
+			AND = { tag = SAL has_completed_focus = start_the_kfc_revolution }
+		}
+	}
+}

@@ -1,0 +1,1336 @@
+focus_tree = {
+	id = biters_focus
+	country = {
+		factor = 0
+		modifier = { add = 10 tag = BIT }
+	}
+	default = no
+	initial_show_position = { focus = BIT_count_the_nests }
+	continuous_focus_position = { x = 70 y = 1160 }
+	shortcut = { name = BIT_jump_nests target = BIT_count_the_nests }
+	shortcut = { name = BIT_jump_evolution target = BIT_catalogue_the_molts }
+	shortcut = { name = BIT_jump_politics target = BIT_signal_between_nests }
+	shortcut = { name = BIT_jump_cloud target = BIT_nose_to_the_wind }
+	shortcut = { name = BIT_jump_vault target = BIT_chalk_marks_at_the_gate }
+
+	# Hatcheries and industry
+
+	focus = {
+		id = BIT_count_the_nests
+		icon = GFX_idea_BIT_biter
+		x = 8
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 45
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = BIT_ovens_of_allenstein
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 3
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_count_the_nests }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 5
+			controls_state = 5
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			5 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = BIT_ring_of_tunnels
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 8
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_count_the_nests }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 5
+			controls_state = 5
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			5 = {
+				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
+			}
+			if = {
+				limit = { owns_state = 763 controls_state = 763 }
+				build_railway = {
+					level = 1
+					start_province = 6332
+					target_province = 6375
+					build_only_on_allied = yes
+				}
+			}
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = BIT }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_shell_reclamation
+		icon = GFX_focus_generic_steel
+		x = 13
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_count_the_nests }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 763
+			controls_state = 763
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			763 = { add_resource = { type = steel amount = 8 } }
+			add_tech_bonus = { name = BIT_salvage_metallurgy bonus = 0.35 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_silt_filters
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 0
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_ovens_of_allenstein }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = BIT_well_water
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_covered_supply_lanes
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 5
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_ring_of_tunnels }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = BIT_covered_lanes
+			custom_effect_tooltip = BIT_unlock_behemoth_spitter_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_new_brood_chambers
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 8
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_ring_of_tunnels }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 5
+			controls_state = 5
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			5 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_manpower = 2000
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_salvage_forges
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 13
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_shell_reclamation }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 763
+			controls_state = 763
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			763 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_ideas = BIT_forge_teams
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = BIT_emergency_burrows
+		icon = GFX_goal_generic_fortify_city
+		x = 5
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_covered_supply_lanes }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 5
+			controls_state = 5
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			5 = {
+				add_building_construction = { type = bunker level = 1 province = 11245 instant_build = yes }
+			}
+			5 = {
+				add_building_construction = { type = anti_air_building level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_hatchery_medicine
+		icon = GFX_goal_generic_infantry_weapons
+		x = 8
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_new_brood_chambers }
+		prerequisite = { focus = BIT_silt_filters }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_ideas = BIT_hatchery_clinics
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = BIT }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_trade_the_old_tools
+		icon = GFX_goal_generic_improve_relations
+		x = 13
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_salvage_forges }
+		completion_reward = {
+			add_political_power = 40
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = BIT }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_small_engine_shops
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 16
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_salvage_forges }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 763
+			controls_state = 763
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			763 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = BIT }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_harbor_below_the_berm
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 3
+		y = 4
+		cost = 5
+		prerequisite = { focus = BIT_covered_supply_lanes }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 763
+			controls_state = 763
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			763 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = BIT }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_the_second_hive
+		icon = GFX_focus_research2
+		x = 8
+		y = 4
+		cost = 7
+		prerequisite = { focus = BIT_hatchery_medicine }
+		prerequisite = { focus = BIT_salvage_forges }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			BIT_nests_survive = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_research_slot = 1
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = BIT_consolidate_nest_yards
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 13
+		y = 4
+		cost = 5
+		prerequisite = { focus = BIT_small_engine_shops }
+		prerequisite = { focus = BIT_trade_the_old_tools }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 763
+			controls_state = 763
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			763 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.025
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_seed_banks
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 8
+		y = 5
+		cost = 5
+		prerequisite = { focus = BIT_the_second_hive }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 4000
+			add_stability = 0.03
+			add_tech_bonus = { name = BIT_hatchery_sciences bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# Evolution and the field broods
+
+	focus = {
+		id = BIT_catalogue_the_molts
+		icon = GFX_idea_BIT_biter
+		x = 28
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_to_variable = { var = BIT_evolution value = 10 }
+			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = BIT_swarm_patrols
+		icon = GFX_goal_generic_army_doctrines
+		x = 22
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_catalogue_the_molts }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 20
+			add_ideas = BIT_swarm_drills
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = BIT_molt_laboratories
+		icon = GFX_idea_BIT_behemoth_biter
+		x = 28
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_catalogue_the_molts }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			add_tech_bonus = { name = BIT_molt_laboratories bonus = 0.5 uses = 1 category = electronics }
+			custom_effect_tooltip = BIT_lab_evolution_tt
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	focus = {
+		id = BIT_spitter_batteries
+		icon = GFX_idea_BIT_big_spitter
+		x = 34
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_catalogue_the_molts }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			set_technology = { gw_artillery = 1 }
+			division_template = {
+				name = "Spitter Battery"
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+				}
+				support = { artillery = { x = 0 y = 0 } }
+			}
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 24 producer = BIT }
+			custom_effect_tooltip = BIT_unlock_big_spitter_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = BIT_swarm_reserve
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 22
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_swarm_patrols }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 2500
+			custom_effect_tooltip = BIT_reserve_decision_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_medium_broods
+		icon = GFX_idea_BIT_big_biter
+		x = 28
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_molt_laboratories }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			BIT_nests_survive = yes
+			custom_trigger_tooltip = {
+				tooltip = BIT_evolution_25_tt
+				check_variable = { BIT_evolution > 24 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			subtract_from_variable = { var = BIT_evolution value = 25 }
+			add_ideas = BIT_medium_carapaces
+			custom_effect_tooltip = BIT_molt_decision_tt
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = BIT_spitter_observers
+		icon = GFX_goal_generic_army_doctrines
+		x = 34
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_spitter_batteries }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 15
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = BIT }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_break_cover
+		icon = GFX_goal_generic_army_doctrines
+		x = 22
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_swarm_reserve }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 20
+			add_tech_bonus = { name = BIT_swarm_maneuvers bonus = 0.5 uses = 1 category = infantry_weapons }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_armored_carapaces
+		icon = GFX_idea_BIT_behemoth_biter
+		x = 25
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_medium_broods }
+		mutually_exclusive = { focus = BIT_acid_glands }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = BIT_layered_carapaces
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_acid_glands
+		icon = GFX_idea_BIT_big_spitter
+		x = 31
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_medium_broods }
+		mutually_exclusive = { focus = BIT_armored_carapaces }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = BIT_acid_broods
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_burrow_artillery
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 36
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_spitter_observers }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 48 producer = BIT }
+			add_tech_bonus = { name = BIT_burrow_artillery bonus = 0.5 uses = 1 category = artillery }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_behemoth_broods
+		icon = GFX_idea_BIT_behemoth_biter
+		x = 28
+		y = 4
+		cost = 7
+		prerequisite = { focus = BIT_armored_carapaces focus = BIT_acid_glands }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			BIT_nests_survive = yes
+			custom_trigger_tooltip = {
+				tooltip = BIT_evolution_45_tt
+				check_variable = { BIT_evolution > 44 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			subtract_from_variable = { var = BIT_evolution value = 45 }
+			set_technology = { tech_engineers = 1 }
+			division_template = {
+				name = "Behemoth Guard"
+				priority = 2
+				is_locked = yes
+				regiments = {
+					infantry = { x = 0 y = 0 }
+					infantry = { x = 0 y = 1 }
+					infantry = { x = 0 y = 2 }
+					infantry = { x = 1 y = 0 }
+					infantry = { x = 1 y = 1 }
+					infantry = { x = 1 y = 2 }
+					infantry = { x = 2 y = 0 }
+					infantry = { x = 2 y = 1 }
+					infantry = { x = 2 y = 2 }
+				}
+				support = { engineer = { x = 0 y = 0 } }
+			}
+			add_ideas = BIT_behemoth_doctrine
+			custom_effect_tooltip = BIT_behemoth_decision_tt
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = BIT_heavy_spitters
+		icon = GFX_idea_BIT_behemoth_spitter
+		x = 36
+		y = 4
+		cost = 5
+		prerequisite = { focus = BIT_burrow_artillery }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 60 producer = BIT }
+			army_experience = 15
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_endless_watch
+		icon = GFX_goal_generic_army_doctrines
+		x = 28
+		y = 5
+		cost = 5
+		prerequisite = { focus = BIT_behemoth_broods }
+		prerequisite = { focus = BIT_break_cover }
+		prerequisite = { focus = BIT_spitter_observers }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 30
+			add_war_support = 0.04
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	# Who speaks for the nests
+
+	focus = {
+		id = BIT_signal_between_nests
+		icon = GFX_idea_BIT_biter
+		x = 48
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			remove_ideas = BIT_scattered_broods
+			add_ideas = BIT_signal_muster
+			add_stability = 0.03
+			custom_effect_tooltip = BIT_unlock_behemoth_biter_tt
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = BIT_big_biter_vanguard
+		icon = GFX_idea_BIT_big_biter
+		x = 42
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_signal_between_nests }
+		mutually_exclusive = { focus = BIT_brood_synod focus = BIT_kfc_revolution focus = BIT_spitter_council }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			promote_character = BIT_big_biter
+			add_popularity = { ideology = fascism popularity = 0.45 }
+			add_ideas = BIT_vanguard_orders
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = BIT_brood_synod
+		icon = GFX_idea_BIT_behemoth_biter
+		x = 47
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_signal_between_nests }
+		mutually_exclusive = { focus = BIT_big_biter_vanguard focus = BIT_kfc_revolution focus = BIT_spitter_council }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			add_country_leader_role = {
+				character = BIT_behemoth_biter
+				promote_leader = yes
+				country_leader = {
+					ideology = despotism
+					traits = { BIT_burrow_keeper_trait }
+				}
+			}
+			set_cosmetic_tag = BIT_theocracy
+			add_popularity = { ideology = neutrality popularity = 0.45 }
+			add_ideas = BIT_synod_rites
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_kfc_revolution
+		icon = GFX_idea_BIT_kfc_biter
+		x = 52
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_signal_between_nests }
+		mutually_exclusive = { focus = BIT_big_biter_vanguard focus = BIT_brood_synod focus = BIT_spitter_council }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			promote_character = BIT_kfc_biter
+			add_popularity = { ideology = communism popularity = 0.45 }
+			add_ideas = BIT_bucket_muster
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = BIT_spitter_council
+		icon = GFX_idea_BIT_spitter
+		x = 57
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_signal_between_nests }
+		mutually_exclusive = { focus = BIT_big_biter_vanguard focus = BIT_brood_synod focus = BIT_kfc_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			promote_character = BIT_spitter
+			add_popularity = { ideology = democratic popularity = 0.45 }
+			add_ideas = BIT_spitter_council_spirit
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_assign_raiding_cohorts
+		icon = GFX_idea_BIT_big_biter
+		x = 42
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_big_biter_vanguard }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 20
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 250 producer = BIT }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_watch_over_eggs
+		icon = GFX_idea_BIT_behemoth_biter
+		x = 47
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_brood_synod }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 3000
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_print_the_bucket_manifesto
+		icon = GFX_idea_BIT_kfc_biter
+		x = 52
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_kfc_revolution }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 45
+			custom_effect_tooltip = BIT_unlock_kfc_biter_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_leave_the_gate_open
+		icon = GFX_idea_BIT_gay_spitter
+		x = 57
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_spitter_council }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 25
+			custom_effect_tooltip = BIT_unlock_gay_spitter_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_cohorts_on_call
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 42
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_assign_raiding_cohorts }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 5
+			controls_state = 5
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			5 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_war_support = 0.03
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_rites_of_clean_water
+		icon = GFX_idea_BIT_behemoth_biter
+		x = 47
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_watch_over_eggs }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.04
+			add_to_variable = { var = BIT_evolution value = 10 }
+			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_send_bucket_delegation
+		icon = GFX_idea_BIT_kfc_biter
+		x = 52
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_print_the_bucket_manifesto }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 30
+			unlock_decision_category_tooltip = BIT_bucket_category
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_nest_delegates
+		icon = GFX_goal_generic_national_unity
+		x = 57
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_leave_the_gate_open }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_common_burrow_law
+		icon = GFX_goal_generic_national_unity
+		x = 47
+		y = 4
+		cost = 5
+		prerequisite = { focus = BIT_cohorts_on_call focus = BIT_rites_of_clean_water focus = BIT_send_bucket_delegation focus = BIT_nest_delegates }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.04
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_kfc_second_front
+		icon = GFX_idea_BIT_kfc_biter
+		x = 52
+		y = 4
+		cost = 5
+		prerequisite = { focus = BIT_send_bucket_delegation }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			has_global_flag = BIT_kfc_compact_signed
+			BIT_kfc_can_negotiate = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 20
+			custom_effect_tooltip = BIT_second_front_decision_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# The pollution war
+
+	focus = {
+		id = BIT_nose_to_the_wind
+		icon = GFX_focus_BIT_speedland_cloud
+		x = 68
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 30
+			add_war_support = 0.02
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = BIT_first_lookouts
+		icon = GFX_goal_generic_fortify_city
+		x = 63
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_nose_to_the_wind }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			owns_state = 763
+			controls_state = 763
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			763 = {
+				add_building_construction = { type = bunker level = 1 province = 395 instant_build = yes }
+			}
+			army_experience = 10
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_cloud_chart
+		icon = GFX_focus_BIT_speedland_cloud
+		x = 68
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_nose_to_the_wind }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 25
+			custom_effect_tooltip = BIT_clean_air_decision_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_prepared_ravines
+		icon = GFX_goal_generic_fortify_city
+		x = 73
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_nose_to_the_wind }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			owns_state = 5
+			controls_state = 5
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			5 = {
+				add_building_construction = { type = bunker level = 1 province = 266 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 200 producer = BIT }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_follow_the_power_poles
+		icon = GFX_goal_generic_army_doctrines
+		x = 63
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_first_lookouts }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 15
+			custom_effect_tooltip = BIT_repeat_raid_decision_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_ready_the_pollution_war
+		icon = GFX_focus_BIT_speedland_cloud
+		x = 68
+		y = 2
+		cost = 7
+		prerequisite = { focus = BIT_cloud_chart }
+		prerequisite = { focus = BIT_swarm_patrols }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 20
+			add_war_support = 0.04
+			custom_effect_tooltip = BIT_offensive_decision_tt
+		}
+		ai_will_do = {
+			factor = 5
+			modifier = {
+				factor = 3
+				country_exists = SPE
+				SPE = { check_variable = { SPE_pollution > 54 } }
+			}
+		}
+	}
+
+	focus = {
+		id = BIT_wait_under_the_silt
+		icon = GFX_idea_BIT_behemoth_spitter
+		x = 73
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_prepared_ravines }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		completion_reward = {
+			add_manpower = 2200
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = BIT }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_breach_the_turret_line
+		icon = GFX_idea_BIT_big_spitter
+		x = 65
+		y = 3
+		cost = 3
+		prerequisite = { focus = BIT_ready_the_pollution_war }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			has_war_with = SPE
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_timed_idea = { idea = BIT_turret_breach days = 180 }
+			army_experience = 20
+		}
+		ai_will_do = { factor = 8 }
+	}
+
+	focus = {
+		id = BIT_belt_breakers
+		icon = GFX_focus_BIT_speedland_cloud
+		x = 70
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_ready_the_pollution_war }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			custom_effect_tooltip = BIT_scuttle_decision_tt
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = BIT }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_brood_casualty_posts
+		icon = GFX_idea_BIT_behemoth_spitter
+		x = 75
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_wait_under_the_silt }
+		prerequisite = { focus = BIT_ready_the_pollution_war }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = BIT_forward_clinics
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_shut_down_the_coast
+		icon = GFX_focus_BIT_speedland_cloud
+		x = 68
+		y = 4
+		cost = 5
+		prerequisite = { focus = BIT_ready_the_pollution_war }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			BIT_factory_coast_secured = yes
+			has_country_flag = BIT_pollution_campaign_started
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			85 = { remove_building = { type = arms_factory level = 1 } }
+			807 = { remove_building = { type = arms_factory level = 1 } }
+			if = {
+				limit = { country_exists = SPE }
+				SPE = {
+					subtract_from_variable = { var = SPE_pollution value = 30 }
+					clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+				}
+			}
+			add_war_support = 0.05
+			add_political_power = 45
+		}
+		ai_will_do = { factor = 10 }
+	}
+
+	focus = {
+		id = BIT_a_green_coast
+		icon = GFX_idea_BIT_behemoth_biter
+		x = 65
+		y = 5
+		cost = 5
+		prerequisite = { focus = BIT_shut_down_the_coast }
+		mutually_exclusive = { focus = BIT_clean_workshops }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			BIT_factory_coast_secured = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_state_core = 85
+			add_state_core = 807
+			add_ideas = BIT_coastal_hatcheries
+			807 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_clean_workshops
+		icon = GFX_idea_BIT_spitter
+		x = 71
+		y = 5
+		cost = 5
+		prerequisite = { focus = BIT_shut_down_the_coast }
+		mutually_exclusive = { focus = BIT_a_green_coast }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			BIT_factory_coast_secured = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_state_core = 85
+			add_state_core = 807
+			add_ideas = BIT_coastal_repair_works
+			85 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_never_another_cloud
+		icon = GFX_goal_generic_national_unity
+		x = 68
+		y = 6
+		cost = 5
+		prerequisite = { focus = BIT_a_green_coast focus = BIT_clean_workshops }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			BIT_factory_coast_secured = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.04
+			add_political_power = 65
+			add_tech_bonus = { name = BIT_coast_cleanup bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	# The other Vault countries
+
+	focus = {
+		id = BIT_chalk_marks_at_the_gate
+		icon = GFX_goal_generic_improve_relations
+		x = 92
+		y = 0
+		cost = 5
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 35
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = BIT_dubstep_medical_parcels
+		icon = GFX_idea_BIT_behemoth_spitter
+		x = 83
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_chalk_marks_at_the_gate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = DUB
+			NOT = { has_war_with = DUB }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			DUB = { country_event = { id = biters.10 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_lean_filters
+		icon = GFX_focus_BIT_lean_trade
+		x = 86
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_chalk_marks_at_the_gate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = SLA
+			NOT = { has_war_with = SLA }
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SLA = { country_event = { id = biters.11 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_riga_shipping
+		icon = GFX_focus_BIT_riga_trade
+		x = 89
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_chalk_marks_at_the_gate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = GLO
+			NOT = { has_war_with = GLO }
+			GLO = { controls_state = 808 }
+			owns_state = 763
+			controls_state = 763
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			GLO = { country_event = { id = biters.12 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_snow_in_the_burrows
+		icon = GFX_goal_generic_improve_relations
+		x = 92
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_chalk_marks_at_the_gate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = SPO
+			NOT = { has_war_with = SPO }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPO = { country_event = { id = biters.13 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_gogapolis_builder_exchange
+		icon = GFX_focus_generic_ally_leankingdom
+		x = 95
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_chalk_marks_at_the_gate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = GOG
+			NOT = { has_war_with = GOG }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			GOG = { country_event = { id = biters.14 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_antonian_timber
+		icon = GFX_focus_generic_ally_antonland
+		x = 98
+		y = 1
+		cost = 5
+		prerequisite = { focus = BIT_chalk_marks_at_the_gate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			country_exists = SAL
+			NOT = { has_war_with = SAL }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SAL = { country_event = { id = biters.15 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_open_the_tide_market
+		icon = GFX_idea_BIT_gay_spitter
+		x = 88
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_dubstep_medical_parcels focus = BIT_lean_filters focus = BIT_riga_shipping focus = BIT_snow_in_the_burrows focus = BIT_gogapolis_builder_exchange focus = BIT_antonian_timber }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = BIT_two_gate_agreements_tt
+				check_variable = { BIT_gate_agreements > 1 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = BIT_tide_market
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = BIT_welcome_the_shipwrights
+		icon = GFX_focus_BIT_riga_trade
+		x = 91
+		y = 2
+		cost = 5
+		prerequisite = { focus = BIT_riga_shipping }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			owns_state = 763
+			controls_state = 763
+			has_country_flag = BIT_riga_shipping_signed
+			country_exists = GLO
+			NOT = { has_war_with = GLO }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			763 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			navy_experience = 20
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_brood_delegate_congress
+		icon = GFX_goal_generic_improve_relations
+		x = 88
+		y = 3
+		cost = 5
+		prerequisite = { focus = BIT_open_the_tide_market }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_stability = 0.03
+			add_tech_bonus = { name = BIT_gate_congress bonus = 0.4 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+}

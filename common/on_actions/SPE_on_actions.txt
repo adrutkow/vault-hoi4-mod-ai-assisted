@@ -62,6 +62,10 @@ on_actions = {
 					limit = { has_completed_focus = SPE_efficiency_modules }
 					subtract_from_variable = { var = SPE_pollution value = 1 }
 				}
+				if = {
+					limit = { has_idea = SPE_biter_cleanup_program }
+					subtract_from_variable = { var = SPE_pollution value = 2 }
+				}
 				clamp_variable = { var = SPE_pollution min = 0 max = 100 }
 
 				if = {
@@ -111,24 +115,28 @@ on_actions = {
 					}
 					set_country_flag = SPE_biter_warning_seen
 					country_event = { id = speedland.20 }
+					BIT = { country_event = { id = biters.2 } }
 				}
 				else_if = {
 					limit = {
 						check_variable = { SPE_pollution > 69 }
 						NOT = { has_country_flag = SPE_biter_raid_seen }
-						BIT = { has_capitulated = no }
-						NOT = { is_in_faction_with = BIT }
+						SPE_can_face_biters = yes
+						BIT = { NOT = { has_country_flag = BIT_ultimatum_pending } }
 					}
-					set_country_flag = SPE_biter_raid_seen
-					country_event = { id = speedland.21 }
+					BIT = {
+						BIT_launch_border_raid = yes
+						country_event = { id = biters.3 }
+					}
 				}
 				else_if = {
 					limit = {
 						check_variable = { SPE_pollution > 99 }
 						SPE_can_face_biters = yes
 						NOT = { has_country_flag = SPE_biter_cooldown }
+						BIT = { NOT = { has_country_flag = BIT_ultimatum_pending } }
 					}
-					set_country_flag = { flag = SPE_biter_cooldown days = 180 }
+					set_country_flag = { flag = SPE_biter_cooldown value = 1 days = 180 }
 					BIT = { country_event = { id = biters.1 } }
 				}
 			}

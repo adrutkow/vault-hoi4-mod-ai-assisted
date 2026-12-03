@@ -78,7 +78,7 @@
  # Factory Decisions and Faith
  SPE_pollution:0 "Pollution"
  SPE_pollution_decisions_category:0 "The Pollution Cloud"
- SPE_pollution_decisions_category_desc:0 "§HPollution§! [?ROOT.SPE_pollution|0]/100\n\nBurner, electric, and advanced assemblers add §Y1§!, §Y2§!, or §Y3§! Pollution per week. Ten or more military factories add another point once automation begins. Scrubbers remove §G2§! per week, and efficiency modules remove §G1§!. Overclocking adds §R1§!.\n\nThe Biters send a warning at §Y35§!, raid the factories at §Y70§!, and can declare war at §R100§!."
+ SPE_pollution_decisions_category_desc:0 "§HPollution§! [?ROOT.SPE_pollution|0]/100\n\nBurner, electric, and advanced assemblers add §Y1§!, §Y2§!, or §Y3§! Pollution per week. Ten or more military factories add another point once automation begins. Scrubbers remove §G2§! per week, and efficiency modules remove §G1§!. Overclocking adds §R1§!.\n\nThe Biters send a warning at §Y35§!, raid the factories at §Y70§!, and can declare war at §R100§!. A prepared Biter offensive can start at §Y70§! or after refusing cleanup terms while Pollution is at least §Y35§!. Accepting the terms funds a temporary cleanup program and a six-month truce."
  SPE_clean_the_fumes:0 "Idle the Smokiest Furnaces"
  SPE_clean_the_fumes_desc:0 "Pay the crews to flush filters and take the dirtiest lines offline. Removes 25 Pollution."
  SPE_scrubbers_weekly_tt:0 "Scrubbers remove §G2§! Pollution every week."
@@ -158,6 +158,8 @@
  SPE_overclocked_assemblers_desc:0 "The engineers removed a speed limiter. The Biters noticed long before quality control."
  SPE_biter_raids:0 "Biter Raids on the Lines"
  SPE_biter_raids_desc:0 "Workers are repairing fences, drives, and power poles while patrols clear the access roads."
+ SPE_biter_cleanup_program:0 "Mandated Factory Cleanup"
+ SPE_biter_cleanup_program_desc:0 "Speedland has committed a share of factory capacity to a six-month scrubber program. It removes two additional Pollution per week."
  SPE_strawberry_corps:0 "Strawberry Elephant Corps"
  SPE_strawberry_corps_desc:0 "The mascot did more for recruitment than any poster. Nobody has got it to fit through the drill hall door."
  SPE_gun_turret_grid:0 "Gun Turret Grid"

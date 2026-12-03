@@ -2,252 +2,176 @@ characters = {
 	BIT_biter = {
 		name = BIT_biter
 		portraits = {
-			civilian = {
-				large = GFX_BIT_biter
-				small = GFX_idea_BIT_biter
-			}
+			civilian = { large = GFX_BIT_biter small = GFX_idea_BIT_biter }
 		}
 		country_leader = {
 			ideology = oligarchism
-		}
-		advisor = {
-			cost = 100
-			slot = theorist
-			idea_token = BIT_biter
-			ledger = army
-			allowed = {
-				original_tag = BIT
-			}
-			available = {
-
-			}
-			traits = {
-				
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
+			traits = { BIT_first_nest_trait }
 		}
 	}
 
 	BIT_big_biter = {
 		name = BIT_big_biter
 		portraits = {
-			army = {
-				large = GFX_BIT_big_biter
-				small = GFX_idea_BIT_big_biter
-			}
-			civilian = {
-				large = GFX_BIT_big_biter
-			}
+			civilian = { large = GFX_BIT_big_biter small = GFX_idea_BIT_big_biter }
+			army = { large = GFX_BIT_big_biter small = GFX_idea_BIT_big_biter }
 		}
-
 		field_marshal = {
 			traits = { thorough_planner }
-			skill=4
-			attack_skill=4
-			defense_skill=2
-			planning_skill=4
-			logistics_skill=3
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
 		}
-
 		country_leader = {
-			ideology = nazism
+			ideology = fascism_ideology
+			traits = { BIT_frontline_marshal_trait }
 		}
-
 		advisor = {
-			cost = 100
-			slot = theorist
+			slot = army_chief
 			idea_token = BIT_big_biter
+			cost = 100
+			allowed = { original_tag = BIT }
 			ledger = army
-			allowed = {
-				original_tag = BIT
-			}
-			available = {
-
-			}
-			traits = {
-
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
+			traits = { army_chief_offensive_2 }
 		}
 	}
 
 	BIT_behemoth_biter = {
 		name = BIT_behemoth_biter
 		portraits = {
-			civilian = {
-				large = GFX_BIT_behemoth_biter
-				small = GFX_idea_BIT_behemoth_biter
-			}
+			civilian = { large = GFX_BIT_behemoth_biter small = GFX_idea_BIT_behemoth_biter }
+			army = { large = GFX_BIT_behemoth_biter small = GFX_idea_BIT_behemoth_biter }
 		}
-		country_leader = {
-			ideology = socialism
+		corps_commander = {
+			traits = { inflexible_strategist }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
 		}
 		advisor = {
-			cost = 100
-			slot = theorist
+			slot = high_command
 			idea_token = BIT_behemoth_biter
+			cost = 125
+			allowed = { original_tag = BIT }
 			ledger = army
-			allowed = {
-				original_tag = BIT
-			}
-			available = {
-
-			}
-			traits = {
-
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
+			available = { has_completed_focus = BIT_signal_between_nests }
+			traits = { army_regrouping_2 }
 		}
 	}
 
 	BIT_kfc_biter = {
 		name = BIT_kfc_biter
 		portraits = {
-			civilian = {
-				large = GFX_BIT_kfc_biter
-				small = GFX_idea_BIT_kfc_biter
-			}
+			civilian = { large = GFX_BIT_kfc_biter small = GFX_idea_BIT_kfc_biter }
+			army = { large = GFX_BIT_kfc_biter small = GFX_idea_BIT_kfc_biter }
 		}
 		country_leader = {
 			ideology = marxism
+			traits = { BIT_bucket_organizer_trait }
 		}
 		advisor = {
-			cost = 100
-			slot = theorist
+			slot = political_advisor
 			idea_token = BIT_kfc_biter
-			ledger = army
-			allowed = {
-				original_tag = BIT
-			}
-			available = {
-
-			}
-			traits = {
-				trait_spe_musta
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
+			cost = 100
+			allowed = { original_tag = BIT }
+			available = { has_completed_focus = BIT_print_the_bucket_manifesto }
+			traits = { BIT_bucket_organizer_trait }
 		}
 	}
 
 	BIT_spitter = {
 		name = BIT_spitter
 		portraits = {
-			civilian = {
-				large = GFX_BIT_spitter
-				small = GFX_idea_BIT_spitter
-			}
+			civilian = { large = GFX_BIT_spitter small = GFX_idea_BIT_spitter }
+			army = { large = GFX_BIT_spitter small = GFX_idea_BIT_spitter }
+		}
+		corps_commander = {
+			traits = { trait_engineer }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
 		}
 		country_leader = {
 			ideology = centrism
+			traits = { BIT_open_harbor_trait }
 		}
 		advisor = {
-			cost = 200
 			slot = political_advisor
 			idea_token = BIT_spitter
-			allowed = {
-				original_tag = BIT
-			}
-			available = {
-
-			}
-			traits = {
-
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
+			cost = 75
+			allowed = { original_tag = BIT }
+			traits = { BIT_salvage_mechanic_trait }
 		}
 	}
 
 	BIT_big_spitter = {
 		name = BIT_big_spitter
 		portraits = {
-			civilian = {
-				large = GFX_BIT_big_spitter
-				small = GFX_idea_BIT_big_spitter
-			}
+			civilian = { large = GFX_BIT_big_spitter small = GFX_idea_BIT_big_spitter }
+			army = { large = GFX_BIT_big_spitter small = GFX_idea_BIT_big_spitter }
+		}
+		corps_commander = {
+			traits = { career_officer }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
 		}
 		advisor = {
-			cost = 200
-			slot = political_advisor
+			slot = high_command
 			idea_token = BIT_big_spitter
-			allowed = {
-				original_tag = BIT
-			}
-			available = {
-
-			}
-			traits = {
-				
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
+			cost = 100
+			allowed = { original_tag = BIT }
+			ledger = army
+			available = { has_completed_focus = BIT_spitter_batteries }
+			traits = { army_artillery_2 }
 		}
 	}
 
 	BIT_behemoth_spitter = {
 		name = BIT_behemoth_spitter
 		portraits = {
-			civilian = {
-				large = GFX_BIT_behemoth_spitter
-				small = GFX_idea_BIT_behemoth_spitter
-			}
+			civilian = { large = GFX_BIT_behemoth_spitter small = GFX_idea_BIT_behemoth_spitter }
+			army = { large = GFX_BIT_behemoth_spitter small = GFX_idea_BIT_behemoth_spitter }
+		}
+		corps_commander = {
+			traits = { trait_cautious trickster }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
 		}
 		advisor = {
-			cost = 150
 			slot = political_advisor
 			idea_token = BIT_behemoth_spitter
-			allowed = {
-				original_tag = BIT
-			}
-			available = {
-
-			}
-			traits = {
-
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
+			cost = 125
+			allowed = { original_tag = BIT }
+			available = { has_completed_focus = BIT_covered_supply_lanes }
+			traits = { BIT_burrow_quartermaster_trait }
 		}
 	}
-
 
 	BIT_gay_spitter = {
 		name = BIT_gay_spitter
 		portraits = {
-			civilian = {
-				large = GFX_BIT_gay_spitter
-				small = GFX_idea_BIT_gay_spitter
-			}
+			civilian = { large = GFX_BIT_gay_spitter small = GFX_idea_BIT_gay_spitter }
+			army = { large = GFX_BIT_gay_spitter small = GFX_idea_BIT_gay_spitter }
 		}
 		advisor = {
-			cost = 250
 			slot = political_advisor
 			idea_token = BIT_gay_spitter
-			allowed = {
-				original_tag = BIT
-			}
-			available = {
-
-			}
-			traits = {
-				
-			}
-			ai_will_do = {
-				factor = 1.000
-			}
+			cost = 75
+			allowed = { original_tag = BIT }
+			available = { has_completed_focus = BIT_leave_the_gate_open }
+			traits = { BIT_open_harbor_trait }
 		}
 	}
-
 }
-

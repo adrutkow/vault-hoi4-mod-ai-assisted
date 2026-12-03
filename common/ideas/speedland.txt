@@ -108,6 +108,14 @@ ideas = {
 			}
 		}
 
+		SPE_biter_cleanup_program = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = -0.06
+			}
+		}
+
 		SPE_strawberry_corps = {
 			picture = generic_infantry_bonus
 			removal_cost = -1

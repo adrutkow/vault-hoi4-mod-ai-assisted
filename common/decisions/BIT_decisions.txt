@@ -1,0 +1,214 @@
+BIT_evolution_category = {
+	BIT_raise_reserve_brood = {
+		icon = generic_prepare_civil_war
+		cost = 15
+		days_re_enable = 120
+		visible = { has_completed_focus = BIT_swarm_reserve }
+		available = {
+			BIT_nests_survive = yes
+			custom_trigger_tooltip = {
+				tooltip = BIT_evolution_20_tt
+				check_variable = { BIT_evolution > 19 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = BIT_evolution value = 20 }
+			add_manpower = 3000
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 160 producer = BIT }
+		}
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 has_war = no }
+			modifier = {
+				factor = 0
+				NOT = { has_completed_focus = BIT_behemoth_broods }
+				check_variable = { BIT_evolution < 65 }
+			}
+		}
+	}
+
+	BIT_rapid_molting = {
+		icon = generic_industry
+		cost = 20
+		days_re_enable = 150
+		visible = { has_completed_focus = BIT_medium_broods }
+		available = {
+			BIT_nests_survive = yes
+			has_war = yes
+			custom_trigger_tooltip = {
+				tooltip = BIT_evolution_25_tt
+				check_variable = { BIT_evolution > 24 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = BIT_evolution value = 25 }
+			add_timed_idea = { idea = BIT_rapid_molt days = 90 }
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 0
+				NOT = { has_completed_focus = BIT_behemoth_broods }
+				check_variable = { BIT_evolution < 70 }
+			}
+		}
+	}
+
+	BIT_hatch_behemoth_brood = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		days_re_enable = 240
+		visible = { has_completed_focus = BIT_behemoth_broods }
+		available = {
+			BIT_nests_survive = yes
+			has_template = "Behemoth Guard"
+			custom_trigger_tooltip = {
+				tooltip = BIT_evolution_35_tt
+				check_variable = { BIT_evolution > 34 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = BIT_evolution value = 35 }
+			random_owned_controlled_state = {
+				limit = { is_core_of = BIT }
+				create_unit = {
+					division = "name = \"Behemoth Hatchlings\" division_template = \"Behemoth Guard\" start_experience_factor = 0.3 start_equipment_factor = 0.8"
+					owner = BIT
+				}
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+}
+
+BIT_cloud_category = {
+	BIT_serve_clean_air_terms = {
+		icon = generic_political_discourse
+		cost = 25
+		visible = { has_completed_focus = BIT_cloud_chart }
+		available = { BIT_can_offer_clean_air_terms = yes }
+		complete_effect = { BIT_send_clean_air_terms = yes }
+		ai_will_do = {
+			factor = 1
+			modifier = { factor = 0 SPE = { check_variable = { SPE_pollution > 69 } } }
+			modifier = { factor = 0 has_completed_focus = BIT_big_biter_vanguard }
+		}
+	}
+
+	BIT_raid_the_belt_lines = {
+		icon = generic_industry
+		cost = 25
+		visible = { has_completed_focus = BIT_follow_the_power_poles }
+		available = {
+			BIT_can_confront_speedland = yes
+			BIT_nests_survive = yes
+			NOT = { has_country_flag = BIT_border_raid_cooldown }
+			NOT = { has_country_flag = BIT_ultimatum_pending }
+			SPE = {
+				check_variable = { SPE_pollution > 69 }
+				has_country_flag = SPE_biter_raid_seen
+				NOT = { has_idea = SPE_biter_raids }
+			}
+		}
+		complete_effect = { BIT_launch_border_raid = yes }
+		ai_will_do = { factor = 2 }
+	}
+
+	BIT_swarm_the_factories = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		visible = { has_completed_focus = BIT_ready_the_pollution_war }
+		available = { BIT_can_start_planned_offensive = yes }
+		complete_effect = { BIT_start_pollution_war = yes }
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 has_war = yes }
+			modifier = {
+				factor = 0
+				NOT = {
+					OR = {
+						has_completed_focus = BIT_big_biter_vanguard
+						has_completed_focus = BIT_kfc_second_front
+					}
+				}
+			}
+		}
+	}
+
+	BIT_scuttle_conveyors = {
+		icon = generic_industry
+		cost = 15
+		visible = { has_completed_focus = BIT_belt_breakers }
+		available = {
+			has_war_with = SPE
+			custom_trigger_tooltip = {
+				tooltip = BIT_evolution_15_tt
+				check_variable = { BIT_evolution > 14 }
+			}
+			OR = {
+				85 = { BIT_occupied_factory_can_be_scuttled = yes }
+				807 = { BIT_occupied_factory_can_be_scuttled = yes }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = BIT_evolution value = 15 }
+			if = {
+				limit = { 85 = { BIT_occupied_factory_can_be_scuttled = yes } }
+				85 = {
+					damage_building = { type = arms_factory damage = 1 }
+					set_state_flag = BIT_belt_drives_removed
+				}
+			}
+			else = {
+				807 = {
+					damage_building = { type = arms_factory damage = 1 }
+					set_state_flag = BIT_belt_drives_removed
+				}
+			}
+			SPE = {
+				subtract_from_variable = { var = SPE_pollution value = 10 }
+				clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+}
+
+BIT_bucket_category = {
+	BIT_propose_bucket_compact = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { NOT = { has_global_flag = BIT_kfc_compact_signed } }
+		available = {
+			BIT_kfc_can_negotiate = yes
+			NOT = { has_global_flag = BIT_bucket_offer_pending }
+			NOT = { has_global_flag = BIT_bucket_offer_cooldown }
+		}
+		complete_effect = { BIT_send_bucket_offer = yes }
+		ai_will_do = { factor = 5 }
+	}
+
+	BIT_propose_bucket_banner = {
+		icon = generic_political_discourse
+		cost = 25
+		days_re_enable = 150
+		visible = { tag = BIT has_global_flag = BIT_kfc_compact_signed }
+		available = { BIT_kfc_can_raise_bucket_banner = yes }
+		complete_effect = { SAL = { country_event = { id = biters.25 } } }
+		ai_will_do = { factor = 4 }
+	}
+
+	BIT_request_antonian_front = {
+		icon = generic_political_discourse
+		cost = 25
+		days_re_enable = 150
+		visible = {
+			tag = BIT
+			has_completed_focus = BIT_kfc_second_front
+			NOT = { has_country_flag = BIT_antonian_help_arranged }
+		}
+		available = { BIT_kfc_can_invite_second_front = yes }
+		complete_effect = { SAL = { country_event = { id = biters.24 } } }
+		ai_will_do = { factor = 5 }
+	}
+}

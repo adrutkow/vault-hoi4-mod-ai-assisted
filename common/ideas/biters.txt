@@ -1,0 +1,248 @@
+ideas = {
+	country = {
+		BIT_scattered_broods = {
+			picture = BIT_biter
+			removal_cost = -1
+			modifier = {
+				stability_factor = -0.06
+				army_org_factor = -0.04
+			}
+		}
+
+		BIT_signal_muster = {
+			picture = BIT_biter
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.025
+			}
+		}
+
+		BIT_well_water = {
+			picture = BIT_behemoth_biter
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+
+		BIT_forge_teams = {
+			picture = BIT_spitter
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.06
+			}
+		}
+
+		BIT_covered_lanes = {
+			picture = BIT_behemoth_spitter
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.045
+			}
+		}
+
+		BIT_hatchery_clinics = {
+			picture = BIT_behemoth_biter
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.08
+			}
+		}
+
+		BIT_swarm_drills = {
+			picture = BIT_biter
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.08
+				army_speed_factor = 0.035
+			}
+		}
+
+		BIT_medium_carapaces = {
+			picture = BIT_big_biter
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.035
+			}
+		}
+
+		BIT_layered_carapaces = {
+			picture = BIT_behemoth_biter
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.06
+				dig_in_speed_factor = 0.08
+			}
+		}
+
+		BIT_acid_broods = {
+			picture = BIT_big_spitter
+			removal_cost = -1
+			modifier = {
+				army_artillery_attack_factor = 0.08
+				breakthrough_factor = 0.045
+			}
+		}
+
+		BIT_behemoth_doctrine = {
+			picture = BIT_behemoth_biter
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.04
+				army_morale_factor = 0.035
+			}
+		}
+
+		BIT_rapid_molt = {
+			picture = BIT_big_biter
+			removal_cost = -1
+			modifier = {
+				army_speed_factor = 0.07
+				army_morale_factor = 0.07
+			}
+		}
+
+		BIT_vanguard_orders = {
+			picture = BIT_big_biter
+			removal_cost = -1
+			modifier = {
+				army_attack_factor = 0.035
+				planning_speed = 0.07
+			}
+		}
+
+		BIT_synod_rites = {
+			picture = BIT_behemoth_biter
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.045
+				army_defence_factor = 0.035
+			}
+		}
+
+		BIT_bucket_muster = {
+			picture = BIT_kfc_biter
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.035
+				war_support_factor = 0.035
+			}
+		}
+
+		BIT_spitter_council_spirit = {
+			picture = BIT_spitter
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.07
+				trade_opinion_factor = 0.1
+			}
+		}
+
+		BIT_bucket_supply_compact = {
+			picture = BIT_kfc_biter
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.04
+				trade_opinion_factor = 0.07
+			}
+		}
+
+		BIT_opening_swarm = {
+			picture = BIT_big_biter
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.07
+				planning_speed = 0.1
+			}
+		}
+
+		BIT_turret_breach = {
+			picture = BIT_big_spitter
+			removal_cost = -1
+			modifier = {
+				breakthrough_factor = 0.08
+				army_morale_factor = 0.045
+			}
+		}
+
+		BIT_forward_clinics = {
+			picture = BIT_behemoth_spitter
+			removal_cost = -1
+			modifier = {
+				experience_loss_factor = -0.08
+				army_morale_factor = 0.035
+			}
+		}
+
+		BIT_coastal_hatcheries = {
+			picture = BIT_behemoth_biter
+			removal_cost = -1
+			modifier = {
+				conscription_factor = 0.08
+				stability_factor = 0.035
+			}
+		}
+
+		BIT_coastal_repair_works = {
+			picture = BIT_spitter
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.04
+				production_speed_buildings_factor = 0.04
+			}
+		}
+
+		BIT_meowl_first_aid = {
+			picture = BIT_behemoth_spitter
+			removal_cost = -1
+			modifier = {
+				experience_loss_factor = -0.08
+				army_morale_factor = 0.035
+			}
+		}
+
+		BIT_lake_filter_baskets = {
+			picture = BIT_behemoth_biter
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.03
+				stability_factor = 0.015
+			}
+		}
+
+		BIT_riga_shipping_spirit = {
+			picture = BIT_gay_spitter
+			removal_cost = -1
+			modifier = {
+				trade_opinion_factor = 0.1
+				industrial_capacity_dockyard = 0.06
+			}
+		}
+
+		BIT_winter_stores = {
+			picture = BIT_behemoth_spitter
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.08
+				supply_consumption_factor = -0.025
+			}
+		}
+
+		BIT_antonian_timber_works = {
+			picture = BIT_spitter
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.06
+			}
+		}
+
+		BIT_tide_market = {
+			picture = BIT_gay_spitter
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.04
+				trade_opinion_factor = 0.1
+			}
+		}
+	}
+}

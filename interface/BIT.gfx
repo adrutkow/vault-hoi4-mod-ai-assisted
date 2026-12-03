@@ -1,99 +1,78 @@
 spriteTypes = {
-	# With transparency, save file with DXT5
-
-	#########################
-	#		CHARACTERS		#
-	#########################
-
-	# Biter
-    spriteType = {
-        name = GFX_BIT_biter
-        texturefile = gfx/leaders/BIT/portrait_BIT_biter.dds
-    }
-    spriteType = {
-        name = GFX_idea_BIT_biter
-        texturefile = gfx/interface/BIT/idea_BIT_biter.dds
-    }
-
-	# Big Biter
-    spriteType = {
-        name = GFX_BIT_big_biter
-        texturefile = gfx/leaders/BIT/portrait_BIT_big_biter.dds
-    }
-    spriteType = {
-        name = GFX_idea_BIT_big_biter
-        texturefile = gfx/interface/BIT/idea_BIT_big_biter.dds
-    }
-
-	# Behemoth Biter
-    spriteType = {
-        name = GFX_BIT_behemoth_biter
-        texturefile = gfx/leaders/BIT/portrait_BIT_behemoth_biter.dds
-    }
-    spriteType = {
-        name = GFX_idea_BIT_behemoth_biter
-        texturefile = gfx/interface/BIT/idea_BIT_behemoth_biter.dds
-    }
-
-	# KFC Biter
-    spriteType = {
-        name = GFX_BIT_kfc_biter
-        texturefile = gfx/leaders/BIT/portrait_BIT_kfc_biter.dds
-    }
-    spriteType = {
-        name = GFX_idea_BIT_kfc_biter
-        texturefile = gfx/interface/BIT/idea_BIT_kfc_biter.dds
-    }
-
-	# Spitter
-    spriteType = {
-        name = GFX_BIT_spitter
-        texturefile = gfx/leaders/BIT/portrait_BIT_spitter.dds
-    }
-    spriteType = {
-        name = GFX_idea_BIT_spitter
-        texturefile = gfx/interface/BIT/idea_BIT_spitter.dds
-    }
-
-	# Big Spitter
-    spriteType = {
-        name = GFX_BIT_big_spitter
-        texturefile = gfx/leaders/BIT/portrait_BIT_big_spitter.dds
-    }
-    spriteType = {
-        name = GFX_idea_BIT_big_spitter
-        texturefile = gfx/interface/BIT/idea_BIT_big_spitter.dds
-    }
-
-	# Behemoth Spitter
-    spriteType = {
-        name = GFX_BIT_behemoth_spitter
-        texturefile = gfx/leaders/BIT/portrait_BIT_behemoth_spitter.dds
-    }
-    spriteType = {
-        name = GFX_idea_BIT_behemoth_spitter
-        texturefile = gfx/interface/BIT/idea_BIT_behemoth_spitter.dds
-    }
-
-	# Gay Spitter
-    spriteType = {
-        name = GFX_BIT_gay_spitter
-        texturefile = gfx/leaders/BIT/portrait_BIT_gay_spitter.dds
-    }
-    spriteType = {
-        name = GFX_idea_BIT_gay_spitter
-        texturefile = gfx/interface/BIT/idea_BIT_gay_spitter.dds
-    }
-
-	#########################
-	#		 FOCUSES  		#
-	#########################
-
-	# Repair bakuganBot
-	#spriteType = {
-	#	name = GFX_focus_SPE_bakuganbot
-	#	texturefile = "gfx/interface/SPE/focus_SPE_bakuganbot.dds"
-	#}
-
-
+	spriteType = {
+		name = GFX_BIT_biter
+		texturefile = "gfx/leaders/BIT/portrait_BIT_biter.dds"
+	}
+	spriteType = {
+		name = GFX_idea_BIT_biter
+		texturefile = "gfx/interface/BIT/idea_BIT_biter.dds"
+	}
+	spriteType = {
+		name = GFX_BIT_big_biter
+		texturefile = "gfx/leaders/BIT/portrait_BIT_big_biter.dds"
+	}
+	spriteType = {
+		name = GFX_idea_BIT_big_biter
+		texturefile = "gfx/interface/BIT/idea_BIT_big_biter.dds"
+	}
+	spriteType = {
+		name = GFX_BIT_behemoth_biter
+		texturefile = "gfx/leaders/BIT/portrait_BIT_behemoth_biter.dds"
+	}
+	spriteType = {
+		name = GFX_idea_BIT_behemoth_biter
+		texturefile = "gfx/interface/BIT/idea_BIT_behemoth_biter.dds"
+	}
+	spriteType = {
+		name = GFX_BIT_kfc_biter
+		texturefile = "gfx/leaders/BIT/portrait_BIT_kfc_biter.dds"
+	}
+	spriteType = {
+		name = GFX_idea_BIT_kfc_biter
+		texturefile = "gfx/interface/BIT/idea_BIT_kfc_biter.dds"
+	}
+	spriteType = {
+		name = GFX_BIT_spitter
+		texturefile = "gfx/leaders/BIT/portrait_BIT_spitter.dds"
+	}
+	spriteType = {
+		name = GFX_idea_BIT_spitter
+		texturefile = "gfx/interface/BIT/idea_BIT_spitter.dds"
+	}
+	spriteType = {
+		name = GFX_BIT_big_spitter
+		texturefile = "gfx/leaders/BIT/portrait_BIT_big_spitter.dds"
+	}
+	spriteType = {
+		name = GFX_idea_BIT_big_spitter
+		texturefile = "gfx/interface/BIT/idea_BIT_big_spitter.dds"
+	}
+	spriteType = {
+		name = GFX_BIT_behemoth_spitter
+		texturefile = "gfx/leaders/BIT/portrait_BIT_behemoth_spitter.dds"
+	}
+	spriteType = {
+		name = GFX_idea_BIT_behemoth_spitter
+		texturefile = "gfx/interface/BIT/idea_BIT_behemoth_spitter.dds"
+	}
+	spriteType = {
+		name = GFX_BIT_gay_spitter
+		texturefile = "gfx/leaders/BIT/portrait_BIT_gay_spitter.dds"
+	}
+	spriteType = {
+		name = GFX_idea_BIT_gay_spitter
+		texturefile = "gfx/interface/BIT/idea_BIT_gay_spitter.dds"
+	}
+	spriteType = {
+		name = GFX_focus_BIT_speedland_cloud
+		texturefile = "gfx/interface/focus_invite_speedland.dds"
+	}
+	spriteType = {
+		name = GFX_focus_BIT_lean_trade
+		texturefile = "gfx/interface/focus_invite_leankingdom.dds"
+	}
+	spriteType = {
+		name = GFX_focus_BIT_riga_trade
+		texturefile = "gfx/interface/focus_invite_youssef.dds"
+	}
 }

@@ -1,0 +1,49 @@
+leader_traits = {
+	BIT_first_nest_trait = {
+		random = no
+		sprite = 13
+		stability_factor = 0.04
+	}
+
+	BIT_frontline_marshal_trait = {
+		random = no
+		sprite = 13
+		planning_speed = 0.10
+		war_support_factor = 0.03
+	}
+
+	BIT_burrow_keeper_trait = {
+		random = no
+		sprite = 13
+		army_defence_factor = 0.04
+		conscription_factor = 0.06
+	}
+
+	BIT_bucket_organizer_trait = {
+		random = no
+		sprite = 13
+		political_power_gain = 0.06
+		production_factory_efficiency_gain_factor = 0.05
+	}
+
+	BIT_salvage_mechanic_trait = {
+		random = no
+		sprite = 13
+		production_speed_arms_factory_factor = 0.08
+		equipment_capture_factor = 0.05
+	}
+
+	BIT_burrow_quartermaster_trait = {
+		random = no
+		sprite = 13
+		supply_consumption_factor = -0.05
+		production_speed_infrastructure_factor = 0.06
+	}
+
+	BIT_open_harbor_trait = {
+		random = no
+		sprite = 13
+		trade_opinion_factor = 0.15
+		political_power_gain = 0.05
+	}
+}

@@ -1,0 +1,32 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { tag = BIT }
+				BIT_accumulate_evolution = yes
+			}
+			if = {
+				limit = {
+					has_global_flag = BIT_kfc_compact_signed
+					OR = { tag = BIT tag = SAL }
+				}
+				BIT_update_bucket_compact = yes
+			}
+		}
+	}
+
+	on_daily = {
+		effect = {
+			# Record defensive and unscripted wars as well as the pollution offensive.
+			if = {
+				limit = {
+					tag = BIT
+					country_exists = SPE
+					has_war_with = SPE
+					NOT = { has_country_flag = BIT_pollution_campaign_started }
+				}
+				set_country_flag = BIT_pollution_campaign_started
+			}
+		}
+	}
+}

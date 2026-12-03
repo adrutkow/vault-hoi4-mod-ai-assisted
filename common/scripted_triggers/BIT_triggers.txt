@@ -1,0 +1,103 @@
+# Nest and campaign triggers are evaluated from the Biters.
+BIT_nests_survive = {
+	has_capitulated = no
+	OR = {
+		AND = { owns_state = 5 controls_state = 5 }
+		AND = { owns_state = 763 controls_state = 763 }
+	}
+}
+
+BIT_can_confront_speedland = {
+	country_exists = SPE
+	SPE = { SPE_can_face_biters = yes }
+}
+
+BIT_can_offer_clean_air_terms = {
+	BIT_can_confront_speedland = yes
+	SPE = { check_variable = { SPE_pollution > 34 } }
+	NOT = { has_country_flag = BIT_ultimatum_cooldown }
+}
+
+BIT_can_start_planned_offensive = {
+	BIT_can_confront_speedland = yes
+	BIT_nests_survive = yes
+	date > 1937.1.1
+	NOT = { has_country_flag = BIT_ultimatum_pending }
+	OR = {
+		SPE = { check_variable = { SPE_pollution > 69 } }
+		AND = {
+			has_country_flag = BIT_ultimatum_defied
+			SPE = { check_variable = { SPE_pollution > 34 } }
+		}
+	}
+}
+
+BIT_factory_coast_secured = {
+	has_capitulated = no
+	owns_state = 85
+	controls_state = 85
+	owns_state = 807
+	controls_state = 807
+	NOT = { has_war_with = SPE }
+}
+
+# Evaluated from recipients of the one-off trade offers.
+BIT_can_accept_trade_offer = {
+	country_exists = BIT
+	has_capitulated = no
+	NOT = { has_war_with = BIT }
+	BIT = { has_capitulated = no }
+}
+
+# Either revolution can propose the compact after the Biter delegation is ready.
+BIT_kfc_can_negotiate = {
+	country_exists = BIT
+	country_exists = SAL
+	BIT = {
+		has_completed_focus = BIT_send_bucket_delegation
+		has_government = communism
+		is_subject = no
+		has_capitulated = no
+		NOT = { has_war_with = SAL }
+	}
+	SAL = {
+		has_completed_focus = start_the_kfc_revolution
+		has_government = democratic
+		is_subject = no
+		has_capitulated = no
+	}
+}
+
+BIT_kfc_can_invite_second_front = {
+	has_global_flag = BIT_kfc_compact_signed
+	BIT_kfc_can_negotiate = yes
+	country_exists = SPE
+	BIT = { has_war_with = SPE }
+	SPE = { has_capitulated = no }
+	SAL = {
+		NOT = { has_war_with = SPE }
+		NOT = { is_in_faction_with = SPE }
+		NOT = { has_war_together_with = SPE }
+		NOT = { has_truce_with = SPE }
+		NOT = { has_non_aggression_pact_with = SPE }
+	}
+}
+
+BIT_kfc_can_raise_bucket_banner = {
+	has_global_flag = BIT_kfc_compact_signed
+	BIT_kfc_can_negotiate = yes
+	BIT = { is_in_faction = no has_war = no }
+	SAL = { is_in_faction = no has_war = no }
+}
+
+# Evaluated from a Speedland coastal state occupied by the Biters.
+BIT_occupied_factory_can_be_scuttled = {
+	is_owned_by = SPE
+	is_controlled_by = BIT
+	NOT = { has_state_flag = BIT_belt_drives_removed }
+}
+
+BIT_bucket_compact_operating = {
+	has_global_flag = BIT_kfc_compact_signed
+	BIT_kfc_can_negotiate = yes
+}

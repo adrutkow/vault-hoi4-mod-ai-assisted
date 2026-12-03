@@ -27,3 +27,8 @@ SLA_greater_greece = {
 	color = rgb { 112 54 146 }
 	color_ui = rgb { 112 54 146 }
 }
+
+BIT_theocracy = {
+	color = rgb { 131 103 61 }
+	color_ui = rgb { 131 103 61 }
+}

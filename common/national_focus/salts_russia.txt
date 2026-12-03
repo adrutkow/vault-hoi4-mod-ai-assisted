@@ -227,153 +227,81 @@ focus = {
 
 	focus = {
 		id = start_the_kfc_revolution
-		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
-		
+		icon = GFX_idea_BIT_kfc_biter
 		x = 12
 		y = 0
-		#relative_position_id = AST_empower_the_workers
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 10
-		#prerequisite = { focus = AST_workers_paradise }
-		mutually_exclusive = { focus = loss_and_defeat }
-		mutually_exclusive = { focus = Rise_of_the_Antonians }
-		mutually_exclusive = { focus = crown_the_new_king }
-		
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		mutually_exclusive = { focus = loss_and_defeat focus = Rise_of_the_Antonians focus = crown_the_new_king }
 		completion_reward = {
-			set_politics = {
-				ruling_party = democratic  # Options: fascism, democratic, communism, neutrality
-				elections_allowed = yes   # Set to 'yes' if shifting to communism
-			}
-			add_popularity = {
-				ideology = democratic
-				popularity = 0.40       # Adds 40% party popularity to match the new ruling party
-			}
-			add_country_leader_role = {
-				character = SAL_joyrge_joyd
-				promote_leader = yes
-				country_leader = {
-					ideology = conservatism
-					expire = "1965.1.1.1"
-					traits = { trait_sal_joyrge }
-				}
-			}
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_popularity = { ideology = democratic popularity = 0.40 }
+			promote_character = SAL_joyrge_joyd
+			unlock_decision_category_tooltip = BIT_bucket_category
 		}
-		
 		ai_will_do = {
-			factor = 1
+			factor = 3
 			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = -10
+				factor = 0
+				NOT = {
+					AND = {
+						country_exists = BIT
+						BIT = { has_completed_focus = BIT_kfc_revolution }
+					}
+				}
 			}
 		}
 	}
 
 	focus = {
 		id = six_seven_tasty_crousty
-		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
-		
+		icon = GFX_goal_generic_production
 		x = 0
-		y = 1.5
-
+		y = 1
 		relative_position_id = start_the_kfc_revolution
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
+		cost = 7
 		prerequisite = { focus = start_the_kfc_revolution }
-		#mutually_exclusive = { focus = start_the_kfc_revolution }
-		
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-			
-			add_popularity = {
-				ideology = democratic
-				popularity = 0.90       # Adds 40% party popularity to match the new ruling party
-			}
-			
+			add_popularity = { ideology = democratic popularity = 0.15 }
+			add_political_power = 40
+			add_stability = 0.03
 		}
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = -10
-			}
-		}
+		ai_will_do = { factor = 4 }
 	}
 
 	focus = {
 		id = the_great_kfc_wars
-		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
-		
+		icon = GFX_focus_BIT_speedland_cloud
 		x = 0
-		y = 1.5
-
+		y = 1
 		relative_position_id = six_seven_tasty_crousty
-		
-		available = {
-			#TODO: add later
-			#NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 10
+		cost = 7
 		prerequisite = { focus = six_seven_tasty_crousty }
-		#mutually_exclusive = { focus = start_the_kfc_revolution }
-		
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
-		completion_reward = {
-			
-			create_wargoal = {
-				target = SPE #TODO: add laterDUB
-				type = puppet_wargoal_focus
-				expire = 0 
-			}
-		
+		available = {
+			country_exists = SPE
+			is_subject = no
+			NOT = { is_in_faction_with = SPE }
+			NOT = { has_war_together_with = SPE }
+			NOT = { has_truce_with = SPE }
+			NOT = { has_non_aggression_pact_with = SPE }
 		}
-			
-		
-		
-		ai_will_do = {
-			factor = 1
-			modifier = {
-				#TODO: add later
-				#SLM = { has_government = communism }
-				factor = -10
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_war_support = 0.04
+			army_experience = 20
+			if = {
+				limit = {
+					NOT = { has_war_with = SPE }
+					NOT = { has_wargoal_against = SPE }
+				}
+				create_wargoal = { type = puppet_wargoal_focus target = SPE }
 			}
+		}
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 0 NOT = { has_war_with = SPE } }
 		}
 	}
+
 		
 	focus = {
 		id = a_new_era
