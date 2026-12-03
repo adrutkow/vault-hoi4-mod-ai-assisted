@@ -178,7 +178,15 @@ country_event = {
 	title = speedland.21.t
 	desc = speedland.21.d
 	is_triggered_only = yes
-	immediate = { add_timed_idea = { idea = SPE_biter_raids days = 60 } }
+	immediate = {
+		if = {
+			limit = { has_completed_focus = SPE_coastal_radars }
+			add_timed_idea = { idea = SPE_biter_raids days = 30 }
+		}
+		else = {
+			add_timed_idea = { idea = SPE_biter_raids days = 60 }
+		}
+	}
 	option = { name = speedland.21.a }
 }
 
@@ -188,4 +196,46 @@ country_event = {
 	desc = speedland.22.d
 	is_triggered_only = yes
 	option = { name = speedland.22.a }
+}
+
+country_event = {
+	id = speedland.30
+	title = speedland.30.t
+	desc = speedland.30.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	trigger = {
+		tag = SPE
+		NOT = { has_country_flag = SPE_antonian_immigrants_welcomed }
+		NOT = { has_country_flag = SPE_antonian_immigration_refused }
+	}
+
+	option = {
+		name = speedland.30.a
+		set_country_flag = SPE_antonian_immigrants_welcomed
+		add_manpower = 4000
+		add_timed_idea = { idea = SPE_antonian_resettlement days = 180 }
+		custom_effect_tooltip = SPE_antonian_welcome_tt
+		ai_chance = { factor = 4 }
+	}
+
+	option = {
+		name = speedland.30.b
+		set_country_flag = SPE_antonian_immigration_refused
+		add_political_power = 60
+		add_timed_idea = { idea = SPE_domestic_investment days = 365 }
+		custom_effect_tooltip = SPE_antonian_refuse_tt
+		ai_chance = { factor = 1 }
+	}
+}
+
+country_event = {
+	id = speedland.31
+	title = speedland.31.t
+	desc = speedland.31.d
+	is_triggered_only = yes
+
+	option = {
+		name = speedland.31.a
+	}
 }

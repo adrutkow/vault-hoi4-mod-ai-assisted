@@ -75,6 +75,28 @@ spriteTypes = {
 		texturefile = gfx/interface/SPE/idea_SPE_remag_torio.dds
 	}
 
+
+	# Antoshkin
+	spriteType = {
+		name = GFX_SPE_antoshkin
+		texturefile = "gfx/leaders/SPE/portrait_SPE_antoshkin.dds"
+	}
+
+	spriteType = {
+		name = GFX_idea_SPE_antoshkin
+		texturefile = "gfx/interface/SPE/idea_SPE_antoshkin.dds"
+	}
+
+	spriteType = {
+		name = GFX_SPE_antoshkin_armored
+		texturefile = "gfx/leaders/SPE/portrait_SPE_antoshkin_armored.dds"
+	}
+
+	spriteType = {
+		name = GFX_idea_SPE_antoshkin_armored
+		texturefile = "gfx/interface/SPE/idea_SPE_antoshkin_armored.dds"
+	}
+
 	#########################
 	#		 FOCUSES  		#
 	#########################
@@ -234,6 +256,51 @@ spriteTypes = {
 		textureFile = "gfx/interface/SPE/focus_SPE_quantum_processing.dds"
 	}
 	
+
+	spriteType = {
+		name = GFX_focus_SPE_beacons
+		texturefile = "gfx/interface/SPE/focus_SPE_beacons.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_SPE_biolabs
+		texturefile = "gfx/interface/SPE/focus_SPE_biolabs.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_SPE_biter_captive_spawners
+		texturefile = "gfx/interface/SPE/focus_SPE_biter_captive_spawners.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_SPE_biter_captivity
+		texturefile = "gfx/interface/SPE/focus_SPE_biter_captivity.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_SPE_bots
+		texturefile = "gfx/interface/SPE/focus_SPE_bots.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_SPE_happy_remag
+		texturefile = "gfx/interface/SPE/focus_SPE_happy_remag.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_SPE_oil_gathering
+		texturefile = "gfx/interface/SPE/focus_SPE_oil_gathering.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_SPE_radars
+		texturefile = "gfx/interface/SPE/focus_SPE_radars.dds"
+	}
+
+	spriteType = {
+		name = GFX_focus_SPE_tough_work
+		texturefile = "gfx/interface/SPE/focus_SPE_tough_work.dds"
+	}
 
 	#########################
 	#		 ICONS  		#

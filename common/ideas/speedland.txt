@@ -209,5 +209,63 @@ ideas = {
 				production_factory_efficiency_gain_factor = 0.05
 			}
 		}
+
+		SPE_double_shifts = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.06
+				stability_factor = -0.03
+			}
+		}
+
+		SPE_robotic_depots = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.03
+				supply_consumption_factor = -0.03
+			}
+		}
+
+		SPE_beacon_grid = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.04
+			}
+		}
+
+		SPE_biolab_program = {
+			picture = idea_research
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.05
+			}
+		}
+
+		SPE_spawner_workshops = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.04
+			}
+		}
+
+		SPE_antonian_resettlement = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = 0.07
+			}
+		}
+
+		SPE_domestic_investment = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.05
+			}
+		}
 	}
 }
