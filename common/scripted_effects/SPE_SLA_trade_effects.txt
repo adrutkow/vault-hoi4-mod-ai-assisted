@@ -1,0 +1,81 @@
+# Evaluated daily from Speedland and the Lean Kingdom. Only Speedland
+# starts the discovery so both delegations get the same event once.
+SPE_SLA_update_rice_dispute = {
+	if = {
+		limit = {
+			tag = SPE
+			date > 1936.4.1
+			NOT = { has_global_flag = SPE_SLA_rice_discovered }
+			SPE_SLA_can_negotiate = yes
+			owns_state = 807
+			controls_state = 807
+		}
+		set_global_flag = SPE_SLA_rice_discovered
+		country_event = { id = spe_sla.1 }
+		SLA = { country_event = { id = spe_sla.1 } }
+	}
+	else_if = {
+		limit = {
+			SPE_SLA_rice_dispute_open = yes
+			SPE_SLA_rice_war_active = yes
+			NOT = { has_global_flag = SPE_SLA_rice_war_seen }
+		}
+		set_global_flag = SPE_SLA_rice_war_seen
+	}
+	else_if = {
+		limit = {
+			SPE_SLA_rice_dispute_open = yes
+			has_global_flag = SPE_SLA_rice_war_seen
+			SPE_SLA_rice_war_active = no
+			owns_state = 807
+			controls_state = 807
+			has_capitulated = no
+		}
+		set_global_flag = SPE_SLA_rice_settled
+		clr_global_flag = SPE_SLA_rice_proposal_pending
+		add_timed_idea = { idea = SPE_SLA_exclusive_rice_stores days = 730 }
+		country_event = { id = spe_sla.6 }
+	}
+}
+
+SLA_update_lean_lake = {
+	if = {
+		limit = { SPE_SLA_lean_deal_operating = yes }
+		if = {
+			limit = { NOT = { has_idea = SLA_automated_lean_lake } }
+			remove_ideas = SLA_lean_lake
+			add_ideas = SLA_automated_lean_lake
+		}
+	}
+	else_if = {
+		limit = { SLA_lean_lake_open = yes }
+		if = {
+			limit = { NOT = { has_idea = SLA_lean_lake } }
+			remove_ideas = SLA_automated_lean_lake
+			add_ideas = SLA_lean_lake
+		}
+	}
+	else_if = {
+		limit = {
+			OR = {
+				has_idea = SLA_lean_lake
+				has_idea = SLA_automated_lean_lake
+			}
+		}
+		remove_ideas = { SLA_lean_lake SLA_automated_lean_lake }
+	}
+}
+
+SPE_update_lean_imports = {
+	if = {
+		limit = { SPE_SLA_lean_deal_operating = yes }
+		if = {
+			limit = { NOT = { has_idea = SPE_lean_imports } }
+			add_ideas = SPE_lean_imports
+		}
+	}
+	else_if = {
+		limit = { has_idea = SPE_lean_imports }
+		remove_ideas = SPE_lean_imports
+	}
+}

@@ -1,0 +1,64 @@
+﻿l_english:
+ SPE_SLA_bilateral_decisions:0 "Speedland and the Lean Kingdom"
+ SPE_SLA_bilateral_decisions_desc:0 "The Gdynia rice stores can be split, bought out, or taken by war. At the Lean Lake in Thessaly, Speedland can provide extraction machinery in exchange for a share of the output."
+
+ SPE_SLA_offer_rice_sharing:0 "Offer to Share the Rice"
+ SPE_SLA_offer_rice_sharing_desc:0 "Propose dividing the Gdynia deposit equally. Both countries will receive a two-year supply and stability bonus if the other government signs."
+ SPE_SLA_buy_out_rice_claim:0 "Buy Out the Other Rice Claim"
+ SPE_SLA_buy_out_rice_claim_desc:0 "Offer 75 Political Power for the entire deposit. The payment goes through only if the other government consents and we can still afford it."
+ SPE_SLA_rice_purchase_cost_tt:0 "Can cover the §Y75 Political Power§! buyout if the offer is accepted."
+ SPE_SLA_escalate_rice_dispute:0 "Press the Rice Claim"
+ SPE_SLA_escalate_rice_dispute_desc:0 "Prepare a war goal against the other claimant. The side that owns and controls Gdynia when the war ends takes the remaining stores."
+ SPE_SLA_propose_lean_machinery:0 "Propose Lean Extraction Collaboration"
+ SPE_SLA_propose_lean_machinery_desc:0 "The Lean Kingdom will host Speedland's Automation II extraction equipment and share the output. Speedland pays 40 Political Power and gains 5 Pollution if the offer is accepted."
+
+ SPE_SLA_shared_rice_stores:0 "Shared Rice Stores"
+ SPE_SLA_shared_rice_stores_desc:0 "The Gdynia stockpile is being split between Speedland and the Lean Kingdom. Our quartermasters can plan around regular deliveries for two years."
+ SPE_SLA_exclusive_rice_stores:0 "Exclusive Rice Stores"
+ SPE_SLA_exclusive_rice_stores_desc:0 "The whole Gdynia deposit goes to our ration offices. There is enough rice to stretch our supplies for two years."
+ SLA_lean_lake:0 "The Lean Lake"
+ SLA_lean_lake_desc:0 "The lake in Thessaly keeps the local trade in Lean open and funds public works across the kingdom. Its benefits depend on our control of Thessaly."
+ SLA_automated_lean_lake:0 "Automated Lean Lake"
+ SLA_automated_lean_lake_desc:0 "Speedland's machines extract more Lean than the old works. The kingdom keeps the larger share and ships a portion out in payment for the equipment."
+ SPE_lean_imports:0 "Lean Lake Shipments"
+ SPE_lean_imports_desc:0 "The Lean Kingdom is supplying the share agreed under our machinery contract. Shipments pause during war between the signatories or if the kingdom loses control of Thessaly."
+
+ spe_sla.1.t:0 "The Great Rice Deposit"
+ spe_sla.1.d:0 "Survey teams from Speedland and the Lean Kingdom broke through opposite walls of an old warehouse under Gdynia at the same hour. Inside was the largest deposit of rice either delegation had ever seen. Each party stamped a discovery report before noticing that somebody on the other side of the room had already done the same."
+ spe_sla.1.a:0 "Open the claims register."
+ SPE_SLA_rice_discovery_tt:0 "Both countries can now negotiate over the rice or press a claim through war in the §YDecisions§! menu."
+
+ spe_sla.2.t:0 "An Offer to Split the Rice"
+ spe_sla.2.d:0 "The other delegation has brought scales, shipping schedules, and a proposal to divide the Gdynia stockpile down the middle. If we agree, both ration offices can begin counting on deliveries."
+ spe_sla.2.a:0 "Half the stores will do."
+ spe_sla.2.b:0 "Keep our claim to the whole deposit."
+
+ spe_sla.3.t:0 "An Offer for Our Rice Rights"
+ spe_sla.3.d:0 "The other government is offering 75 Political Power in concessions for our entire claim to the rice. Signing hands them the stockpile and leaves us free to spend the concessions at home."
+ spe_sla.3.a:0 "Accept the buyout."
+ spe_sla.3.b:0 "Our share isn't for sale."
+
+ spe_sla.4.t:0 "The Rice Agreement Is Signed"
+ spe_sla.4.d:0 "The other delegation signed. The ration offices can schedule shipments under the agreement, and the survey teams can finally stop arguing about the time on their watches."
+ spe_sla.4.a:0 "Start loading the wagons."
+
+ spe_sla.5.t:0 "Rice Talks Break Down"
+ spe_sla.5.d:0 "The other side walked away before the terms were signed. The stockpile is still disputed. We can return to the table after ninety days or prepare to press the claim."
+ spe_sla.5.a:0 "Keep the claims register open."
+
+ spe_sla.6.t:0 "The Rice Stores Are Ours"
+ spe_sla.6.d:0 "The fighting is over and Gdynia is in our hands. Quartermasters have opened the warehouses and begun issuing the remaining rice to our civilian and military depots."
+ spe_sla.6.a:0 "Put the stores to use."
+
+ spe_sla.10.t:0 "The Lean Lake Contract"
+ spe_sla.10.d:0 "Both delegations have drawn up a deal for the lake in Thessaly. Speedland will send the automated extraction equipment, and the Lean Kingdom will operate it. The kingdom keeps the larger yield and sends Speedland an agreed share. Fulfilling the order costs Speedland 40 Political Power and adds five Pollution at the works."
+ spe_sla.10.a:0 "Authorize the machines and sign the contract."
+ spe_sla.10.b:0 "Leave the lake on its existing equipment."
+
+ spe_sla.11.t:0 "The First Lean Shipment"
+ spe_sla.11.d:0 "The other government approved the contract. The new machines at the lake have raised output, and the first cargo marked for Speedland is ready to go. The agreement can operate as long as both countries are at peace with each other and the Lean Kingdom holds Thessaly."
+ spe_sla.11.a:0 "Record the first delivery."
+
+ spe_sla.12.t:0 "The Lake Contract Stalls"
+ spe_sla.12.d:0 "The other government declined the machinery proposal. The existing works can keep running. Either side can make another offer after 120 days."
+ spe_sla.12.a:0 "Keep a copy of the plans."

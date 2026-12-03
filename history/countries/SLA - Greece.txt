@@ -93,6 +93,7 @@ set_popularities = {
 }
 
  add_ideas = {
+ SLA_lean_lake
 vault_reperations_sla
  greek_cocaine
  first_vault_war_1

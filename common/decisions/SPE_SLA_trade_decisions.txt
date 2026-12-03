@@ -1,0 +1,111 @@
+SPE_SLA_bilateral_decisions = {
+	SPE_SLA_offer_rice_sharing = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { SPE_SLA_rice_dispute_open = yes }
+		available = { SPE_SLA_rice_negotiations_open = yes }
+		complete_effect = {
+			set_global_flag = { flag = SPE_SLA_rice_proposal_pending value = 1 days = 30 }
+			if = {
+				limit = { tag = SPE }
+				SLA = { country_event = { id = spe_sla.2 } }
+			}
+			else = {
+				SPE = { country_event = { id = spe_sla.2 } }
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	SPE_SLA_buy_out_rice_claim = {
+		icon = generic_political_discourse
+		cost = 0
+		visible = { SPE_SLA_rice_dispute_open = yes }
+		available = {
+			SPE_SLA_rice_negotiations_open = yes
+			custom_trigger_tooltip = {
+				tooltip = SPE_SLA_rice_purchase_cost_tt
+				NOT = { has_political_power < 75 }
+			}
+		}
+		complete_effect = {
+			set_global_flag = { flag = SPE_SLA_rice_proposal_pending value = 1 days = 30 }
+			if = {
+				limit = { tag = SPE }
+				SLA = { country_event = { id = spe_sla.3 } }
+			}
+			else = {
+				SPE = { country_event = { id = spe_sla.3 } }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	SPE_SLA_escalate_rice_dispute = {
+		icon = generic_political_discourse
+		cost = 35
+		days_re_enable = 180
+		visible = { SPE_SLA_rice_dispute_open = yes }
+		available = {
+			SPE_SLA_can_negotiate_rice = yes
+			NOT = { has_global_flag = SPE_SLA_rice_proposal_pending }
+			SPE = {
+				is_subject = no
+				NOT = { is_in_faction_with = SLA }
+			}
+			SLA = { is_subject = no }
+			OR = {
+				AND = {
+					tag = SPE
+					NOT = { has_wargoal_against = SLA }
+				}
+				AND = {
+					tag = SLA
+					NOT = { has_wargoal_against = SPE }
+				}
+			}
+		}
+		complete_effect = {
+			if = {
+				limit = { tag = SPE }
+				if = {
+					limit = { SLA = { owns_state = 807 } }
+					create_wargoal = { type = take_state_focus target = SLA generator = { 807 } }
+				}
+				else = {
+					create_wargoal = { type = puppet_wargoal_focus target = SLA }
+				}
+			}
+			else_if = {
+				limit = { SPE = { owns_state = 807 } }
+				create_wargoal = { type = take_state_focus target = SPE generator = { 807 } }
+			}
+			else = {
+				create_wargoal = { type = puppet_wargoal_focus target = SPE }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	SPE_SLA_propose_lean_machinery = {
+		icon = generic_industry
+		cost = 0
+		visible = { NOT = { has_global_flag = SPE_SLA_lean_deal_signed } }
+		available = {
+			SPE_SLA_can_offer_lean_machinery = yes
+			NOT = { has_global_flag = SPE_SLA_lean_proposal_pending }
+			NOT = { has_global_flag = SPE_SLA_lean_negotiation_cooldown }
+		}
+		complete_effect = {
+			set_global_flag = { flag = SPE_SLA_lean_proposal_pending value = 1 days = 30 }
+			if = {
+				limit = { tag = SPE }
+				SLA = { country_event = { id = spe_sla.10 } }
+			}
+			else = {
+				SPE = { country_event = { id = spe_sla.10 } }
+			}
+		}
+		ai_will_do = { factor = 1 }
+	}
+}

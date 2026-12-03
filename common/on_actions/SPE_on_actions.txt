@@ -82,12 +82,26 @@ on_actions = {
 					clr_country_flag = SPE_biter_grievance_active
 					BIT = { remove_opinion_modifier = { target = SPE modifier = SPE_biter_cloud_grievance } }
 				}
+				SPE_update_lean_imports = yes
+			}
+			else_if = {
+				limit = { tag = SLA }
+				SLA_update_lean_lake = yes
 			}
 		}
 	}
 
 	on_daily = {
 		effect = {
+			if = {
+				limit = {
+					OR = {
+						tag = SPE
+						tag = SLA
+					}
+				}
+				SPE_SLA_update_rice_dispute = yes
+			}
 			if = {
 				limit = { tag = SPE country_exists = BIT has_capitulated = no }
 				if = {

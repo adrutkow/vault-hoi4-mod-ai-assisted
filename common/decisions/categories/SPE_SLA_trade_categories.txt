@@ -1,0 +1,16 @@
+SPE_SLA_bilateral_decisions = {
+	allowed = {
+		OR = {
+			original_tag = SPE
+			original_tag = SLA
+		}
+	}
+	visible = {
+		OR = {
+			tag = SPE
+			tag = SLA
+		}
+		country_exists = SPE
+		country_exists = SLA
+	}
+}

@@ -1,0 +1,77 @@
+SPE_SLA_can_negotiate = {
+	country_exists = SPE
+	country_exists = SLA
+	SPE = {
+		has_capitulated = no
+		NOT = { has_war_with = SLA }
+	}
+	SLA = { has_capitulated = no }
+}
+
+SPE_SLA_rice_dispute_open = {
+	has_global_flag = SPE_SLA_rice_discovered
+	NOT = { has_global_flag = SPE_SLA_rice_settled }
+}
+
+SPE_SLA_can_negotiate_rice = {
+	SPE_SLA_rice_dispute_open = yes
+	SPE_SLA_can_negotiate = yes
+	OR = {
+		807 = { is_owned_by = SPE is_controlled_by = SPE }
+		807 = { is_owned_by = SLA is_controlled_by = SLA }
+	}
+}
+
+SPE_SLA_rice_negotiations_open = {
+	SPE_SLA_can_negotiate_rice = yes
+	NOT = { has_global_flag = SPE_SLA_rice_proposal_pending }
+	NOT = { has_global_flag = SPE_SLA_rice_negotiation_cooldown }
+}
+
+# Evaluated from the country receiving a buyout. The other country is the buyer.
+SPE_SLA_rice_buyer_can_pay = {
+	OR = {
+		AND = {
+			tag = SPE
+			SLA = { NOT = { has_political_power < 75 } }
+		}
+		AND = {
+			tag = SLA
+			SPE = { NOT = { has_political_power < 75 } }
+		}
+	}
+}
+
+SPE_SLA_rice_war_active = {
+	country_exists = SPE
+	country_exists = SLA
+	SPE = { has_war_with = SLA }
+}
+
+SLA_lean_lake_open = {
+	country_exists = SLA
+	SLA = {
+		owns_state = 47
+		controls_state = 47
+		has_capitulated = no
+	}
+}
+
+SPE_SLA_lean_trade_available = {
+	SLA_lean_lake_open = yes
+	SPE_SLA_can_negotiate = yes
+}
+
+SPE_SLA_lean_deal_operating = {
+	has_global_flag = SPE_SLA_lean_deal_signed
+	SPE_SLA_lean_trade_available = yes
+}
+
+SPE_SLA_can_offer_lean_machinery = {
+	NOT = { has_global_flag = SPE_SLA_lean_deal_signed }
+	SPE_SLA_lean_trade_available = yes
+	SPE = {
+		has_completed_focus = SPE_automation_2
+		NOT = { has_political_power < 40 }
+	}
+}

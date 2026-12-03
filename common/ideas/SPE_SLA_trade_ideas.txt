@@ -1,0 +1,49 @@
+ideas = {
+	country = {
+		SPE_SLA_shared_rice_stores = {
+			picture = generic_agrarian_society
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				supply_consumption_factor = -0.04
+			}
+		}
+
+		SPE_SLA_exclusive_rice_stores = {
+			picture = generic_agrarian_society
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.05
+				supply_consumption_factor = -0.07
+			}
+		}
+
+		SLA_lean_lake = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				consumer_goods_factor = -0.04
+			}
+		}
+
+		SLA_automated_lean_lake = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				consumer_goods_factor = -0.07
+				industrial_capacity_factory = 0.04
+			}
+		}
+
+		SPE_lean_imports = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.03
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+	}
+}

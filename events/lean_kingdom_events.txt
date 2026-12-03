@@ -1,0 +1,198 @@
+add_namespace = spe_sla
+
+country_event = {
+	id = spe_sla.1
+	title = spe_sla.1.t
+	desc = spe_sla.1.d
+	is_triggered_only = yes
+
+	option = {
+		name = spe_sla.1.a
+		custom_effect_tooltip = SPE_SLA_rice_discovery_tt
+	}
+}
+
+country_event = {
+	id = spe_sla.2
+	title = spe_sla.2.t
+	desc = spe_sla.2.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	# A human who lets the offer expire declines it.
+	option = {
+		name = spe_sla.2.b
+		ai_chance = { factor = 1 }
+		clr_global_flag = SPE_SLA_rice_proposal_pending
+		set_global_flag = { flag = SPE_SLA_rice_negotiation_cooldown value = 1 days = 90 }
+		if = {
+			limit = { tag = SPE }
+			SLA = { country_event = { id = spe_sla.5 } }
+		}
+		else = {
+			SPE = { country_event = { id = spe_sla.5 } }
+		}
+	}
+
+	option = {
+		name = spe_sla.2.a
+		trigger = {
+			SPE_SLA_can_negotiate_rice = yes
+			has_global_flag = SPE_SLA_rice_proposal_pending
+		}
+		ai_chance = { factor = 9 }
+		set_global_flag = SPE_SLA_rice_settled
+		clr_global_flag = SPE_SLA_rice_proposal_pending
+		SPE = { add_timed_idea = { idea = SPE_SLA_shared_rice_stores days = 730 } }
+		SLA = { add_timed_idea = { idea = SPE_SLA_shared_rice_stores days = 730 } }
+		if = {
+			limit = { tag = SPE }
+			SLA = { country_event = { id = spe_sla.4 } }
+		}
+		else = {
+			SPE = { country_event = { id = spe_sla.4 } }
+		}
+	}
+}
+
+country_event = {
+	id = spe_sla.3
+	title = spe_sla.3.t
+	desc = spe_sla.3.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = spe_sla.3.b
+		ai_chance = { factor = 3 }
+		clr_global_flag = SPE_SLA_rice_proposal_pending
+		set_global_flag = { flag = SPE_SLA_rice_negotiation_cooldown value = 1 days = 90 }
+		if = {
+			limit = { tag = SPE }
+			SLA = { country_event = { id = spe_sla.5 } }
+		}
+		else = {
+			SPE = { country_event = { id = spe_sla.5 } }
+		}
+	}
+
+	option = {
+		name = spe_sla.3.a
+		trigger = {
+			SPE_SLA_can_negotiate_rice = yes
+			SPE_SLA_rice_buyer_can_pay = yes
+			has_global_flag = SPE_SLA_rice_proposal_pending
+		}
+		ai_chance = { factor = 5 }
+		set_global_flag = SPE_SLA_rice_settled
+		clr_global_flag = SPE_SLA_rice_proposal_pending
+		add_political_power = 75
+		if = {
+			limit = { tag = SPE }
+			SLA = {
+				add_political_power = -75
+				add_timed_idea = { idea = SPE_SLA_exclusive_rice_stores days = 730 }
+				country_event = { id = spe_sla.4 }
+			}
+		}
+		else = {
+			SPE = {
+				add_political_power = -75
+				add_timed_idea = { idea = SPE_SLA_exclusive_rice_stores days = 730 }
+				country_event = { id = spe_sla.4 }
+			}
+		}
+	}
+}
+
+country_event = {
+	id = spe_sla.4
+	title = spe_sla.4.t
+	desc = spe_sla.4.d
+	is_triggered_only = yes
+
+	option = { name = spe_sla.4.a }
+}
+
+country_event = {
+	id = spe_sla.5
+	title = spe_sla.5.t
+	desc = spe_sla.5.d
+	is_triggered_only = yes
+
+	option = { name = spe_sla.5.a }
+}
+
+country_event = {
+	id = spe_sla.6
+	title = spe_sla.6.t
+	desc = spe_sla.6.d
+	is_triggered_only = yes
+
+	option = { name = spe_sla.6.a }
+}
+
+country_event = {
+	id = spe_sla.10
+	title = spe_sla.10.t
+	desc = spe_sla.10.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = spe_sla.10.b
+		ai_chance = { factor = 1 }
+		clr_global_flag = SPE_SLA_lean_proposal_pending
+		set_global_flag = { flag = SPE_SLA_lean_negotiation_cooldown value = 1 days = 120 }
+		if = {
+			limit = { tag = SPE }
+			SLA = { country_event = { id = spe_sla.12 } }
+		}
+		else = {
+			SPE = { country_event = { id = spe_sla.12 } }
+		}
+	}
+
+	option = {
+		name = spe_sla.10.a
+		trigger = {
+			SPE_SLA_can_offer_lean_machinery = yes
+			has_global_flag = SPE_SLA_lean_proposal_pending
+		}
+		ai_chance = { factor = 9 }
+		set_global_flag = SPE_SLA_lean_deal_signed
+		clr_global_flag = SPE_SLA_lean_proposal_pending
+		SPE = {
+			add_political_power = -40
+			add_to_variable = { var = SPE_pollution value = 5 }
+			clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			SPE_update_lean_imports = yes
+		}
+		SLA = { SLA_update_lean_lake = yes }
+		if = {
+			limit = { tag = SPE }
+			SLA = { country_event = { id = spe_sla.11 } }
+		}
+		else = {
+			SPE = { country_event = { id = spe_sla.11 } }
+		}
+	}
+}
+
+country_event = {
+	id = spe_sla.11
+	title = spe_sla.11.t
+	desc = spe_sla.11.d
+	is_triggered_only = yes
+
+	option = { name = spe_sla.11.a }
+}
+
+country_event = {
+	id = spe_sla.12
+	title = spe_sla.12.t
+	desc = spe_sla.12.d
+	is_triggered_only = yes
+
+	option = { name = spe_sla.12.a }
+}
