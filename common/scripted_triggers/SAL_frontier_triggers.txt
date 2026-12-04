@@ -1,0 +1,108 @@
+SAL_frontier_government_open = {
+	is_subject = no
+	has_capitulated = no
+	any_owned_state = { is_controlled_by = SAL is_core_of = SAL }
+}
+
+SAL_cultural_frontier_open = {
+	SAL_frontier_government_open = yes
+	SAL_cultural_network_open = yes
+	has_war = no
+}
+
+# State scope. New requests travel outward from held and integrated territory.
+SAL_frontier_district_neighbors_a_core = {
+	is_capital = no
+	NOT = { is_owned_by = SAL }
+	any_neighbor_state = { is_owned_and_controlled_by = SAL is_core_of = SAL }
+}
+
+SAL_frontier_can_host_tour = {
+	SAL_frontier_district_neighbors_a_core = yes
+	is_controlled_by = OWNER
+	owner = {
+		is_subject = no
+		has_capitulated = no
+		has_war = no
+		VAULT_can_work_with = { PARTNER = SAL }
+		OR = {
+			tag = SOV
+			tag = POL
+			SAL_active_exchange_partner = yes
+			AND = { tag = DUB SAL = { has_country_flag = SAL_tver_stagecoach_signed } }
+		}
+	}
+}
+
+SAL_can_fund_frontier_charter = {
+	SAL_cultural_frontier_open = yes
+	has_completed_focus = SAL_offer_provincial_charters
+	NOT = { check_variable = { SAL_frontier_charters_signed > 3 } }
+	NOT = { has_political_power < 45 }
+	check_variable = { SAL_cultural_reach > 34 }
+}
+
+SAL_can_file_rail_ultimatum = {
+	SAL_frontier_district_neighbors_a_core = yes
+	is_controlled_by = OWNER
+	owner = {
+		OR = { tag = SOV tag = POL tag = DUB }
+		is_subject = no
+		has_capitulated = no
+		NOT = { has_war_with = SAL }
+		NOT = { is_in_faction_with = SAL }
+		NOT = { has_war_together_with = SAL }
+		NOT = { has_truce_with = SAL }
+		NOT = { has_non_aggression_pact_with = SAL }
+		NOT = { has_wargoal_against = SAL }
+		SAL = { NOT = { has_wargoal_against = PREV } }
+		OR = {
+			NOT = { tag = DUB }
+			AND = {
+				NOT = { has_country_flag = DUB_antonland_corridor_signed }
+				SAL = { NOT = { has_country_flag = SAL_tver_stagecoach_signed } }
+			}
+		}
+	}
+}
+
+# State scope. Separate peace is only offered in a two-country war.
+SAL_rail_district_can_be_settled = {
+	is_capital = no
+	NOT = { is_owned_by = SAL }
+	is_controlled_by = SAL
+	has_state_flag = SAL_rail_frontier_claim
+	owner = {
+		is_subject = no
+		has_capitulated = no
+		has_war_with = SAL
+		NOT = { any_enemy_country = { NOT = { tag = SAL } } }
+	}
+}
+
+# Country scope. Every enemy of Antonland must be the current owner of the offered district.
+SAL_can_make_a_limited_rail_peace = {
+	SAL_frontier_government_open = yes
+	has_war = yes
+	NOT = {
+		any_enemy_country = {
+			$DISTRICT$ = { NOT = { is_owned_by = PREV } }
+		}
+	}
+}
+
+SAL_frontier_district_can_integrate = {
+	is_owned_and_controlled_by = SAL
+	NOT = { is_core_of = SAL }
+	OR = {
+		has_state_flag = SAL_touring_charter_district
+		has_state_flag = SAL_rail_frontier_claim
+	}
+}
+
+SAL_frontier_port_open = {
+	is_owned_and_controlled_by = SAL
+	is_core_of = SAL
+	is_coastal = yes
+	has_state_flag = SAL_integrated_frontier_district
+}

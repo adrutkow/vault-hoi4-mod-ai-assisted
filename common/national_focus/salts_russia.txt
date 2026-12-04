@@ -14,6 +14,7 @@ focus_tree = {
 	shortcut = { name = SAL_jump_politics target = SAL_congress_of_halls }
 	shortcut = { name = SAL_jump_vault target = SAL_send_the_show_abroad }
 	shortcut = { name = SAL_jump_border target = SAL_provincial_claims_staff }
+	shortcut = { name = SAL_jump_frontier_routes target = SAL_the_moscow_frontier_congress }
 
 	# The halls, screenings, and cinema
 
@@ -1764,6 +1765,132 @@ focus_tree = {
 			}
 			add_stability = 0.03
 			807 = { add_compliance = 15 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# Expansion beyond the Moscow frontier.
+
+	focus = {
+		id = SAL_the_moscow_frontier_congress
+		icon = GFX_goal_generic_national_unity
+		x = 107
+		y = 0
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_frontier_government_open = yes
+			OR = {
+				has_completed_focus = SAL_provincial_screening_network
+				has_completed_focus = SAL_provincial_claims_staff
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = { add_political_power = 20 }
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_take_the_touring_circuit_abroad
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 105
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_the_moscow_frontier_congress }
+		mutually_exclusive = { focus = SAL_survey_the_rail_frontier }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SAL_frontier_government_open = yes
+			SAL_cultural_network_open = yes
+			has_completed_focus = SAL_provincial_screening_network
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_variable = { var = SAL_frontier_charters_signed value = 0 }
+			add_to_variable = { var = SAL_cultural_reach value = 10 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			unlock_decision_category_tooltip = SAL_frontier_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_offer_provincial_charters
+		icon = GFX_focus_SAL_second_rome
+		x = 105
+		y = 2
+		cost = 5
+		prerequisite = { focus = SAL_take_the_touring_circuit_abroad }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SAL_cultural_frontier_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 20
+			custom_effect_tooltip = SAL_provincial_charters_unlock_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_survey_the_rail_frontier
+		icon = GFX_focus_generic_railroad
+		x = 110
+		y = 1
+		cost = 4
+		prerequisite = { focus = SAL_the_moscow_frontier_congress }
+		mutually_exclusive = { focus = SAL_take_the_touring_circuit_abroad }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			SAL_frontier_government_open = yes
+			has_completed_focus = SAL_provincial_claims_staff
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 10
+			add_war_support = 0.025
+			unlock_decision_category_tooltip = SAL_frontier_category
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = SAL_delegate_the_rail_armistice
+		icon = GFX_goal_generic_major_alliance
+		x = 110
+		y = 2
+		cost = 5
+		prerequisite = { focus = SAL_survey_the_rail_frontier }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SAL_frontier_government_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 80 producer = SAL }
+			custom_effect_tooltip = SAL_rail_armistice_unlock_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_a_port_beyond_moscow
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 107
+		y = 3
+		cost = 5
+		prerequisite = { focus = SAL_offer_provincial_charters focus = SAL_delegate_the_rail_armistice }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			SAL_frontier_government_open = yes
+			any_owned_state = { SAL_frontier_port_open = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			random_owned_controlled_state = {
+				limit = { SAL_frontier_port_open = yes }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 20 producer = SAL }
+			navy_experience = 15
 		}
 		ai_will_do = { factor = 4 }
 	}

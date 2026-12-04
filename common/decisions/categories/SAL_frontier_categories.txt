@@ -1,0 +1,10 @@
+SAL_frontier_category = {
+	icon = generic_political_discourse
+	allowed = { original_tag = SAL }
+	visible = {
+		OR = {
+			has_completed_focus = SAL_take_the_touring_circuit_abroad
+			has_completed_focus = SAL_survey_the_rail_frontier
+		}
+	}
+}

@@ -1,5 +1,15 @@
 ideas = {
 	country = {
+		SAL_frontier_touring_season = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.025
+				production_speed_infrastructure_factor = 0.05
+			}
+		}
+
 		SAL_explorers_detours = {
 			picture = SAL_guston
 			allowed = { always = no }

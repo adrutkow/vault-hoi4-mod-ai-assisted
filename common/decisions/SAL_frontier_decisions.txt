@@ -1,0 +1,172 @@
+SAL_frontier_category = {
+	SAL_open_a_border_touring_season = {
+		icon = generic_political_discourse
+		state_target = europe
+		on_map_mode = map_and_decisions_view
+		cost = 10
+		days_remove = 35
+		target_trigger = {
+			FROM = {
+				SAL_frontier_can_host_tour = yes
+				NOT = { has_state_flag = SAL_frontier_tour_ready }
+			}
+		}
+		visible = { has_completed_focus = SAL_take_the_touring_circuit_abroad }
+		available = {
+			SAL_cultural_frontier_open = yes
+			NOT = { check_variable = { SAL_frontier_charters_signed > 3 } }
+			check_variable = { SAL_cultural_reach > 19 }
+			NOT = { has_country_flag = SAL_frontier_tour_active }
+		}
+		complete_effect = {
+			set_country_flag = { flag = SAL_frontier_tour_active value = 1 days = 36 }
+			subtract_from_variable = { var = SAL_cultural_reach value = 20 }
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = { SAL_cultural_frontier_open = yes }
+				FROM = { NOT = { SAL_frontier_can_host_tour = yes } }
+			}
+		}
+		cancel_effect = { clr_country_flag = SAL_frontier_tour_active }
+		remove_effect = {
+			clr_country_flag = SAL_frontier_tour_active
+			if = {
+				limit = {
+					SAL_cultural_frontier_open = yes
+					FROM = { SAL_frontier_can_host_tour = yes }
+				}
+				FROM = { set_state_flag = SAL_frontier_tour_ready }
+			}
+		}
+		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { SAL_cultural_reach < 60 } } }
+	}
+
+	SAL_request_a_provincial_charter = {
+		icon = generic_political_discourse
+		state_target = europe
+		on_map_mode = map_and_decisions_view
+		cost = 0
+		target_trigger = {
+			FROM = {
+				SAL_frontier_can_host_tour = yes
+				has_state_flag = SAL_frontier_tour_ready
+			}
+		}
+		visible = { has_completed_focus = SAL_offer_provincial_charters }
+		available = {
+			SAL_can_fund_frontier_charter = yes
+			NOT = { has_country_flag = SAL_frontier_reply_pending }
+			FROM = { NOT = { has_state_flag = SAL_frontier_proposal_recess } }
+		}
+		complete_effect = {
+			SAL_mark_frontier_offer_pending = yes
+			FROM = {
+				set_state_flag = { flag = SAL_frontier_proposal_recess value = 1 days = 120 }
+				save_event_target_as = SAL_frontier_district
+				owner = { country_event = { id = anton_frontier.1 } }
+			}
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	SAL_file_a_rail_ultimatum = {
+		icon = generic_prepare_civil_war
+		state_target = europe
+		on_map_mode = map_and_decisions_view
+		cost = 35
+		target_trigger = { FROM = { SAL_can_file_rail_ultimatum = yes } }
+		visible = { has_completed_focus = SAL_survey_the_rail_frontier }
+		available = {
+			SAL_frontier_government_open = yes
+			has_war = no
+			date > 1937.1.1
+			NOT = { has_country_flag = SAL_rail_ultimatum_recess }
+		}
+		complete_effect = {
+			set_country_flag = { flag = SAL_rail_ultimatum_recess value = 1 days = 180 }
+			FROM = {
+				set_state_flag = SAL_rail_frontier_claim
+				owner = { save_event_target_as = SAL_rail_claim_owner }
+			}
+			add_state_claim = FROM
+			create_wargoal = {
+				type = take_state_focus
+				target = event_target:SAL_rail_claim_owner
+				generator = { FROM }
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	SAL_offer_a_rail_armistice = {
+		icon = generic_political_discourse
+		state_target = europe
+		on_map_mode = map_and_decisions_view
+		cost = 15
+		target_trigger = { FROM = { SAL_rail_district_can_be_settled = yes } }
+		visible = { has_completed_focus = SAL_delegate_the_rail_armistice }
+		available = {
+			SAL_can_make_a_limited_rail_peace = { DISTRICT = FROM }
+			NOT = { has_country_flag = SAL_frontier_reply_pending }
+			FROM = { NOT = { has_state_flag = SAL_frontier_proposal_recess } }
+		}
+		complete_effect = {
+			SAL_mark_frontier_offer_pending = yes
+			FROM = {
+				set_state_flag = { flag = SAL_frontier_proposal_recess value = 1 days = 120 }
+				save_event_target_as = SAL_frontier_district
+				owner = { country_event = { id = anton_frontier.2 } }
+			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	SAL_integrate_a_frontier_district = {
+		icon = generic_political_discourse
+		state_target = any_owned_state
+		on_map_mode = map_and_decisions_view
+		cost = 30
+		days_remove = 60
+		target_trigger = { FROM = { SAL_frontier_district_can_integrate = yes } }
+		available = {
+			SAL_frontier_government_open = yes
+			has_war = no
+			NOT = { has_country_flag = SAL_frontier_office_busy }
+			OR = {
+				FROM = { has_state_flag = SAL_rail_frontier_claim }
+				check_variable = { SAL_cultural_reach > 19 }
+			}
+		}
+		complete_effect = {
+			set_country_flag = { flag = SAL_frontier_office_busy value = 1 days = 61 }
+			if = {
+				limit = { FROM = { NOT = { has_state_flag = SAL_rail_frontier_claim } } }
+				subtract_from_variable = { var = SAL_cultural_reach value = 20 }
+			}
+		}
+		cancel_trigger = {
+			OR = {
+				NOT = { SAL_frontier_government_open = yes }
+				has_war = yes
+				FROM = { NOT = { SAL_frontier_district_can_integrate = yes } }
+			}
+		}
+		cancel_effect = { clr_country_flag = SAL_frontier_office_busy }
+		remove_effect = {
+			clr_country_flag = SAL_frontier_office_busy
+			if = {
+				limit = {
+					SAL_frontier_government_open = yes
+					has_war = no
+					FROM = { SAL_frontier_district_can_integrate = yes }
+				}
+				FROM = {
+					add_core_of = SAL
+					set_state_flag = SAL_integrated_frontier_district
+				}
+			}
+		}
+		ai_will_do = { factor = 4 }
+	}
+}
