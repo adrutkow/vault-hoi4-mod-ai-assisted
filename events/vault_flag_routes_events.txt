@@ -1,0 +1,86 @@
+add_namespace = vault_flags
+
+country_event = {
+	id = vault_flags.1
+	title = vault_flags.1.t
+	desc = vault_flags.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = GLO }
+
+	option = {
+		name = vault_flags.1.b
+		ai_chance = { factor = 1 }
+		if = {
+			limit = { country_exists = SPE }
+			SPE = { country_event = { id = vault_flags.4 } }
+		}
+	}
+
+	option = {
+		name = vault_flags.1.a
+		trigger = {
+			VAULT_riga_inspection_open = yes
+			NOT = { has_political_power < 15 }
+		}
+		ai_chance = { factor = 5 }
+		add_political_power = -15
+		add_timed_idea = { idea = VAULT_baltic_inspection_staff days = 240 }
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SPE }
+		SPE = {
+			add_timed_idea = { idea = VAULT_baltic_inspection_staff days = 240 }
+			country_event = { id = vault_flags.3 }
+		}
+	}
+}
+
+country_event = {
+	id = vault_flags.2
+	title = vault_flags.2.t
+	desc = vault_flags.2.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SPO }
+
+	option = {
+		name = vault_flags.2.b
+		ai_chance = { factor = 1 }
+		if = {
+			limit = { country_exists = SLA }
+			SLA = { country_event = { id = vault_flags.4 } }
+		}
+	}
+
+	option = {
+		name = vault_flags.2.a
+		trigger = {
+			VAULT_northern_pilot_exchange_open = yes
+			NOT = { has_political_power < 15 }
+		}
+		ai_chance = { factor = 5 }
+		add_political_power = -15
+		add_timed_idea = { idea = VAULT_northern_pilot_staff days = 240 }
+		navy_experience = 12
+		SLA = {
+			add_timed_idea = { idea = VAULT_northern_pilot_staff days = 240 }
+			navy_experience = 12
+			country_event = { id = vault_flags.3 }
+		}
+	}
+}
+
+country_event = {
+	id = vault_flags.3
+	title = vault_flags.3.t
+	desc = vault_flags.3.d
+	is_triggered_only = yes
+	option = { name = vault_flags.3.a }
+}
+
+country_event = {
+	id = vault_flags.4
+	title = vault_flags.4.t
+	desc = vault_flags.4.d
+	is_triggered_only = yes
+	option = { name = vault_flags.4.a }
+}

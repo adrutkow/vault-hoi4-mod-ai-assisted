@@ -1,0 +1,44 @@
+ideas = {
+	country = {
+		SPE_requisitioned_freight_yards = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_speed_rail_way_factor = 0.10
+				supply_consumption_factor = -0.035
+				consumer_goods_factor = 0.025
+			}
+		}
+
+		SLA_coastal_reserve_rolls = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.04
+				land_reinforce_rate = 0.02
+			}
+		}
+
+		VAULT_baltic_inspection_staff = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				repair_speed_factor = 0.06
+				production_lack_of_resource_penalty_factor = -0.05
+			}
+		}
+
+		VAULT_northern_pilot_staff = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				naval_attrition = -0.07
+				naval_supply_consumption_factor = -0.05
+			}
+		}
+	}
+}

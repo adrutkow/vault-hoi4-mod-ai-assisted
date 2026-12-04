@@ -581,7 +581,7 @@ focus_tree = {
 		y = 5
 		cost = 7
 		prerequisite = { focus = SPE_antoshkin_right_hand }
-		mutually_exclusive = { focus = SPE_factory_in_uniform focus = SPE_elect_the_shift_council focus = SPE_factory_operators_union }
+		mutually_exclusive = { focus = SPE_factory_in_uniform focus = SPE_elect_the_shift_council focus = SPE_factory_operators_union focus = SPE_the_port_emergency }
 		available = {
 			is_subject = no
 			custom_trigger_tooltip = {
@@ -1697,7 +1697,7 @@ focus_tree = {
 		y = 8
 		cost = 6
 		prerequisite = { focus = SPE_military_3 }
-		mutually_exclusive = { focus = SPE_crown_antoshkin focus = SPE_elect_the_shift_council focus = SPE_factory_operators_union }
+		mutually_exclusive = { focus = SPE_crown_antoshkin focus = SPE_elect_the_shift_council focus = SPE_factory_operators_union focus = SPE_the_port_emergency }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			is_subject = no
@@ -1767,8 +1767,12 @@ focus_tree = {
 			subtract_from_variable = { var = SPE_faith value = 35 }
 			add_ideas = SPE_parish_workshop_charter
 			if = {
-			    limit = { SPE_can_adopt_independent_flag = yes }
-			    set_cosmetic_tag = SPE_theocratic
+				limit = {
+					SPE_can_adopt_independent_flag = yes
+					NOT = { has_completed_focus = SPE_the_port_emergency }
+					NOT = { has_completed_focus = SPE_factory_operators_union }
+				}
+				set_cosmetic_tag = SPE_theocratic
 			}
 		}
 		ai_will_do = {
@@ -1796,8 +1800,12 @@ focus_tree = {
 			subtract_from_variable = { var = SPE_faith value = 35 }
 			add_ideas = SPE_mosque_workshop_charter
 			if = {
-			    limit = { SPE_can_adopt_independent_flag = yes }
-			    set_cosmetic_tag = SPE_islamic
+				limit = {
+					SPE_can_adopt_independent_flag = yes
+					NOT = { has_completed_focus = SPE_the_port_emergency }
+					NOT = { has_completed_focus = SPE_factory_operators_union }
+				}
+				set_cosmetic_tag = SPE_islamic
 			}
 		}
 		ai_will_do = {
@@ -1979,7 +1987,7 @@ focus_tree = {
 		y = 1
 		cost = 5
 		prerequisite = { focus = SPE_open_the_factory_assembly }
-		mutually_exclusive = { focus = SPE_crown_antoshkin focus = SPE_factory_in_uniform focus = SPE_factory_operators_union }
+		mutually_exclusive = { focus = SPE_crown_antoshkin focus = SPE_factory_in_uniform focus = SPE_factory_operators_union focus = SPE_the_port_emergency }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			is_subject = no
@@ -2020,7 +2028,7 @@ focus_tree = {
 		y = 1
 		cost = 5
 		prerequisite = { focus = SPE_open_the_factory_assembly }
-		mutually_exclusive = { focus = SPE_crown_antoshkin focus = SPE_factory_in_uniform focus = SPE_elect_the_shift_council }
+		mutually_exclusive = { focus = SPE_crown_antoshkin focus = SPE_factory_in_uniform focus = SPE_elect_the_shift_council focus = SPE_the_port_emergency }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			is_subject = no
@@ -2030,6 +2038,7 @@ focus_tree = {
 		completion_reward = {
 			set_politics = { ruling_party = communism elections_allowed = no }
 			promote_character = SPE_musta_hardgas
+			drop_cosmetic_tag = yes
 			add_popularity = { ideology = communism popularity = 0.5 }
 			add_stability = 0.03
 		}
@@ -2050,6 +2059,78 @@ focus_tree = {
 		cancel_if_invalid = yes
 		completion_reward = {
 			add_ideas = SPE_parts_bin
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPE_the_port_emergency
+		icon = GFX_goal_generic_political_pressure
+		x = 71
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_open_the_factory_assembly }
+		mutually_exclusive = { focus = SPE_crown_antoshkin focus = SPE_factory_in_uniform focus = SPE_elect_the_shift_council focus = SPE_factory_operators_union }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			SPE_can_adopt_independent_flag = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			add_country_leader_role = {
+				character = SPE_adam_the_first
+				promote_leader = yes
+				country_leader = { ideology = fascism_ideology }
+			}
+			add_popularity = { ideology = fascism popularity = 0.35 }
+			drop_cosmetic_tag = yes
+			add_war_support = 0.035
+			add_stability = -0.02
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = SPE_requisition_the_freight_yards
+		icon = GFX_focus_generic_railroad
+		x = 71
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPE_the_port_emergency }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+			SPE_can_adopt_independent_flag = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SPE_requisitioned_freight_yards
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SPE }
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 60 producer = SPE }
+			SPE_change_pollution = { AMOUNT = 6 }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPE_invite_the_riga_inspectors
+		icon = GFX_focus_GLO_speedland_route
+		x = 71
+		y = 3
+		cost = 5
+		prerequisite = { focus = SPE_requisition_the_freight_yards }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+			SPE_can_adopt_independent_flag = yes
+			VAULT_riga_inspection_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = SPE }
+			GLO = { country_event = { id = vault_flags.1 } }
 		}
 		ai_will_do = { factor = 3 }
 	}

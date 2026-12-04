@@ -1909,6 +1909,69 @@ focus_tree = {
 	}
 
 	focus = {
+		id = SLA_raise_the_crowned_cross
+		icon = GFX_goal_generic_national_unity
+		x = 37
+		y = 4
+		cost = 5
+		prerequisite = { focus = SLA_restore_the_crown }
+		prerequisite = { focus = SLA_home_rule_charter }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			has_cosmetic_tag = SLA_crown
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			drop_cosmetic_tag = yes
+			add_stability = 0.025
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_muster_the_coastal_reserve
+		icon = GFX_goal_generic_army_doctrines
+		x = 37
+		y = 5
+		cost = 5
+		prerequisite = { focus = SLA_raise_the_crowned_cross }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SLA_coastal_reserve_rolls
+			add_manpower = 2200
+			navy_experience = 10
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_offer_northern_pilot_berths
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 37
+		y = 6
+		cost = 5
+		prerequisite = { focus = SLA_muster_the_coastal_reserve }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			VAULT_northern_pilot_exchange_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			navy_experience = 10
+			SPO = { country_event = { id = vault_flags.2 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
 		id = SLA_public_accounts_committee
 		icon = GFX_goal_generic_political_pressure
 		x = 40
