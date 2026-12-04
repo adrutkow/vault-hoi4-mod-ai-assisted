@@ -16,7 +16,7 @@ SPE_baltic_diplomacy_category = {
 
 SPE_clone_batches_category = {
 	allowed = { original_tag = SPE }
-	visible = { has_completed_focus = SPE_build_the_clone_barracks }
+	visible = { has_completed_focus = SPE_clone_the_lemon_crews }
 }
 
 SPE_first_shift_category = {

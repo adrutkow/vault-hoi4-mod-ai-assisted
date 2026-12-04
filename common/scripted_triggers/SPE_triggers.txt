@@ -115,3 +115,11 @@ SPE_can_fund_the_first_shift = {
 		AND = { owns_state = 807 controls_state = 807 }
 	}
 }
+
+SPE_second_shift_facilities_open = {
+	has_capitulated = no
+	any_owned_state = {
+		is_controlled_by = SPE
+		is_core_of = SPE
+	}
+}

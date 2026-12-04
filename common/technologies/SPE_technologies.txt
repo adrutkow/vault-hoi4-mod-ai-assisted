@@ -39,4 +39,10 @@ technologies = {
 		enable_equipments = { SPE_clockwork_sentry_equipment_1 }
 		enable_subunits = { SPE_clockwork_sentry_infantry }
 	}
+
+	SPE_armored_sentry_design = {
+		research_cost = 2
+		start_year = 1938
+		enable_equipments = { SPE_clockwork_sentry_equipment_2 }
+	}
 }

@@ -25,4 +25,23 @@ equipments = {
 		ap_attack = 6
 		resources = { steel = 2 aluminium = 1 }
 	}
+
+	SPE_clockwork_sentry_equipment_2 = {
+		archetype = SPE_clockwork_sentry_equipment
+		parent = SPE_clockwork_sentry_equipment_1
+		year = 1938
+		type = infantry
+		is_buildable = yes
+		active = no
+		visual_level = 2
+		build_cost_ic = 8.5
+		reliability = 0.84
+		soft_attack = 13
+		hard_attack = 4
+		defense = 12
+		breakthrough = 6
+		armor_value = 11
+		ap_attack = 8
+		resources = { steel = 2 aluminium = 2 }
+	}
 }

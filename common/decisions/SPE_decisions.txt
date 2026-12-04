@@ -168,21 +168,31 @@ SPE_baltic_diplomacy_category = {
 SPE_clone_batches_category = {
 	SPE_raise_another_lemon_shift = {
 		icon = generic_prepare_civil_war
-		cost = 25
-		days_re_enable = 140
+		cost = 20
+		days_remove = 21
+		days_re_enable = 90
 		available = {
-			has_capitulated = no
-			any_owned_state = {
-				is_controlled_by = SPE
-				is_core_of = SPE
+			has_completed_focus = SPE_clone_the_lemon_crews
+			SPE_second_shift_facilities_open = yes
+		}
+		cancel_trigger = { NOT = { SPE_second_shift_facilities_open = yes } }
+		remove_effect = {
+			if = {
+				limit = { SPE_second_shift_facilities_open = yes }
+				add_manpower = 4000
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 80 producer = SPE }
+				if = {
+					limit = { has_completed_focus = SPE_build_the_clone_barracks }
+					add_manpower = 2000
+				}
+				if = {
+					limit = { has_completed_focus = SPE_run_the_vats_in_shifts }
+					add_manpower = 2000
+				}
 			}
 		}
-		complete_effect = {
-			add_manpower = 4000
-			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 80 producer = SPE }
-		}
 		ai_will_do = {
-			factor = 2
+			factor = 3
 			modifier = { factor = 0 has_manpower > 15000 }
 		}
 	}

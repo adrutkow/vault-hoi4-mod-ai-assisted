@@ -381,4 +381,9 @@ spriteTypes = {
 		name = "GFX_SPE_clockwork_sentry_equipment_1_medium"
 		texturefile = "gfx/interface/SPE/focus_SPE_bots.dds"
 	}
+
+	spriteType = {
+		name = "GFX_SPE_clockwork_sentry_equipment_2_medium"
+		texturefile = "gfx/interface/SPE/focus_SPE_bots.dds"
+	}
 }
