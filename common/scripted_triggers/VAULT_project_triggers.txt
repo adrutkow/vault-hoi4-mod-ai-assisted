@@ -1,0 +1,62 @@
+VAULT_joint_partners_open = {
+	country_exists = $FIRST$
+	country_exists = $SECOND$
+	$FIRST$ = {
+		has_capitulated = no
+		VAULT_can_work_with = { PARTNER = $SECOND$ }
+	}
+	$SECOND$ = { has_capitulated = no }
+}
+
+VAULT_joint_project_affordable = {
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		$FIRST$ = { NOT = { has_political_power < $COST$ } }
+		$SECOND$ = { NOT = { has_political_power < $COST$ } }
+	}
+}
+
+VAULT_joint_proposals_open = {
+	NOT = { has_global_flag = $SIGNED$ }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOR = {
+			has_global_flag = $PENDING$
+			has_global_flag = $RECESS$
+		}
+	}
+}
+
+VAULT_parts_catalogue_ready = {
+	VAULT_joint_partners_open = { FIRST = SPE SECOND = GLO }
+	SPE = {
+		OR = {
+			AND = { owns_state = 85 controls_state = 85 }
+			AND = { owns_state = 807 controls_state = 807 }
+		}
+	}
+	GLO = { GLO_home_port_open = yes }
+}
+
+VAULT_crate_exchange_ready = {
+	VAULT_joint_partners_open = { FIRST = BIT SECOND = DUB }
+	BIT = { BIT_nests_survive = yes }
+	DUB = {
+		OR = {
+			AND = { owns_state = 825 controls_state = 825 }
+			AND = { owns_state = 262 controls_state = 262 }
+		}
+	}
+}
+
+VAULT_lantern_exchange_ready = {
+	VAULT_joint_partners_open = { FIRST = GOG SECOND = SPO }
+	GOG = { VAULT_post_southern_depot_open = yes }
+	SPO = { SPO_helsinki_open = yes }
+}
+
+VAULT_canteen_circuit_ready = {
+	VAULT_joint_partners_open = { FIRST = SLA SECOND = SAL }
+	SLA_lean_lake_open = yes
+	SAL = { SAL_cultural_network_open = yes }
+}

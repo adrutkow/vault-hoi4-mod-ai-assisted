@@ -8,6 +8,7 @@ focus_tree = {
 	initial_show_position = { focus = BIT_count_the_nests }
 	continuous_focus_position = { x = 70 y = 1160 }
 	shortcut = { name = BIT_jump_nests target = BIT_count_the_nests }
+	shortcut = { name = BIT_jump_joint_projects target = BIT_sort_scrap_by_scent }
 	shortcut = { name = BIT_jump_evolution target = BIT_catalogue_the_molts }
 	shortcut = { name = BIT_jump_politics target = BIT_signal_between_nests }
 	shortcut = { name = BIT_jump_cloud target = BIT_nose_to_the_wind }
@@ -1609,5 +1610,70 @@ focus_tree = {
 			add_ideas = BIT_elected_water_boards
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# A joint project and its domestic follow-through
+
+	focus = {
+		id = BIT_sort_scrap_by_scent
+		icon = GFX_idea_BIT_big_spitter
+		x = 16
+		y = 4
+		cost = 4
+		prerequisite = { focus = BIT_trade_the_old_tools }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			BIT_nests_survive = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = BIT_evolution value = 5 }
+			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = BIT }
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = BIT_cast_the_nest_hinges
+		icon = GFX_focus_generic_steel
+		x = 14
+		y = 5
+		cost = 5
+		prerequisite = { focus = BIT_sort_scrap_by_scent }
+		mutually_exclusive = { focus = BIT_guard_the_scrap_paths }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			BIT_nests_survive = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = BIT_evolution value = 6 }
+			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+			add_ideas = BIT_clean_scrap_castings
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = BIT_guard_the_scrap_paths
+		icon = GFX_idea_BIT_behemoth_spitter
+		x = 18
+		y = 5
+		cost = 5
+		prerequisite = { focus = BIT_sort_scrap_by_scent }
+		mutually_exclusive = { focus = BIT_cast_the_nest_hinges }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = {
+			BIT_nests_survive = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 12
+			add_manpower = 1600
+			add_ideas = BIT_marked_scrap_paths
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

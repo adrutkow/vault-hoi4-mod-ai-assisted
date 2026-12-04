@@ -8,6 +8,7 @@ focus_tree = {
 	initial_show_position = { focus = DUB_industry_efforts }
 
 	shortcut = { name = DUB_jump_home target = DUB_qol_improvements }
+	shortcut = { name = DUB_jump_joint_projects target = DUB_number_the_crates }
 	shortcut = { name = DUB_jump_industry target = DUB_industry_efforts }
 	shortcut = { name = DUB_jump_guard target = DUB_prepare_for_war }
 	shortcut = { name = DUB_jump_politics target = DUB_political_efforts }
@@ -1412,5 +1413,55 @@ focus_tree = {
 			add_ideas = DUB_touring_motor_pool
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# A joint project and its domestic follow-through
+
+	focus = {
+		id = DUB_number_the_crates
+		icon = GFX_focus_DUB_meowl_kits_2
+		x = 77
+		y = 2
+		cost = 4
+		prerequisite = { focus = DUB_foreign_desk }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 15
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = DUB }
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = DUB_soundproof_the_foundries
+		icon = GFX_focus_DUB_toilets
+		x = 75
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_number_the_crates }
+		mutually_exclusive = { focus = DUB_bass_on_a_flatbed }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_stability = 0.02
+			add_ideas = DUB_foundry_baffles
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = DUB_bass_on_a_flatbed
+		icon = GFX_focus_DUB_heavy_armored_homiki
+		x = 79
+		y = 3
+		cost = 5
+		prerequisite = { focus = DUB_number_the_crates }
+		mutually_exclusive = { focus = DUB_soundproof_the_foundries }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 90 producer = DUB }
+			add_ideas = DUB_flatbed_recovery_teams
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

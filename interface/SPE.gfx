@@ -247,11 +247,6 @@ spriteTypes = {
 	}
 
 	spriteType = {
-		name = GFX_focus_mining_drill_1
-		textureFile = "gfx/interface/SPE/focus_SPE_mining_drill_1.dds"
-	}
-
-	spriteType = {
 		name = GFX_focus_quantum_processing
 		textureFile = "gfx/interface/SPE/focus_SPE_quantum_processing.dds"
 	}

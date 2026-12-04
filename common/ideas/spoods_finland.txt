@@ -5,7 +5,7 @@ ideas = {
 			allowed = { original_tag = SPO }
 			removal_cost = -1
 			modifier = {
-				consumer_goods_factor = -0.035
+				consumer_goods_factor = -0.025
 				production_speed_buildings_factor = 0.05
 			}
 		}
@@ -15,8 +15,8 @@ ideas = {
 			allowed = { original_tag = SPO }
 			removal_cost = -1
 			modifier = {
-				consumer_goods_factor = -0.065
-				production_speed_buildings_factor = 0.085
+				consumer_goods_factor = -0.04
+				production_speed_buildings_factor = 0.075
 				stability_factor = -0.025
 			}
 		}
@@ -26,8 +26,8 @@ ideas = {
 			allowed = { original_tag = SPO }
 			removal_cost = -1
 			modifier = {
-				consumer_goods_factor = -0.1
-				production_speed_buildings_factor = 0.12
+				consumer_goods_factor = -0.06
+				production_speed_buildings_factor = 0.10
 				stability_factor = -0.055
 				political_power_gain = -0.04
 			}

@@ -13,6 +13,7 @@ focus_tree = {
 	initial_show_position = { focus = SPE_industry_efforts }
 
 	shortcut = { name = SPE_jump_industry target = SPE_industry_efforts }
+	shortcut = { name = SPE_jump_joint_projects target = SPE_stamp_the_replacement_parts }
 	shortcut = { name = SPE_jump_diplomacy target = SPE_baltic_crossroads }
 	shortcut = { name = SPE_jump_antoshkin target = SPE_antonian_arrivals }
 	shortcut = { name = SPE_jump_bakuganbot target = SPE_investigate_bakuganbot }
@@ -2122,5 +2123,56 @@ focus_tree = {
 			add_country_leader_trait = SPE_royal_test_pilot
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# A joint project and its domestic follow-through
+
+	focus = {
+		id = SPE_stamp_the_replacement_parts
+		icon = GFX_focus_processing_units
+		x = 45
+		y = 4
+		cost = 4
+		prerequisite = { focus = SPE_automation_2 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 15
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = SPE }
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_seal_the_factory_racks
+		icon = GFX_focus_module_1
+		x = 43
+		y = 5
+		cost = 5
+		prerequisite = { focus = SPE_stamp_the_replacement_parts }
+		mutually_exclusive = { focus = SPE_fit_the_mobile_jigs }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			SPE_change_pollution = { AMOUNT = -12 }
+			add_ideas = SPE_sealed_racks
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_fit_the_mobile_jigs
+		icon = GFX_focus_military_2
+		x = 45
+		y = 5
+		cost = 5
+		prerequisite = { focus = SPE_stamp_the_replacement_parts }
+		mutually_exclusive = { focus = SPE_seal_the_factory_racks }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			SPE_change_pollution = { AMOUNT = 8 }
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 90 producer = SPE }
+			add_ideas = SPE_mobile_workshop_jigs
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

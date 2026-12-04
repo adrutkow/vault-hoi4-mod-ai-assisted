@@ -8,6 +8,11 @@ focus_tree = {
 		}
 	}
 	default = no
+	initial_show_position = { focus = GOG_a_city_appears }
+	shortcut = { name = GOG_jump_founding target = GOG_a_city_appears }
+	shortcut = { name = GOG_jump_joint_projects target = GOG_allus_marks_the_winter_mile }
+	shortcut = { name = GOG_jump_coast target = GOG_allus_at_the_black_sea }
+	shortcut = { name = GOG_jump_politics target = GOG_convene_the_forum }
 
 	focus = {
 		id = GOG_a_city_appears
@@ -30,6 +35,7 @@ focus_tree = {
 		mutually_exclusive = { focus = GOG_rome_wasnt_built_in_a_day }
 		cancel_if_invalid = yes
 		available = {
+			GOG_soviet_handover_open = yes
 			201 = { is_owned_by = SOV is_controlled_by = SOV }
 			202 = { is_owned_by = SOV is_controlled_by = SOV }
 			203 = { is_owned_by = SOV is_controlled_by = SOV }
@@ -51,11 +57,7 @@ focus_tree = {
 		cost = 10
 		prerequisite = { focus = GOG_built_in_a_day }
 		cancel_if_invalid = yes
-		available = {
-			owns_state = 201
-			owns_state = 202
-			owns_state = 203
-		}
+		available = { GOG_founder_provinces_held = yes }
 		completion_reward = {
 			add_state_core = 201
 			add_state_core = 202
@@ -95,12 +97,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = GOG_rome_wasnt_built_in_a_day }
 		cancel_if_invalid = yes
-		available = {
-			OR = {
-				owns_state = 201
-				201 = { is_owned_by = SOV is_controlled_by = SOV }
-			}
-		}
+		available = { GOG_founder_province_reachable = { STATE = 201 } }
 		completion_reward = {
 			if = {
 				limit = { NOT = { owns_state = 201 } }
@@ -121,12 +118,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = GOG_the_road_to_zhytomyr }
 		cancel_if_invalid = yes
-		available = {
-			OR = {
-				owns_state = 202
-				202 = { is_owned_by = SOV is_controlled_by = SOV }
-			}
-		}
+		available = { GOG_founder_province_reachable = { STATE = 202 } }
 		completion_reward = {
 			if = {
 				limit = { NOT = { owns_state = 202 } }
@@ -148,12 +140,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = GOG_welcome_kyiv }
 		cancel_if_invalid = yes
-		available = {
-			OR = {
-				owns_state = 203
-				203 = { is_owned_by = SOV is_controlled_by = SOV }
-			}
-		}
+		available = { GOG_founder_province_reachable = { STATE = 203 } }
 		completion_reward = {
 			if = {
 				limit = { NOT = { owns_state = 203 } }
@@ -165,6 +152,39 @@ focus_tree = {
 	}
 
 	focus = {
+		id = GOG_the_inner_forum
+		icon = GFX_focus_GOG_forum_budget
+		x = 6
+		y = 4
+		cost = 4
+		prerequisite = { focus = GOG_built_in_a_day focus = GOG_rome_wasnt_built_in_a_day }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			VAULT_post_southern_depot_open = yes
+			custom_trigger_tooltip = {
+				tooltip = GOG_interrupted_handover_tt
+				OR = {
+					AND = {
+						has_completed_focus = GOG_built_in_a_day
+						NOT = { GOG_founder_provinces_held = yes }
+					}
+					AND = {
+						has_completed_focus = GOG_rome_wasnt_built_in_a_day
+						NOT = { GOG_founder_provinces_reachable = yes }
+					}
+				}
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.025
+			add_political_power = 25
+			add_manpower = 1000
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
 		id = GOG_a_place_in_the_forum
 		icon = GFX_goal_generic_national_unity
 		x = 6
@@ -173,6 +193,7 @@ focus_tree = {
 		prerequisite = {
 			focus = GOG_register_the_new_provinces
 			focus = GOG_the_eastern_mile
+			focus = GOG_the_inner_forum
 		}
 		completion_reward = {
 			add_stability = 0.05
@@ -853,5 +874,60 @@ focus_tree = {
 			add_ideas = GOG_guild_tool_register
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# A joint project and its domestic follow-through
+
+	focus = {
+		id = GOG_allus_marks_the_winter_mile
+		icon = GFX_focus_generic_railroad
+		x = 20
+		y = 3
+		cost = 4
+		prerequisite = { focus = GOG_allus_relay_register }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			VAULT_post_southern_depot_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 15
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = GOG }
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_survey_the_drift_fences
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 20
+		y = 4
+		cost = 5
+		prerequisite = { focus = GOG_allus_marks_the_winter_mile }
+		mutually_exclusive = { focus = GOG_train_the_bridge_watch }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = GOG }
+			add_ideas = GOG_milepost_engineers
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_train_the_bridge_watch
+		icon = GFX_goal_generic_army_doctrines
+		x = 24
+		y = 4
+		cost = 5
+		prerequisite = { focus = GOG_allus_marks_the_winter_mile }
+		mutually_exclusive = { focus = GOG_survey_the_drift_fences }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 12
+			add_manpower = 1500
+			add_ideas = GOG_bridge_watch
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

@@ -181,6 +181,12 @@ SPE_ensure_antoshkin_advisor = {
 	}
 }
 
+# Apply a one-time increase or cleanup from Speedland's scope.
+SPE_change_pollution = {
+	add_to_variable = { var = SPE_pollution value = $AMOUNT$ }
+	clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+}
+
 # State scope. Keep the 1936 floor in sync with the two coastal state histories.
 SPE_restore_factory_floor = {
 	if = {

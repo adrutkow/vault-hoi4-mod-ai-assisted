@@ -8,6 +8,7 @@ focus_tree = {
 	initial_show_position = { focus = GLO_register_manifests }
 	continuous_focus_position = { x = 70 y = 1160 }
 	shortcut = { name = GLO_jump_trade target = GLO_register_manifests }
+	shortcut = { name = GLO_jump_joint_projects target = GLO_parts_inspection_desk }
 	shortcut = { name = GLO_jump_guard target = GLO_secure_the_quays }
 	shortcut = { name = GLO_jump_politics target = GLO_call_the_harbor_council }
 	shortcut = { name = GLO_jump_baltic target = GLO_an_argument_over_the_map }
@@ -1943,5 +1944,72 @@ focus_tree = {
 			add_ideas = GLO_harbor_watch_command
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# A joint project and its domestic follow-through
+
+	focus = {
+		id = GLO_parts_inspection_desk
+		icon = GFX_focus_GLO_speedland_route
+		x = 80
+		y = 2
+		cost = 4
+		prerequisite = { focus = GLO_the_foreign_quay }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 8 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 8 producer = GLO }
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_batch_the_crane_gears
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 78
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_parts_inspection_desk }
+		mutually_exclusive = { focus = GLO_open_the_warranty_book }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			808 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			navy_experience = 10
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_open_the_warranty_book
+		icon = GFX_focus_GLO_port_charter
+		x = 82
+		y = 3
+		cost = 5
+		prerequisite = { focus = GLO_parts_inspection_desk }
+		mutually_exclusive = { focus = GLO_batch_the_crane_gears }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 20 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_ideas = GLO_warranty_pool
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

@@ -8,6 +8,7 @@ focus_tree = {
 	initial_show_position = { focus = loss_and_defeat }
 	continuous_focus_position = { x = 70 y = 1120 }
 	shortcut = { name = SAL_jump_culture target = loss_and_defeat }
+	shortcut = { name = SAL_jump_joint_projects target = SAL_canteens_for_the_touring_crews }
 	shortcut = { name = SAL_jump_workshops target = SAL_catalogue_workshops }
 	shortcut = { name = SAL_jump_army target = SAL_muster_provincial_rifles }
 	shortcut = { name = SAL_jump_politics target = SAL_congress_of_halls }
@@ -1914,5 +1915,61 @@ focus_tree = {
 			add_ideas = SAL_free_halls
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# A joint project and its domestic follow-through
+
+	focus = {
+		id = SAL_canteens_for_the_touring_crews
+		icon = GFX_focus_SAL_athens_matinee
+		x = 5
+		y = 5
+		cost = 4
+		prerequisite = { focus = SAL_stage_the_mobile_cinemas }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			SAL_cultural_network_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = SAL_cultural_reach value = 6 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 30 producer = SAL }
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_collect_the_company_songs
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 1
+		y = 6
+		cost = 5
+		prerequisite = { focus = SAL_canteens_for_the_touring_crews }
+		mutually_exclusive = { focus = SAL_the_spare_stage_vans }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		completion_reward = {
+			add_to_variable = { var = SAL_cultural_reach value = 12 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			add_ideas = SAL_company_songbooks
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_the_spare_stage_vans
+		icon = GFX_goal_generic_army_motorized
+		x = 5
+		y = 6
+		cost = 5
+		prerequisite = { focus = SAL_canteens_for_the_touring_crews }
+		mutually_exclusive = { focus = SAL_collect_the_company_songs }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = SAL }
+			add_ideas = SAL_stage_wagon_pool
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

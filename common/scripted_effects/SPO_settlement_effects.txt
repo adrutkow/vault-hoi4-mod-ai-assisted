@@ -1,0 +1,19 @@
+SPO_record_settlement_claim = {
+	$STATE$ = {
+		if = {
+			limit = {
+				NOT = { is_core_of = SPO }
+				OR = {
+					AND = { is_owned_by = SPO is_controlled_by = SPO }
+					owner = {
+						NOT = { tag = SPO }
+						NOT = { is_in_faction_with = SPO }
+						NOT = { has_non_aggression_pact_with = SPO }
+					}
+				}
+			}
+			add_claim_by = SPO
+			set_state_flag = SPO_northern_settlement_claim
+		}
+	}
+}

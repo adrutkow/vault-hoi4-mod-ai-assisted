@@ -1,0 +1,36 @@
+# The caller rechecks availability before dispatching to the partner in FROM.
+VAULT_send_joint_project_offer = {
+	set_global_flag = { flag = $PENDING$ value = 1 days = 21 }
+	set_global_flag = { flag = $RECESS$ value = 1 days = 90 }
+	FROM = { country_event = { id = $OFFER$ } }
+}
+
+VAULT_sign_joint_project = {
+	clr_global_flag = $PENDING$
+	set_global_flag = $SIGNED$
+	$FIRST$ = { add_political_power = $PAYMENT$ }
+	$SECOND$ = { add_political_power = $PAYMENT$ }
+}
+
+# The delegations know their partners without relying on persistent event targets.
+VAULT_notify_project_partner = {
+	if = {
+		limit = { tag = $FIRST$ country_exists = $SECOND$ }
+		$SECOND$ = { country_event = { id = $RESULT$ } }
+	}
+	else_if = {
+		limit = { tag = $SECOND$ country_exists = $FIRST$ }
+		$FIRST$ = { country_event = { id = $RESULT$ } }
+	}
+}
+
+# Keep the depot grant useful even when its infrastructure has already been upgraded.
+VAULT_improve_lantern_depot = {
+	if = {
+		limit = { $STATE$ = { infrastructure < 5 } }
+		$STATE$ = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+	}
+	else = {
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 }
+	}
+}

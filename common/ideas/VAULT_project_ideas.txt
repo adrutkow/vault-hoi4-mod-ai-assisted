@@ -1,0 +1,232 @@
+ideas = {
+	country = {
+		SPE_sealed_racks = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				repair_speed_factor = 0.07
+				production_lack_of_resource_penalty_factor = -0.035
+			}
+		}
+
+		SPE_mobile_workshop_jigs = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.065
+			}
+		}
+
+		GLO_warranty_pool = {
+			picture = GLO_youssef
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				repair_speed_factor = 0.075
+				production_lack_of_resource_penalty_factor = -0.045
+			}
+		}
+
+		BIT_clean_scrap_castings = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.04
+				production_lack_of_resource_penalty_factor = -0.045
+			}
+		}
+
+		BIT_marked_scrap_paths = {
+			picture = BIT_big_spitter
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.045
+				land_reinforce_rate = 0.02
+			}
+		}
+
+		DUB_foundry_baffles = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				repair_speed_factor = 0.055
+			}
+		}
+
+		DUB_flatbed_recovery_teams = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				equipment_capture_factor = 0.025
+				supply_consumption_factor = -0.045
+			}
+		}
+
+		GOG_milepost_engineers = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.08
+				production_speed_rail_way_factor = 0.075
+			}
+		}
+
+		GOG_bridge_watch = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.045
+				land_reinforce_rate = 0.025
+			}
+		}
+
+		SPO_thaw_route_depots = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.04
+				repair_speed_factor = 0.07
+			}
+		}
+
+		SPO_night_guides = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.10
+				recon_factor = 0.05
+			}
+		}
+
+		SLA_communal_tables = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.025
+				production_speed_industrial_complex_factor = 0.06
+			}
+		}
+
+		SLA_roadside_mess_crews = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.045
+				army_morale_factor = 0.025
+			}
+		}
+
+		SAL_company_songbooks = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.04
+				stability_factor = 0.02
+			}
+		}
+
+		SAL_stage_wagon_pool = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.045
+				repair_speed_factor = 0.055
+			}
+		}
+
+		SPE_certified_parts_run = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.045
+				production_lack_of_resource_penalty_factor = -0.06
+			}
+		}
+
+		GLO_frame_contracts = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.07
+				repair_speed_factor = 0.06
+			}
+		}
+
+		BIT_sorted_salvage = {
+			picture = BIT_big_spitter
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_factory_efficiency_gain_factor = 0.04
+			}
+		}
+
+		DUB_crate_receipts = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.07
+				repair_speed_factor = 0.07
+			}
+		}
+
+		VAULT_joint_route_escorts = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				land_reinforce_rate = 0.02
+				supply_consumption_factor = -0.045
+			}
+		}
+
+		VAULT_lantern_field_course = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.12
+				acclimatization_cold_climate_gain_factor = 0.12
+			}
+		}
+
+		VAULT_touring_kitchens = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.035
+				political_power_gain = 0.035
+			}
+		}
+
+		VAULT_field_stage_crews = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.06
+				army_morale_factor = 0.035
+			}
+		}
+	}
+}

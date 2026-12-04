@@ -1,0 +1,149 @@
+VAULT_joint_projects_category = {
+	VAULT_offer_parts_catalogue = {
+		icon = generic_industry
+		targets = { SPE GLO }
+		cost = 0
+		visible = {
+			OR = {
+				AND = { tag = SPE has_completed_focus = SPE_stamp_the_replacement_parts }
+				AND = { tag = GLO has_completed_focus = GLO_parts_inspection_desk }
+			}
+			NOT = { has_global_flag = VAULT_parts_catalogue_signed }
+		}
+		target_trigger = {
+			country_exists = FROM
+			OR = { tag = SPE tag = GLO }
+			NOT = { tag = FROM }
+		}
+		available = {
+			VAULT_parts_catalogue_ready = yes
+			VAULT_joint_proposals_open = { SIGNED = VAULT_parts_catalogue_signed PENDING = VAULT_parts_catalogue_pending RECESS = VAULT_parts_catalogue_recess }
+			VAULT_joint_project_affordable = { FIRST = SPE SECOND = GLO COST = 10 }
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					VAULT_parts_catalogue_ready = yes
+					VAULT_joint_proposals_open = { SIGNED = VAULT_parts_catalogue_signed PENDING = VAULT_parts_catalogue_pending RECESS = VAULT_parts_catalogue_recess }
+					VAULT_joint_project_affordable = { FIRST = SPE SECOND = GLO COST = 10 }
+				}
+				VAULT_send_joint_project_offer = { PENDING = VAULT_parts_catalogue_pending RECESS = VAULT_parts_catalogue_recess OFFER = vault_projects.1 }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 45 }
+		}
+	}
+
+	VAULT_offer_crate_exchange = {
+		icon = generic_industry
+		targets = { BIT DUB }
+		cost = 0
+		visible = {
+			OR = {
+				AND = { tag = BIT has_completed_focus = BIT_sort_scrap_by_scent }
+				AND = { tag = DUB has_completed_focus = DUB_number_the_crates }
+			}
+			NOT = { has_global_flag = VAULT_crate_exchange_signed }
+		}
+		target_trigger = {
+			country_exists = FROM
+			OR = { tag = BIT tag = DUB }
+			NOT = { tag = FROM }
+		}
+		available = {
+			VAULT_crate_exchange_ready = yes
+			VAULT_joint_proposals_open = { SIGNED = VAULT_crate_exchange_signed PENDING = VAULT_crate_exchange_pending RECESS = VAULT_crate_exchange_recess }
+			VAULT_joint_project_affordable = { FIRST = BIT SECOND = DUB COST = 10 }
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					VAULT_crate_exchange_ready = yes
+					VAULT_joint_proposals_open = { SIGNED = VAULT_crate_exchange_signed PENDING = VAULT_crate_exchange_pending RECESS = VAULT_crate_exchange_recess }
+					VAULT_joint_project_affordable = { FIRST = BIT SECOND = DUB COST = 10 }
+				}
+				VAULT_send_joint_project_offer = { PENDING = VAULT_crate_exchange_pending RECESS = VAULT_crate_exchange_recess OFFER = vault_projects.2 }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 45 }
+		}
+	}
+
+	VAULT_offer_lantern_exchange = {
+		icon = generic_industry
+		targets = { GOG SPO }
+		cost = 0
+		visible = {
+			OR = {
+				AND = { tag = GOG has_completed_focus = GOG_allus_marks_the_winter_mile }
+				AND = { tag = SPO has_completed_focus = SPO_put_the_lanterns_on_the_map }
+			}
+			NOT = { has_global_flag = VAULT_lantern_exchange_signed }
+		}
+		target_trigger = {
+			country_exists = FROM
+			OR = { tag = GOG tag = SPO }
+			NOT = { tag = FROM }
+		}
+		available = {
+			VAULT_lantern_exchange_ready = yes
+			VAULT_joint_proposals_open = { SIGNED = VAULT_lantern_exchange_signed PENDING = VAULT_lantern_exchange_pending RECESS = VAULT_lantern_exchange_recess }
+			VAULT_joint_project_affordable = { FIRST = GOG SECOND = SPO COST = 10 }
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					VAULT_lantern_exchange_ready = yes
+					VAULT_joint_proposals_open = { SIGNED = VAULT_lantern_exchange_signed PENDING = VAULT_lantern_exchange_pending RECESS = VAULT_lantern_exchange_recess }
+					VAULT_joint_project_affordable = { FIRST = GOG SECOND = SPO COST = 10 }
+				}
+				VAULT_send_joint_project_offer = { PENDING = VAULT_lantern_exchange_pending RECESS = VAULT_lantern_exchange_recess OFFER = vault_projects.3 }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 45 }
+		}
+	}
+
+	VAULT_offer_canteen_circuit = {
+		icon = generic_political_discourse
+		targets = { SLA SAL }
+		cost = 0
+		visible = {
+			OR = {
+				AND = { tag = SLA has_completed_focus = SLA_serving_windows_at_the_quays }
+				AND = { tag = SAL has_completed_focus = SAL_canteens_for_the_touring_crews }
+			}
+			NOT = { has_global_flag = VAULT_canteen_circuit_signed }
+		}
+		target_trigger = {
+			country_exists = FROM
+			OR = { tag = SLA tag = SAL }
+			NOT = { tag = FROM }
+		}
+		available = {
+			VAULT_canteen_circuit_ready = yes
+			VAULT_joint_proposals_open = { SIGNED = VAULT_canteen_circuit_signed PENDING = VAULT_canteen_circuit_pending RECESS = VAULT_canteen_circuit_recess }
+			VAULT_joint_project_affordable = { FIRST = SLA SECOND = SAL COST = 10 }
+		}
+		complete_effect = {
+			if = {
+				limit = {
+					VAULT_canteen_circuit_ready = yes
+					VAULT_joint_proposals_open = { SIGNED = VAULT_canteen_circuit_signed PENDING = VAULT_canteen_circuit_pending RECESS = VAULT_canteen_circuit_recess }
+					VAULT_joint_project_affordable = { FIRST = SLA SECOND = SAL COST = 10 }
+				}
+				VAULT_send_joint_project_offer = { PENDING = VAULT_canteen_circuit_pending RECESS = VAULT_canteen_circuit_recess OFFER = vault_projects.4 }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 45 }
+		}
+	}
+}

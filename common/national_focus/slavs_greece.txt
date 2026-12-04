@@ -8,6 +8,7 @@ focus_tree = {
 	continuous_focus_position = { x = 70 y = 1100 }
 	initial_show_position = { focus = time_to_rebuild }
 	shortcut = { name = SLA_jump_recovery target = time_to_rebuild }
+	shortcut = { name = SLA_jump_joint_projects target = SLA_serving_windows_at_the_quays }
 	shortcut = { name = SLA_jump_guard target = Greek_guard }
 	shortcut = { name = SLA_jump_politics target = greece_will_rise_again }
 	shortcut = { name = SLA_jump_diplomacy target = SLA_vault_trade_desk }
@@ -1980,5 +1981,64 @@ focus_tree = {
 			add_stability = 0.025
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# A joint project and its domestic follow-through
+
+	focus = {
+		id = SLA_serving_windows_at_the_quays
+		icon = GFX_focus_generic_ally_antonland
+		x = 10
+		y = 6
+		cost = 4
+		prerequisite = { focus = SLA_public_canteen_reserve }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.015
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 35 producer = SLA }
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_keep_the_public_tables
+		icon = GFX_goal_generic_national_unity
+		x = 8
+		y = 7
+		cost = 5
+		prerequisite = { focus = SLA_serving_windows_at_the_quays }
+		mutually_exclusive = { focus = SLA_the_mess_convoys }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_stability = 0.02
+			add_ideas = SLA_communal_tables
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_the_mess_convoys
+		icon = GFX_goal_generic_army_motorized
+		x = 12
+		y = 7
+		cost = 5
+		prerequisite = { focus = SLA_serving_windows_at_the_quays }
+		mutually_exclusive = { focus = SLA_keep_the_public_tables }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_manpower = 1500
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 70 producer = SLA }
+			add_ideas = SLA_roadside_mess_crews
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

@@ -19,3 +19,37 @@ GOG_athens_pilot_exchange_open = {
 		NOT = { is_embargoed_by = GOG }
 	}
 }
+
+# Bar the scheduled transfers after either side enters a war.
+GOG_soviet_handover_open = {
+	is_subject = no
+	has_war = no
+	has_capitulated = no
+	country_exists = SOV
+	SOV = { is_subject = no has_war = no has_capitulated = no }
+}
+
+GOG_founder_province_reachable = {
+	OR = {
+		$STATE$ = { is_owned_by = GOG is_controlled_by = GOG }
+		AND = {
+			GOG_soviet_handover_open = yes
+			$STATE$ = { is_owned_by = SOV is_controlled_by = SOV }
+		}
+	}
+}
+
+GOG_founder_provinces_reachable = {
+	GOG_founder_province_reachable = { STATE = 201 }
+	GOG_founder_province_reachable = { STATE = 202 }
+	GOG_founder_province_reachable = { STATE = 203 }
+}
+
+GOG_founder_provinces_held = {
+	owns_state = 201
+	controls_state = 201
+	owns_state = 202
+	controls_state = 202
+	owns_state = 203
+	controls_state = 203
+}

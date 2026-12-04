@@ -1,0 +1,16 @@
+VAULT_joint_projects_category = {
+	icon = generic_industry
+	allowed = { VAULT_relief_member = yes }
+	visible = {
+		OR = {
+			AND = { tag = SPE has_completed_focus = SPE_stamp_the_replacement_parts }
+			AND = { tag = GLO has_completed_focus = GLO_parts_inspection_desk }
+			AND = { tag = BIT has_completed_focus = BIT_sort_scrap_by_scent }
+			AND = { tag = DUB has_completed_focus = DUB_number_the_crates }
+			AND = { tag = GOG has_completed_focus = GOG_allus_marks_the_winter_mile }
+			AND = { tag = SPO has_completed_focus = SPO_put_the_lanterns_on_the_map }
+			AND = { tag = SLA has_completed_focus = SLA_serving_windows_at_the_quays }
+			AND = { tag = SAL has_completed_focus = SAL_canteens_for_the_touring_crews }
+		}
+	}
+}

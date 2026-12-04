@@ -13,3 +13,26 @@ SPO_can_offer_riga_charts = {
 	NOT = { is_embargoing = GLO }
 	NOT = { is_embargoed_by = GLO }
 }
+
+SPO_chose_northern_claims = {
+	OR = {
+		has_completed_focus = take_land_light
+		has_completed_focus = take_land_mid
+		has_completed_focus = take_land_harsh
+	}
+}
+
+# Evaluated from a claimed state.
+SPO_settlement_state_ready = {
+	is_owned_by = SPO
+	is_controlled_by = SPO
+	is_claimed_by = SPO
+	OR = {
+		has_state_flag = SPO_northern_settlement_claim
+		# Older settlements only issued claims in these two districts.
+		state = 825
+		state = 262
+	}
+	NOT = { is_core_of = SPO }
+	NOT = { compliance < 40 }
+}

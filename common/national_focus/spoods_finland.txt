@@ -15,618 +15,256 @@
 	initial_show_position = { focus = winner_of_the_vault_war }
 	continuous_focus_position = { x = 70 y = 1050 }
 	shortcut = { name = SPO_jump_armistice target = winner_of_the_vault_war }
+	shortcut = { name = SPO_jump_joint_projects target = SPO_put_the_lanterns_on_the_map }
 	shortcut = { name = SPO_jump_winter_routes target = SPO_read_the_winter_roads }
 
+	# The old Vault War settlement
 
 	focus = {
 		id = winner_of_the_vault_war
 		icon = GFX_focus_EST_national_pride_in_finland
-		
 		x = 3
 		y = 0
-		#relative_position_id = AST_empower_the_workers
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 6
-		#prerequisite = { focus = AST_workers_paradise }
-		
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_stability = 0.06
 			add_political_power = 30
 		}
-		
-		ai_will_do = {
-			factor = 1
-			
-		}
-		
+		ai_will_do = { factor = 5 }
 	}
+
 	focus = {
 		id = take_land
 		icon = GFX_focus_generic_military_dictatorship
-		
 		x = -1
 		y = 1
-		relative_position_id = winner_of_the_vault_war
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 4
+		relative_position_id = winner_of_the_vault_war
 		prerequisite = { focus = winner_of_the_vault_war }
-		 #mutually_exclusive = { focus = take_reperations }
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		mutually_exclusive = { focus = take_reperations }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			army_experience = 10
 			add_political_power = 15
 		}
-		
-		ai_will_do = {
-			factor = 1
-			
-		}
-		
-	}	
+		ai_will_do = { factor = 2 }
+	}
+
 	focus = {
 		id = take_reperations
-		icon = GFX_focus_generic_military_dictatorship
-		
+		icon = GFX_goal_generic_political_pressure
 		x = 1
 		y = 1
-		relative_position_id = winner_of_the_vault_war
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 4
+		relative_position_id = winner_of_the_vault_war
 		prerequisite = { focus = winner_of_the_vault_war }
-		
-	   #mutually_exclusive = { focus = take_land }
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		mutually_exclusive = { focus = take_land }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_political_power = 25
 		}
-		
-		ai_will_do = {
-			factor = 1
-			
-		}
-		
-	}	
-	
+		ai_will_do = { factor = 4 }
+	}
+
 	focus = {
 		id = take_land_light
-		icon = GFX_focus_generic_military_dictatorship
-		
+		icon = GFX_goal_generic_demand_territory
 		x = -5
 		y = 1
-		relative_position_id = take_land
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 4
+		relative_position_id = take_land
 		prerequisite = { focus = take_land }
-		 mutually_exclusive = { focus = take_land_harsh focus = take_land_mid}
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		mutually_exclusive = { focus = take_land_mid focus = take_land_harsh }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		
-		  transfer_state = 213
-		  transfer_state = 215
-		  transfer_state = 216
-		  
-		  add_state_core = 213
-		  add_state_core = 215
-		  add_state_core = 216
-		  
-		   transfer_state = 813
-			transfer_state = 812
-			transfer_state = 811
-			transfer_state = 13
-			transfer_state = 191
-			
-			add_state_core = 812
-			add_state_core = 813
-			add_state_core = 811
-			add_state_core = 13
-			add_state_core = 191
-		
+			SPO_record_settlement_claim = { STATE = 213 }
+			SPO_record_settlement_claim = { STATE = 215 }
+			SPO_record_settlement_claim = { STATE = 216 }
+			add_war_support = 0.020
+			army_experience = 8
+			unlock_decision_category_tooltip = SPO_northern_settlement_category
 		}
-		
-		ai_will_do = {
-			factor = 2
-			
-		}
+		ai_will_do = { factor = 3 }
 	}
-		
-		focus = {
+
+	focus = {
 		id = take_land_mid
-		icon = GFX_focus_generic_military_dictatorship
-		
+		icon = GFX_goal_generic_demand_territory
 		x = -3
 		y = 1
-		relative_position_id = take_land
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 4
+		relative_position_id = take_land
 		prerequisite = { focus = take_land }
-		 mutually_exclusive = { focus = take_land_light focus = take_land_harsh}
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		mutually_exclusive = { focus = take_land_light focus = take_land_harsh }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		
-		  transfer_state = 213
-		  transfer_state = 215
-		  transfer_state = 216
-		  
-		  add_state_core = 213
-		  add_state_core = 215
-		  add_state_core = 216
-		  
-			 transfer_state = 214
-			 transfer_state = 879
-			 transfer_state = 581
-			 transfer_state = 880
-		     transfer_state = 397
-			 
-			 add_state_core = 214
-			if = {
-				limit = { owns_state = 825 }
-				add_state_core = 825
-			}
-			else_if = {
-				limit = { NOT = { has_non_aggression_pact_with = DUB } }
-				add_state_claim = 825
-			}
-			 add_state_core = 879 
-			if = {
-				limit = { owns_state = 262 }
-				add_state_core = 262
-			}
-			else_if = {
-				limit = { NOT = { has_non_aggression_pact_with = DUB } }
-				add_state_claim = 262
-			}
-			 add_state_core = 581
-			 add_state_core = 880
-			 add_state_core = 397
-			 
-			  transfer_state = 813
-			transfer_state = 812
-			transfer_state = 811
-			transfer_state = 13
-			transfer_state = 191
-			
-			add_state_core = 812
-			add_state_core = 813
-			add_state_core = 811
-			add_state_core = 13
-			add_state_core = 191
-			
+			SPO_record_settlement_claim = { STATE = 213 }
+			SPO_record_settlement_claim = { STATE = 215 }
+			SPO_record_settlement_claim = { STATE = 216 }
+			SPO_record_settlement_claim = { STATE = 214 }
+			SPO_record_settlement_claim = { STATE = 879 }
+			SPO_record_settlement_claim = { STATE = 581 }
+			SPO_record_settlement_claim = { STATE = 880 }
+			SPO_record_settlement_claim = { STATE = 397 }
+			add_war_support = 0.035
+			army_experience = 8
+			unlock_decision_category_tooltip = SPO_northern_settlement_category
 		}
-		
-		ai_will_do = {
-			factor = 1
-			
-		}
+		ai_will_do = { factor = 1 }
 	}
 
-		
 	focus = {
 		id = take_land_harsh
-		icon = GFX_focus_generic_military_dictatorship
-		
+		icon = GFX_goal_generic_demand_territory
 		x = -1
 		y = 1
-		relative_position_id = take_land
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 4
+		relative_position_id = take_land
 		prerequisite = { focus = take_land }
-		 mutually_exclusive = { focus = take_land_light focus = take_land_mid focus = take_reperations_harsh}
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		mutually_exclusive = { focus = take_land_light focus = take_land_mid }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-		
-		  transfer_state = 213
-		  transfer_state = 215
-		  transfer_state = 216
-		  
-		
-			 transfer_state = 214
-			 transfer_state = 879
-			 transfer_state = 581
-			 transfer_state = 880
-		     transfer_state = 397
-			 
-			 transfer_state = 398
-		     transfer_state = 195
-			 transfer_state = 208
-			 transfer_state = 244
-			 transfer_state = 813
-		   	 transfer_state = 812
-			 transfer_state = 811
-			 transfer_state = 13
-			 transfer_state = 191
-			
-			 transfer_state = 209
-			 transfer_state = 263
-			 transfer_state = 264
-			 transfer_state = 351
-			 transfer_state = 400
-			 transfer_state = 399
-			 transfer_state = 573
-			 transfer_state = 651
-			 transfer_state = 582 
-			  transfer_state = 579
-			
-	  	     add_state_core = 213
-	         add_state_core = 215
-		     add_state_core = 216
-		     	 
-		     add_state_core = 214
-			if = {
-				limit = { owns_state = 825 }
-				add_state_core = 825
-			}
-			else_if = {
-				limit = { NOT = { has_non_aggression_pact_with = DUB } }
-				add_state_claim = 825
-			}
-	         add_state_core = 879 
-			if = {
-				limit = { owns_state = 262 }
-				add_state_core = 262
-			}
-			else_if = {
-				limit = { NOT = { has_non_aggression_pact_with = DUB } }
-				add_state_claim = 262
-			}
-		     add_state_core = 581
-		     add_state_core = 880
-		     add_state_core = 397
-	
-			 add_state_core = 812
-			 add_state_core = 813
-			 add_state_core = 811
-			 add_state_core = 13
-			 add_state_core = 191
-			add_state_core = 579
-		
+			SPO_record_settlement_claim = { STATE = 213 }
+			SPO_record_settlement_claim = { STATE = 215 }
+			SPO_record_settlement_claim = { STATE = 216 }
+			SPO_record_settlement_claim = { STATE = 214 }
+			SPO_record_settlement_claim = { STATE = 879 }
+			SPO_record_settlement_claim = { STATE = 581 }
+			SPO_record_settlement_claim = { STATE = 880 }
+			SPO_record_settlement_claim = { STATE = 397 }
+			SPO_record_settlement_claim = { STATE = 398 }
+			SPO_record_settlement_claim = { STATE = 195 }
+			SPO_record_settlement_claim = { STATE = 208 }
+			SPO_record_settlement_claim = { STATE = 244 }
+			SPO_record_settlement_claim = { STATE = 825 }
+			SPO_record_settlement_claim = { STATE = 262 }
+			add_war_support = 0.050
+			army_experience = 8
+			unlock_decision_category_tooltip = SPO_northern_settlement_category
 		}
-		
-		ai_will_do = {
-			factor = 1
-			
-		}
+		ai_will_do = { factor = 1 }
 	}
-	
+
 	focus = {
 		id = take_reperations_light
-		icon = GFX_focus_generic_military_dictatorship
-		
+		icon = GFX_goal_generic_production
 		x = 5
 		y = 1
-		relative_position_id = take_reperations
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 4
+		relative_position_id = take_reperations
 		prerequisite = { focus = take_reperations }
-		 mutually_exclusive = { focus = take_reperations_harsh focus = take_reperations_mid}
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		mutually_exclusive = { focus = take_reperations_mid focus = take_reperations_harsh }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_timed_idea = { idea = vault_reperations_light days = 730 }
+			add_timed_idea = { idea = vault_reperations_light days = 540 }
 		}
-		
-		#ai_will_do = {
-		#	factor = 2
-		#	modifier = {
-		#		GER = { has_government = communism }
-		#		factor = 0
-		#	}
-		#}
+		ai_will_do = { factor = 4 }
 	}
-		
-		focus = {
+
+	focus = {
 		id = take_reperations_mid
-		icon = GFX_focus_generic_military_dictatorship
-		
+		icon = GFX_goal_generic_production
 		x = 3
 		y = 1
-		relative_position_id = take_reperations
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 4
+		relative_position_id = take_reperations
 		prerequisite = { focus = take_reperations }
-		 mutually_exclusive = { focus = take_reperations_light focus = take_reperations_harsh}
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		mutually_exclusive = { focus = take_reperations_light focus = take_reperations_harsh }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_timed_idea = { idea = vault_reperations_mid days = 730 }
+			add_timed_idea = { idea = vault_reperations_mid days = 540 }
 		}
-		
-		ai_will_do = {
-			factor = 1
-			
-		}
+		ai_will_do = { factor = 2 }
 	}
 
-		
 	focus = {
 		id = take_reperations_harsh
-		icon = GFX_focus_generic_military_dictatorship
-		
+		icon = GFX_goal_generic_production
 		x = 1
 		y = 1
-		relative_position_id = take_reperations
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 4
+		relative_position_id = take_reperations
 		prerequisite = { focus = take_reperations }
-		 mutually_exclusive = { focus = take_reperations_light focus = take_reperations_mid focus = take_land_harsh}
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		mutually_exclusive = { focus = take_reperations_light focus = take_reperations_mid }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			add_timed_idea = { idea = vault_reperations_harsh days = 730 }
+			add_timed_idea = { idea = vault_reperations_harsh days = 540 }
 		}
-		
-		ai_will_do = {
-			factor = 1
-			
-			
-		}
+		ai_will_do = { factor = 1 }
 	}
-	
-		focus = {
+
+	focus = {
 		id = peace_in_vault
-		icon = GFX_focus_generic_military_dictatorship
-		
+		icon = GFX_goal_generic_national_unity
 		x = -2
 		y = 1
+		cost = 6
 		relative_position_id = take_reperations_harsh
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
-		cost = 11.5
-		prerequisite = { focus = take_reperations_light  focus = take_reperations_mid focus = take_reperations_harsh focus = take_land_light focus = take_land_mid focus = take_land_harsh }
-		#mutually_exclusive = { focus = take_reperations_light focus = take_reperations_mid}
-	
-
-		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
+		prerequisite = { focus = take_land_light focus = take_land_mid focus = take_land_harsh focus = take_reperations_light focus = take_reperations_mid focus = take_reperations_harsh }
+		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
 			add_country_leader_trait = keeper_of_eternal_peace
+			add_stability = 0.02
 		}
-		
-		ai_will_do = {
-			factor = 1
-		
-		}
-	 }
-	
+		ai_will_do = { factor = 4 }
+	}
+
 	focus = {
 		id = structure
 		icon = GFX_goal_generic_production
-		
 		x = -2
 		y = 1
-		relative_position_id = peace_in_vault
-		
-		available = {
-			SPO_helsinki_open = yes
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 6
-		prerequisite = {focus = peace_in_vault }
-		#mutually_exclusive = { focus = take_reperations_light focus = take_reperations_mid}
-	
-
+		relative_position_id = peace_in_vault
+		prerequisite = { focus = peace_in_vault }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SPO_helsinki_open = yes }
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
 			every_owned_state = {
 				limit = {
-				    is_controlled_by = SPO
-				    OR = {
-				        state = 111
-				        state = 145
-				        state = 146
-				        state = 147
-				        state = 148
-				        state = 149
-				        state = 150
-				        state = 722
-				    }
+					is_controlled_by = SPO
+					OR = { is_core_of = FIN state = 111 }
 				}
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 		}
-		
-		ai_will_do = {
-			factor = 1
-		
-		}
-	 }
-	
+		ai_will_do = { factor = 4 }
+	}
+
 	focus = {
 		id = factorio
-		icon =  GFX_goal_generic_construct_civ_factory
-		
+		icon = GFX_goal_generic_construct_civ_factory
 		x = 0
 		y = 1
-		relative_position_id = structure
-		
-		available = {
-			SPO_helsinki_open = yes
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 6
+		relative_position_id = structure
 		prerequisite = { focus = structure }
-		#mutually_exclusive = { focus = take_reperations_light focus = take_reperations_mid}
-	
-
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SPO_helsinki_open = yes }
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
 			111 = {
 				add_extra_state_shared_building_slots = 2
 				add_building_construction = { type = industrial_complex level = 2 instant_build = yes }
 			}
 		}
-		
-		ai_will_do = {
-			factor = 1
-		
-		}
-	 }
-	
+		ai_will_do = { factor = 5 }
+	}
+
 	focus = {
 		id = wealth_of_suomi
-		icon =  GFX_focus_generic_land_reclamation
-		
+		icon = GFX_focus_generic_land_reclamation
 		x = -2
 		y = 1
-		relative_position_id = factorio
-		
-		available = {
-			SPO_helsinki_open = yes
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 4
+		relative_position_id = factorio
 		prerequisite = { focus = factorio }
-		#mutually_exclusive = { focus = take_reperations_light focus = take_reperations_mid}
-	
-
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SPO_helsinki_open = yes }
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
 			111 = {
 				add_resource = { type = steel amount = 12 }
@@ -635,56 +273,25 @@
 				add_resource = { type = chromium amount = 6 }
 			}
 		}
-		  
-		
-		
-		
-		
-		ai_will_do = {
-			factor = 1
-		
-		}
-		}
-	
+		ai_will_do = { factor = 3 }
+	}
+
 	focus = {
 		id = academia
-		icon =  GFX_focus_research
-		
+		icon = GFX_focus_research
 		x = 0
 		y = 1
-		relative_position_id = factorio
-		
-		available = {
-			NOT = { is_in_faction_with = DUB }
-		
-		}
-			bypass = {
-
-		}
-		
 		cost = 6
+		relative_position_id = factorio
 		prerequisite = { focus = factorio }
-		#mutually_exclusive = { focus = take_reperations_light focus = take_reperations_mid}
-	
-
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = { SPO_helsinki_open = yes }
 		cancel_if_invalid = yes
-		continue_if_invalid = no
-		available_if_capitulated = no
-
 		completion_reward = {
-		
-		  
-		 add_research_slot = 1
-		  
-		
-		
+			add_research_slot = 1
 		}
-		
-		ai_will_do = {
-			factor = 1
-		
-		}
-	 }
+		ai_will_do = { factor = 5 }
+	}
 
 	# Northern logistics and coastal trade
 
@@ -1066,5 +673,64 @@
 			add_ideas = SPO_timber_tools_pool
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# A joint project and its domestic follow-through
+
+	focus = {
+		id = SPO_put_the_lanterns_on_the_map
+		icon = GFX_focus_generic_railroad
+		x = 16
+		y = 5
+		cost = 4
+		prerequisite = { focus = SPO_keep_the_winter_mail }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			SPO_helsinki_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 8
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SPO }
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPO_keep_a_thaw_route
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 14
+		y = 6
+		cost = 5
+		prerequisite = { focus = SPO_put_the_lanterns_on_the_map }
+		mutually_exclusive = { focus = SPO_patrol_the_white_nights }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			SPO_helsinki_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = SPO }
+			add_ideas = SPO_thaw_route_depots
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPO_patrol_the_white_nights
+		icon = GFX_goal_generic_army_doctrines
+		x = 18
+		y = 6
+		cost = 5
+		prerequisite = { focus = SPO_put_the_lanterns_on_the_map }
+		mutually_exclusive = { focus = SPO_keep_a_thaw_route }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 12
+			add_manpower = 1600
+			add_ideas = SPO_night_guides
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

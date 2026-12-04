@@ -1,0 +1,5 @@
+SPO_northern_settlement_category = {
+	icon = generic_political_discourse
+	allowed = { original_tag = SPO }
+	visible = { SPO_chose_northern_claims = yes }
+}
