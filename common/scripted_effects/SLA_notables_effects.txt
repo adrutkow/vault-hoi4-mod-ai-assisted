@@ -1,0 +1,16 @@
+SLA_register_notables = {
+	if = {
+		limit = { NOT = { has_country_flag = SLA_notables_registered } }
+		recruit_character = SLA_goksis_mavros
+		recruit_character = SLA_jermatidis
+		recruit_character = SLA_lean_midgetidis_slavionas
+		recruit_character = SLA_markos_plierepoulos
+		recruit_character = SLA_ultra_leanstinct_jew_jewson
+		recruit_character = SLA_matthaois_patroklus
+		recruit_character = SLA_minion_sinson
+		recruit_character = SLA_old_man_papalopoudistri
+		recruit_character = SLA_dwanos_petros_johnsonopoulos
+		recruit_character = SLA_unknown_animator
+		set_country_flag = SLA_notables_registered
+	}
+}

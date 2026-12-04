@@ -1,0 +1,185 @@
+characters = {
+	SLA_goksis_mavros = {
+		name = SLA_goksis_mavros
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_goksis_mavros small = GFX_idea_SLA_goksis_mavros }
+			army = { large = GFX_portrait_SLA_goksis_mavros small = GFX_idea_SLA_goksis_mavros }
+		}
+		corps_commander = {
+			desc = SLA_goksis_mavros_desc
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { infantry_officer }
+		}
+	}
+
+	SLA_jermatidis = {
+		name = SLA_jermatidis
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_jermatidis small = GFX_idea_SLA_jermatidis }
+			army = { large = GFX_portrait_SLA_jermatidis small = GFX_idea_SLA_jermatidis }
+		}
+		corps_commander = {
+			desc = SLA_jermatidis_desc
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { infantry_officer }
+		}
+	}
+
+	SLA_lean_midgetidis_slavionas = {
+		name = SLA_lean_midgetidis_slavionas
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_lean_midgetidis_slavionas small = GFX_idea_SLA_lean_midgetidis_slavionas }
+			army = { large = GFX_portrait_SLA_lean_midgetidis_slavionas small = GFX_idea_SLA_lean_midgetidis_slavionas }
+		}
+		corps_commander = {
+			desc = SLA_lean_midgetidis_slavionas_desc
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 4
+			traits = { infantry_officer }
+		}
+	}
+
+	SLA_markos_plierepoulos = {
+		name = SLA_markos_plierepoulos
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_markos_plierepoulos small = GFX_idea_SLA_markos_plierepoulos }
+			army = { large = GFX_portrait_SLA_markos_plierepoulos small = GFX_idea_SLA_markos_plierepoulos }
+		}
+		corps_commander = {
+			desc = SLA_markos_plierepoulos_desc
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 4
+			logistics_skill = 2
+			traits = { infantry_officer }
+		}
+	}
+
+	SLA_ultra_leanstinct_jew_jewson = {
+		name = SLA_ultra_leanstinct_jew_jewson
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_ultra_leanstinct_jew_jewson small = GFX_idea_SLA_ultra_leanstinct_jew_jewson }
+			army = { large = GFX_portrait_SLA_ultra_leanstinct_jew_jewson small = GFX_idea_SLA_ultra_leanstinct_jew_jewson }
+		}
+		advisor = {
+			name = SLA_ultra_leanstinct_jew_jewson
+			desc = SLA_ultra_leanstinct_jew_jewson_desc
+			slot = high_command
+			idea_token = SLA_ultra_leanstinct_jew_jewson
+			cost = 100
+			allowed = { original_tag = SLA }
+			ledger = army
+			available = { has_completed_focus = SLA_staff_college }
+			traits = { SLA_ultra_leanstinct_jew_jewson_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SLA_matthaois_patroklus = {
+		name = SLA_matthaois_patroklus
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_matthaois_patroklus small = GFX_idea_SLA_matthaois_patroklus }
+			army = { large = GFX_portrait_SLA_matthaois_patroklus small = GFX_idea_SLA_matthaois_patroklus }
+		}
+		advisor = {
+			name = SLA_matthaois_patroklus
+			desc = SLA_matthaois_patroklus_desc
+			slot = political_advisor
+			idea_token = SLA_matthaois_patroklus
+			cost = 75
+			allowed = { original_tag = SLA }
+			traits = { SLA_matthaois_patroklus_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SLA_minion_sinson = {
+		name = SLA_minion_sinson
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_minion_sinson small = GFX_idea_SLA_minion_sinson }
+			army = { large = GFX_portrait_SLA_minion_sinson small = GFX_idea_SLA_minion_sinson }
+		}
+		advisor = {
+			name = SLA_minion_sinson
+			desc = SLA_minion_sinson_desc
+			slot = political_advisor
+			idea_token = SLA_minion_sinson
+			cost = 100
+			allowed = { original_tag = SLA }
+			available = { has_completed_focus = SLA_lake_pump_station }
+			traits = { SLA_minion_sinson_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SLA_old_man_papalopoudistri = {
+		name = SLA_old_man_papalopoudistri
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_old_man_papalopoudistri small = GFX_idea_SLA_old_man_papalopoudistri }
+			army = { large = GFX_portrait_SLA_old_man_papalopoudistri small = GFX_idea_SLA_old_man_papalopoudistri }
+		}
+		advisor = {
+			name = SLA_old_man_papalopoudistri
+			desc = SLA_old_man_papalopoudistri_desc
+			slot = navy_chief
+			idea_token = SLA_old_man_papalopoudistri
+			cost = 100
+			allowed = { original_tag = SLA }
+			ledger = navy
+			available = { has_completed_focus = SLA_escort_contracts }
+			traits = { SLA_old_man_papalopoudistri_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SLA_dwanos_petros_johnsonopoulos = {
+		name = SLA_dwanos_petros_johnsonopoulos
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_dwanos_petros_johnsonopoulos small = GFX_idea_SLA_dwanos_petros_johnsonopoulos }
+			army = { large = GFX_portrait_SLA_dwanos_petros_johnsonopoulos small = GFX_idea_SLA_dwanos_petros_johnsonopoulos }
+		}
+		advisor = {
+			name = SLA_dwanos_petros_johnsonopoulos
+			desc = SLA_dwanos_petros_johnsonopoulos_desc
+			slot = army_chief
+			idea_token = SLA_dwanos_petros_johnsonopoulos
+			cost = 100
+			allowed = { original_tag = SLA }
+			ledger = army
+			available = { has_completed_focus = Greek_guard }
+			traits = { SLA_dwanos_petros_johnsonopoulos_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SLA_unknown_animator = {
+		name = SLA_unknown_animator
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_unknown_animator small = GFX_idea_SLA_unknown_animator }
+			army = { large = GFX_portrait_SLA_unknown_animator small = GFX_idea_SLA_unknown_animator }
+		}
+		advisor = {
+			name = SLA_unknown_animator
+			desc = SLA_unknown_animator_desc
+			slot = political_advisor
+			idea_token = SLA_unknown_animator
+			cost = 75
+			allowed = { original_tag = SLA }
+			available = { has_completed_focus = SLA_animal_animation_studio }
+			traits = { SLA_unknown_animator_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

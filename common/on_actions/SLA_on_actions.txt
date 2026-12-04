@@ -1,0 +1,10 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = { tag = SLA }
+				SLA_register_notables = yes
+			}
+		}
+	}
+}

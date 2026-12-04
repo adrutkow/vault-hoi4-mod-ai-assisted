@@ -53,6 +53,7 @@ recruit_character = SLA_evripidis_bakirtris
 recruit_character = SLA_sophoklis_venizelos
 recruit_character = SLA_father_dimistrios
 recruit_character = SLA_georgios_papandreou
+SLA_register_notables = yes
 
 add_ideas = {
 	limited_conscription

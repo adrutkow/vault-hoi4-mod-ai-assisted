@@ -230,6 +230,7 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
+			custom_effect_tooltip = SLA_minion_sinson_unlock_tt
 			47 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = dockyard level = 1 instant_build = yes }
@@ -511,6 +512,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = buy_rights_to_dragonball focus = steal_akira_toriyama }
 		completion_reward = {
+			custom_effect_tooltip = SLA_unknown_animator_unlock_tt
 			add_ideas = SLA_animation_studio
 		}
 		ai_will_do = { factor = 3 }
@@ -599,6 +601,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = build_an_army }
 		completion_reward = {
+			custom_effect_tooltip = SLA_dwanos_petros_johnsonopoulos_unlock_tt
 			division_template = {
 				name = "Greek Guard"
 				regiments = {
@@ -687,6 +690,7 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
+			custom_effect_tooltip = SLA_old_man_papalopoudistri_unlock_tt
 			47 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = dockyard level = 1 instant_build = yes }
@@ -706,6 +710,7 @@ focus_tree = {
 		prerequisite = { focus = SLA_mule_columns }
 		prerequisite = { focus = SLA_guard_munitions }
 		completion_reward = {
+			custom_effect_tooltip = SLA_ultra_leanstinct_jew_jewson_unlock_tt
 			army_experience = 30
 			add_ideas = SLA_staff_college_spirit
 		}

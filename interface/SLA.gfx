@@ -19,4 +19,85 @@ spriteTypes = {
 		name = GFX_focus_SLA_panhellenic_congress
 		texturefile = "gfx/interface/focus_invite_leankingdom.dds"
 	}
+
+	spriteType = {
+		name = GFX_portrait_SLA_goksis_mavros
+		texturefile = "gfx/leaders/SLA/portrait_SLA_goksis_mavros.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_goksis_mavros
+		texturefile = "gfx/interface/SLA/idea_SLA_goksis_mavros.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_jermatidis
+		texturefile = "gfx/leaders/SLA/portrait_SLA_jermatidis.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_jermatidis
+		texturefile = "gfx/interface/SLA/idea_SLA_jermatidis.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_lean_midgetidis_slavionas
+		texturefile = "gfx/leaders/SLA/portrait_SLA_lean_midgetidis_slavionas.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_lean_midgetidis_slavionas
+		texturefile = "gfx/interface/SLA/idea_SLA_lean_midgetidis_slavionas.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_markos_plierepoulos
+		texturefile = "gfx/leaders/SLA/portrait_SLA_markos_plierepoulos.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_markos_plierepoulos
+		texturefile = "gfx/interface/SLA/idea_SLA_markos_plierepoulos.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_ultra_leanstinct_jew_jewson
+		texturefile = "gfx/leaders/SLA/portrait_SLA_ultra_leanstinct_jew_jewson.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_ultra_leanstinct_jew_jewson
+		texturefile = "gfx/interface/SLA/idea_SLA_ultra_leanstinct_jew_jewson.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_matthaois_patroklus
+		texturefile = "gfx/leaders/SLA/portrait_SLA_matthaois_patroklus.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_matthaois_patroklus
+		texturefile = "gfx/interface/SLA/idea_SLA_matthaois_patroklus.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_minion_sinson
+		texturefile = "gfx/leaders/SLA/portrait_SLA_minion_sinson.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_minion_sinson
+		texturefile = "gfx/interface/SLA/idea_SLA_minion_sinson.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_old_man_papalopoudistri
+		texturefile = "gfx/leaders/SLA/portrait_SLA_old_man_papalopoudistri.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_old_man_papalopoudistri
+		texturefile = "gfx/interface/SLA/idea_SLA_old_man_papalopoudistri.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_dwanos_petros_johnsonopoulos
+		texturefile = "gfx/leaders/SLA/portrait_SLA_dwanos_petros_johnsonopoulos.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_dwanos_petros_johnsonopoulos
+		texturefile = "gfx/interface/SLA/idea_SLA_dwanos_petros_johnsonopoulos.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_unknown_animator
+		texturefile = "gfx/leaders/SLA/portrait_SLA_unknown_animator.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_unknown_animator
+		texturefile = "gfx/interface/SLA/idea_SLA_unknown_animator.dds"
+	}
 }

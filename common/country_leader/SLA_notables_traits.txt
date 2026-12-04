@@ -1,0 +1,43 @@
+leader_traits = {
+	SLA_ultra_leanstinct_jew_jewson_trait = {
+		random = no
+		sprite = 13
+		army_org_factor = 0.035
+		training_time_army_factor = -0.055
+	}
+
+	SLA_matthaois_patroklus_trait = {
+		random = no
+		sprite = 13
+		stability_factor = 0.025
+		casualty_trickleback = 0.035
+	}
+
+	SLA_minion_sinson_trait = {
+		random = no
+		sprite = 13
+		production_factory_efficiency_gain_factor = 0.045
+		repair_speed_factor = 0.045
+	}
+
+	SLA_old_man_papalopoudistri_trait = {
+		random = no
+		sprite = 13
+		naval_attrition = -0.065
+		naval_supply_consumption_factor = -0.045
+	}
+
+	SLA_dwanos_petros_johnsonopoulos_trait = {
+		random = no
+		sprite = 13
+		training_time_army_factor = -0.065
+		land_reinforce_rate = 0.02
+	}
+
+	SLA_unknown_animator_trait = {
+		random = no
+		sprite = 13
+		stability_factor = 0.025
+		war_support_factor = 0.03
+	}
+}
