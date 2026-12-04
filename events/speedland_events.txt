@@ -202,6 +202,7 @@ country_event = {
 	id = speedland.30
 	title = speedland.30.t
 	desc = speedland.30.d
+	picture = GFX_report_event_SAL_antonian_immigrants
 	is_triggered_only = yes
 	fire_only_once = yes
 	trigger = {
@@ -216,6 +217,10 @@ country_event = {
 		add_manpower = 4000
 		add_timed_idea = { idea = SPE_antonian_resettlement days = 180 }
 		custom_effect_tooltip = SPE_antonian_welcome_tt
+		if = {
+			limit = { country_exists = SAL }
+			SAL = { country_event = { id = antonland.40 } }
+		}
 		ai_chance = { factor = 4 }
 	}
 
@@ -225,6 +230,13 @@ country_event = {
 		add_political_power = 60
 		add_timed_idea = { idea = SPE_domestic_investment days = 365 }
 		custom_effect_tooltip = SPE_antonian_refuse_tt
+		if = {
+			limit = { country_exists = SAL }
+			SAL = {
+				set_country_flag = SAL_migrant_families_returned
+				country_event = { id = antonland.41 }
+			}
+		}
 		ai_chance = { factor = 1 }
 	}
 }

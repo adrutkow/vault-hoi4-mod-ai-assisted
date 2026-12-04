@@ -1,4 +1,37 @@
 SAL_culture_category = {
+	SAL_publish_gustons_maps = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			has_completed_focus = SAL_draw_the_river_maps
+			NOT = { has_country_flag = SAL_guston_reveal_scheduled }
+		}
+		available = {
+			SAL_cultural_network_open = yes
+			has_idea = SAL_guston
+		}
+		complete_effect = {
+			set_country_flag = SAL_guston_reveal_scheduled
+			country_event = { id = antonland.43 }
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	SAL_pick_the_touring_mascot = {
+		icon = generic_political_discourse
+		cost = 15
+		visible = {
+			has_completed_focus = SAL_reopen_playhouses
+			NOT = { has_country_flag = SAL_touring_mascot_selected }
+		}
+		available = { SAL_cultural_network_open = yes }
+		complete_effect = {
+			set_country_flag = SAL_touring_mascot_selected
+			country_event = { id = antonland.44 }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
 	SAL_book_the_village_matinees = {
 		icon = generic_political_discourse
 		cost = 10

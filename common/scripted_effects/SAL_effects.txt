@@ -17,6 +17,10 @@ SAL_update_cultural_reach = {
 			limit = { any_other_country = { SAL_active_exchange_partner = yes } }
 			add_to_variable = { var = SAL_cultural_reach value = 1 }
 		}
+		if = {
+			limit = { has_idea = SAL_don_jone }
+			add_to_variable = { var = SAL_cultural_reach value = 1 }
+		}
 		clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
 	}
 }

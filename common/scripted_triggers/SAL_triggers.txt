@@ -5,6 +5,24 @@ SAL_moscow_open = {
 	controls_state = 219
 }
 
+SAL_migrant_families_home = {
+	OR = {
+		has_country_flag = SAL_migrant_families_returned
+		has_completed_focus = SAL_seats_for_returning_families
+		AND = {
+			country_exists = SPE
+			SPE = { has_country_flag = SPE_antonian_immigration_refused }
+		}
+	}
+	NOT = { SPE = { has_country_flag = SPE_antonian_immigrants_welcomed } }
+}
+
+SAL_court_succession_open = {
+	has_capitulated = no
+	has_government = fascism
+	has_country_leader = { character = SAL_anton ruling_only = yes }
+}
+
 SAL_provincial_venues_open = {
 	tag = SAL
 	has_capitulated = no

@@ -65,6 +65,7 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
+			custom_effect_tooltip = SAL_calf_mascots_unlock_tt
 			add_stability = 0.025
 			add_to_variable = { var = SAL_cultural_reach value = 5 }
 			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
@@ -265,6 +266,7 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
+			custom_effect_tooltip = SAL_anton_i_unlock_tt
 			if = {
 				limit = { NOT = { has_character = SAL_israel_pedir } }
 				recruit_character = SAL_israel_pedir
@@ -396,6 +398,7 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
+			custom_effect_tooltip = SAL_vova_unlock_tt
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SAL }
 			army_experience = 8
 			custom_effect_tooltip = SAL_field_broadcasts_tt
@@ -640,6 +643,7 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
+			custom_effect_tooltip = SAL_heatworth_unlock_tt
 			205 = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
@@ -715,6 +719,7 @@ focus_tree = {
 		prerequisite = { focus = SAL_moscow_smolensk_line focus = SAL_tver_grain_lifts }
 		search_filters = { FOCUS_FILTER_RESEARCH }
 		completion_reward = {
+			custom_effect_tooltip = SAL_jewson_unlock_tt
 			custom_effect_tooltip = SAL_scholarships_tt
 			add_to_variable = { var = SAL_cultural_reach value = 5 }
 			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
@@ -740,6 +745,7 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
+			custom_effect_tooltip = SAL_goldus_unlock_tt
 			subtract_from_variable = { var = SAL_cultural_reach value = 30 }
 			add_research_slot = 1
 		}
@@ -779,6 +785,7 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
+			custom_effect_tooltip = SAL_thomas_unlock_tt
 			add_ideas = SAL_portable_repair_kits
 			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SAL }
 		}
@@ -914,6 +921,7 @@ focus_tree = {
 		prerequisite = { focus = SAL_saddle_the_rail_guard }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
+			custom_effect_tooltip = SAL_guston_unlock_tt
 			set_technology = { tech_support = 1 tech_recon = 1 }
 			army_experience = 15
 		}
@@ -965,6 +973,7 @@ focus_tree = {
 		prerequisite = { focus = SAL_staff_tver_junction focus = SAL_draw_the_river_maps }
 		search_filters = { FOCUS_FILTER_ARMY_XP }
 		completion_reward = {
+			custom_effect_tooltip = SAL_ajonjon_unlock_tt
 			add_ideas = SAL_regional_field_staff
 			army_experience = 20
 			custom_effect_tooltip = SAL_zhuravlev_tt
@@ -1342,6 +1351,7 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
+			custom_effect_tooltip = SAL_don_jone_unlock_tt
 			add_political_power = 30
 			add_to_variable = { var = SAL_cultural_reach value = 6 }
 			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
@@ -1501,12 +1511,12 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		bypass = {
-			country_exists = SPE
-			SPE = {
-			    OR = {
-			        has_country_flag = SPE_antonian_immigrants_welcomed
-			        has_country_flag = SPE_antonian_immigration_refused
-			    }
+			OR = {
+				SAL_migrant_families_home = yes
+				AND = {
+					country_exists = SPE
+					SPE = { has_country_flag = SPE_antonian_immigrants_welcomed }
+				}
 			}
 		}
 		completion_reward = {
@@ -1544,11 +1554,12 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_STABILITY }
 		available = {
 			SAL_cultural_network_open = yes
-			country_exists = SPE
-			SPE = { has_country_flag = SPE_antonian_immigration_refused }
+			SAL_migrant_families_home = yes
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
+			SAL_register_home_antoshkin = yes
+			custom_effect_tooltip = SAL_antoshkin_home_unlock_tt
 			add_stability = 0.02
 			add_to_variable = { var = SAL_cultural_reach value = 7 }
 			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
@@ -1816,6 +1827,22 @@ focus_tree = {
 	}
 
 	# Political follow-through
+
+	focus = {
+		id = SAL_hear_anton_the_second
+		icon = GFX_goal_generic_national_unity
+		x = 52
+		y = 4
+		cost = 4
+		prerequisite = { focus = SAL_bind_the_provincial_patronage }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SAL_court_succession_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			country_event = { id = antonland.42 }
+		}
+		ai_will_do = { factor = 2 }
+	}
 
 	focus = {
 		id = SAL_license_the_state_ensemble

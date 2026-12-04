@@ -56,4 +56,149 @@ spriteTypes = {
 		name = GFX_idea_SAL_nika
 		texturefile = "gfx/interface/SAL/idea_SAL_nika.dds"
 	}
+
+	spriteType = {
+		name = GFX_SAL_anton_i
+		texturefile = "gfx/leaders/SAL/portrait_SAL_anton_i.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_anton_i
+		texturefile = "gfx/interface/SAL/idea_SAL_anton_i.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_guston
+		texturefile = "gfx/leaders/SAL/portrait_SAL_guston.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_guston
+		texturefile = "gfx/interface/SAL/idea_SAL_guston.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_vova
+		texturefile = "gfx/leaders/SAL/portrait_SAL_vova.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_vova
+		texturefile = "gfx/interface/SAL/idea_SAL_vova.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_village_elder
+		texturefile = "gfx/leaders/SAL/portrait_SAL_village_elder.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_village_elder
+		texturefile = "gfx/interface/SAL/idea_SAL_village_elder.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_lukas
+		texturefile = "gfx/leaders/SAL/portrait_SAL_lukas.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_lukas
+		texturefile = "gfx/interface/SAL/idea_SAL_lukas.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_ajonjon
+		texturefile = "gfx/leaders/SAL/portrait_SAL_ajonjon.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_ajonjon
+		texturefile = "gfx/interface/SAL/idea_SAL_ajonjon.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_andrew
+		texturefile = "gfx/leaders/SAL/portrait_SAL_andrew.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_andrew
+		texturefile = "gfx/interface/SAL/idea_SAL_andrew.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_anton_ii
+		texturefile = "gfx/leaders/SAL/portrait_SAL_anton_ii.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_anton_ii
+		texturefile = "gfx/interface/SAL/idea_SAL_anton_ii.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_don_jone
+		texturefile = "gfx/leaders/SAL/portrait_SAL_don_jone.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_don_jone
+		texturefile = "gfx/interface/SAL/idea_SAL_don_jone.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_goldus
+		texturefile = "gfx/leaders/SAL/portrait_SAL_goldus.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_goldus
+		texturefile = "gfx/interface/SAL/idea_SAL_goldus.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_heatworth
+		texturefile = "gfx/leaders/SAL/portrait_SAL_heatworth.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_heatworth
+		texturefile = "gfx/interface/SAL/idea_SAL_heatworth.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_jew_jewson
+		texturefile = "gfx/leaders/SAL/portrait_SAL_jew_jewson.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_jew_jewson
+		texturefile = "gfx/interface/SAL/idea_SAL_jew_jewson.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_mikael
+		texturefile = "gfx/leaders/SAL/portrait_SAL_mikael.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_mikael
+		texturefile = "gfx/interface/SAL/idea_SAL_mikael.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_neegus
+		texturefile = "gfx/leaders/SAL/portrait_SAL_neegus.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_neegus
+		texturefile = "gfx/interface/SAL/idea_SAL_neegus.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_thomas
+		texturefile = "gfx/leaders/SAL/portrait_SAL_thomas.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_thomas
+		texturefile = "gfx/interface/SAL/idea_SAL_thomas.dds"
+	}
+	spriteType = {
+		name = GFX_SAL_antoshkin_home
+		texturefile = "gfx/leaders/SAL/portrait_SAL_antoshkin_home.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_antoshkin_home
+		texturefile = "gfx/interface/SAL/idea_SAL_antoshkin_home.dds"
+	}
+	spriteType = {
+		name = GFX_report_event_SAL_antonian_immigrants
+		texturefile = "gfx/interface/SAL/event_SAL_antonian_immigrants.dds"
+	}
+	spriteType = {
+		name = GFX_report_event_SAL_anton_ii
+		texturefile = "gfx/interface/SAL/event_SAL_anton_ii.dds"
+	}
+	spriteType = {
+		name = GFX_report_event_SAL_guston
+		texturefile = "gfx/interface/SAL/event_SAL_guston.dds"
+	}
+	spriteType = {
+		name = GFX_report_event_SAL_antoshkin_letter
+		texturefile = "gfx/interface/SAL/event_SAL_antoshkin_letter.dds"
+	}
 }

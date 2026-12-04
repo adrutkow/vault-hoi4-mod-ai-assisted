@@ -1,5 +1,15 @@
 ideas = {
 	country = {
+		SAL_explorers_detours = {
+			picture = SAL_guston
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.035
+				supply_consumption_factor = -0.03
+			}
+		}
+
 		SAL_workshop_gaps = {
 			picture = generic_goods_red_bonus
 			removal_cost = -1

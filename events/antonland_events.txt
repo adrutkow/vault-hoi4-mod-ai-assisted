@@ -286,6 +286,7 @@ country_event = {
 	id = antonland.20
 	title = antonland.20.t
 	desc = antonland.20.d
+	picture = GFX_report_event_SAL_antoshkin_letter
 	is_triggered_only = yes
 	timeout_days = 14
 	trigger = { tag = SPE }
@@ -391,5 +392,117 @@ country_event = {
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = BIT }
 		}
 		ai_chance = { factor = 5 }
+	}
+}
+
+country_event = {
+	id = antonland.40
+	title = antonland.40.t
+	desc = antonland.40.d
+	picture = GFX_report_event_SAL_antonian_immigrants
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = antonland.40.a
+		if = {
+			limit = { SAL_cultural_network_open = yes }
+			add_to_variable = { var = SAL_cultural_reach value = 5 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+	}
+}
+
+country_event = {
+	id = antonland.41
+	title = antonland.41.t
+	desc = antonland.41.d
+	picture = GFX_report_event_SAL_antonian_immigrants
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = { name = antonland.41.a }
+}
+
+country_event = {
+	id = antonland.42
+	title = antonland.42.t
+	desc = antonland.42.d
+	picture = GFX_report_event_SAL_anton_ii
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = antonland.42.b
+		add_stability = 0.02
+		ai_chance = { factor = 4 }
+	}
+
+	option = {
+		name = antonland.42.a
+		trigger = { SAL_court_succession_open = yes }
+		if = {
+			limit = { NOT = { has_character = SAL_anton_ii } }
+			recruit_character = SAL_anton_ii
+		}
+		promote_character = SAL_anton_ii
+		add_war_support = 0.02
+		ai_chance = { factor = 2 }
+	}
+}
+
+country_event = {
+	id = antonland.43
+	title = antonland.43.t
+	desc = antonland.43.d
+	picture = GFX_report_event_SAL_guston
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = antonland.43.a
+		add_timed_idea = { idea = SAL_explorers_detours days = 180 }
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SAL }
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+
+	option = {
+		name = antonland.43.b
+		add_stability = 0.02
+		add_to_variable = { var = SAL_cultural_reach value = 10 }
+		clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		ai_chance = { factor = 3 }
+	}
+}
+
+country_event = {
+	id = antonland.44
+	title = antonland.44.t
+	desc = antonland.44.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = antonland.44.a
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SAL }
+		add_to_variable = { var = SAL_cultural_reach value = 7 }
+		clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = antonland.44.b
+		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 65 producer = SAL }
+		add_to_variable = { var = SAL_cultural_reach value = 5 }
+		clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		ai_chance = { factor = 3 }
 	}
 }

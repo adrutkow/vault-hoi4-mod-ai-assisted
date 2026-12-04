@@ -3,6 +3,7 @@ on_actions = {
 		effect = {
 			if = {
 				limit = { tag = SAL }
+				SAL_register_provincial_notables = yes
 				SAL_update_cultural_reach = yes
 			}
 		}

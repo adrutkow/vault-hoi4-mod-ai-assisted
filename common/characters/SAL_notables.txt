@@ -1,0 +1,299 @@
+characters = {
+	SAL_anton_i = {
+		name = SAL_anton_i
+		portraits = {
+			civilian = { large = GFX_SAL_anton_i small = GFX_idea_SAL_anton_i }
+			army = { large = GFX_SAL_anton_i small = GFX_idea_SAL_anton_i }
+		}
+		advisor = {
+			name = SAL_anton_i
+			desc = SAL_anton_i_desc
+			slot = political_advisor
+			idea_token = SAL_anton_i
+			cost = 100
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_archive_of_antonland }
+			traits = { SAL_founding_director }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_guston = {
+		name = SAL_guston
+		portraits = {
+			civilian = { large = GFX_SAL_guston small = GFX_idea_SAL_guston }
+			army = { large = GFX_SAL_guston small = GFX_idea_SAL_guston }
+		}
+		advisor = {
+			name = SAL_guston
+			desc = SAL_guston_desc
+			slot = political_advisor
+			idea_token = SAL_guston
+			cost = 100
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_draw_the_river_maps }
+			traits = { SAL_backroad_explorer }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_vova = {
+		name = SAL_vova
+		portraits = {
+			civilian = { large = GFX_SAL_vova small = GFX_idea_SAL_vova }
+			army = { large = GFX_SAL_vova small = GFX_idea_SAL_vova }
+		}
+		advisor = {
+			name = SAL_vova
+			desc = SAL_vova_desc
+			slot = political_advisor
+			idea_token = SAL_vova
+			cost = 75
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_field_broadcast_vans }
+			traits = { SAL_broadcast_apprentice }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_village_elder = {
+		name = SAL_village_elder
+		portraits = {
+			civilian = { large = GFX_SAL_village_elder small = GFX_idea_SAL_village_elder }
+			army = { large = GFX_SAL_village_elder small = GFX_idea_SAL_village_elder }
+		}
+		advisor = {
+			name = SAL_village_elder
+			desc = SAL_village_elder_desc
+			slot = political_advisor
+			idea_token = SAL_village_elder
+			cost = 75
+			allowed = { original_tag = SAL }
+			traits = { SAL_village_assembly_organizer }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_lukas = {
+		name = SAL_lukas
+		portraits = {
+			civilian = { large = GFX_SAL_lukas small = GFX_idea_SAL_lukas }
+			army = { large = GFX_SAL_lukas small = GFX_idea_SAL_lukas }
+		}
+		corps_commander = {
+			desc = SAL_lukas_desc
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { infantry_officer trait_cautious }
+		}
+	}
+
+	SAL_ajonjon = {
+		name = SAL_ajonjon
+		portraits = {
+			civilian = { large = GFX_SAL_ajonjon small = GFX_idea_SAL_ajonjon }
+			army = { large = GFX_SAL_ajonjon small = GFX_idea_SAL_ajonjon }
+		}
+		advisor = {
+			name = SAL_ajonjon
+			desc = SAL_ajonjon_desc
+			slot = army_chief
+			ledger = army
+			idea_token = SAL_ajonjon
+			cost = 100
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_arm_the_regional_staff }
+			traits = { SAL_reserve_tactician }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_andrew = {
+		name = SAL_andrew
+		portraits = {
+			civilian = { large = GFX_SAL_andrew small = GFX_idea_SAL_andrew }
+			army = { large = GFX_SAL_andrew small = GFX_idea_SAL_andrew }
+		}
+		advisor = {
+			name = SAL_andrew
+			desc = SAL_andrew_desc
+			slot = political_advisor
+			idea_token = SAL_andrew
+			cost = 75
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_reopen_playhouses }
+			traits = { SAL_ribboned_inspector }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_anton_ii = {
+		name = SAL_anton_ii
+		portraits = {
+			civilian = { large = GFX_SAL_anton_ii small = GFX_idea_SAL_anton_ii }
+			army = { large = GFX_SAL_anton_ii small = GFX_idea_SAL_anton_ii }
+		}
+		country_leader = {
+			desc = SAL_anton_ii_desc
+			ideology = fascism_ideology
+			traits = { SAL_patron_of_the_field_companies }
+		}
+	}
+
+	SAL_don_jone = {
+		name = SAL_don_jone
+		portraits = {
+			civilian = { large = GFX_SAL_don_jone small = GFX_idea_SAL_don_jone }
+			army = { large = GFX_SAL_don_jone small = GFX_idea_SAL_don_jone }
+		}
+		advisor = {
+			name = SAL_don_jone
+			desc = SAL_don_jone_desc
+			slot = political_advisor
+			idea_token = SAL_don_jone
+			cost = 100
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_send_the_show_abroad }
+			traits = { SAL_international_bookings_agent }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_goldus = {
+		name = SAL_goldus
+		portraits = {
+			civilian = { large = GFX_SAL_goldus small = GFX_idea_SAL_goldus }
+			army = { large = GFX_SAL_goldus small = GFX_idea_SAL_goldus }
+		}
+		advisor = {
+			name = SAL_goldus
+			desc = SAL_goldus_desc
+			slot = political_advisor
+			idea_token = SAL_goldus
+			cost = 100
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_polytechnic_by_the_studios }
+			traits = { SAL_precision_fitter }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_heatworth = {
+		name = SAL_heatworth
+		portraits = {
+			civilian = { large = GFX_SAL_heatworth small = GFX_idea_SAL_heatworth }
+			army = { large = GFX_SAL_heatworth small = GFX_idea_SAL_heatworth }
+		}
+		advisor = {
+			name = SAL_heatworth
+			desc = SAL_heatworth_desc
+			slot = high_command
+			ledger = army
+			idea_token = SAL_heatworth
+			cost = 100
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_depot_jobs_for_kaluga }
+			traits = { SAL_heated_depot_foreman }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_jew_jewson = {
+		name = SAL_jew_jewson
+		portraits = {
+			civilian = { large = GFX_SAL_jew_jewson small = GFX_idea_SAL_jew_jewson }
+			army = { large = GFX_SAL_jew_jewson small = GFX_idea_SAL_jew_jewson }
+		}
+		advisor = {
+			name = SAL_jew_jewson
+			desc = SAL_jew_jewson_desc
+			slot = political_advisor
+			idea_token = SAL_jew_jewson
+			cost = 100
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_reading_rooms_by_post }
+			traits = { SAL_reading_room_keeper }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_mikael = {
+		name = SAL_mikael
+		portraits = {
+			civilian = { large = GFX_SAL_mikael small = GFX_idea_SAL_mikael }
+			army = { large = GFX_SAL_mikael small = GFX_idea_SAL_mikael }
+		}
+		corps_commander = {
+			desc = SAL_mikael_desc
+			skill = 3
+			attack_skill = 4
+			defense_skill = 2
+			planning_skill = 2
+			logistics_skill = 2
+			traits = { infantry_officer }
+		}
+	}
+
+	SAL_neegus = {
+		name = SAL_neegus
+		portraits = {
+			civilian = { large = GFX_SAL_neegus small = GFX_idea_SAL_neegus }
+			army = { large = GFX_SAL_neegus small = GFX_idea_SAL_neegus }
+		}
+		advisor = {
+			name = SAL_neegus
+			desc = SAL_neegus_desc
+			slot = political_advisor
+			idea_token = SAL_neegus
+			cost = 75
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_reopen_playhouses }
+			traits = { SAL_convoy_mascot }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_thomas = {
+		name = SAL_thomas
+		portraits = {
+			civilian = { large = GFX_SAL_thomas small = GFX_idea_SAL_thomas }
+			army = { large = GFX_SAL_thomas small = GFX_idea_SAL_thomas }
+		}
+		advisor = {
+			name = SAL_thomas
+			desc = SAL_thomas_desc
+			slot = political_advisor
+			idea_token = SAL_thomas
+			cost = 100
+			allowed = { original_tag = SAL }
+			available = { has_completed_focus = SAL_spare_parts_for_every_train }
+			traits = { SAL_railway_stores_foreman }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_antoshkin_home = {
+		name = SAL_antoshkin_home
+		portraits = {
+			civilian = { large = GFX_SAL_antoshkin_home small = GFX_idea_SAL_antoshkin_home }
+			army = { large = GFX_SAL_antoshkin_home small = GFX_idea_SAL_antoshkin_home }
+		}
+		advisor = {
+			name = SAL_antoshkin_home
+			desc = SAL_antoshkin_home_desc
+			slot = political_advisor
+			idea_token = SAL_antoshkin_home
+			cost = 100
+			allowed = { original_tag = SAL }
+			available = {
+				has_completed_focus = SAL_seats_for_returning_families
+				has_completed_focus = SAL_apprentice_schools
+			}
+			traits = { SAL_provincial_mechanic }
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

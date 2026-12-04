@@ -1,0 +1,40 @@
+# Add the native roster in 1936 and once when loading an older campaign.
+SAL_register_provincial_notables = {
+	if = {
+		limit = { NOT = { has_country_flag = SAL_provincial_notables_registered } }
+		recruit_character = SAL_anton_i
+		recruit_character = SAL_guston
+		recruit_character = SAL_vova
+		recruit_character = SAL_village_elder
+		recruit_character = SAL_lukas
+		recruit_character = SAL_ajonjon
+		recruit_character = SAL_andrew
+		recruit_character = SAL_don_jone
+		recruit_character = SAL_goldus
+		recruit_character = SAL_heatworth
+		recruit_character = SAL_jew_jewson
+		recruit_character = SAL_mikael
+		recruit_character = SAL_neegus
+		recruit_character = SAL_thomas
+
+		if = {
+			limit = { SAL_migrant_families_home = yes }
+			set_country_flag = SAL_migrant_families_returned
+		}
+		if = {
+			limit = { has_completed_focus = SAL_seats_for_returning_families }
+			SAL_register_home_antoshkin = yes
+		}
+		set_country_flag = SAL_provincial_notables_registered
+	}
+}
+
+SAL_register_home_antoshkin = {
+	if = {
+		limit = {
+			SAL_migrant_families_home = yes
+			NOT = { has_character = SAL_antoshkin_home }
+		}
+		recruit_character = SAL_antoshkin_home
+	}
+}
