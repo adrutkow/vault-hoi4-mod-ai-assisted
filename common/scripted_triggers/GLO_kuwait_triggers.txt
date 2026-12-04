@@ -1,0 +1,67 @@
+# Evaluated from Riga at the point of offer and again before ratification.
+GLO_kuwait_can_fund_accord = {
+	GLO_home_port_open = yes
+	is_subject = no
+	check_variable = { GLO_trade_reserves > 29 }
+}
+
+# The country able to release Kuwait or transfer its subject agreement.
+GLO_kuwait_authority_available = {
+	has_capitulated = no
+	NOT = { has_war_with = GLO }
+}
+
+GLO_can_release_kuwait = {
+	NOT = { country_exists = KUW }
+	GLO_kuwait_authority_available = yes
+	owns_state = 656
+	controls_state = 656
+	656 = { is_core_of = KUW is_capital = no }
+	# A colonial release covers Kuwait alone, even if another mod adds cores.
+	NOT = {
+		any_owned_state = {
+			is_core_of = KUW
+			NOT = { state = 656 }
+		}
+	}
+}
+
+GLO_kuwait_government_available = {
+	tag = KUW
+	owns_state = 656
+	controls_state = 656
+	has_capitulated = no
+	has_war = no
+	is_faction_leader = no
+	NOT = { is_subject_of = GLO }
+}
+
+GLO_can_propose_kuwait_protectorate = {
+	GLO_kuwait_can_fund_accord = yes
+	NOT = { has_country_flag = GLO_kuwait_offer_cooldown }
+	if = {
+		limit = { country_exists = KUW }
+		KUW = {
+			GLO_kuwait_government_available = yes
+			if = {
+				limit = { is_subject = yes }
+				OVERLORD = { GLO_kuwait_authority_available = yes }
+			}
+		}
+	}
+	else = { 656 = { owner = { GLO_can_release_kuwait = yes } } }
+}
+
+GLO_kuwait_shipping_open = {
+	GLO_home_port_open = yes
+	country_exists = KUW
+	KUW = {
+		is_subject_of = GLO
+		owns_state = 656
+		controls_state = 656
+		has_capitulated = no
+		NOT = { has_war_with = GLO }
+		NOT = { is_embargoing = GLO }
+		NOT = { is_embargoed_by = GLO }
+	}
+}

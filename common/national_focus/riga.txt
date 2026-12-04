@@ -8,6 +8,7 @@ focus_tree = {
 	initial_show_position = { focus = GLO_register_manifests }
 	continuous_focus_position = { x = 70 y = 1160 }
 	shortcut = { name = GLO_jump_trade target = GLO_register_manifests }
+	shortcut = { name = GLO_jump_kuwait target = GLO_a_home_on_the_gulf }
 	shortcut = { name = GLO_jump_joint_projects target = GLO_parts_inspection_desk }
 	shortcut = { name = GLO_jump_guard target = GLO_secure_the_quays }
 	shortcut = { name = GLO_jump_politics target = GLO_call_the_harbor_council }
@@ -441,6 +442,95 @@ focus_tree = {
 			custom_effect_tooltip = DUB_GLO_signal_renewal_tt
 		}
 		ai_will_do = { factor = 4 }
+	}
+
+	# Kuwait and the Gulf oil route
+
+	focus = {
+		id = GLO_a_home_on_the_gulf
+		icon = GFX_focus_GLO_port_charter
+		x = 1
+		y = 3
+		cost = 4
+		prerequisite = { focus = GLO_silk_road_trading }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 25
+			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = GLO }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_the_kuwait_protectorate
+		icon = GFX_focus_GLO_port_charter
+		x = 1
+		y = 4
+		cost = 5
+		prerequisite = { focus = GLO_a_home_on_the_gulf }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { GLO_home_port_open = yes is_subject = no }
+		cancel_if_invalid = yes
+		completion_reward = {
+			unlock_decision_category_tooltip = GLO_kuwait_category
+			custom_effect_tooltip = GLO_kuwait_offer_reward_tt
+			hidden_effect = {
+				if = {
+					limit = { GLO_can_propose_kuwait_protectorate = yes }
+					GLO_send_kuwait_offer = yes
+				}
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GLO_develop_burgan
+		icon = GFX_goal_generic_oil_refinery
+		x = 1
+		y = 5
+		cost = 5
+		prerequisite = { focus = GLO_the_kuwait_protectorate }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GLO_kuwait_protectorate_required_tt
+				GLO_kuwait_shipping_open = yes
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			656 = {
+				add_resource = { type = oil amount = 12 }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GLO_the_burgan_tanker_run
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 1
+		y = 6
+		cost = 5
+		prerequisite = { focus = GLO_develop_burgan }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GLO_kuwait_protectorate_required_tt
+				GLO_kuwait_shipping_open = yes
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = GLO }
+			custom_effect_tooltip = GLO_burgan_tanker_reward_tt
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	# The guard and the convoy fleet

@@ -4,6 +4,13 @@ on_actions = {
 			if = {
 				limit = { tag = GLO }
 				GLO_update_trade_ledger = yes
+				if = {
+					limit = {
+						has_completed_focus = GLO_the_burgan_tanker_run
+						GLO_kuwait_shipping_open = yes
+					}
+					add_fuel = 250
+				}
 			}
 		}
 	}

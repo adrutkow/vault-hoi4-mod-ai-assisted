@@ -1,0 +1,45 @@
+GLO_kuwait_category = {
+	GLO_propose_kuwait_protectorate = {
+		icon = generic_industry
+		cost = 0
+		visible = { NOT = { KUW = { is_subject_of = GLO } } }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GLO_kuwait_offer_conditions_tt
+				GLO_can_propose_kuwait_protectorate = yes
+			}
+		}
+		complete_effect = {
+			custom_effect_tooltip = GLO_kuwait_send_offer_tt
+			hidden_effect = { GLO_send_kuwait_offer = yes }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	GLO_divert_burgan_tankers = {
+		icon = generic_industry
+		cost = 0
+		days_re_enable = 120
+		visible = { has_completed_focus = GLO_the_burgan_tanker_run }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GLO_kuwait_protectorate_required_tt
+				GLO_kuwait_shipping_open = yes
+			}
+			custom_trigger_tooltip = {
+				tooltip = GLO_kuwait_reserves_15_tt
+				check_variable = { GLO_trade_reserves > 14 }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = GLO_trade_reserves value = 15 }
+			656 = { add_resource = { type = oil amount = -6 days = 120 } }
+			808 = { add_resource = { type = oil amount = 6 days = 120 } }
+			add_fuel = 1500
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 check_variable = { GLO_trade_reserves < 40 } }
+		}
+	}
+}

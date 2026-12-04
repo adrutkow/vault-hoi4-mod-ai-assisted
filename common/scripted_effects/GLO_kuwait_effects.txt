@@ -1,0 +1,41 @@
+# Called from Riga after the offer requirements have been checked.
+GLO_send_kuwait_offer = {
+	set_country_flag = { flag = GLO_kuwait_offer_cooldown value = 1 days = 90 }
+	if = {
+		limit = { country_exists = KUW }
+		KUW = { country_event = { id = riga_kuwait.1 } }
+	}
+	else = {
+		656 = { owner = { country_event = { id = riga_kuwait.2 } } }
+	}
+}
+
+# Called from Riga after Kuwait has agreed or the state has been released.
+GLO_install_kuwait_protectorate = {
+	if = {
+		limit = {
+			KUW = {
+				owns_state = 656
+				controls_state = 656
+				OR = { is_subject = no is_subject_of = GLO }
+			}
+		}
+		if = {
+			limit = { KUW = { is_subject = no } }
+			KUW = {
+				if = {
+					limit = { is_in_faction = yes NOT = { is_in_faction_with = GLO } }
+					leave_faction = yes
+				}
+			}
+			puppet = { target = KUW end_wars = no end_civil_wars = no }
+		}
+	}
+	if = {
+		limit = { KUW = { is_subject_of = GLO owns_state = 656 controls_state = 656 } }
+		subtract_from_variable = { var = GLO_trade_reserves value = 30 }
+		KUW = { add_stability = 0.05 }
+		country_event = { id = riga_kuwait.3 }
+	}
+	else = { country_event = { id = riga_kuwait.4 } }
+}

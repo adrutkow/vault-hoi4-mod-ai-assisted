@@ -1,0 +1,101 @@
+add_namespace = riga_kuwait
+
+# When Kuwait already exists, its government has the first say.
+country_event = {
+	id = riga_kuwait.1
+	title = riga_kuwait.1.t
+	desc = riga_kuwait.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = KUW }
+
+	option = {
+		name = riga_kuwait.1.b
+		GLO = { country_event = { id = riga_kuwait.4 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = riga_kuwait.1.a
+		trigger = {
+			GLO_kuwait_government_available = yes
+			GLO = { GLO_kuwait_can_fund_accord = yes }
+			if = {
+				limit = { is_subject = yes }
+				OVERLORD = { GLO_kuwait_authority_available = yes }
+			}
+		}
+		if = {
+			limit = { is_subject = yes }
+			set_country_flag = { flag = GLO_kuwait_local_consent value = 1 days = 21 }
+			OVERLORD = { country_event = { id = riga_kuwait.2 } }
+		}
+		else = { GLO = { GLO_install_kuwait_protectorate = yes } }
+		ai_chance = { factor = 12 }
+	}
+}
+
+# The administrator or existing overlord must consent before handing over Kuwait.
+country_event = {
+	id = riga_kuwait.2
+	title = riga_kuwait.2.t
+	desc = riga_kuwait.2.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = riga_kuwait.2.b
+		GLO = { country_event = { id = riga_kuwait.4 } }
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = riga_kuwait.2.a
+		trigger = {
+			GLO = { GLO_kuwait_can_fund_accord = yes }
+			OR = {
+				GLO_can_release_kuwait = yes
+				AND = {
+					GLO_kuwait_authority_available = yes
+					country_exists = KUW
+					KUW = {
+						GLO_kuwait_government_available = yes
+						is_subject_of = ROOT
+						has_country_flag = GLO_kuwait_local_consent
+					}
+				}
+			}
+		}
+		if = {
+			limit = { NOT = { country_exists = KUW } }
+			release_puppet = KUW
+		}
+		if = {
+			limit = { NOT = { tag = GLO } KUW = { is_subject_of = ROOT } }
+			end_puppet = KUW
+			add_political_power = 25
+		}
+		GLO = { GLO_install_kuwait_protectorate = yes }
+		ai_chance = { factor = 12 }
+	}
+}
+
+country_event = {
+	id = riga_kuwait.3
+	title = riga_kuwait.3.t
+	desc = riga_kuwait.3.d
+	is_triggered_only = yes
+	trigger = { tag = GLO }
+
+	option = { name = riga_kuwait.3.a }
+}
+
+country_event = {
+	id = riga_kuwait.4
+	title = riga_kuwait.4.t
+	desc = riga_kuwait.4.d
+	is_triggered_only = yes
+	trigger = { tag = GLO }
+
+	option = { name = riga_kuwait.4.a }
+}
