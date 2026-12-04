@@ -1103,11 +1103,18 @@ focus_tree = {
 		available = {
 			SLA_vault_pact_open = yes
 			country_exists = SAL
-			SAL = { SLA_can_join_vault_pact = yes }
+			SAL = { SLA_can_receive_vault_pact_invite = yes }
+		}
+		bypass = {
+			has_completed_focus = vault_pact
+			has_country_flag = SLA_founded_vault_pact
+			is_faction_leader = yes
+			country_exists = SAL
+			SAL = { is_in_faction_with = SLA }
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
-			SAL = { country_event = { id = lean_kingdom.20 } }
+			SAL = { SLA_send_vault_pact_invitation = yes }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -1122,11 +1129,18 @@ focus_tree = {
 		available = {
 			SLA_vault_pact_open = yes
 			country_exists = SPO
-			SPO = { SLA_can_join_vault_pact = yes }
+			SPO = { SLA_can_receive_vault_pact_invite = yes }
+		}
+		bypass = {
+			has_completed_focus = vault_pact
+			has_country_flag = SLA_founded_vault_pact
+			is_faction_leader = yes
+			country_exists = SPO
+			SPO = { is_in_faction_with = SLA }
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
-			SPO = { country_event = { id = lean_kingdom.20 } }
+			SPO = { SLA_send_vault_pact_invitation = yes }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -1141,11 +1155,18 @@ focus_tree = {
 		available = {
 			SLA_vault_pact_open = yes
 			country_exists = GOG
-			GOG = { SLA_can_join_vault_pact = yes }
+			GOG = { SLA_can_receive_vault_pact_invite = yes }
+		}
+		bypass = {
+			has_completed_focus = vault_pact
+			has_country_flag = SLA_founded_vault_pact
+			is_faction_leader = yes
+			country_exists = GOG
+			GOG = { is_in_faction_with = SLA }
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
-			GOG = { country_event = { id = lean_kingdom.20 } }
+			GOG = { SLA_send_vault_pact_invitation = yes }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -1160,11 +1181,99 @@ focus_tree = {
 		available = {
 			SLA_vault_pact_open = yes
 			country_exists = GLO
-			GLO = { SLA_can_join_vault_pact = yes }
+			GLO = { SLA_can_receive_vault_pact_invite = yes }
+		}
+		bypass = {
+			has_completed_focus = vault_pact
+			has_country_flag = SLA_founded_vault_pact
+			is_faction_leader = yes
+			country_exists = GLO
+			GLO = { is_in_faction_with = SLA }
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
-			GLO = { country_event = { id = lean_kingdom.20 } }
+			GLO = { SLA_send_vault_pact_invitation = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_invite_speedland
+		icon = GFX_goal_generic_major_alliance
+		x = 60
+		y = 4
+		cost = 4
+		prerequisite = { focus = vault_pact }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SLA_vault_pact_open = yes
+			country_exists = SPE
+			SPE = { SLA_can_receive_vault_pact_invite = yes }
+		}
+		bypass = {
+			has_completed_focus = vault_pact
+			has_country_flag = SLA_founded_vault_pact
+			is_faction_leader = yes
+			country_exists = SPE
+			SPE = { is_in_faction_with = SLA }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			SPE = { SLA_send_vault_pact_invitation = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_invite_dubstepland
+		icon = GFX_goal_generic_major_alliance
+		x = 63
+		y = 4
+		cost = 4
+		prerequisite = { focus = vault_pact }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SLA_vault_pact_open = yes
+			country_exists = DUB
+			DUB = { SLA_can_receive_vault_pact_invite = yes }
+		}
+		bypass = {
+			has_completed_focus = vault_pact
+			has_country_flag = SLA_founded_vault_pact
+			is_faction_leader = yes
+			country_exists = DUB
+			DUB = { is_in_faction_with = SLA }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			DUB = { SLA_send_vault_pact_invitation = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_invite_biters
+		icon = GFX_goal_generic_major_alliance
+		x = 66
+		y = 4
+		cost = 4
+		prerequisite = { focus = vault_pact }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			SLA_vault_pact_open = yes
+			country_exists = BIT
+			BIT = { SLA_can_receive_vault_pact_invite = yes }
+		}
+		bypass = {
+			has_completed_focus = vault_pact
+			has_country_flag = SLA_founded_vault_pact
+			is_faction_leader = yes
+			country_exists = BIT
+			BIT = { is_in_faction_with = SLA }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			BIT = { SLA_send_vault_pact_invitation = yes }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -1175,12 +1284,20 @@ focus_tree = {
 		x = 51
 		y = 5
 		cost = 5
-		prerequisite = { focus = invite_rus_to_vault_pact focus = invite_fin_to_vault_pact focus = SLA_invite_gogapolis focus = SLA_invite_riga }
+		prerequisite = {
+			focus = invite_rus_to_vault_pact
+			focus = invite_fin_to_vault_pact
+			focus = SLA_invite_gogapolis
+			focus = SLA_invite_riga
+			focus = SLA_invite_speedland
+			focus = SLA_invite_dubstepland
+			focus = SLA_invite_biters
+		}
 		available = {
 			SLA_vault_pact_open = yes
 			any_other_country = {
-				has_country_flag = SLA_joined_vault_pact
 				is_in_faction_with = SLA
+				SLA_vault_invitation_authorized = yes
 			}
 		}
 		cancel_if_invalid = yes
@@ -1706,4 +1823,162 @@ focus_tree = {
 		ai_will_do = { factor = 3 }
 	}
 
+	# Political follow-through
+
+	focus = {
+		id = SLA_directorate_of_orders
+		icon = GFX_goal_generic_construct_mil_factory
+		x = 33
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_renew_the_mandate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 10
+			add_ideas = SLA_state_orders
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_register_the_reserves
+		icon = GFX_goal_generic_army_doctrines
+		x = 33
+		y = 4
+		cost = 5
+		prerequisite = { focus = SLA_directorate_of_orders }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_manpower = 3500
+			add_war_support = 0.035
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_the_kings_auditors
+		icon = GFX_goal_generic_political_pressure
+		x = 35
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_restore_the_crown }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			has_country_leader = { character = SLA_anastasis_slav_papadopoulos ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_country_leader_trait = SLA_auditor_king
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_keeper_of_the_shores
+		icon = GFX_goal_generic_army_doctrines
+		x = 35
+		y = 4
+		cost = 5
+		prerequisite = { focus = SLA_the_kings_auditors }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			has_country_leader = { character = SLA_anastasis_slav_papadopoulos ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			navy_experience = 15
+			add_country_leader_trait = SLA_guardian_king
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_public_accounts_committee
+		icon = GFX_goal_generic_political_pressure
+		x = 40
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_parliamentary_crown }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = democratic
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 35
+			add_ideas = SLA_public_accounts
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_elected_harbor_boards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 40
+		y = 4
+		cost = 5
+		prerequisite = { focus = SLA_public_accounts_committee }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = democratic
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			47 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = SLA }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_federate_the_cooperatives
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 43
+		y = 3
+		cost = 5
+		prerequisite = { focus = SLA_workers_assembly }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SLA_cooperative_supply
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_workers_relief_columns
+		icon = GFX_focus_generic_railroad
+		x = 43
+		y = 4
+		cost = 5
+		prerequisite = { focus = SLA_federate_the_cooperatives }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_manpower = 2500
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = SLA }
+			add_stability = 0.025
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

@@ -5,7 +5,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.06
-				trade_opinion_factor = 0.1
+				production_speed_dockyard_factor = 0.045
 			}
 		}
 
@@ -22,7 +22,7 @@ ideas = {
 			picture = GLO_youssef
 			removal_cost = -1
 			modifier = {
-				trade_opinion_factor = 0.13
+				production_speed_industrial_complex_factor = 0.05
 				consumer_goods_factor = -0.035
 			}
 		}
@@ -41,7 +41,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				production_lack_of_resource_penalty_factor = -0.09
-				trade_opinion_factor = 0.08
+				industrial_capacity_dockyard = 0.035
 			}
 		}
 
@@ -94,7 +94,7 @@ ideas = {
 			picture = generic_naval_manufacturer_1
 			removal_cost = -1
 			modifier = {
-				trade_opinion_factor = 0.08
+				naval_supply_consumption_factor = -0.045
 				production_speed_dockyard_factor = 0.06
 			}
 		}
@@ -211,7 +211,7 @@ ideas = {
 			picture = GLO_youssef
 			removal_cost = -1
 			modifier = {
-				trade_opinion_factor = 0.12
+				industrial_capacity_dockyard = 0.045
 				consumer_goods_factor = -0.04
 			}
 		}
@@ -221,7 +221,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				production_lack_of_resource_penalty_factor = -0.06
-				trade_opinion_factor = 0.07
+				production_factory_efficiency_gain_factor = 0.04
 			}
 		}
 
@@ -248,7 +248,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.025
-				trade_opinion_factor = 0.05
+				political_power_gain = 0.03
 			}
 		}
 
@@ -257,7 +257,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.015
-				trade_opinion_factor = 0.08
+				consumer_goods_factor = -0.025
 			}
 		}
 

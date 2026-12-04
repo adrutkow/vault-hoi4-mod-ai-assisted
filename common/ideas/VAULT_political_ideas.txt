@@ -1,0 +1,253 @@
+ideas = {
+	country = {
+		SLA_state_orders = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.06
+				production_factory_efficiency_gain_factor = 0.04
+			}
+		}
+
+		SLA_public_accounts = {
+			picture = generic_political_advisor_europe_5
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.035
+				political_power_gain = 0.07
+			}
+		}
+
+		SLA_cooperative_supply = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.09
+				production_factory_max_efficiency_factor = 0.04
+			}
+		}
+
+		SAL_state_ensemble = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				war_support_factor = 0.035
+				training_time_army_factor = -0.06
+			}
+		}
+
+		SAL_stagehands_cooperatives = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.04
+				production_lack_of_resource_penalty_factor = -0.07
+			}
+		}
+
+		SAL_free_halls = {
+			picture = generic_political_advisor_europe_5
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.035
+				political_power_gain = 0.05
+			}
+		}
+
+		DUB_public_noise_budget = {
+			picture = DUB_lion
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				production_speed_infrastructure_factor = 0.08
+			}
+		}
+
+		DUB_box_federation = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.06
+				production_lack_of_resource_penalty_factor = -0.06
+			}
+		}
+
+		DUB_touring_motor_pool = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.06
+				army_org_factor = 0.025
+			}
+		}
+
+		GLO_port_underwriters = {
+			picture = GLO_youssef
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.06
+				production_speed_dockyard_factor = 0.06
+			}
+		}
+
+		GLO_public_port_accounts = {
+			picture = generic_political_advisor_europe_5
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.065
+				stability_factor = 0.025
+			}
+		}
+
+		GLO_shipyard_stewards = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.075
+				production_lack_of_resource_penalty_factor = -0.06
+			}
+		}
+
+		GLO_harbor_watch_command = {
+			picture = GLO_liz
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.05
+				land_reinforce_rate = 0.025
+			}
+		}
+
+		BIT_brood_reserve_rosters = {
+			picture = BIT_big_biter
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				land_reinforce_rate = 0.025
+				training_time_army_factor = -0.055
+			}
+		}
+
+		BIT_bucket_commissaries = {
+			picture = BIT_kfc_biter
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.045
+				industrial_capacity_factory = 0.04
+			}
+		}
+
+		BIT_elected_water_boards = {
+			picture = BIT_spitter
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+				production_speed_infrastructure_factor = 0.075
+			}
+		}
+
+		GOG_ward_commissions = {
+			picture = generic_political_advisor_europe_5
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.075
+				repair_speed_factor = 0.05
+			}
+		}
+
+		GOG_legate_camps = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				training_time_army_factor = -0.075
+				army_org_factor = 0.03
+			}
+		}
+
+		GOG_guild_tool_register = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.06
+				production_lack_of_resource_penalty_factor = -0.07
+			}
+		}
+
+		SPO_directorate_muster = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				army_org_factor = 0.035
+				training_time_army_factor = -0.065
+			}
+		}
+
+		SPO_lake_ferry_boards = {
+			picture = generic_political_advisor_europe_5
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				political_power_gain = 0.055
+				repair_speed_factor = 0.06
+			}
+		}
+
+		SPO_timber_tools_pool = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.055
+				production_lack_of_resource_penalty_factor = -0.075
+			}
+		}
+
+		SPE_municipal_automation = {
+			picture = SPE_eintevan_torio
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.075
+				repair_speed_factor = 0.06
+			}
+		}
+
+		SPE_parts_bin = {
+			picture = SPE_musta_hardgas
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_lack_of_resource_penalty_factor = -0.09
+				production_factory_efficiency_gain_factor = 0.06
+			}
+		}
+
+		SPE_shift_mobilization = {
+			picture = SPE_krzyk_brzeszczykiewicz
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.05
+				production_factory_efficiency_gain_factor = 0.045
+			}
+		}
+	}
+}

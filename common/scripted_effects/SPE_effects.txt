@@ -180,3 +180,11 @@ SPE_ensure_antoshkin_advisor = {
 		SPE_antoshkin_cabinet = { set_character_flag = SPE_is_antoshkin }
 	}
 }
+
+# State scope. Keep the 1936 floor in sync with the two coastal state histories.
+SPE_restore_factory_floor = {
+	if = {
+		limit = { $BUILDING$ < $LEVEL$ }
+		set_building_level = { type = $BUILDING$ level = $LEVEL$ instant_build = yes }
+	}
+}

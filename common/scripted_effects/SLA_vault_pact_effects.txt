@@ -1,0 +1,12 @@
+# Evaluated from the prospective member.
+SLA_send_vault_pact_invitation = {
+	if = {
+		limit = {
+			SLA_can_receive_vault_pact_invite = yes
+			SLA = { SLA_vault_pact_open = yes }
+		}
+		set_country_flag = { flag = SLA_vault_invite_pending value = 1 days = 21 }
+		set_country_flag = { flag = SLA_vault_invite_cooldown value = 1 days = 120 }
+		country_event = { id = lean_kingdom.20 }
+	}
+}

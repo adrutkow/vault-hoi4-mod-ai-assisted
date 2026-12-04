@@ -134,7 +134,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				political_power_gain = 0.07
-				trade_opinion_factor = 0.1
+				stability_factor = 0.025
 			}
 		}
 
@@ -143,7 +143,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.04
-				trade_opinion_factor = 0.07
+				production_lack_of_resource_penalty_factor = -0.045
 			}
 		}
 
@@ -214,7 +214,7 @@ ideas = {
 			picture = BIT_gay_spitter
 			removal_cost = -1
 			modifier = {
-				trade_opinion_factor = 0.1
+				naval_supply_consumption_factor = -0.045
 				industrial_capacity_dockyard = 0.06
 			}
 		}
@@ -241,7 +241,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.04
-				trade_opinion_factor = 0.1
+				production_speed_dockyard_factor = 0.045
 			}
 		}
 

@@ -6,7 +6,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.04
-				trade_opinion_factor = 0.08
+				stability_factor = 0.02
 			}
 		}
 
@@ -355,7 +355,7 @@ ideas = {
 			picture = generic_industry
 			removal_cost = -1
 			modifier = {
-				trade_opinion_factor = 0.1
+				production_lack_of_resource_penalty_factor = -0.055
 				industrial_capacity_dockyard = 0.04
 			}
 		}

@@ -1,4 +1,29 @@
 on_actions = {
+	on_startup = {
+		effect = {
+			if = {
+				limit = { date < 1936.1.2 country_exists = SPE }
+				SPE = {
+					85 = {
+						if = {
+							limit = { is_owned_by = SPE is_controlled_by = SPE }
+							SPE_restore_factory_floor = { BUILDING = industrial_complex LEVEL = 5 }
+							SPE_restore_factory_floor = { BUILDING = arms_factory LEVEL = 2 }
+							SPE_restore_factory_floor = { BUILDING = dockyard LEVEL = 3 }
+						}
+					}
+					807 = {
+						if = {
+							limit = { is_owned_by = SPE is_controlled_by = SPE }
+							SPE_restore_factory_floor = { BUILDING = industrial_complex LEVEL = 4 }
+							SPE_restore_factory_floor = { BUILDING = arms_factory LEVEL = 2 }
+						}
+					}
+				}
+			}
+		}
+	}
+
 	on_weekly = {
 		effect = {
 			# The on-action runs once per country. Only tick Speedland in its own scope.

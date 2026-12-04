@@ -116,4 +116,20 @@ characters = {
 			traits = { army_chief_defensive_2 }
 		}
 	}
+
+	SAL_nika = {
+		name = SAL_nika
+		portraits = {
+			civilian = { large = GFX_SAL_nika small = GFX_idea_SAL_nika }
+			army = { small = GFX_idea_SAL_nika }
+		}
+		advisor = {
+			cost = 75
+			slot = political_advisor
+			idea_token = SAL_nika
+			allowed = { original_tag = SAL }
+			traits = { SAL_palace_cat }
+			ai_will_do = { factor = 1 }
+		}
+	}
 }

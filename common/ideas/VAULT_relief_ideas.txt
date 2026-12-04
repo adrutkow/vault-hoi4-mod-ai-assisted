@@ -22,7 +22,7 @@ ideas = {
 			picture = generic_industrial_concern_1
 			removal_cost = -1
 			modifier = {
-				trade_opinion_factor = 0.08
+				supply_consumption_factor = -0.035
 				political_power_gain = 0.045
 			}
 		}

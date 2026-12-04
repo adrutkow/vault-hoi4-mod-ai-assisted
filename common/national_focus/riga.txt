@@ -1863,4 +1863,85 @@ focus_tree = {
 		ai_will_do = { factor = 4 }
 	}
 
+	# Political follow-through
+
+	focus = {
+		id = GLO_underwrite_the_quays
+		icon = GFX_focus_GLO_port_charter
+		x = 42
+		y = 5
+		cost = 5
+		prerequisite = { focus = GLO_the_merchant_court }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 15 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_ideas = GLO_port_underwriters
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_public_shipping_accounts
+		icon = GFX_goal_generic_national_unity
+		x = 46
+		y = 5
+		cost = 5
+		prerequisite = { focus = GLO_a_constitution_for_the_quays }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = democratic
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = GLO }
+			add_ideas = GLO_public_port_accounts
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_shipyard_shop_stewards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 50
+		y = 5
+		cost = 5
+		prerequisite = { focus = GLO_labor_pool }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+			GLO_home_port_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			navy_experience = 10
+			add_ideas = GLO_shipyard_stewards
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_nationalize_the_harbor_watch
+		icon = GFX_goal_generic_army_doctrines
+		x = 54
+		y = 5
+		cost = 5
+		prerequisite = { focus = GLO_liz_shipbuilding_plan }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_manpower = 2400
+			add_ideas = GLO_harbor_watch_command
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

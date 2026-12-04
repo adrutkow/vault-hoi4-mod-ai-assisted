@@ -13,6 +13,7 @@ state = {
 	history = {
 
 		owner = SPE
+		controller = SPE
 		add_core_of = SPE
 		add_extra_state_shared_building_slots = 2
 		add_core_of = POL

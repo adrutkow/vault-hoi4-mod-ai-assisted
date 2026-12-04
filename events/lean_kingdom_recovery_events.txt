@@ -195,7 +195,11 @@ country_event = {
 	option = {
 		name = lean_kingdom.20.b
 		ai_chance = { factor = 1 }
-		SLA = { country_event = { id = lean_kingdom.2 } }
+		clr_country_flag = SLA_vault_invite_pending
+		if = {
+			limit = { country_exists = SLA }
+			SLA = { country_event = { id = lean_kingdom.2 } }
+		}
 	}
 
 	option = {
@@ -206,9 +210,13 @@ country_event = {
 			SLA = { SLA_vault_pact_open = yes }
 		}
 		ai_chance = { factor = 4 }
-		set_country_flag = SLA_joined_vault_pact
+		clr_country_flag = SLA_vault_invite_pending
 		SLA = { add_to_faction = ROOT }
-		SLA = { country_event = { id = lean_kingdom.1 } }
+		if = {
+			limit = { is_in_faction_with = SLA }
+			set_country_flag = SLA_joined_vault_pact
+			SLA = { country_event = { id = lean_kingdom.1 } }
+		}
 	}
 }
 

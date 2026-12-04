@@ -5,7 +5,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.04
-				trade_opinion_factor = 0.07
+				production_speed_rail_way_factor = 0.045
 			}
 		}
 

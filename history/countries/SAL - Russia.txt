@@ -41,6 +41,7 @@ recruit_character = SAL_antosha
 recruit_character = SAL_israel_pedir
 recruit_character = SAL_katya_sokolova
 recruit_character = SAL_pavel_zhuravlev
+recruit_character = SAL_nika
 
 add_ideas = {
 	volunteer_only

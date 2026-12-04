@@ -43,7 +43,7 @@ leader_traits = {
 	BIT_open_harbor_trait = {
 		random = no
 		sprite = 13
-		trade_opinion_factor = 0.15
+		production_speed_dockyard_factor = 0.045
 		political_power_gain = 0.05
 	}
 }

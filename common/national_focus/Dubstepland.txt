@@ -738,7 +738,7 @@ focus_tree = {
 		y = 2
 		cost = 5
 		prerequisite = { focus = DUB_test_the_stereo }
-		mutually_exclusive = { focus = DUB_stack_the_council focus = DUB_bass_directorate }
+		mutually_exclusive = { focus = DUB_stack_the_council focus = DUB_bass_directorate focus = DUB_open_the_ballot_boxes }
 		completion_reward = {
 			set_politics = { ruling_party = neutrality elections_allowed = no }
 			add_country_leader_role = {
@@ -763,7 +763,7 @@ focus_tree = {
 		y = 2
 		cost = 5
 		prerequisite = { focus = DUB_test_the_stereo }
-		mutually_exclusive = { focus = DUB_crown_meal focus = DUB_bass_directorate }
+		mutually_exclusive = { focus = DUB_crown_meal focus = DUB_bass_directorate focus = DUB_open_the_ballot_boxes }
 		completion_reward = {
 			set_politics = { ruling_party = communism elections_allowed = no }
 			promote_character = DUB_evil_gooning_springy
@@ -780,7 +780,7 @@ focus_tree = {
 		y = 2
 		cost = 5
 		prerequisite = { focus = DUB_test_the_stereo }
-		mutually_exclusive = { focus = DUB_crown_meal focus = DUB_stack_the_council }
+		mutually_exclusive = { focus = DUB_crown_meal focus = DUB_stack_the_council focus = DUB_open_the_ballot_boxes }
 		completion_reward = {
 			set_politics = { ruling_party = fascism elections_allowed = no }
 			add_country_leader_role = {
@@ -897,7 +897,7 @@ focus_tree = {
 		x = 45
 		y = 5
 		cost = 7
-		prerequisite = { focus = DUB_royal_audience focus = DUB_a_box_for_every_homik focus = DUB_ten_thousand_decibels }
+		prerequisite = { focus = DUB_royal_audience focus = DUB_a_box_for_every_homik focus = DUB_ten_thousand_decibels focus = DUB_publish_the_noise_budget }
 		prerequisite = { focus = DUB_speaker_workshops }
 		completion_reward = {
 			country_event = { id = dubstepland.1 }
@@ -1270,5 +1270,147 @@ focus_tree = {
 			DUB_invite_vault_partners = yes
 		}
 		ai_will_do = { factor = 2 }
+	}
+
+	# Political follow-through
+
+	focus = {
+		id = DUB_open_the_ballot_boxes
+		icon = GFX_goal_generic_national_unity
+		x = 53
+		y = 2
+		cost = 5
+		prerequisite = { focus = DUB_test_the_stereo }
+		mutually_exclusive = { focus = DUB_crown_meal focus = DUB_stack_the_council focus = DUB_bass_directorate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			promote_character = DUB_lion
+			add_popularity = { ideology = democratic popularity = 0.35 }
+			add_stability = 0.035
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 2 }
+	}
+
+	focus = {
+		id = DUB_publish_the_noise_budget
+		icon = GFX_focus_DUB_qol_improvements
+		x = 53
+		y = 4
+		cost = 5
+		prerequisite = { focus = DUB_open_the_ballot_boxes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = democratic
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = DUB_public_noise_budget
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_small_venue_grants
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 53
+		y = 6
+		cost = 5
+		prerequisite = { focus = DUB_publish_the_noise_budget }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = democratic
+			capital_scope = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = 20
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_meal_hears_the_workshops
+		icon = GFX_idea_DUB_meal
+		x = 41
+		y = 6
+		cost = 5
+		prerequisite = { focus = DUB_royal_audience }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			has_country_leader = { character = DUB_meal ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_country_leader_trait = DUB_workshop_king
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_meal_reviews_the_guard
+		icon = GFX_focus_DUB_elite_homiki
+		x = 41
+		y = 7
+		cost = 5
+		prerequisite = { focus = DUB_meal_hears_the_workshops }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			has_country_leader = { character = DUB_meal ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 12
+			add_country_leader_trait = DUB_guard_king
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_federate_the_boxes
+		icon = GFX_focus_DUB_stacked_homiki
+		x = 45
+		y = 6
+		cost = 5
+		prerequisite = { focus = DUB_a_box_for_every_homik }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = DUB_box_federation
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_commandeer_the_sound_trucks
+		icon = GFX_focus_DUB_heavy_armored_homiki
+		x = 49
+		y = 6
+		cost = 5
+		prerequisite = { focus = DUB_ten_thousand_decibels }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 120 producer = DUB }
+			add_ideas = DUB_touring_motor_pool
+		}
+		ai_will_do = { factor = 3 }
 	}
 }

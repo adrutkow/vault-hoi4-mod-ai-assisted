@@ -9,6 +9,7 @@ SLA_can_accept_offer = {
 SLA_vault_pact_open = {
 	has_country_flag = SLA_founded_vault_pact
 	is_faction_leader = yes
+	is_subject = no
 	has_war = no
 	has_capitulated = no
 }
@@ -18,6 +19,25 @@ SLA_can_join_vault_pact = {
 	is_in_faction = no
 	has_war = no
 	has_capitulated = no
+}
+
+SLA_can_receive_vault_pact_invite = {
+	SLA_can_join_vault_pact = yes
+	NOT = { has_country_flag = SLA_vault_invite_pending }
+	NOT = { has_country_flag = SLA_vault_invite_cooldown }
+}
+
+# Evaluated from the prospective member. Each focus unlocks retries for its own invite.
+SLA_vault_invitation_authorized = {
+	OR = {
+		AND = { tag = SAL SLA = { has_completed_focus = invite_rus_to_vault_pact } }
+		AND = { tag = SPO SLA = { has_completed_focus = invite_fin_to_vault_pact } }
+		AND = { tag = GOG SLA = { has_completed_focus = SLA_invite_gogapolis } }
+		AND = { tag = GLO SLA = { has_completed_focus = SLA_invite_riga } }
+		AND = { tag = SPE SLA = { has_completed_focus = SLA_invite_speedland } }
+		AND = { tag = DUB SLA = { has_completed_focus = SLA_invite_dubstepland } }
+		AND = { tag = BIT SLA = { has_completed_focus = SLA_invite_biters } }
+	}
 }
 
 # Used by the initiating focus and rechecked by Greece before signing.

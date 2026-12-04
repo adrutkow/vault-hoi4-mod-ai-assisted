@@ -23,7 +23,7 @@ leader_traits = {
 	SAL_keeper_of_the_golden_banner = {
 		random = no
 		sprite = 13
-		trade_opinion_factor = 0.10
+		political_power_gain = 0.045
 		stability_factor = 0.045
 	}
 
@@ -45,7 +45,7 @@ leader_traits = {
 		random = no
 		sprite = 13
 		stability_factor = 0.025
-		trade_opinion_factor = 0.10
+		political_power_gain = 0.04
 	}
 
 	SAL_apprentice_instructor = {
@@ -53,5 +53,12 @@ leader_traits = {
 		sprite = 13
 		research_speed_factor = 0.035
 		production_factory_efficiency_gain_factor = 0.035
+	}
+
+	SAL_palace_cat = {
+		random = no
+		sprite = 13
+		stability_factor = 0.03
+		political_power_gain = 0.05
 	}
 }

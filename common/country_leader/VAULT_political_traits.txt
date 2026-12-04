@@ -1,0 +1,92 @@
+leader_traits = {
+	SLA_auditor_king = {
+		random = no
+		sprite = 13
+		political_power_gain = 0.07
+		production_speed_industrial_complex_factor = 0.05
+	}
+
+	SLA_guardian_king = {
+		random = no
+		sprite = 13
+		army_defence_factor = 0.05
+		naval_supply_consumption_factor = -0.07
+	}
+
+	SAL_itinerant_king = {
+		random = no
+		sprite = 13
+		political_power_gain = 0.07
+		stability_factor = 0.035
+	}
+
+	SAL_stagehands_patron = {
+		random = no
+		sprite = 13
+		production_speed_industrial_complex_factor = 0.06
+		repair_speed_factor = 0.07
+	}
+
+	DUB_workshop_king = {
+		random = no
+		sprite = 13
+		production_speed_industrial_complex_factor = 0.06
+		political_power_gain = 0.05
+	}
+
+	DUB_guard_king = {
+		random = no
+		sprite = 13
+		army_defence_factor = 0.05
+		land_reinforce_rate = 0.03
+	}
+
+	BIT_hatchery_keeper = {
+		random = no
+		sprite = 13
+		attrition = -0.06
+		army_defence_factor = 0.045
+	}
+
+	GOG_king_of_the_census = {
+		random = no
+		sprite = 13
+		political_power_gain = 0.055
+		production_speed_industrial_complex_factor = 0.055
+	}
+
+	GOG_king_of_the_mileposts = {
+		random = no
+		sprite = 13
+		army_defence_factor = 0.045
+		supply_consumption_factor = -0.035
+	}
+
+	SPO_lantern_king = {
+		random = no
+		sprite = 13
+		supply_consumption_factor = -0.05
+		political_power_gain = 0.045
+	}
+
+	SPO_king_of_the_winter_stores = {
+		random = no
+		sprite = 13
+		army_defence_factor = 0.045
+		attrition = -0.055
+	}
+
+	SPE_workshop_king = {
+		random = no
+		sprite = 13
+		production_factory_efficiency_gain_factor = 0.065
+		repair_speed_factor = 0.07
+	}
+
+	SPE_royal_test_pilot = {
+		random = no
+		sprite = 13
+		army_org_factor = 0.04
+		supply_consumption_factor = -0.045
+	}
+}

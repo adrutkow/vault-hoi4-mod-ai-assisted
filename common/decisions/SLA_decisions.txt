@@ -88,3 +88,27 @@ SLA_greek_union_category = {
 		ai_will_do = { factor = 0 }
 	}
 }
+
+SLA_vault_pact_category = {
+	SLA_repeat_vault_pact_invitation = {
+		icon = generic_political_discourse
+		targets = { SAL SPO GOG GLO SPE DUB BIT }
+		cost = 20
+		target_trigger = {
+			country_exists = FROM
+			FROM = {
+				SLA_vault_invitation_authorized = yes
+				is_subject = no
+				is_in_faction = no
+			}
+		}
+		available = {
+			SLA_vault_pact_open = yes
+			FROM = { SLA_can_receive_vault_pact_invite = yes }
+		}
+		complete_effect = {
+			FROM = { SLA_send_vault_pact_invitation = yes }
+		}
+		ai_will_do = { factor = 0 }
+	}
+}

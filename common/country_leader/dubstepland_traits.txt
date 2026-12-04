@@ -50,7 +50,7 @@ leader_traits = {
 	trait_dub_sidorovich = {
 		random = no
 		consumer_goods_factor = -0.03
-		trade_opinion_factor = 0.1
+		production_lack_of_resource_penalty_factor = -0.05
 	}
 
 	DUB_royal_homik_trait = {

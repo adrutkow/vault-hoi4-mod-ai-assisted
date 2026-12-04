@@ -67,7 +67,7 @@ ideas = {
 			modifier = {
 				stability_factor = 0.045
 				political_power_gain = 0.045
-				trade_opinion_factor = 0.06
+				repair_speed_factor = 0.03
 			}
 		}
 
@@ -77,7 +77,7 @@ ideas = {
 			modifier = {
 				stability_factor = 0.055
 				political_power_gain = 0.06
-				trade_opinion_factor = 0.09
+				repair_speed_factor = 0.045
 			}
 		}
 
@@ -87,7 +87,7 @@ ideas = {
 			modifier = {
 				stability_factor = 0.065
 				political_power_gain = 0.07
-				trade_opinion_factor = 0.12
+				repair_speed_factor = 0.06
 			}
 		}
 
@@ -221,7 +221,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.025
-				trade_opinion_factor = 0.07
+				production_speed_rail_way_factor = 0.04
 			}
 		}
 
@@ -238,7 +238,7 @@ ideas = {
 			picture = SAL_israel_pedir
 			removal_cost = -1
 			modifier = {
-				trade_opinion_factor = 0.1
+				industrial_capacity_dockyard = 0.04
 				political_power_gain = 0.035
 			}
 		}
@@ -256,7 +256,7 @@ ideas = {
 			picture = SAL_israel_pedir
 			removal_cost = -1
 			modifier = {
-				trade_opinion_factor = 0.1
+				consumer_goods_factor = -0.035
 				stability_factor = 0.025
 			}
 		}
@@ -265,7 +265,7 @@ ideas = {
 			picture = SAL_israel_pedir
 			removal_cost = -1
 			modifier = {
-				trade_opinion_factor = 0.075
+				political_power_gain = 0.035
 				stability_factor = 0.015
 			}
 		}
@@ -302,7 +302,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				production_speed_industrial_complex_factor = 0.055
-				trade_opinion_factor = 0.04
+				production_factory_efficiency_gain_factor = 0.03
 			}
 		}
 

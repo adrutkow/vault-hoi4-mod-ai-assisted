@@ -47,4 +47,13 @@ spriteTypes = {
 		name = GFX_focus_SAL_riga_picture_house
 		texturefile = "gfx/interface/focus_invite_youssef.dds"
 	}
+
+	spriteType = {
+		name = GFX_SAL_nika
+		texturefile = "gfx/leaders/SAL/portrait_SAL_nika.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_nika
+		texturefile = "gfx/interface/SAL/idea_SAL_nika.dds"
+	}
 }

@@ -849,4 +849,222 @@
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# Political follow-through
+
+	focus = {
+		id = SPO_summon_the_winter_diet
+		icon = GFX_goal_generic_national_unity
+		x = 31
+		y = 0
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 30
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPO_the_winter_directorate
+		icon = GFX_focus_generic_military_dictatorship
+		x = 25
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPO_summon_the_winter_diet }
+		mutually_exclusive = { focus = SPO_the_lakeside_ballot focus = SPO_crown_of_the_lakes focus = SPO_the_timber_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			promote_character = SPO_spood
+			add_popularity = { ideology = fascism popularity = 0.35 }
+			add_war_support = 0.035
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPO_standardize_the_winter_kit
+		icon = GFX_goal_generic_army_doctrines
+		x = 25
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPO_the_winter_directorate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_manpower = 3200
+			add_ideas = SPO_directorate_muster
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPO_the_lakeside_ballot
+		icon = GFX_goal_generic_national_unity
+		x = 29
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPO_summon_the_winter_diet }
+		mutually_exclusive = { focus = SPO_the_winter_directorate focus = SPO_crown_of_the_lakes focus = SPO_the_timber_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_character = SPO_aino_sarkka } }
+				recruit_character = SPO_aino_sarkka
+			}
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_country_leader_role = {
+				character = SPO_aino_sarkka
+				promote_leader = yes
+				country_leader = { ideology = centrism }
+			}
+			add_popularity = { ideology = democratic popularity = 0.55 }
+			add_stability = 0.04
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPO_elected_ferry_boards
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 29
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPO_the_lakeside_ballot }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = democratic
+			capital_scope = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_ideas = SPO_lake_ferry_boards
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPO_crown_of_the_lakes
+		icon = GFX_goal_generic_national_unity
+		x = 33
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPO_summon_the_winter_diet }
+		mutually_exclusive = { focus = SPO_the_winter_directorate focus = SPO_the_lakeside_ballot focus = SPO_the_timber_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			promote_character = SPO_spood
+			add_popularity = { ideology = neutrality popularity = 0.55 }
+			add_stability = 0.035
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPO_the_kings_lantern_ride
+		icon = GFX_focus_generic_railroad
+		x = 33
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPO_crown_of_the_lakes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			has_country_leader = { character = SPO_spood ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_country_leader_trait = SPO_lantern_king
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPO_the_royal_winter_stores
+		icon = GFX_goal_generic_army_doctrines
+		x = 33
+		y = 3
+		cost = 5
+		prerequisite = { focus = SPO_the_kings_lantern_ride }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			has_country_leader = { character = SPO_spood ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 10
+			add_country_leader_trait = SPO_king_of_the_winter_stores
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPO_the_timber_councils
+		icon = GFX_goal_generic_political_pressure
+		x = 37
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPO_summon_the_winter_diet }
+		mutually_exclusive = { focus = SPO_the_winter_directorate focus = SPO_the_lakeside_ballot focus = SPO_crown_of_the_lakes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			if = {
+				limit = { NOT = { has_character = SPO_aino_sarkka } }
+				recruit_character = SPO_aino_sarkka
+			}
+			set_politics = { ruling_party = communism elections_allowed = no }
+			add_country_leader_role = {
+				character = SPO_aino_sarkka
+				promote_leader = yes
+				country_leader = { ideology = socialism }
+			}
+			add_popularity = { ideology = communism popularity = 0.55 }
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPO_the_cooperative_sawmills
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 37
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPO_the_timber_councils }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SPO_timber_tools_pool
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

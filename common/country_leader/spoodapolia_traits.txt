@@ -3,7 +3,7 @@ leader_traits = {
 		random = no
 		sprite = 13
 		stability_factor = 0.035
-		trade_opinion_factor = 0.08
+		political_power_gain = 0.035
 	}
 
 	SPO_lantern_quartermaster = {

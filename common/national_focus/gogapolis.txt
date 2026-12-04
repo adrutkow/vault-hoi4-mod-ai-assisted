@@ -640,4 +640,218 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# Political follow-through
+
+	focus = {
+		id = GOG_convene_the_forum
+		icon = GFX_focus_GOG_forum_budget
+		x = 29
+		y = 0
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 35
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GOG_first_crown_of_the_forum
+		icon = GFX_goal_generic_national_unity
+		x = 23
+		y = 1
+		cost = 5
+		prerequisite = { focus = GOG_convene_the_forum }
+		mutually_exclusive = { focus = GOG_publish_the_civic_rolls focus = GOG_arm_the_legate focus = GOG_constitute_the_guilds }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_politics = { ruling_party = neutrality elections_allowed = no }
+			promote_character = GOG_goga
+			add_popularity = { ideology = neutrality popularity = 0.35 }
+			add_stability = 0.035
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GOG_goga_keeps_the_ledger
+		icon = GFX_focus_GOG_forum_budget
+		x = 23
+		y = 2
+		cost = 5
+		prerequisite = { focus = GOG_first_crown_of_the_forum }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			has_country_leader = { character = GOG_goga ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_country_leader_trait = GOG_king_of_the_census
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GOG_goga_walks_the_mile
+		icon = GFX_goal_generic_army_doctrines
+		x = 23
+		y = 3
+		cost = 5
+		prerequisite = { focus = GOG_goga_keeps_the_ledger }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			has_country_leader = { character = GOG_goga ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 10
+			add_country_leader_trait = GOG_king_of_the_mileposts
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GOG_publish_the_civic_rolls
+		icon = GFX_goal_generic_national_unity
+		x = 27
+		y = 1
+		cost = 5
+		prerequisite = { focus = GOG_convene_the_forum }
+		mutually_exclusive = { focus = GOG_first_crown_of_the_forum focus = GOG_arm_the_legate focus = GOG_constitute_the_guilds }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			add_country_leader_role = {
+				character = GOG_livia_quintana
+				promote_leader = yes
+				country_leader = { ideology = conservatism }
+			}
+			add_popularity = { ideology = democratic popularity = 0.5 }
+			add_stability = 0.04
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GOG_elected_road_commissions
+		icon = GFX_focus_generic_railroad
+		x = 27
+		y = 2
+		cost = 5
+		prerequisite = { focus = GOG_publish_the_civic_rolls }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = democratic
+			capital_scope = { is_owned_by = ROOT is_controlled_by = ROOT }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			capital_scope = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_ideas = GOG_ward_commissions
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GOG_arm_the_legate
+		icon = GFX_focus_generic_military_dictatorship
+		x = 31
+		y = 1
+		cost = 5
+		prerequisite = { focus = GOG_convene_the_forum }
+		mutually_exclusive = { focus = GOG_first_crown_of_the_forum focus = GOG_publish_the_civic_rolls focus = GOG_constitute_the_guilds }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_politics = { ruling_party = fascism elections_allowed = no }
+			add_country_leader_role = {
+				character = GOG_marcus_vallo
+				promote_leader = yes
+				country_leader = { ideology = fascism_ideology }
+			}
+			add_popularity = { ideology = fascism popularity = 0.5 }
+			add_war_support = 0.04
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GOG_assign_the_marching_camps
+		icon = GFX_goal_generic_army_doctrines
+		x = 31
+		y = 2
+		cost = 5
+		prerequisite = { focus = GOG_arm_the_legate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_manpower = 3000
+			add_ideas = GOG_legate_camps
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GOG_constitute_the_guilds
+		icon = GFX_goal_generic_political_pressure
+		x = 35
+		y = 1
+		cost = 5
+		prerequisite = { focus = GOG_convene_the_forum }
+		mutually_exclusive = { focus = GOG_first_crown_of_the_forum focus = GOG_publish_the_civic_rolls focus = GOG_arm_the_legate }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			add_country_leader_role = {
+				character = GOG_allus_earus
+				promote_leader = yes
+				country_leader = { ideology = socialism }
+			}
+			add_popularity = { ideology = communism popularity = 0.5 }
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GOG_shared_tools_register
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 35
+		y = 2
+		cost = 5
+		prerequisite = { focus = GOG_constitute_the_guilds }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GOG_guild_tool_register
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

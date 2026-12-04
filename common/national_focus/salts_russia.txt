@@ -1813,4 +1813,106 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# Political follow-through
+
+	focus = {
+		id = SAL_license_the_state_ensemble
+		icon = GFX_goal_generic_army_doctrines
+		x = 54
+		y = 5
+		cost = 5
+		prerequisite = { focus = SAL_bind_the_provincial_patronage }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_manpower = 3500
+			add_ideas = SAL_state_ensemble
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_the_kings_itinerary
+		icon = GFX_idea_SAL_israel_pedir
+		x = 59
+		y = 5
+		cost = 5
+		prerequisite = { focus = SAL_crown_pays_the_troupes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			has_country_leader = { character = SAL_israel_pedir ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = SAL_cultural_reach value = 10 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			add_country_leader_trait = SAL_itinerant_king
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_patron_of_the_stagehands
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 59
+		y = 6
+		cost = 5
+		prerequisite = { focus = SAL_the_kings_itinerary }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			has_country_leader = { character = SAL_israel_pedir ruling_only = yes }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_country_leader_trait = SAL_stagehands_patron
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_workers_run_the_touring_stock
+		icon = GFX_focus_generic_railroad
+		x = 64
+		y = 5
+		cost = 5
+		prerequisite = { focus = SAL_artists_council }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			add_ideas = SAL_stagehands_cooperatives
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SAL_free_halls_bill
+		icon = GFX_goal_generic_national_unity
+		x = 72
+		y = 5
+		cost = 5
+		prerequisite = { focus = SAL_touring_kitchens }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = democratic
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 30
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			add_ideas = SAL_free_halls
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

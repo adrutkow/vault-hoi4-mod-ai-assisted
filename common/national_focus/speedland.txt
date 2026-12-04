@@ -580,6 +580,7 @@ focus_tree = {
 		y = 5
 		cost = 7
 		prerequisite = { focus = SPE_antoshkin_right_hand }
+		mutually_exclusive = { focus = SPE_factory_in_uniform focus = SPE_elect_the_shift_council focus = SPE_factory_operators_union }
 		available = {
 			is_subject = no
 			custom_trigger_tooltip = {
@@ -624,10 +625,7 @@ focus_tree = {
 		available = {
 			custom_trigger_tooltip = {
 				tooltip = SPE_antoshkin_ruling_tt
-				any_character = {
-					has_character_flag = SPE_is_antoshkin
-					is_country_leader = yes
-				}
+				has_country_leader_with_trait = trait_spe_antoshkin_king
 			}
 			has_tech = SPE_power_armor3_tech
 		}
@@ -641,9 +639,9 @@ focus_tree = {
 						small = GFX_idea_SPE_antoshkin_armored
 					}
 				}
-				remove_country_leader_trait = trait_spe_antoshkin_king
-				add_country_leader_trait = trait_spe_antoshkin_armored_king
 			}
+			remove_country_leader_trait = trait_spe_antoshkin_king
+			add_country_leader_trait = trait_spe_antoshkin_armored_king
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -1698,6 +1696,7 @@ focus_tree = {
 		y = 8
 		cost = 6
 		prerequisite = { focus = SPE_military_3 }
+		mutually_exclusive = { focus = SPE_crown_antoshkin focus = SPE_elect_the_shift_council focus = SPE_factory_operators_union }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			is_subject = no
@@ -1955,5 +1954,173 @@ focus_tree = {
 			SPE_SPO_start_rail_talks = yes
 		}
 		ai_will_do = { factor = 4 }
+	}
+
+	# Political follow-through
+
+	focus = {
+		id = SPE_open_the_factory_assembly
+		icon = GFX_focus_SPE_tough_work
+		x = 65
+		y = 0
+		cost = 4
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 30
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPE_elect_the_shift_council
+		icon = GFX_idea_SPE_eintevan_torio
+		x = 63
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_open_the_factory_assembly }
+		mutually_exclusive = { focus = SPE_crown_antoshkin focus = SPE_factory_in_uniform focus = SPE_factory_operators_union }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			SPE_can_adopt_independent_flag = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_politics = { ruling_party = democratic elections_allowed = yes }
+			promote_character = SPE_eintevan_torio
+			add_popularity = { ideology = democratic popularity = 0.5 }
+			add_stability = 0.04
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = SPE_municipal_automation_grants
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 63
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPE_elect_the_shift_council }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = democratic
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SPE_municipal_automation
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPE_factory_operators_union
+		icon = GFX_idea_SPE_musta_hardgas
+		x = 67
+		y = 1
+		cost = 5
+		prerequisite = { focus = SPE_open_the_factory_assembly }
+		mutually_exclusive = { focus = SPE_crown_antoshkin focus = SPE_factory_in_uniform focus = SPE_elect_the_shift_council }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			SPE_can_adopt_independent_flag = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			set_politics = { ruling_party = communism elections_allowed = no }
+			promote_character = SPE_musta_hardgas
+			add_popularity = { ideology = communism popularity = 0.5 }
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = SPE_the_common_parts_bin
+		icon = GFX_focus_SPE_bots
+		x = 67
+		y = 2
+		cost = 5
+		prerequisite = { focus = SPE_factory_operators_union }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = communism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SPE_parts_bin
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPE_marshal_audits_the_lines
+		icon = GFX_idea_SPE_krzyk_brzeszczykiewicz
+		x = 32
+		y = 9
+		cost = 5
+		prerequisite = { focus = SPE_factory_in_uniform }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = fascism
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 12
+			add_ideas = SPE_shift_mobilization
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPE_antoshkins_open_workshops
+		icon = GFX_focus_SPE_tough_work
+		x = 48
+		y = 6
+		cost = 5
+		prerequisite = { focus = SPE_crown_antoshkin }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			custom_trigger_tooltip = {
+				tooltip = SPE_antoshkin_ruling_tt
+				OR = {
+					has_country_leader_with_trait = trait_spe_antoshkin_king
+					has_country_leader_with_trait = trait_spe_antoshkin_armored_king
+				}
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_country_leader_trait = SPE_workshop_king
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SPE_antoshkins_watch_on_the_line
+		icon = GFX_idea_SPE_antoshkin_armored
+		x = 52
+		y = 8
+		cost = 5
+		prerequisite = { focus = SPE_antoshkin_royal_power_armor }
+		prerequisite = { focus = SPE_antoshkins_open_workshops }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_government = neutrality
+			custom_trigger_tooltip = {
+				tooltip = SPE_antoshkin_ruling_tt
+				OR = {
+					has_country_leader_with_trait = trait_spe_antoshkin_king
+					has_country_leader_with_trait = trait_spe_antoshkin_armored_king
+				}
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 12
+			add_country_leader_trait = SPE_royal_test_pilot
+		}
+		ai_will_do = { factor = 3 }
 	}
 }

@@ -9,3 +9,9 @@ SLA_greek_union_category = {
 	allowed = { original_tag = SLA }
 	visible = { has_completed_focus = SLA_treaty_of_athens country_exists = GRE }
 }
+
+SLA_vault_pact_category = {
+	icon = GFX_decision_category_generic_industry
+	allowed = { original_tag = SLA }
+	visible = { has_completed_focus = vault_pact }
+}

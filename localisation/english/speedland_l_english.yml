@@ -436,7 +436,7 @@
  SPE_likes_DUB:0 "Homik"
 
  SPE_first_shift_category:0 "The First Shift Budget"
- SPE_first_shift_category_desc:0 "Choose one opening contract in 1936. The coast can finance a civilian factory or hire workers and recruits before the bigger automation projects come online."
+ SPE_first_shift_category_desc:0 "Civilian factories [?ROOT.num_of_civilian_factories|0] ([?ROOT.num_of_available_civilian_factories|0] available)\nMilitary factories [?ROOT.num_of_military_factories|0]\nDockyards [?ROOT.num_of_naval_factories|0]\n\nChoose one opening contract in 1936. The coast can finance a civilian factory or hire workers and recruits before the bigger automation projects come online."
  SPE_contract_the_dockside_crews:0 "Contract the Dockside Crews"
  SPE_contract_the_dockside_crews_desc:0 "Open a civilian factory at Gdynia, or in Danzig if Gdynia is unavailable. This uses the First Shift Budget."
  SPE_sign_the_foundry_payroll:0 "Sign the Foundry Payroll"

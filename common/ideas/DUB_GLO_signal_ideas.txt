@@ -13,7 +13,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.04
-				trade_opinion_factor = 0.075
+				political_power_gain = 0.035
 			}
 		}
 		GLO_posted_storm_windows = {
@@ -29,7 +29,7 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				production_speed_infrastructure_factor = 0.045
-				trade_opinion_factor = 0.035
+				naval_supply_consumption_factor = -0.035
 			}
 		}
 		DUB_workshop_bulletins = {

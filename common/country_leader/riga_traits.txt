@@ -3,13 +3,13 @@ leader_traits = {
 		random = no
 		sprite = 13
 		stability_factor = 0.035
-		trade_opinion_factor = 0.12
+		production_speed_industrial_complex_factor = 0.045
 	}
 
 	GLO_merchant_mediator = {
 		random = no
 		sprite = 13
-		trade_opinion_factor = 0.10
+		production_lack_of_resource_penalty_factor = -0.045
 		political_power_gain = 0.045
 	}
 
@@ -57,7 +57,7 @@ leader_traits = {
 	GLO_carousel_broker = {
 		random = no
 		sprite = 13
-		trade_opinion_factor = 0.15
+		industrial_capacity_dockyard = 0.045
 		consumer_goods_factor = -0.035
 	}
 
