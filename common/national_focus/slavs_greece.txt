@@ -11,6 +11,7 @@ focus_tree = {
 	shortcut = { name = SLA_jump_joint_projects target = SLA_serving_windows_at_the_quays }
 	shortcut = { name = SLA_jump_guard target = Greek_guard }
 	shortcut = { name = SLA_jump_politics target = greece_will_rise_again }
+	shortcut = { name = SLA_jump_democratic target = SLA_you_should_democratize }
 	shortcut = { name = SLA_jump_diplomacy target = SLA_vault_trade_desk }
 	shortcut = { name = SLA_jump_aegean target = SLA_aegean_desk }
 	shortcut = { name = SLA_jump_greek_union target = SLA_call_the_panhellenic_congress }
@@ -2011,6 +2012,95 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = SLA }
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_you_should_democratize
+		icon = GFX_goal_generic_political_pressure
+		x = 40
+		y = 5
+		cost = 4
+		prerequisite = { focus = SLA_elected_harbor_boards }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_government = democratic has_capitulated = no }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_popularity = { ideology = democratic popularity = 0.10 }
+			country_event = { id = sla_democracy.1 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SLA_our_crippling_debt
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 40
+		y = 6
+		cost = 4
+		prerequisite = { focus = SLA_you_should_democratize }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			has_government = democratic
+			SLA_lean_lake_open = yes
+			OR = {
+				NOT = { has_idea = vault_reperations_sla }
+				NOT = { has_political_power < 35 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			if = {
+				limit = { has_idea = vault_reperations_sla }
+				add_political_power = -35
+				remove_ideas = vault_reperations_sla
+			}
+			SLA_ease_reconstruction_burden = yes
+			add_stability = 0.03
+		}
+		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = SLA_aegean_recovery_bonds
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 38
+		y = 7
+		cost = 4
+		prerequisite = { focus = SLA_our_crippling_debt }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SLA_can_offer_aegean_bonds = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 20
+			GLO = { country_event = { id = sla_democracy.2 } }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_greatest_of_all_time
+		icon = GFX_focus_SLA_panhellenic_congress
+		x = 42
+		y = 7
+		cost = 5
+		prerequisite = { focus = SLA_our_crippling_debt }
+		search_filters = { FOCUS_FILTER_STABILITY }
+		available = {
+			has_government = democratic
+			is_subject = no
+			SLA_lean_lake_open = yes
+			custom_trigger_tooltip = {
+				tooltip = SLA_democratic_greater_greece_required_tt
+				has_cosmetic_tag = SLA_greater_greece
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SLA_the_federal_mandate
+			add_stability = 0.03
+			country_event = { id = sla_democracy.5 }
+		}
+		ai_will_do = { factor = 6 }
 	}
 
 	focus = {

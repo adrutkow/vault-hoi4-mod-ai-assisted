@@ -58,6 +58,23 @@ ideas = {
 			}
 		}
 
+		SLA_the_federal_mandate = {
+			picture = generic_political_support
+			allowed = { original_tag = SLA }
+			cancel = {
+				OR = {
+					NOT = { has_government = democratic }
+					NOT = { has_cosmetic_tag = SLA_greater_greece }
+				}
+			}
+			removal_cost = -1
+			modifier = {
+				production_factory_max_efficiency_factor = 0.05
+				industrial_capacity_dockyard = 0.05
+				stability_factor = 0.04
+			}
+		}
+
 		dragon_ball = {
 			picture = generic_political_support
 			allowed = { original_tag = SLA }

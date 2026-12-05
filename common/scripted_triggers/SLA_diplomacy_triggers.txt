@@ -85,3 +85,14 @@ SLA_can_propose_greek_union = {
 	NOT = { has_country_flag = SLA_greek_union_pending }
 	NOT = { has_country_flag = SLA_greek_union_recess }
 }
+
+SLA_can_offer_aegean_bonds = {
+	country_exists = SLA
+	country_exists = GLO
+	SLA = {
+		has_government = democratic
+		SLA_lean_lake_open = yes
+		NOT = { has_war_with = GLO }
+	}
+	GLO = { GLO_home_port_open = yes }
+}

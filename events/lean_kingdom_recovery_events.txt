@@ -350,6 +350,10 @@ country_event = {
 		ai_chance = {
 			factor = 4
 			modifier = { factor = 3 is_in_faction_with = SLA }
+			modifier = {
+				factor = 2
+				SLA = { has_government = democratic has_completed_focus = SLA_you_should_democratize }
+			}
 		}
 		SLA = { SLA_accept_greek_union = yes }
 	}

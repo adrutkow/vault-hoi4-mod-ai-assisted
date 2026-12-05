@@ -1,0 +1,39 @@
+﻿l_english:
+ SLA_jump_democratic:0 "The Democratic Path"
+ SLA_you_should_democratize:0 "You Should Democratize..."
+ SLA_you_should_democratize_desc:0 "The harbor boards have held their first elections. Now the whole kingdom gets a ballot. Onassis will run on his record, while Slav has promised to answer every question at the town hall he has lit with a suspicious number of blue lamps."
+ SLA_our_crippling_debt:0 "Our Crippling Debt"
+ SLA_our_crippling_debt_desc:0 "Parliament has finally counted the cost of the old Vault War. Settle the outstanding reparations for 35 political power and ease the burden on the reconstruction budget. If the bills are already paid, the committee can get straight to rebuilding."
+ SLA_aegean_recovery_bonds:0 "Aegean Recovery Bonds"
+ SLA_aegean_recovery_bonds_desc:0 "Give Riga first call on a batch of new merchant ships in exchange for an investment in civilian industry at Athens. The Rigian trade ledger can cover the order if its council agrees."
+ SLA_greatest_of_all_time:0 "Greatest of All Time"
+ SLA_greatest_of_all_time_desc:0 "The federation has an elected government, a budget it can actually read, and a fleet whose invoices are paid. The delegates to the convention have decided to be slightly less modest about it."
+ SLA_democratic_greater_greece_required_tt:0 "Has formed §YGreater Greece§! through §YOne Hellenic State§! on the Treaty of Athens route or §YProclaim Greater Greece§! on the Aegean expansion route."
+
+ SLA_peoples_marshal:0 "The People's Marshal"
+ SLA_peoples_marshal_desc:0 "Slav brought his old campaigning voice to the ballot box. The summer town halls were so popular that the last ones had to be held out on the quays."
+ SLA_the_federal_mandate:0 "The Federal Mandate"
+ SLA_the_federal_mandate_desc:0 "The Greater Hellenic Federation can plan its procurement for the long term. Its factories and shipyards take orders from a government with public accounts and a mandate from the provinces."
+
+ sla_democracy.1.t:0 "The Blue-Light Ballot"
+ sla_democracy.1.d:0 "The electricity cut out halfway through the last town hall. By the time the lights came back, Slav had finished his speech by the glow of two blue desk lamps. The picture of him at the lectern made every paper. Onassis has a quieter pitch: the cargo moves on time, and the books are open for anyone to check. The ballots are in."
+ sla_democracy.1.a:0 "Onassis keeps the chair."
+ sla_democracy.1.b:0 "Elect Slav. Leave the lamps on."
+
+ sla_democracy.2.t:0 "An Offer From the Aegean"
+ sla_democracy.2.d:0 "The elected harbor boards of Lean Kingdom seek a Rigian investment in civilian workshops in Athens. In return, its yards will deliver 18 merchant convoys and share their outfitting plans. The order costs 15 trade reserves."
+ sla_democracy.2.a:0 "Subscribe to the bonds."
+ sla_democracy.2.b:0 "Keep the reserves at home."
+ SLA_aegean_bonds_reserves_tt:0 "Has at least §Y15 trade reserves§!."
+
+ sla_democracy.3.t:0 "Riga Subscribes to the Bonds"
+ sla_democracy.3.d:0 "Riga wired its subscription this morning. The Athens harbor board has already placed the first orders for workshop equipment. Rigian shipwrights will be on the quay to inspect their new merchant ships."
+ sla_democracy.3.a:0 "Open the workshops."
+
+ sla_democracy.4.t:0 "Riga Passes on the Offer"
+ sla_democracy.4.d:0 "The delegation returns without a Rigian subscription. The harbor boards will keep the bond register open for domestic investors."
+ sla_democracy.4.a:0 "Publish the prospectus at home."
+
+ sla_democracy.5.t:0 "Yo, Democratic Greece Cannot Be This Good"
+ sla_democracy.5.d:0 "The delegates unveil a banner outside the federal parliament. GREATEST OF ALL TIME, it reads. Someone has wired the old blue lamps around the words. When they flicker on, the crowd starts chanting about the public accounts."
+ sla_democracy.5.a:0 "Put it in the minutes."

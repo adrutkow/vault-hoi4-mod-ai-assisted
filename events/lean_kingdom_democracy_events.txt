@@ -1,0 +1,98 @@
+add_namespace = sla_democracy
+
+country_event = {
+	id = sla_democracy.1
+	title = sla_democracy.1.t
+	desc = sla_democracy.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SLA has_government = democratic }
+
+	option = {
+		name = sla_democracy.1.a
+		if = {
+			limit = { has_government = democratic }
+			add_political_power = 35
+		}
+		ai_chance = { factor = 4 }
+	}
+
+	option = {
+		name = sla_democracy.1.b
+		trigger = { has_government = democratic }
+		add_country_leader_role = {
+			character = SLA_anastasis_slav_papadopoulos
+			promote_leader = yes
+			country_leader = {
+				ideology = liberalism
+				traits = { SLA_peoples_marshal }
+			}
+		}
+		ai_chance = { factor = 6 }
+	}
+}
+
+country_event = {
+	id = sla_democracy.2
+	title = sla_democracy.2.t
+	desc = sla_democracy.2.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = GLO }
+
+	option = {
+		name = sla_democracy.2.b
+		if = {
+			limit = { country_exists = SLA }
+			SLA = { country_event = { id = sla_democracy.4 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = sla_democracy.2.a
+		trigger = {
+			SLA_can_offer_aegean_bonds = yes
+			custom_trigger_tooltip = {
+				tooltip = SLA_aegean_bonds_reserves_tt
+				check_variable = { GLO_trade_reserves > 14 }
+			}
+		}
+		subtract_from_variable = { var = GLO_trade_reserves value = 15 }
+		add_equipment_to_stockpile = { type = convoy_1 amount = 18 producer = SLA }
+		navy_experience = 10
+		47 = {
+			add_extra_state_shared_building_slots = 1
+			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+		}
+		SLA = { country_event = { id = sla_democracy.3 } }
+		ai_chance = { factor = 6 }
+	}
+}
+
+country_event = {
+	id = sla_democracy.3
+	title = sla_democracy.3.t
+	desc = sla_democracy.3.d
+	is_triggered_only = yes
+	trigger = { tag = SLA }
+	option = { name = sla_democracy.3.a }
+}
+
+country_event = {
+	id = sla_democracy.4
+	title = sla_democracy.4.t
+	desc = sla_democracy.4.d
+	is_triggered_only = yes
+	trigger = { tag = SLA }
+	option = { name = sla_democracy.4.a }
+}
+
+country_event = {
+	id = sla_democracy.5
+	title = sla_democracy.5.t
+	desc = sla_democracy.5.d
+	is_triggered_only = yes
+	trigger = { tag = SLA }
+	option = { name = sla_democracy.5.a }
+}
