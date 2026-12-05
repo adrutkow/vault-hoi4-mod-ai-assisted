@@ -46,6 +46,24 @@ characters = {
 			available = { has_completed_focus = GLO_liz_staff_college }
 			traits = { army_chief_offensive_2 }
 		}
+		advisor = {
+			slot = theorist
+			idea_token = GLO_liz_theorist
+			ledger = army
+			cost = 85
+			allowed = { original_tag = GLO }
+			traits = { military_theorist }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = GLO_liz_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = GLO }
+			traits = { army_infantry_2 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	GLO_elza_dzintara = {
@@ -61,6 +79,15 @@ characters = {
 			available = { has_completed_focus = GLO_amber_assays }
 			traits = { GLO_amber_appraiser_trait }
 		}
+		advisor = {
+			slot = high_command
+			idea_token = GLO_elza_dzintara_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = GLO }
+			traits = { army_logistics_2 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	GLO_maris_veja = {
@@ -75,6 +102,15 @@ characters = {
 			allowed = { original_tag = GLO }
 			available = { has_completed_focus = GLO_convoy_screen_drills }
 			traits = { GLO_convoy_master_trait }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = GLO_maris_veja_staff
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = GLO }
+			traits = { navy_fleet_logistics_2 }
+			ai_will_do = { factor = 1 }
 		}
 	}
 

@@ -53,6 +53,15 @@ characters = {
 			planning_skill = 1
 			logistics_skill = 1
 		}
+		advisor = {
+			slot = theorist
+			idea_token = SLA_mr_panos_theorist
+			ledger = army
+			cost = 85
+			allowed = { original_tag = SLA }
+			traits = { military_theorist }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	SLA_llias_mamalakis = {

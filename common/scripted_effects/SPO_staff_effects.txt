@@ -1,0 +1,9 @@
+SPO_register_winter_staff = {
+	if = {
+		limit = { NOT = { has_country_flag = SPO_winter_staff_registered } }
+		recruit_character = SPO_sanna_kallio
+		recruit_character = SPO_olli_laakso
+		recruit_character = SPO_eero_kivi
+		set_country_flag = SPO_winter_staff_registered
+	}
+}

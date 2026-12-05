@@ -34,10 +34,10 @@ focus_tree = {
 		icon = GFX_focus_DUB_branling
 		x = 2
 		y = 1
-		cost = 5
+		cost = 3
 		prerequisite = { focus = DUB_qol_improvements }
 		completion_reward = {
-			add_manpower = 2500
+			add_manpower = 4500
 			add_political_power = 15
 		}
 		ai_will_do = { factor = 2 }
@@ -124,6 +124,7 @@ focus_tree = {
 		prerequisite = { focus = DUB_pregnant }
 		completion_reward = {
 			add_ideas = DUB_registered_homiki
+			add_manpower = 2500
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -491,7 +492,7 @@ focus_tree = {
 		icon = GFX_goal_generic_allies_build_infantry
 		x = 33
 		y = 0
-		cost = 5
+		cost = 4
 		completion_reward = {
 			army_experience = 15
 			add_war_support = 0.03
@@ -1100,24 +1101,20 @@ focus_tree = {
 		prerequisite = { focus = DUB_prepare_for_war }
 		cancel_if_invalid = yes
 		available = {
-			date > 1937.1.1
 			is_subject = no
 			country_exists = SAL
 			NOT = { has_country_flag = DUB_antonland_corridor_signed }
 			NOT = { is_in_faction_with = SAL }
 			NOT = { has_war_with = SAL }
+			NOT = { has_war_together_with = SAL }
+			NOT = { has_truce_with = SAL }
+			NOT = { has_non_aggression_pact_with = SAL }
 			NOT = { has_wargoal_against = SAL }
-			SAL = { is_subject = no }
+			SAL = { is_subject = no has_capitulated = no owns_state = 247 controls_state = 247 }
 		}
 		completion_reward = {
-			if = {
-				limit = { SAL = { owns_state = 247 } }
-				add_state_claim = 247
-				create_wargoal = { type = take_state_focus target = SAL generator = { 247 } }
-			}
-			else = {
-				create_wargoal = { type = puppet_wargoal_focus target = SAL }
-			}
+			add_state_claim = 247
+			create_wargoal = { type = take_state_focus target = SAL generator = { 247 } }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -1128,7 +1125,7 @@ focus_tree = {
 		x = 60
 		y = 3
 		cost = 5
-		prerequisite = { focus = DUB_attack_antonland }
+		prerequisite = { focus = DUB_attack_antonland focus = DUB_antonland_passage }
 		cancel_if_invalid = yes
 		available = {
 			owns_state = 247

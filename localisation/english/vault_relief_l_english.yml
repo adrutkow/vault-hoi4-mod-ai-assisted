@@ -3,6 +3,8 @@
  VAULT_relief_category_desc:0 "Any Vault nation at war or below 60% stability can ask another member for help. The donor can send a civilian or wartime field mission, or turn the request down. A mission lasts 180 days and keeps both relief offices occupied."
  VAULT_request_relief_mission:0 "Request Relief from [FROM.GetNameDef]"
  VAULT_request_relief_mission_desc:0 "Ask [FROM.GetNameDef] for a temporary mission and a package drawn from its own specialties. The request costs 20 Political Power. A refusal returns 10, and we can file another request after 35 days."
+ VAULT_relief_donor_ready_tt:0 "The prospective donor has a free relief office and at least 15 Political Power."
+ VAULT_relief_request_still_valid_tt:0 "The requester still needs relief, can receive a mission, and has open relations with us."
  VAULT_civilian_relief:0 "Vault Civilian Relief"
  VAULT_civilian_relief_desc:0 "Foreign specialists are running civilian depots, replacing missing parts, and keeping essential businesses open."
  VAULT_field_relief:0 "Vault Field Mission"

@@ -4,7 +4,7 @@ SAL_frontier_category = {
 		state_target = europe
 		on_map_mode = map_and_decisions_view
 		cost = 10
-		days_remove = 35
+		days_remove = 28
 		target_trigger = {
 			FROM = {
 				SAL_frontier_can_host_tour = yes
@@ -19,7 +19,7 @@ SAL_frontier_category = {
 			NOT = { has_country_flag = SAL_frontier_tour_active }
 		}
 		complete_effect = {
-			set_country_flag = { flag = SAL_frontier_tour_active value = 1 days = 36 }
+			set_country_flag = { flag = SAL_frontier_tour_active value = 1 days = 29 }
 			subtract_from_variable = { var = SAL_cultural_reach value = 20 }
 		}
 		cancel_trigger = {
@@ -80,7 +80,6 @@ SAL_frontier_category = {
 		available = {
 			SAL_frontier_government_open = yes
 			has_war = no
-			date > 1937.1.1
 			NOT = { has_country_flag = SAL_rail_ultimatum_recess }
 		}
 		complete_effect = {
@@ -101,13 +100,16 @@ SAL_frontier_category = {
 
 	SAL_offer_a_rail_armistice = {
 		icon = generic_political_discourse
-		state_target = europe
+		state_target = any_controlled_state
 		on_map_mode = map_and_decisions_view
 		cost = 15
 		target_trigger = { FROM = { SAL_rail_district_can_be_settled = yes } }
 		visible = { has_completed_focus = SAL_delegate_the_rail_armistice }
 		available = {
-			SAL_can_make_a_limited_rail_peace = { DISTRICT = FROM }
+			custom_trigger_tooltip = {
+				tooltip = SAL_rail_armistice_bilateral_tt
+				SAL_can_make_a_limited_rail_peace = { DISTRICT = FROM }
+			}
 			NOT = { has_country_flag = SAL_frontier_reply_pending }
 			FROM = { NOT = { has_state_flag = SAL_frontier_proposal_recess } }
 		}
@@ -127,7 +129,7 @@ SAL_frontier_category = {
 		state_target = any_owned_state
 		on_map_mode = map_and_decisions_view
 		cost = 30
-		days_remove = 60
+		days_remove = 42
 		target_trigger = { FROM = { SAL_frontier_district_can_integrate = yes } }
 		available = {
 			SAL_frontier_government_open = yes
@@ -135,14 +137,14 @@ SAL_frontier_category = {
 			NOT = { has_country_flag = SAL_frontier_office_busy }
 			OR = {
 				FROM = { has_state_flag = SAL_rail_frontier_claim }
-				check_variable = { SAL_cultural_reach > 19 }
+				check_variable = { SAL_cultural_reach > 9 }
 			}
 		}
 		complete_effect = {
-			set_country_flag = { flag = SAL_frontier_office_busy value = 1 days = 61 }
+			set_country_flag = { flag = SAL_frontier_office_busy value = 1 days = 43 }
 			if = {
 				limit = { FROM = { NOT = { has_state_flag = SAL_rail_frontier_claim } } }
-				subtract_from_variable = { var = SAL_cultural_reach value = 20 }
+				subtract_from_variable = { var = SAL_cultural_reach value = 10 }
 			}
 		}
 		cancel_trigger = {

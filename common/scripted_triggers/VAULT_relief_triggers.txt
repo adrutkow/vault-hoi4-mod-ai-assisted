@@ -43,11 +43,14 @@ VAULT_can_accept_relief_request = {
 	VAULT_relief_available_for_work = yes
 	has_country_flag = VAULT_relief_offer_pending
 	NOT = { has_political_power < 15 }
-	country_exists = event_target:VAULT_relief_requester
-	VAULT_can_work_with = { PARTNER = event_target:VAULT_relief_requester }
-	event_target:VAULT_relief_requester = {
-		VAULT_relief_available_for_work = yes
-		has_country_flag = VAULT_relief_offer_pending
-		VAULT_needs_relief = yes
+	custom_trigger_tooltip = {
+		tooltip = VAULT_relief_request_still_valid_tt
+		country_exists = event_target:VAULT_relief_requester
+		event_target:VAULT_relief_requester = {
+			VAULT_relief_available_for_work = yes
+			has_country_flag = VAULT_relief_offer_pending
+			VAULT_needs_relief = yes
+			VAULT_can_work_with = { PARTNER = ROOT }
+		}
 	}
 }

@@ -88,6 +88,8 @@
  GLO_trade_reserves_category:0 "Silk Road Trading Ledger"
  GLO_trade_reserves_category_desc:0 "§HReserves§! [?ROOT.GLO_trade_reserves|0]/120   §HWeekly income§! [?ROOT.GLO_weekly_trade_income|0]   §HActive Vault routes§! [?ROOT.GLO_active_trade_routes|0]\n\nRiga’s open port earns two reserves each week, plus one per operating Vault trade route. Bonded warehouses, Silk Road Trading, Rarity’s silk salon, and the clearinghouse each add one. Uninsured wartime shipping costs two reserves per week, and a French embargo costs one until we find replacement suppliers.\n\nOre, rare metals and oil share one 120-day cargo slot. A cargo adds usable resources to Riga while it lasts."
  GLO_reserves_20_tt:0 "Has at least §Y20 trade reserves§!."
+ GLO_baltic_claim_target_ready_tt:0 "The target is independent, has no pending accession offer, and has no alliance, truce or conflict with Riga that prevents a claim."
+ GLO_french_front_target_ready_tt:0 "The chosen partner can fight alongside Riga and has an active front against France."
  GLO_reserves_25_tt:0 "Has at least §Y25 trade reserves§!."
  GLO_reserves_30_tt:0 "Has at least §Y30 trade reserves§!."
  GLO_book_silk_road_metals:0 "Book Silk Road Metals"

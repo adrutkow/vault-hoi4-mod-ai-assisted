@@ -20,11 +20,12 @@ set_technology = {
 	infantry_weapons1 = 1
 	tech_support = 1
 	basic_train = 1
+	basic_machine_tools = 1
 }
 
 # Home reserves and a replacement stock for the starting units.
-add_manpower = 11000
-add_political_power = 25
+add_manpower = 12500
+add_political_power = 35
 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 330 producer = GOG }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = GOG }
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = GOG }

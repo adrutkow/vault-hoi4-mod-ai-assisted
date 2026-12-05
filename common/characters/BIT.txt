@@ -36,6 +36,15 @@ characters = {
 			ledger = army
 			traits = { army_chief_offensive_2 }
 		}
+		advisor = {
+			slot = high_command
+			idea_token = BIT_big_biter_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = BIT }
+			traits = { army_infantry_2 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	BIT_behemoth_biter = {
@@ -108,6 +117,24 @@ characters = {
 			allowed = { original_tag = BIT }
 			traits = { BIT_salvage_mechanic_trait }
 		}
+		advisor = {
+			slot = theorist
+			idea_token = BIT_spitter_theorist
+			ledger = army
+			cost = 85
+			allowed = { original_tag = BIT }
+			traits = { military_theorist }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = BIT_spitter_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = BIT }
+			traits = { army_entrenchment_2 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	BIT_big_spitter = {
@@ -156,6 +183,15 @@ characters = {
 			allowed = { original_tag = BIT }
 			available = { has_completed_focus = BIT_covered_supply_lanes }
 			traits = { BIT_burrow_quartermaster_trait }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = BIT_behemoth_spitter_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = BIT }
+			traits = { army_logistics_2 }
+			ai_will_do = { factor = 1 }
 		}
 	}
 

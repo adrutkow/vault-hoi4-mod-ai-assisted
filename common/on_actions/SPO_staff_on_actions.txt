@@ -1,0 +1,8 @@
+on_actions = {
+	on_weekly_SPO = {
+		effect = {
+			# Register the roster on existing campaigns as well as fresh starts.
+			SPO_register_winter_staff = yes
+		}
+	}
+}

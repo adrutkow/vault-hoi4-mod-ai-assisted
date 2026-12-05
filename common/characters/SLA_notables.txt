@@ -31,6 +31,15 @@ characters = {
 			logistics_skill = 2
 			traits = { infantry_officer }
 		}
+		advisor = {
+			slot = high_command
+			idea_token = SLA_jermatidis_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SLA }
+			traits = { army_regrouping_2 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	SLA_lean_midgetidis_slavionas = {
@@ -64,6 +73,15 @@ characters = {
 			planning_skill = 4
 			logistics_skill = 2
 			traits = { infantry_officer }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SLA_markos_plierepoulos_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SLA }
+			traits = { army_logistics_2 }
+			ai_will_do = { factor = 1 }
 		}
 	}
 

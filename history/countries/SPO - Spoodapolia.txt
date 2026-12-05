@@ -17,6 +17,7 @@ set_technology = {
 	gw_artillery = 1
 	interwar_antiair = 1
 	basic_train = 1
+	basic_machine_tools = 1
 	support_weapons = 1
 	aa_lmg = 1
 			aa_cannon_1 = 1
@@ -38,8 +39,8 @@ set_technology = {
 }
 
 # Home reserves and a replacement stock for the starting units.
-add_manpower = 6500
-add_political_power = 25
+add_manpower = 8500
+add_political_power = 35
 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 320 producer = SPO }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPO }
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = SPO }
@@ -123,6 +124,7 @@ set_popularities = {
 }
 
 recruit_character = SPO_spood
+SPO_register_winter_staff = yes
 
 1939.1.1 = {
 	set_politics = {

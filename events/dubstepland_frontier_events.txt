@@ -1,0 +1,51 @@
+add_namespace = dub_frontier
+
+country_event = {
+	id = dub_frontier.1
+	title = dub_frontier.1.t
+	desc = dub_frontier.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = dub_frontier.1.b
+		if = {
+			limit = { country_exists = DUB }
+			DUB = { country_event = { id = dub_frontier.3 } }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = dub_frontier.1.a
+		trigger = { DUB_can_sign_tver_charter = yes }
+		add_political_power = 40
+		add_stability = 0.02
+		DUB = {
+			add_political_power = -40
+			transfer_state = 247
+			country_event = { id = dub_frontier.2 }
+		}
+		ai_chance = {
+			factor = 4
+			modifier = { factor = 2 is_in_faction_with = DUB }
+		}
+	}
+}
+
+country_event = {
+	id = dub_frontier.2
+	title = dub_frontier.2.t
+	desc = dub_frontier.2.d
+	is_triggered_only = yes
+	option = { name = dub_frontier.2.a }
+}
+
+country_event = {
+	id = dub_frontier.3
+	title = dub_frontier.3.t
+	desc = dub_frontier.3.d
+	is_triggered_only = yes
+	option = { name = dub_frontier.3.a }
+}

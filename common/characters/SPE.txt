@@ -65,6 +65,15 @@ characters = {
 				factor = 1.000
 			}
 		}
+		advisor = {
+			slot = high_command
+			idea_token = SPE_krzyk_brzeszczykiewicz_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SPE }
+			traits = { army_artillery_2 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	SPE_leon_whitefungus = {
@@ -97,6 +106,7 @@ characters = {
 	SPE_musta_hardgas = {
 		name = SPE_musta_hardgas
 		portraits = {
+			army = { small = GFX_idea_SPE_musta_hardgas }
 			civilian = {
 				large = GFX_SPE_musta_hardgas
 				small = GFX_idea_SPE_musta_hardgas
@@ -118,6 +128,15 @@ characters = {
 			ai_will_do = {
 				factor = 1.000
 			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPE_musta_hardgas_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SPE }
+			traits = { army_entrenchment_2 }
+			ai_will_do = { factor = 1 }
 		}
 	}
 
@@ -151,6 +170,7 @@ characters = {
 	SPE_remag_torio = {
 		name = SPE_remag_torio
 		portraits = {
+			army = { small = GFX_idea_SPE_remag_torio }
 			civilian = {
 				large = GFX_SPE_remag_torio
 				small = GFX_idea_SPE_remag_torio
@@ -170,6 +190,15 @@ characters = {
 			ai_will_do = {
 				factor = 1.000
 			}
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPE_remag_torio_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SPE }
+			traits = { army_logistics_2 }
+			ai_will_do = { factor = 1 }
 		}
 	}
 

@@ -1,5 +1,6 @@
 SAL_frontier_category = {
 	icon = generic_political_discourse
+	visible_when_empty = yes
 	allowed = { original_tag = SAL }
 	visible = {
 		OR = {

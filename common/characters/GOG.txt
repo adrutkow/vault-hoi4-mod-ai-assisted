@@ -9,6 +9,7 @@ characters = {
 
 	GOG_allus_earus = {
 		name = GOG_allus_earus
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_2 } }
 
 		advisor = {
 			slot = political_advisor
@@ -19,10 +20,20 @@ characters = {
 			traits = { GOG_chief_messenger }
 			ai_will_do = { factor = 1 }
 		}
+		advisor = {
+			slot = high_command
+			idea_token = GOG_allus_earus_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { army_logistics_2 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	GOG_livia_quintana = {
 		name = GOG_livia_quintana
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
 
 		advisor = {
 			slot = political_advisor
@@ -33,10 +44,29 @@ characters = {
 			traits = { GOG_surveyor_of_the_forum }
 			ai_will_do = { factor = 1 }
 		}
+		advisor = {
+			slot = theorist
+			idea_token = GOG_livia_quintana_theorist
+			ledger = army
+			cost = 85
+			allowed = { original_tag = GOG }
+			traits = { military_theorist }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = GOG_livia_quintana_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { army_entrenchment_2 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	GOG_marcus_vallo = {
 		name = GOG_marcus_vallo
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_3 } }
 
 		corps_commander = {
 			traits = { infantry_officer }
@@ -55,6 +85,15 @@ characters = {
 			allowed = { original_tag = GOG }
 			available = { has_completed_focus = GOG_drill_the_legions }
 			traits = { army_chief_defensive_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = GOG_marcus_vallo_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { army_infantry_2 }
 			ai_will_do = { factor = 1 }
 		}
 	}

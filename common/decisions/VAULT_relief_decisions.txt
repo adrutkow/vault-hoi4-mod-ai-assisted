@@ -4,17 +4,21 @@ VAULT_relief_category = {
 		targets = { SPE BIT DUB SLA GLO SAL SPO GOG }
 		cost = 20
 		target_trigger = {
-			NOT = { tag = FROM }
-			country_exists = FROM
+			FROM = {
+				exists = yes
+				VAULT_can_work_with = { PARTNER = ROOT }
+			}
 		}
 		available = {
 			VAULT_needs_relief = yes
 			VAULT_relief_office_free = yes
 			NOT = { has_country_flag = VAULT_relief_request_cooldown }
-			VAULT_can_work_with = { PARTNER = FROM }
-			FROM = {
-				VAULT_relief_office_free = yes
-				NOT = { has_political_power < 15 }
+			custom_trigger_tooltip = {
+				tooltip = VAULT_relief_donor_ready_tt
+				FROM = {
+					VAULT_relief_office_free = yes
+					NOT = { has_political_power < 15 }
+				}
 			}
 		}
 		complete_effect = {

@@ -28,4 +28,55 @@ characters = {
 			ai_will_do = { factor = 1 }
 		}
 	}
+
+	SPO_sanna_kallio = {
+		name = "Sanna Kallio"
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = theorist
+			idea_token = SPO_sanna_kallio_theorist
+			ledger = army
+			cost = 85
+			allowed = { original_tag = SPO }
+			traits = { military_theorist }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPO_sanna_kallio_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SPO }
+			traits = { army_regrouping_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPO_olli_laakso = {
+		name = "Olli Laakso"
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_2 } }
+		advisor = {
+			slot = high_command
+			idea_token = SPO_olli_laakso_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SPO }
+			traits = { army_logistics_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPO_eero_kivi = {
+		name = "Eero Kivi"
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_3 } }
+		advisor = {
+			slot = high_command
+			idea_token = SPO_eero_kivi_staff
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = SPO }
+			traits = { navy_fleet_logistics_2 }
+			ai_will_do = { factor = 1 }
+		}
+	}
 }

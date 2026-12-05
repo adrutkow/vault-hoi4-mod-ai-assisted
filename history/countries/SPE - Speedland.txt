@@ -3,9 +3,9 @@ oob = "SPE_1936"
 set_research_slots = 2
 set_stability = 0.62
 set_war_support = 0.35
-add_political_power = 35
+add_political_power = 45
 add_ideas = { limited_conscription early_mobilization export_focus }
-add_manpower = 12500
+add_manpower = 17000
 
 set_technology = {
 	infantry_weapons = 1
@@ -13,11 +13,13 @@ set_technology = {
 	tech_support = 1
 	basic_train = 1
 	basic_machine_tools = 1
+	construction1 = 1
 }
 
-add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 400 producer = SPE }
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 520 producer = SPE }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPE }
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = SPE }
+add_fuel = 3500
 
 set_variable = { var = SPE_faith value = 0 }
 set_variable = { var = SPE_pollution value = 0 }
@@ -30,7 +32,7 @@ recruit_character = SPE_eintevan_torio
 recruit_character = SPE_dietz_nutoriosus
 recruit_character = SPE_remag_torio
 
-set_convoys = 20
+set_convoys = 32
 
 
 add_opinion_modifier = {

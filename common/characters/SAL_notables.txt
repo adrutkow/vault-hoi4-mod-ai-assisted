@@ -89,6 +89,15 @@ characters = {
 			logistics_skill = 2
 			traits = { infantry_officer trait_cautious }
 		}
+		advisor = {
+			slot = high_command
+			idea_token = SAL_lukas_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SAL }
+			traits = { army_infantry_2 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	SAL_ajonjon = {
@@ -234,6 +243,15 @@ characters = {
 			planning_skill = 2
 			logistics_skill = 2
 			traits = { infantry_officer }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SAL_mikael_staff
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SAL }
+			traits = { army_regrouping_2 }
+			ai_will_do = { factor = 1 }
 		}
 	}
 

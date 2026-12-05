@@ -13,3 +13,10 @@ DUB_meowlcast_category = {
 	allowed = { original_tag = DUB }
 	visible = { tag = DUB has_completed_focus = DUB_wire_the_meowlcast }
 }
+
+DUB_northern_frontier_category = {
+	icon = generic_political_discourse
+	visible_when_empty = yes
+	allowed = { original_tag = DUB }
+	visible = { tag = DUB }
+}

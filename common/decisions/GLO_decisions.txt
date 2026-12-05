@@ -261,16 +261,20 @@ GLO_baltic_charter_category = {
 			GLO_home_port_open = yes
 			is_subject = no
 			date > 1937.1.1
-			NOT = { has_war_with = FROM }
-			NOT = { has_war_together_with = FROM }
-			NOT = { is_in_faction_with = FROM }
-			NOT = { has_non_aggression_pact_with = FROM }
-			NOT = { has_truce_with = FROM }
-			NOT = { has_wargoal_against = FROM }
-			FROM = {
-				is_subject = no
-				has_capitulated = no
-				NOT = { has_country_flag = GLO_baltic_offer_pending }
+			custom_trigger_tooltip = {
+				tooltip = GLO_baltic_claim_target_ready_tt
+				country_exists = FROM
+				NOT = { has_war_with = FROM }
+				NOT = { has_war_together_with = FROM }
+				NOT = { is_in_faction_with = FROM }
+				NOT = { has_non_aggression_pact_with = FROM }
+				NOT = { has_truce_with = FROM }
+				NOT = { has_wargoal_against = FROM }
+				FROM = {
+					is_subject = no
+					has_capitulated = no
+					NOT = { has_country_flag = GLO_baltic_offer_pending }
+				}
 			}
 		}
 		complete_effect = {
@@ -378,10 +382,14 @@ GLO_daugava_pact_category = {
 		available = {
 			GLO_home_port_open = yes
 			GLO_can_contest_france = yes
-			NOT = { has_war_with = FROM }
-			FROM = {
-				GLO_can_fight_france_for_pact = yes
-				has_war_with = FRA
+			custom_trigger_tooltip = {
+				tooltip = GLO_french_front_target_ready_tt
+				country_exists = FROM
+				NOT = { has_war_with = FROM }
+				FROM = {
+					GLO_can_fight_france_for_pact = yes
+					has_war_with = FRA
+				}
 			}
 		}
 		complete_effect = {

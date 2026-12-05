@@ -1,7 +1,13 @@
 SPE_pollution_decisions_category = {
 	visible_when_empty = yes
 	allowed = { original_tag = SPE }
-	visible = { has_completed_focus = SPE_industry_efforts }
+	visible = {
+		OR = {
+			has_completed_focus = SPE_industry_efforts
+			has_completed_focus = SPE_biter_perimeter
+			has_country_flag = SPE_biter_raid_seen
+		}
+	}
 }
 
 SPE_faith_decisions_category = {

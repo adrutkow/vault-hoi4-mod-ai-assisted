@@ -1,0 +1,78 @@
+DUB_northern_frontier_category = {
+	DUB_call_up_the_touring_guard = {
+		icon = generic_prepare_civil_war
+		cost = 25
+		days_re_enable = 120
+		available = {
+			DUB_frontier_office_open = yes
+			has_manpower < 20000
+		}
+		complete_effect = { add_manpower = 4500 }
+		ai_will_do = { factor = 4 modifier = { factor = 0 has_manpower > 9000 } }
+	}
+
+	DUB_propose_the_tver_charter = {
+		icon = generic_political_discourse
+		cost = 0
+		days_re_enable = 120
+		visible = {
+			has_completed_focus = DUB_antonland_passage
+			SAL = { owns_state = 247 }
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = DUB_tver_charter_terms_tt
+				DUB_can_sign_tver_charter = yes
+			}
+		}
+		complete_effect = { SAL = { country_event = { id = dub_frontier.1 } } }
+		ai_will_do = { factor = 2 }
+	}
+
+	DUB_press_a_northern_claim = {
+		icon = generic_prepare_civil_war
+		state_target = europe
+		on_map_mode = map_and_decisions_view
+		cost = 35
+		visible = { has_completed_focus = DUB_prepare_for_war }
+		target_trigger = { FROM = { DUB_can_claim_northern_district = yes } }
+		available = {
+			DUB_frontier_office_open = yes
+			is_subject = no
+			country_exists = SOV
+			SOV = { has_capitulated = no is_subject = no }
+			NOT = { has_country_flag = DUB_northern_claim_recess }
+			NOT = { has_war_with = SOV }
+			NOT = { is_in_faction_with = SOV }
+			NOT = { has_war_together_with = SOV }
+			NOT = { has_truce_with = SOV }
+			NOT = { has_non_aggression_pact_with = SOV }
+			NOT = { has_wargoal_against = SOV }
+		}
+		complete_effect = {
+			set_country_flag = { flag = DUB_northern_claim_recess value = 1 days = 180 }
+			FROM = { set_state_flag = DUB_northern_claim_filed }
+			add_state_claim = FROM
+			create_wargoal = { type = take_state_focus target = SOV generator = { FROM } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	DUB_integrate_a_northern_district = {
+		icon = generic_political_discourse
+		state_target = any_owned_state
+		on_map_mode = map_and_decisions_view
+		cost = 25
+		target_trigger = {
+			FROM = {
+				is_owned_by = DUB
+				is_controlled_by = DUB
+				has_state_flag = DUB_northern_claim_filed
+				NOT = { is_core_of = DUB }
+			}
+		}
+		available = { DUB_frontier_office_open = yes has_war = no }
+		complete_effect = { FROM = { add_core_of = DUB } }
+		ai_will_do = { factor = 4 }
+	}
+}

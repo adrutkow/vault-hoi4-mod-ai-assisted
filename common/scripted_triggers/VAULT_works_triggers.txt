@@ -1,13 +1,16 @@
 # A country at war with another signatory or involved in an embargo stands aside.
 VAULT_works_has_open_relations = {
-	NOT = {
-		any_other_country = {
-			has_country_flag = VAULT_works_member
-			has_capitulated = no
-			OR = {
-				has_war_with = PREV
-				is_embargoing = PREV
-				is_embargoed_by = PREV
+	custom_trigger_tooltip = {
+		tooltip = VAULT_works_relations_open_tt
+		NOT = {
+			any_other_country = {
+				has_country_flag = VAULT_works_member
+				has_capitulated = no
+				OR = {
+					has_war_with = PREV
+					is_embargoing = PREV
+					is_embargoed_by = PREV
+				}
 			}
 		}
 	}

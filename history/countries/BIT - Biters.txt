@@ -16,8 +16,8 @@ set_technology = {
 
 # Home reserves and a replacement stock for the starting units.
 add_manpower = 12000
-add_political_power = 25
-add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 480 producer = BIT }
+add_political_power = 35
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 550 producer = BIT }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = BIT }
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = BIT }
 

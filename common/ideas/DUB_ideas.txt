@@ -46,7 +46,7 @@ ideas = {
 			picture = generic_manpower_bonus
 			removal_cost = -1
 			modifier = {
-				conscription_factor = 0.08
+				conscription = 0.008
 			}
 		}
 

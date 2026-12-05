@@ -29,3 +29,35 @@ DUB_winter_regatta_open = {
 	}
 	SLA_lean_lake_open = yes
 }
+DUB_frontier_office_open = {
+	has_capitulated = no
+	any_owned_state = { is_core_of = DUB is_controlled_by = DUB }
+}
+
+DUB_can_sign_tver_charter = {
+	country_exists = DUB
+	country_exists = SAL
+	DUB = {
+		DUB_frontier_office_open = yes
+		is_subject = no
+		has_war = no
+		has_country_flag = DUB_antonland_corridor_signed
+		NOT = { has_political_power < 40 }
+	}
+	SAL = {
+		has_capitulated = no
+		is_subject = no
+		has_war = no
+		owns_state = 247
+		controls_state = 247
+	}
+	247 = { is_capital = no }
+}
+
+# State scope. Both the Nenets coast and Torzhok can supply a frontier claim.
+DUB_can_claim_northern_district = {
+	is_owned_by = SOV
+	is_controlled_by = SOV
+	is_capital = no
+	any_neighbor_state = { is_owned_by = DUB is_controlled_by = DUB is_core_of = DUB }
+}

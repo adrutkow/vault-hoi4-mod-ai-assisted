@@ -29,7 +29,8 @@ country_event = {
 				check_variable = { SAL_cultural_reach > 9 }
 			}
 			event_target:SAL_frontier_district = {
-				is_owned_and_controlled_by = ROOT
+				is_owned_by = ROOT
+				is_controlled_by = ROOT
 				SAL_frontier_can_host_tour = yes
 				NOT = { has_state_flag = SAL_frontier_touring_terms_signed }
 			}
@@ -51,13 +52,14 @@ country_event = {
 			country_exists = SAL
 			SAL = { has_country_flag = SAL_frontier_reply_pending SAL_can_fund_frontier_charter = yes }
 			event_target:SAL_frontier_district = {
-				is_owned_and_controlled_by = ROOT
+				is_owned_by = ROOT
+				is_controlled_by = ROOT
 				has_state_flag = SAL_frontier_tour_ready
 				SAL_frontier_can_host_tour = yes
 			}
 		}
 		ai_chance = {
-			factor = 1
+			factor = 3
 			modifier = { factor = 4 SAL = { check_variable = { SAL_cultural_reach > 74 } } }
 			modifier = { factor = 3 is_in_faction_with = SAL }
 			modifier = { factor = 3 event_target:SAL_frontier_district = { NOT = { is_core_of = ROOT } } }
@@ -104,7 +106,7 @@ country_event = {
 		}
 		SAL = {
 			clr_country_flag = SAL_frontier_reply_pending
-			white_peace = ROOT
+			white_peace = { tag = ROOT }
 			if = {
 				limit = { NOT = { has_war_with = ROOT } }
 				transfer_state = event_target:SAL_frontier_district

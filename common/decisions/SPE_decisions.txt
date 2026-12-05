@@ -1,4 +1,29 @@
 SPE_pollution_decisions_category = {
+	SPE_order_the_nest_offensive = {
+		icon = generic_prepare_civil_war
+		cost = 35
+		visible = {
+			country_exists = BIT
+			OR = {
+				has_completed_focus = SPE_biter_perimeter
+				has_country_flag = SPE_biter_raid_seen
+			}
+		}
+		available = {
+			SPE_second_shift_facilities_open = yes
+			is_subject = no
+			custom_trigger_tooltip = {
+				tooltip = SPE_nest_offensive_relations_tt
+				SPE_can_face_biters = yes
+				BIT = { NOT = { has_country_flag = BIT_ultimatum_pending } }
+			}
+		}
+		complete_effect = {
+			declare_war_on = { target = BIT type = annex_everything }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 	SPE_clean_the_fumes = {
 		icon = generic_industry
 		cost = 25
@@ -231,7 +256,7 @@ SPE_first_shift_category = {
 		available = { SPE_can_fund_the_first_shift = yes }
 		complete_effect = {
 			set_country_flag = SPE_first_shift_budget_spent
-			add_manpower = 5000
+			add_manpower = 7000
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 240 producer = SPE }
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 25 producer = SPE }
 		}

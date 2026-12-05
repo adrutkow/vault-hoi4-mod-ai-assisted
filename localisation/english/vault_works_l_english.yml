@@ -18,6 +18,7 @@
  VAULT_works_withdraw:0 "Withdraw from the Vault Works Board"
  VAULT_works_withdraw_desc:0 "Close our office and cancel its pledge for this round. We can rejoin after 60 days."
  VAULT_works_can_pay_tt:0 "Already contributed this round or has at least §Y20 Political Power§!"
+ VAULT_works_relations_open_tt:0 "We have no war or embargo with another active member of the Works Programme."
  VAULT_works_requires_rail_tt:0 "An active signatory has pledged §YRail Crews§!"
  VAULT_works_requires_workshop_tt:0 "An active signatory has pledged §YWorkshop Drawings§!"
  VAULT_works_requires_civic_tt:0 "An active signatory has pledged §YCivil Engineers§!"

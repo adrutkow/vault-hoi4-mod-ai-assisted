@@ -14,7 +14,7 @@ SAL_cultural_frontier_open = {
 SAL_frontier_district_neighbors_a_core = {
 	is_capital = no
 	NOT = { is_owned_by = SAL }
-	any_neighbor_state = { is_owned_and_controlled_by = SAL is_core_of = SAL }
+	any_neighbor_state = { is_owned_by = SAL is_controlled_by = SAL is_core_of = SAL }
 }
 
 SAL_frontier_can_host_tour = {
@@ -23,7 +23,6 @@ SAL_frontier_can_host_tour = {
 	owner = {
 		is_subject = no
 		has_capitulated = no
-		has_war = no
 		VAULT_can_work_with = { PARTNER = SAL }
 		OR = {
 			tag = SOV
@@ -92,7 +91,8 @@ SAL_can_make_a_limited_rail_peace = {
 }
 
 SAL_frontier_district_can_integrate = {
-	is_owned_and_controlled_by = SAL
+	is_owned_by = SAL
+	is_controlled_by = SAL
 	NOT = { is_core_of = SAL }
 	OR = {
 		has_state_flag = SAL_touring_charter_district
@@ -101,7 +101,8 @@ SAL_frontier_district_can_integrate = {
 }
 
 SAL_frontier_port_open = {
-	is_owned_and_controlled_by = SAL
+	is_owned_by = SAL
+	is_controlled_by = SAL
 	is_core_of = SAL
 	is_coastal = yes
 	has_state_flag = SAL_integrated_frontier_district
