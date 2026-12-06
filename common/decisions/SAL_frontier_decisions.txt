@@ -75,7 +75,15 @@ SAL_frontier_category = {
 			hidden_effect = {
 				random_state = {
 					limit = { SAL_frontier_can_request_charter = yes }
-					SAL_dispatch_frontier_offer = { OFFER = anton_frontier.1 RECESS_FLAG = SAL_frontier_proposal_recess RECESS_DAYS = 60 }
+					prioritize = { 252 }
+					if = {
+						limit = { SAL_frontier_has_standard_charter_terms = yes }
+						SAL_ratify_provincial_charter = yes
+					}
+					else = {
+						set_state_flag = { flag = SAL_frontier_charter_awaiting_reply value = 1 days = 21 }
+						SAL_dispatch_frontier_offer = { OFFER = anton_frontier.1 RECESS_FLAG = SAL_frontier_proposal_recess RECESS_DAYS = 60 }
+					}
 				}
 			}
 		}

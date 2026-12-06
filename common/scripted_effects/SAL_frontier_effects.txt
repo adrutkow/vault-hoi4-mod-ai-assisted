@@ -9,17 +9,26 @@ SAL_dispatch_frontier_offer = {
 	owner = { country_event = { id = $OFFER$ } }
 }
 
-# Evaluated from the government hosting the delegation. These effects use the
-# state saved when the decision was taken, never a global variable.
-SAL_accept_provincial_charter = {
-	add_political_power = 45
+# State scope. Transfer this district directly and charge only after it changes hands.
+SAL_ratify_provincial_charter = {
+	save_event_target_as = SAL_frontier_district
+	owner = { save_event_target_as = SAL_frontier_charter_host }
+	clr_state_flag = SAL_frontier_charter_awaiting_reply
 	SAL = {
-		add_political_power = -45
-		subtract_from_variable = { var = SAL_cultural_reach value = 35 }
-		add_to_variable = { var = SAL_frontier_charters_signed value = 1 }
-		transfer_state = event_target:SAL_frontier_district
 		clr_country_flag = SAL_frontier_reply_pending
+		transfer_state = PREV
+		if = {
+			limit = { PREV = { is_owned_by = SAL } }
+			add_political_power = -45
+			subtract_from_variable = { var = SAL_cultural_reach value = 35 }
+			add_to_variable = { var = SAL_frontier_charters_signed value = 1 }
+			PREV = {
+				set_state_flag = SAL_touring_charter_district
+				clr_state_flag = SAL_frontier_tour_ready
+			}
+			event_target:SAL_frontier_charter_host = { add_political_power = 45 }
+			country_event = { id = anton_frontier.10 }
+		}
+		else = { country_event = { id = anton_frontier.21 } }
 	}
-	event_target:SAL_frontier_district = { set_state_flag = SAL_touring_charter_district }
-	SAL = { country_event = { id = anton_frontier.10 } }
 }

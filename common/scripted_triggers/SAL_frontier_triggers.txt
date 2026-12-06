@@ -38,10 +38,27 @@ SAL_frontier_can_schedule_tour = {
 	NOT = { has_state_flag = SAL_frontier_tour_ready }
 }
 
+SAL_frontier_has_standard_charter_terms = {
+	owner = { is_ai = yes OR = { tag = SOV tag = POL } }
+}
+
 SAL_frontier_can_request_charter = {
 	SAL_frontier_can_host_tour = yes
 	has_state_flag = SAL_frontier_tour_ready
-	NOT = { has_state_flag = SAL_frontier_proposal_recess }
+	OR = {
+		NOT = { has_state_flag = SAL_frontier_proposal_recess }
+		SAL_frontier_has_standard_charter_terms = yes
+	}
+}
+
+# Existing offers may only have the state saved on the event.
+SAL_frontier_charter_awaits_reply = {
+	SAL_frontier_can_host_tour = yes
+	has_state_flag = SAL_frontier_tour_ready
+	OR = {
+		has_state_flag = SAL_frontier_charter_awaiting_reply
+		state = event_target:SAL_frontier_district
+	}
 }
 
 SAL_can_fund_frontier_charter = {
@@ -49,7 +66,7 @@ SAL_can_fund_frontier_charter = {
 	has_completed_focus = SAL_offer_provincial_charters
 	NOT = { check_variable = { SAL_frontier_charters_signed > 3 } }
 	NOT = { has_political_power < 45 }
-	check_variable = { SAL_cultural_reach > 34 }
+	NOT = { check_variable = { SAL_cultural_reach < 35 } }
 }
 
 SAL_can_file_rail_ultimatum = {

@@ -10,6 +10,10 @@ country_event = {
 	option = {
 		name = anton_frontier.1.c
 		ai_chance = { factor = 1 }
+		every_owned_state = {
+			limit = { has_state_flag = SAL_frontier_charter_awaiting_reply }
+			clr_state_flag = SAL_frontier_charter_awaiting_reply
+		}
 		if = {
 			limit = { country_exists = SAL }
 			SAL = {
@@ -26,24 +30,29 @@ country_event = {
 			SAL = {
 				has_country_flag = SAL_frontier_reply_pending
 				SAL_cultural_frontier_open = yes
-				check_variable = { SAL_cultural_reach > 9 }
+				NOT = { check_variable = { SAL_cultural_reach < 10 } }
 			}
-			event_target:SAL_frontier_district = {
-				is_owned_by = ROOT
-				is_controlled_by = ROOT
-				SAL_frontier_can_host_tour = yes
+			any_owned_state = {
+				SAL_frontier_charter_awaits_reply = yes
 				NOT = { has_state_flag = SAL_frontier_touring_terms_signed }
 			}
 		}
 		ai_chance = { factor = 3 }
-		add_timed_idea = { idea = SAL_frontier_touring_season days = 180 }
-		event_target:SAL_frontier_district = { set_state_flag = SAL_frontier_touring_terms_signed }
-		event_target:SAL_frontier_district = { clr_state_flag = SAL_frontier_proposal_recess }
-		SAL = {
-			subtract_from_variable = { var = SAL_cultural_reach value = 10 }
-			add_timed_idea = { idea = SAL_frontier_touring_season days = 180 }
-			clr_country_flag = SAL_frontier_reply_pending
-			country_event = { id = anton_frontier.11 }
+		random_owned_state = {
+			limit = {
+				SAL_frontier_charter_awaits_reply = yes
+				NOT = { has_state_flag = SAL_frontier_touring_terms_signed }
+			}
+			set_state_flag = SAL_frontier_touring_terms_signed
+			clr_state_flag = SAL_frontier_charter_awaiting_reply
+			clr_state_flag = SAL_frontier_proposal_recess
+			owner = { add_timed_idea = { idea = SAL_frontier_touring_season days = 180 } }
+			SAL = {
+				subtract_from_variable = { var = SAL_cultural_reach value = 10 }
+				add_timed_idea = { idea = SAL_frontier_touring_season days = 180 }
+				clr_country_flag = SAL_frontier_reply_pending
+				country_event = { id = anton_frontier.11 }
+			}
 		}
 	}
 
@@ -52,21 +61,31 @@ country_event = {
 		trigger = {
 			country_exists = SAL
 			SAL = { has_country_flag = SAL_frontier_reply_pending SAL_can_fund_frontier_charter = yes }
-			event_target:SAL_frontier_district = {
-				is_owned_by = ROOT
-				is_controlled_by = ROOT
-				has_state_flag = SAL_frontier_tour_ready
-				SAL_frontier_can_host_tour = yes
-			}
+			any_owned_state = { SAL_frontier_charter_awaits_reply = yes }
 		}
 		ai_chance = {
 			factor = 6
-			modifier = { factor = 2 event_target:SAL_frontier_district = { has_state_flag = SAL_frontier_touring_terms_signed } }
+			modifier = {
+				factor = 2
+				any_owned_state = {
+					SAL_frontier_charter_awaits_reply = yes
+					has_state_flag = SAL_frontier_touring_terms_signed
+				}
+			}
 			modifier = { factor = 4 SAL = { check_variable = { SAL_cultural_reach > 74 } } }
 			modifier = { factor = 3 is_in_faction_with = SAL }
-			modifier = { factor = 3 event_target:SAL_frontier_district = { NOT = { is_core_of = ROOT } } }
+			modifier = {
+				factor = 3
+				any_owned_state = {
+					SAL_frontier_charter_awaits_reply = yes
+					NOT = { is_core_of = ROOT }
+				}
+			}
 		}
-		SAL_accept_provincial_charter = yes
+		random_owned_state = {
+			limit = { SAL_frontier_charter_awaits_reply = yes }
+			SAL_ratify_provincial_charter = yes
+		}
 	}
 }
 
@@ -274,6 +293,14 @@ country_event = {
 	id = anton_frontier.20
 	title = anton_frontier.20.t
 	desc = anton_frontier.20.d
+	is_triggered_only = yes
+	option = { name = anton_frontier.17.a }
+}
+
+country_event = {
+	id = anton_frontier.21
+	title = anton_frontier.21.t
+	desc = anton_frontier.21.d
 	is_triggered_only = yes
 	option = { name = anton_frontier.17.a }
 }
