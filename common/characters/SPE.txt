@@ -1,4 +1,19 @@
 characters = {
+	SPE_jan_wysocki = {
+		name = SPE_jan_wysocki
+		portraits = {
+			civilian = { small = GFX_idea_generic_political_advisor_europe_2 }
+		}
+		advisor = {
+			cost = 85
+			slot = political_advisor
+			idea_token = SPE_jan_wysocki
+			allowed = { original_tag = SPE }
+			traits = { SPE_maintenance_foreman }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
 	SPE_adam_the_first = {
 		name = SPE_adam_the_first
 		portraits = {

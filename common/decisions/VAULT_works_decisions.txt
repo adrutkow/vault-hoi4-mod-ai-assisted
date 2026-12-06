@@ -1,7 +1,7 @@
 VAULT_works_category = {
 	VAULT_works_join = {
 		icon = generic_political_discourse
-		cost = 25
+		cost = 20
 		visible = { NOT = { has_country_flag = VAULT_works_member } }
 		available = {
 			has_capitulated = no
@@ -11,7 +11,7 @@ VAULT_works_category = {
 		complete_effect = { set_country_flag = VAULT_works_member }
 		ai_will_do = {
 			factor = 3
-			modifier = { factor = 0 has_political_power < 65 }
+			modifier = { factor = 0 has_political_power < 50 }
 		}
 	}
 
@@ -27,7 +27,7 @@ VAULT_works_category = {
 		ai_will_do = {
 			factor = 4
 			modifier = { factor = 0 has_country_flag = VAULT_works_paid_subscription }
-			modifier = { factor = 0 has_political_power < 45 }
+			modifier = { factor = 0 has_political_power < 35 }
 			modifier = { factor = 0 VAULT_works_role_is_filled = { ROLE = VAULT_works_rail_pledge } }
 		}
 	}
@@ -44,7 +44,7 @@ VAULT_works_category = {
 		ai_will_do = {
 			factor = 4
 			modifier = { factor = 0 has_country_flag = VAULT_works_paid_subscription }
-			modifier = { factor = 0 has_political_power < 45 }
+			modifier = { factor = 0 has_political_power < 35 }
 			modifier = { factor = 0 VAULT_works_role_is_filled = { ROLE = VAULT_works_workshop_pledge } }
 		}
 	}
@@ -61,7 +61,7 @@ VAULT_works_category = {
 		ai_will_do = {
 			factor = 4
 			modifier = { factor = 0 has_country_flag = VAULT_works_paid_subscription }
-			modifier = { factor = 0 has_political_power < 45 }
+			modifier = { factor = 0 has_political_power < 35 }
 			modifier = { factor = 0 VAULT_works_role_is_filled = { ROLE = VAULT_works_civic_pledge } }
 		}
 	}
@@ -78,6 +78,41 @@ VAULT_works_category = {
 			}
 		}
 		ai_will_do = { factor = 10 }
+	}
+
+	VAULT_works_draw_on_joint_stores = {
+		icon = generic_industry
+		cost = 15
+		visible = {
+			OR = {
+				has_idea = VAULT_works_through_freight
+				has_idea = VAULT_works_common_tooling
+				has_idea = VAULT_works_joint_contracts
+			}
+			NOT = { has_country_flag = VAULT_works_stores_drawn }
+		}
+		available = { VAULT_works_is_active = yes }
+		complete_effect = {
+			set_country_flag = VAULT_works_stores_drawn
+			if = {
+				limit = { has_idea = VAULT_works_through_freight }
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 }
+				add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 80 }
+			}
+			else_if = {
+				limit = { has_idea = VAULT_works_common_tooling }
+				add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 250 }
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 }
+			}
+			else_if = {
+				limit = { has_idea = VAULT_works_joint_contracts }
+				add_offsite_building = { type = industrial_complex level = 1 }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 35 }
+		}
 	}
 
 	VAULT_works_withdraw = {

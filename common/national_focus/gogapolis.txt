@@ -207,13 +207,62 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_infrastructure
 		x = 0
 		y = 1
-		cost = 5
+		cost = 4
 		prerequisite = { focus = GOG_a_city_appears }
 		completion_reward = {
 			capital_scope = {
 				add_building_construction = { type = infrastructure level = 1 instant_build = yes }
 			}
 		}
+	}
+
+	focus = {
+		id = GOG_open_the_public_granaries
+		icon = GFX_goal_generic_construct_civ_factory
+		x = -3
+		y = 2
+		cost = 4
+		prerequisite = { focus = GOG_pave_the_first_road }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { VAULT_post_southern_depot_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			198 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.02
+			recruit_character = GOG_tertia_nerva
+			custom_effect_tooltip = GOG_unlock_tertia_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_lay_the_mill_sidings
+		icon = GFX_focus_generic_railroad
+		x = -3
+		y = 3
+		cost = 4
+		prerequisite = { focus = GOG_open_the_public_granaries }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			VAULT_post_southern_depot_open = yes
+			owns_state = 199
+			controls_state = 199
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			build_railway = {
+				level = 2
+				start_province = 476
+				target_province = 3457
+				build_only_on_allied = yes
+			}
+			199 = { add_resource = { type = coal amount = 6 } }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = GOG }
+		}
+		ai_will_do = { factor = 4 }
 	}
 
 	focus = {
@@ -257,7 +306,7 @@ focus_tree = {
 			army_experience = 25
 			add_manpower = 2500
 			add_equipment_to_stockpile = {
-				type = infantry_equipment
+				type = infantry_equipment_1
 				amount = 500
 				producer = GOG
 			}
@@ -927,6 +976,27 @@ focus_tree = {
 			army_experience = 12
 			add_manpower = 1500
 			add_ideas = GOG_bridge_watch
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_publish_the_lantern_atlas
+		icon = GFX_focus_GOG_forum_budget
+		x = 21
+		y = 6
+		cost = 4
+		prerequisite = { focus = GOG_survey_the_drift_fences focus = GOG_train_the_bridge_watch }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			has_global_flag = VAULT_lantern_exchange_signed
+			VAULT_lantern_exchange_ready = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = GOG }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = GOG }
+			add_tech_bonus = { name = GOG_publish_the_lantern_atlas bonus = 0.40 uses = 1 category = industry }
 		}
 		ai_will_do = { factor = 4 }
 	}

@@ -1,4 +1,20 @@
 characters = {
+	SLA_eleni_varda = {
+		name = SLA_eleni_varda
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_3 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SLA_eleni_varda
+			ledger = army
+			cost = 85
+			allowed = { original_tag = SLA }
+			traits = { SLA_hill_quartermaster }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
 	SLA_anastasis_slav_papadopoulos = {
 		name = "Anastasis 'Slav' Papadopoulos"
 		portraits = {

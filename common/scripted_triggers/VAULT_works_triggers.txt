@@ -30,7 +30,7 @@ VAULT_works_can_change_pledge = {
 		tooltip = VAULT_works_can_pay_tt
 		OR = {
 			has_country_flag = VAULT_works_paid_subscription
-			NOT = { has_political_power < 20 }
+			NOT = { has_political_power < 15 }
 		}
 	}
 }

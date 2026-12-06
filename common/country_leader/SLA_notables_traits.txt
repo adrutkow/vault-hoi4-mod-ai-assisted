@@ -1,4 +1,11 @@
 leader_traits = {
+	SLA_hill_quartermaster = {
+		random = no
+		sprite = 13
+		attrition = -0.07
+		supply_consumption_factor = -0.06
+	}
+
 	SLA_ultra_leanstinct_jew_jewson_trait = {
 		random = no
 		sprite = 13

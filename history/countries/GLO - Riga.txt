@@ -1,7 +1,7 @@
 capital = 808
 oob = "GLO_1936"
 
-set_convoys = 35
+set_convoys = 40
 set_research_slots = 2
 set_stability = 0.67
 set_war_support = 0.25
@@ -23,7 +23,7 @@ add_manpower = 6000
 add_political_power = 40
 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 240 producer = GLO }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = GLO }
-add_equipment_to_stockpile = { type = train_equipment_1 amount = 4 producer = GLO }
+add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = GLO }
 
 set_politics = {
 	ruling_party = neutrality

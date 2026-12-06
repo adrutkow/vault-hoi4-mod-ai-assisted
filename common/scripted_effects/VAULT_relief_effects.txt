@@ -2,50 +2,51 @@
 VAULT_dispatch_relief = {
 	add_political_power = -15
 	add_timed_idea = { idea = VAULT_relief_provider days = 180 }
-	add_opinion_modifier = { target = event_target:VAULT_relief_requester modifier = medium_increase }
+	add_opinion_modifier = { target = $RECIPIENT$ modifier = medium_increase }
 	clr_country_flag = VAULT_relief_offer_pending
-	event_target:VAULT_relief_requester = {
-		add_opinion_modifier = { target = ROOT modifier = medium_increase }
+	$RECIPIENT$ = {
+		add_opinion_modifier = { target = PREV modifier = medium_increase }
 		clr_country_flag = VAULT_relief_offer_pending
 		add_timed_idea = { idea = $MISSION$ days = 180 }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = PREV }
 	}
 	if = {
 		limit = { tag = SPE }
-		event_target:VAULT_relief_requester = {
+		$RECIPIENT$ = {
 			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SPE }
 		}
 	}
 	else_if = {
 		limit = { tag = BIT }
-		event_target:VAULT_relief_requester = {
+		$RECIPIENT$ = {
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 producer = BIT }
 		}
 	}
 	else_if = {
 		limit = { tag = DUB }
-		event_target:VAULT_relief_requester = { add_war_support = 0.025 }
+		$RECIPIENT$ = { add_war_support = 0.025 }
 	}
 	else_if = {
 		limit = { tag = SLA }
-		event_target:VAULT_relief_requester = { add_manpower = 800 }
+		$RECIPIENT$ = { add_manpower = 800 }
 	}
 	else_if = {
 		limit = { tag = GLO }
-		event_target:VAULT_relief_requester = {
+		$RECIPIENT$ = {
 			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = GLO }
 		}
 	}
 	else_if = {
 		limit = { tag = SAL }
-		event_target:VAULT_relief_requester = { add_stability = 0.02 }
+		$RECIPIENT$ = { add_stability = 0.02 }
 	}
 	else_if = {
 		limit = { tag = SPO }
-		event_target:VAULT_relief_requester = { add_fuel = 1800 }
+		$RECIPIENT$ = { add_fuel = 1800 }
 	}
 	else_if = {
 		limit = { tag = GOG }
-		event_target:VAULT_relief_requester = { army_experience = 10 }
+		$RECIPIENT$ = { army_experience = 10 }
 	}
-	event_target:VAULT_relief_requester = { country_event = { id = vault_relief.2 } }
+	$RECIPIENT$ = { country_event = { id = vault_relief.2 } }
 }

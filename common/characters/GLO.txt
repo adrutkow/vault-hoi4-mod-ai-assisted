@@ -114,6 +114,22 @@ characters = {
 		}
 	}
 
+	GLO_dace_krumina = {
+		name = GLO_dace_krumina
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_5 }
+		}
+		advisor = {
+			cost = 85
+			slot = navy_chief
+			ledger = navy
+			idea_token = GLO_dace_krumina
+			allowed = { original_tag = GLO }
+			traits = { navy_chief_maneuver_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
 	GLO_twilight_sparkle = {
 		name = GLO_twilight_sparkle
 		portraits = {

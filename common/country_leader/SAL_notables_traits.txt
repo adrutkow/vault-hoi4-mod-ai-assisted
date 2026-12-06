@@ -1,4 +1,11 @@
 leader_traits = {
+	SAL_travelling_sound_engineer = {
+		random = no
+		sprite = 13
+		supply_consumption_factor = -0.035
+		stability_factor = 0.025
+	}
+
 	SAL_founding_director = {
 		random = no
 		sprite = 13

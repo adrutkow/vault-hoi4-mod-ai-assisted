@@ -1,0 +1,11 @@
+GLO_SAL_film_freight_category = {
+	icon = GFX_decision_category_generic_industry
+	allowed = { OR = { original_tag = GLO original_tag = SAL } }
+	visible = {
+		NOT = { has_global_flag = GLO_SAL_film_freight_signed }
+		OR = {
+			AND = { tag = GLO has_completed_focus = GLO_book_the_midnight_matinee }
+			AND = { tag = SAL has_completed_focus = SAL_the_daugava_film_train }
+		}
+	}
+}

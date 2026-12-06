@@ -135,6 +135,21 @@ characters = {
 		}
 	}
 
+	SAL_irina_belova = {
+		name = SAL_irina_belova
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_5 }
+		}
+		advisor = {
+			cost = 75
+			slot = political_advisor
+			idea_token = SAL_irina_belova
+			allowed = { original_tag = SAL }
+			traits = { SAL_travelling_sound_engineer }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
 	SAL_nika = {
 		name = SAL_nika
 		portraits = {

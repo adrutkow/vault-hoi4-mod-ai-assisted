@@ -317,6 +317,46 @@
 	}
 
 	focus = {
+		id = SPO_keep_the_sawmills_open
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 16
+		y = 1
+		cost = 4
+		prerequisite = { focus = SPO_read_the_winter_roads }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SPO_helsinki_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			111 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_political_power = 15
+			recruit_character = SPO_ilmari_ranta
+			custom_effect_tooltip = SPO_unlock_ilmari_tt
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SPO_dry_the_winter_stockpiles
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 16
+		y = 2
+		cost = 4
+		prerequisite = { focus = SPO_keep_the_sawmills_open }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SPO_helsinki_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			111 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 70 producer = SPO }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 4 producer = SPO }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
 		id = SPO_raise_the_lantern_patrols
 		icon = GFX_goal_generic_allies_build_infantry
 		x = 13
@@ -328,8 +368,9 @@
 				limit = { NOT = { has_character = SPO_aino_sarkka } }
 				recruit_character = SPO_aino_sarkka
 			}
-			add_manpower = 1000
+			add_manpower = 1600
 			army_experience = 12
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 160 producer = SPO }
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPO }
 			custom_effect_tooltip = SPO_unlock_aino_sarkka_tt
 		}
@@ -730,6 +771,27 @@
 			army_experience = 12
 			add_manpower = 1600
 			add_ideas = SPO_night_guides
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPO_publish_the_lantern_pilot_book
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 16
+		y = 7
+		cost = 4
+		prerequisite = { focus = SPO_keep_a_thaw_route focus = SPO_patrol_the_white_nights }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = {
+			has_global_flag = VAULT_lantern_exchange_signed
+			VAULT_lantern_exchange_ready = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 16 producer = SPO }
+			navy_experience = 12
+			add_tech_bonus = { name = SPO_publish_the_lantern_pilot_book bonus = 0.40 uses = 1 category = naval_equipment }
 		}
 		ai_will_do = { factor = 4 }
 	}

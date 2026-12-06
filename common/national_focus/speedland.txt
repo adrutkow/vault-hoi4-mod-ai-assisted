@@ -77,6 +77,40 @@ focus_tree = {
 	}
 
 	focus = {
+		id = SPE_write_the_maintenance_roster
+		icon = GFX_focus_SPE_tough_work
+		x = 45
+		y = 1
+		cost = 3
+		prerequisite = { focus = SPE_industry_efforts }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SPE_second_shift_facilities_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = SPE_jan_wysocki
+			add_political_power = 15
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SPE }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPE }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_fit_the_return_belts
+		icon = GFX_focus_module_1
+		x = 41
+		y = 2
+		cost = 4
+		prerequisite = { focus = SPE_automation_1 }
+		prerequisite = { focus = SPE_write_the_maintenance_roster }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SPE_second_shift_facilities_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = { add_ideas = SPE_recovered_machine_parts }
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
 		id = SPE_electronics
 		icon = GFX_focus_electronics
 		x = 39
@@ -109,8 +143,8 @@ focus_tree = {
 		}
 		completion_reward = {
 			capital_scope = {
-				add_resource = { type = steel amount = 8 }
-				add_resource = { type = coal amount = 4 }
+				add_resource = { type = steel amount = 10 }
+				add_resource = { type = coal amount = 6 }
 			}
 		}
 	}
@@ -537,6 +571,23 @@ focus_tree = {
 			add_war_support = 0.03
 		}
 		ai_will_do = { factor = 1 }
+	}
+
+	focus = {
+		id = SPE_offer_gogapolis_workshop_kits
+		icon = GFX_focus_GLO_gogapolis_route
+		x = 50
+		y = 1
+		cost = 4
+		prerequisite = { focus = SPE_ally_lean_kingdom }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		available = { SPE_GOG_workshop_order_possible = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 15
+			GOG = { country_event = { id = spe_workshops.1 } }
+		}
+		ai_will_do = { factor = 2 }
 	}
 
 	focus = {

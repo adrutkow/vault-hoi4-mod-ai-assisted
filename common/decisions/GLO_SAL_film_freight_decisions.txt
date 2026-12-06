@@ -1,0 +1,21 @@
+GLO_SAL_film_freight_category = {
+	GLO_SAL_offer_film_freight = {
+		icon = generic_industry
+		cost = 10
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = GLO_SAL_film_freight_links_tt
+				GLO_SAL_film_freight_possible = yes
+			}
+			NOT = { has_global_flag = GLO_SAL_film_freight_pending }
+			NOT = { has_global_flag = GLO_SAL_film_freight_recess }
+			NOT = { has_global_flag = GLO_SAL_film_freight_signed }
+		}
+		complete_effect = {
+			set_global_flag = { flag = GLO_SAL_film_freight_pending value = 1 days = 15 }
+			set_global_flag = { flag = GLO_SAL_film_freight_recess value = 1 days = 90 }
+			GLO_SAL_send_film_freight_event = { EVENT = glo_sal_film_freight.1 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+}

@@ -19,4 +19,11 @@ leader_traits = {
 		production_speed_dockyard_factor = 0.10
 		convoy_escort_efficiency = 0.06
 	}
+
+	GOG_keeper_of_the_granaries = {
+		random = no
+		sprite = 13
+		consumer_goods_factor = -0.035
+		stability_factor = 0.03
+	}
 }

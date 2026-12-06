@@ -37,7 +37,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construct_infrastructure
 		x = 2
 		y = 1
-		cost = 5
+		cost = 4
 		prerequisite = { focus = time_to_rebuild }
 		available = {
 			SLA_lean_lake_open = yes
@@ -141,7 +141,7 @@ focus_tree = {
 		icon = GFX_goal_generic_construction
 		x = 6
 		y = 2
-		cost = 5
+		cost = 4
 		prerequisite = { focus = build_an_economy }
 		completion_reward = {
 			SLA_ease_reconstruction_burden = yes
@@ -217,6 +217,23 @@ focus_tree = {
 			add_ideas = ouzo
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_publish_the_spare_parts_lists
+		icon = GFX_goal_generic_production
+		x = 5
+		y = 5
+		cost = 4
+		prerequisite = { focus = build_an_economy_2 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SLA_lean_lake_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SLA_repair_catalogue
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SLA }
+		}
+		ai_will_do = { factor = 5 }
 	}
 
 	focus = {
@@ -756,6 +773,50 @@ focus_tree = {
 			    limit = { has_country_flag = DUB_winter_regatta_signed }
 			    navy_experience = 8
 			}
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = SLA_stock_the_hill_depots
+		icon = GFX_goal_generic_army_doctrines
+		x = 24
+		y = 3
+		cost = 4
+		prerequisite = { focus = SLA_mule_columns }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = { SLA_lean_lake_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = SLA_eleni_varda
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = SLA }
+			add_manpower = 1800
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_mark_the_mailboat_channels
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 30
+		y = 5
+		cost = 4
+		prerequisite = { focus = SLA_lighthouse_school }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = DUB_SLA_mailboat_charter_signed_tt
+				has_global_flag = DUB_SLA_mailboat_charter_signed
+			}
+			SLA_lean_lake_open = yes
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			47 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+			}
+			navy_experience = 12
 		}
 		ai_will_do = { factor = 3 }
 	}

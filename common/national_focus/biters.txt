@@ -88,7 +88,7 @@ focus_tree = {
 		icon = GFX_focus_generic_steel
 		x = 13
 		y = 1
-		cost = 5
+		cost = 4
 		prerequisite = { focus = BIT_count_the_nests }
 		search_filters = { FOCUS_FILTER_INDUSTRY }
 		available = {
@@ -99,6 +99,25 @@ focus_tree = {
 		completion_reward = {
 			763 = { add_resource = { type = steel amount = 8 } }
 			add_tech_bonus = { name = BIT_salvage_metallurgy bonus = 0.35 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_keep_the_spare_press
+		icon = GFX_focus_generic_steel
+		x = 10
+		y = 2
+		cost = 4
+		prerequisite = { focus = BIT_shell_reclamation }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { BIT_nests_survive = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = BIT_tinback
+			add_political_power = 15
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 120 producer = BIT }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = BIT }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -149,6 +168,33 @@ focus_tree = {
 			custom_effect_tooltip = BIT_filter_broods_unlock_tt
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_ring_the_hatchery_bell
+		icon = GFX_idea_BIT_behemoth_biter
+		x = 0
+		y = 5
+		cost = 4
+		prerequisite = { focus = BIT_rotate_the_filter_broods }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		available = {
+			BIT_nests_survive = yes
+			custom_trigger_tooltip = {
+				tooltip = BIT_evolution_15_tt
+				check_variable = { BIT_evolution > 14 }
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			subtract_from_variable = { var = BIT_evolution value = 15 }
+			add_manpower = 2200
+			add_ideas = BIT_hatchery_shift_rolls
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_manpower > 18000 check_variable = { BIT_evolution < 75 } }
+		}
 	}
 
 	focus = {
@@ -1514,6 +1560,23 @@ focus_tree = {
 				add_building_construction = { type = dockyard level = 1 instant_build = yes }
 			}
 			navy_experience = 20
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = BIT_manifest_for_spares
+		icon = GFX_focus_BIT_riga_trade
+		x = 91
+		y = 3
+		cost = 4
+		prerequisite = { focus = BIT_welcome_the_shipwrights }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { BIT_riga_spares_route_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 15
+			GLO = { country_event = { id = biters.32 } }
 		}
 		ai_will_do = { factor = 3 }
 	}

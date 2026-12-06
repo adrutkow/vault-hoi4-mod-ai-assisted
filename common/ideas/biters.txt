@@ -49,6 +49,14 @@ ideas = {
 			}
 		}
 
+		BIT_hatchery_shift_rolls = {
+			picture = BIT_behemoth_biter
+			removal_cost = -1
+			modifier = {
+				conscription = 0.003
+			}
+		}
+
 		BIT_swarm_drills = {
 			picture = BIT_biter
 			removal_cost = -1

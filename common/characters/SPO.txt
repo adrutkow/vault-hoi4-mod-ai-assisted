@@ -29,6 +29,22 @@ characters = {
 		}
 	}
 
+	SPO_ilmari_ranta = {
+		name = SPO_ilmari_ranta
+		portraits = {
+			civilian = { small = GFX_idea_generic_political_advisor_europe_3 }
+			army = { small = GFX_idea_generic_political_advisor_europe_3 }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = SPO_ilmari_ranta
+			cost = 90
+			allowed = { original_tag = SPO }
+			traits = { SPO_winter_mill_foreman }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
 	SPO_sanna_kallio = {
 		name = "Sanna Kallio"
 		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }

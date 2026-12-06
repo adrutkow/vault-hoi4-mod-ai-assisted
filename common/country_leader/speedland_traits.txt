@@ -1,4 +1,10 @@
 leader_traits = {
+	SPE_maintenance_foreman = {
+		random = no
+		production_speed_arms_factory_factor = 0.05
+		repair_speed_factor = 0.06
+	}
+
 	trait_spe_adam = {
 		random = no
 		experience_gain_army = 0.05

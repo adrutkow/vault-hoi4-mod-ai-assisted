@@ -1,0 +1,58 @@
+add_namespace = dub_sla_mailboats
+
+country_event = {
+	id = dub_sla_mailboats.1
+	title = dub_sla_mailboats.1.t
+	desc = dub_sla_mailboats.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SLA }
+
+	option = {
+		name = dub_sla_mailboats.1.b
+		if = {
+			limit = { country_exists = DUB }
+			DUB = { country_event = { id = dub_sla_mailboats.3 } }
+		}
+		ai_chance = { factor = 2 }
+	}
+
+	option = {
+		name = dub_sla_mailboats.1.a
+		trigger = {
+			DUB_SLA_mailboat_charter_available = yes
+			NOT = { has_political_power < 20 }
+		}
+		add_political_power = -20
+		set_global_flag = DUB_SLA_mailboat_charter_signed
+		add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = SLA }
+		add_timed_idea = { idea = DUB_SLA_mailboat_service days = 365 }
+		DUB = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = DUB }
+			add_timed_idea = { idea = DUB_SLA_mailboat_service days = 365 }
+			country_event = { id = dub_sla_mailboats.2 }
+		}
+		ai_chance = {
+			factor = 5
+			modifier = { factor = 2 has_completed_focus = SLA_lighthouse_school }
+		}
+	}
+}
+
+country_event = {
+	id = dub_sla_mailboats.2
+	title = dub_sla_mailboats.2.t
+	desc = dub_sla_mailboats.2.d
+	is_triggered_only = yes
+	trigger = { tag = DUB }
+	option = { name = dub_sla_mailboats.2.a }
+}
+
+country_event = {
+	id = dub_sla_mailboats.3
+	title = dub_sla_mailboats.3.t
+	desc = dub_sla_mailboats.3.d
+	is_triggered_only = yes
+	trigger = { tag = DUB }
+	option = { name = dub_sla_mailboats.3.a }
+}

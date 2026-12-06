@@ -7,7 +7,7 @@ set_stability = 0.55
 set_war_support = 0.36
 add_ideas = civilian_economy
 
-set_variable = { var = SAL_cultural_reach value = 12 }
+set_variable = { var = SAL_cultural_reach value = 16 }
 
 set_technology = {
 	infantry_weapons = 1
@@ -19,7 +19,7 @@ set_technology = {
 add_manpower = 18000
 add_political_power = 40
 add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 760 producer = SAL }
-add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = SAL }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 70 producer = SAL }
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 producer = SAL }
 
 set_politics = {

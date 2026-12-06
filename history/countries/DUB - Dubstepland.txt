@@ -19,7 +19,7 @@ set_technology = {
 add_manpower = 17500
 add_political_power = 40
 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 525 producer = DUB }
-add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = DUB }
+add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = DUB }
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 4 producer = DUB }
 
 recruit_character = DUB_albanian_terumi
@@ -33,7 +33,7 @@ recruit_character = DUB_peter_griffin
 recruit_character = DUB_play_me
 recruit_character = DUB_sidorovich
 
-set_convoys = 20
+set_convoys = 26
 
 1939.1.1 = {
 	

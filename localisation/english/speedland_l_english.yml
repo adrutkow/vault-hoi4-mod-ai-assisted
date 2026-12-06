@@ -233,7 +233,7 @@
  SPE_install_scrubbers:0 "Install the Scrubbers"
  SPE_install_scrubbers_desc:0 "Use the material from the new pits to fit filters while the burners are still small. The scrubbers keep working when we upgrade the assemblers."
  SPE_efficiency_modules:0 "Efficiency Modules"
- SPE_efficiency_modules_desc:0 "Make the advanced network cheaper to run. With scrubbers in place, the original coast can keep even a top-tier line from adding to the cloud."
+ SPE_efficiency_modules_desc:0 "Fit efficiency modules to the advanced network. They cut weekly emissions by one on top of the scrubbers' reductions."
  SPE_overclock_assemblers:0 "Overclock the Assemblers"
  SPE_overclock_assemblers_desc:0 "Increase the belt speed and see how many shifts the bearings can take. The extra output comes with more Pollution."
 

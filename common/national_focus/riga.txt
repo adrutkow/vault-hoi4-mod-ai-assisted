@@ -248,6 +248,24 @@ focus_tree = {
 	}
 
 	focus = {
+		id = GLO_school_for_river_pilots
+		icon = GFX_goal_generic_navy_cruiser
+		x = 13
+		y = 3
+		cost = 4
+		prerequisite = { focus = GLO_deepwater_quays }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = GLO_dace_krumina
+			navy_experience = 12
+			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = GLO }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
 		id = GLO_bunker_oil_tanks
 		icon = GFX_goal_generic_oil_refinery
 		x = 15
@@ -336,6 +354,24 @@ focus_tree = {
 	}
 
 	focus = {
+		id = GLO_the_amber_film_depot
+		icon = GFX_focus_GLO_port_charter
+		x = 11
+		y = 4
+		cost = 4
+		prerequisite = { focus = GLO_the_amber_exchange }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = GLO }
+			add_to_variable = { var = GLO_trade_reserves value = 10 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
 		id = GLO_trade_without_borders
 		icon = GFX_focus_GLO_port_charter
 		x = 9
@@ -351,6 +387,23 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = GLO_seaborne_trade
 			add_stability = 0.035
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = GLO_book_the_midnight_matinee
+		icon = GFX_focus_SAL_riga_picture_house
+		x = 11
+		y = 5
+		cost = 4
+		prerequisite = { focus = GLO_the_amber_film_depot }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 20
+			unlock_decision_category_tooltip = GLO_SAL_film_freight_category
 		}
 		ai_will_do = { factor = 3 }
 	}

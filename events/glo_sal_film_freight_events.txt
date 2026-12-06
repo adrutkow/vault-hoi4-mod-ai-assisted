@@ -1,0 +1,76 @@
+add_namespace = glo_sal_film_freight
+
+country_event = {
+	id = glo_sal_film_freight.1
+	title = glo_sal_film_freight.1.t
+	desc = glo_sal_film_freight.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { OR = { tag = GLO tag = SAL } }
+
+	option = {
+		name = glo_sal_film_freight.1.c
+		if = {
+			limit = { has_global_flag = GLO_SAL_film_freight_pending }
+			clr_global_flag = GLO_SAL_film_freight_pending
+			GLO_SAL_send_film_freight_event = { EVENT = glo_sal_film_freight.3 }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = glo_sal_film_freight.1.a
+		trigger = { GLO_SAL_film_freight_can_sign = yes }
+		GLO = {
+			add_stability = 0.02
+			add_to_variable = { var = GLO_trade_reserves value = 10 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		}
+		SAL = {
+			add_political_power = 25
+			add_to_variable = { var = SAL_cultural_reach value = 16 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		GLO_SAL_sign_film_freight = yes
+		ai_chance = {
+			factor = 5
+			modifier = { factor = 2 SAL = { check_variable = { SAL_cultural_reach < 30 } } }
+		}
+	}
+
+	option = {
+		name = glo_sal_film_freight.1.b
+		trigger = { GLO_SAL_film_freight_can_sign = yes }
+		GLO = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SAL }
+			add_to_variable = { var = GLO_trade_reserves value = 18 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		}
+		SAL = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 producer = GLO }
+			add_to_variable = { var = SAL_cultural_reach value = 5 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		GLO_SAL_sign_film_freight = yes
+		ai_chance = {
+			factor = 4
+			modifier = { factor = 2 GLO = { check_variable = { GLO_trade_reserves < 30 } } }
+		}
+	}
+}
+
+country_event = {
+	id = glo_sal_film_freight.2
+	title = glo_sal_film_freight.2.t
+	desc = glo_sal_film_freight.2.d
+	is_triggered_only = yes
+	option = { name = glo_sal_film_freight.2.a }
+}
+
+country_event = {
+	id = glo_sal_film_freight.3
+	title = glo_sal_film_freight.3.t
+	desc = glo_sal_film_freight.3.d
+	is_triggered_only = yes
+	option = { name = glo_sal_film_freight.3.a }
+}

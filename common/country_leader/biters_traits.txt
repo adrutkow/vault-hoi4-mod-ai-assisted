@@ -46,4 +46,11 @@ leader_traits = {
 		production_speed_dockyard_factor = 0.045
 		political_power_gain = 0.05
 	}
+
+	BIT_press_keeper_trait = {
+		random = no
+		sprite = 13
+		production_factory_efficiency_gain_factor = 0.055
+		repair_speed_factor = 0.05
+	}
 }

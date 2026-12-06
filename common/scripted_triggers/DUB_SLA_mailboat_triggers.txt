@@ -1,0 +1,6 @@
+DUB_SLA_mailboat_charter_available = {
+	DUB_winter_regatta_open = yes
+	DUB = { has_country_flag = DUB_winter_regatta_signed }
+	SLA = { has_country_flag = DUB_winter_regatta_signed }
+	NOT = { has_global_flag = DUB_SLA_mailboat_charter_signed }
+}

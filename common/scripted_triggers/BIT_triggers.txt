@@ -101,3 +101,16 @@ BIT_bucket_compact_operating = {
 	has_global_flag = BIT_kfc_compact_signed
 	BIT_kfc_can_negotiate = yes
 }
+
+BIT_riga_spares_route_open = {
+	country_exists = BIT
+	country_exists = GLO
+	GLO = { GLO_home_port_open = yes }
+	BIT = {
+		BIT_nests_survive = yes
+		owns_state = 763
+		controls_state = 763
+		has_country_flag = BIT_riga_shipping_signed
+		VAULT_can_work_with = { PARTNER = GLO }
+	}
+}

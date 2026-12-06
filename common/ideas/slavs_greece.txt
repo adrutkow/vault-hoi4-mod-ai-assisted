@@ -1,5 +1,15 @@
 ideas = {
 	country = {
+		SLA_repair_catalogue = {
+			picture = generic_industrial_concern_1
+			allowed = { original_tag = SLA }
+			removal_cost = -1
+			modifier = {
+				repair_speed_factor = 0.08
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
 		ouzo = {
 			picture = generic_industry
 			allowed = { original_tag = SLA }

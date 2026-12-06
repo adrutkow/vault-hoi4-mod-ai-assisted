@@ -2,7 +2,7 @@ VAULT_relief_category = {
 	VAULT_request_relief_mission = {
 		icon = generic_political_discourse
 		targets = { SPE BIT DUB SLA GLO SAL SPO GOG }
-		cost = 20
+		cost = 15
 		target_trigger = {
 			FROM = {
 				exists = yes
@@ -32,9 +32,46 @@ VAULT_relief_category = {
 		}
 		ai_will_do = {
 			factor = 2
-			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 0 has_political_power < 45 }
 			modifier = { factor = 0 has_war = no has_stability > 0.45 }
 			modifier = { factor = 2 is_in_faction_with = FROM }
+		}
+	}
+
+	VAULT_offer_relief_mission = {
+		icon = generic_political_discourse
+		targets = { SPE BIT DUB SLA GLO SAL SPO GOG }
+		cost = 0
+		target_trigger = {
+			FROM = {
+				exists = yes
+				VAULT_needs_relief = yes
+				VAULT_can_work_with = { PARTNER = ROOT }
+			}
+		}
+		available = {
+			VAULT_relief_office_free = yes
+			NOT = { has_political_power < 15 }
+			NOT = { has_country_flag = VAULT_relief_offer_cooldown }
+			custom_trigger_tooltip = {
+				tooltip = VAULT_relief_recipient_ready_tt
+				FROM = { VAULT_relief_office_free = yes }
+			}
+		}
+		complete_effect = {
+			save_event_target_as = VAULT_relief_donor
+			set_country_flag = { flag = VAULT_relief_offer_pending value = 1 days = 21 }
+			set_country_flag = { flag = VAULT_relief_offer_cooldown value = 1 days = 35 }
+			FROM = {
+				set_country_flag = { flag = VAULT_relief_offer_pending value = 1 days = 21 }
+				country_event = { id = vault_relief.4 }
+			}
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 has_political_power < 65 }
+			modifier = { factor = 0 has_war = yes }
+			modifier = { factor = 3 is_in_faction_with = FROM }
 		}
 	}
 }

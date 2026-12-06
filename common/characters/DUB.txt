@@ -1,4 +1,20 @@
 characters = {
+	DUB_mira_kotel = {
+		name = DUB_mira_kotel
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_5 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = DUB_mira_kotel
+			ledger = army
+			cost = 85
+			allowed = { original_tag = DUB }
+			traits = { DUB_field_wireless_officer }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
 	DUB_albanian_terumi = {
 		name = DUB_albanian_terumi
 		portraits = {

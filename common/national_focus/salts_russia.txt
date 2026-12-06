@@ -232,6 +232,25 @@ focus_tree = {
 	}
 
 	focus = {
+		id = SAL_equip_the_mobile_projectionists
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 11
+		y = 4
+		cost = 4
+		prerequisite = { focus = SAL_theatre_rail_vans }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SAL_cultural_network_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = SAL_irina_belova
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 producer = SAL }
+			add_to_variable = { var = SAL_cultural_reach value = 6 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
 		id = antonian_cinema_industry_boom
 		icon = GFX_goal_generic_propaganda
 		x = 8
@@ -319,6 +338,25 @@ focus_tree = {
 			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
 		}
 		ai_will_do = { factor = 6 }
+	}
+
+	focus = {
+		id = SAL_wire_the_district_halls
+		icon = GFX_goal_generic_scientific_exchange
+		x = 11
+		y = 5
+		cost = 4
+		prerequisite = { focus = SAL_equip_the_mobile_projectionists }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = { SAL_cultural_network_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_tech_bonus = { name = SAL_wire_the_district_halls bonus = 0.45 uses = 1 category = electronics }
+			add_stability = 0.02
+			add_to_variable = { var = SAL_cultural_reach value = 6 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 4 }
 	}
 
 	focus = {
@@ -1564,6 +1602,23 @@ focus_tree = {
 			add_stability = 0.02
 			add_to_variable = { var = SAL_cultural_reach value = 7 }
 			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_the_daugava_film_train
+		icon = GFX_focus_SAL_riga_picture_house
+		x = 82
+		y = 2
+		cost = 4
+		prerequisite = { focus = SAL_riga_picture_house }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SAL_cultural_network_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SAL }
+			unlock_decision_category_tooltip = GLO_SAL_film_freight_category
 		}
 		ai_will_do = { factor = 4 }
 	}

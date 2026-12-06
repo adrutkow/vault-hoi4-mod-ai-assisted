@@ -98,6 +98,22 @@ characters = {
 		}
 	}
 
+	GOG_tertia_nerva = {
+		name = GOG_tertia_nerva
+		portraits = {
+			civilian = { small = GFX_idea_generic_political_advisor_europe_5 }
+			army = { small = GFX_idea_generic_political_advisor_europe_5 }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = GOG_tertia_nerva
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { GOG_keeper_of_the_granaries }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
 	GOG_junia_maris = {
 		name = GOG_junia_maris
 		portraits = {

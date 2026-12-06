@@ -1,0 +1,67 @@
+add_namespace = spe_workshops
+
+country_event = {
+	id = spe_workshops.1
+	title = spe_workshops.1.t
+	desc = spe_workshops.1.d
+	is_triggered_only = yes
+	fire_only_once = yes
+	timeout_days = 14
+	trigger = { tag = GOG }
+
+	option = {
+		name = spe_workshops.1.defer
+		if = {
+			limit = { country_exists = SPE }
+			SPE = { country_event = { id = spe_workshops.3 } }
+		}
+		ai_chance = { factor = 1 }
+	}
+
+	option = {
+		name = spe_workshops.1.exchange
+		trigger = {
+			SPE_GOG_workshop_order_possible = yes
+			NOT = { has_political_power < 25 }
+		}
+		add_political_power = -25
+		add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SPE }
+		add_timed_idea = { idea = SPE_GOG_shared_workshop_manuals days = 180 }
+		SPE = {
+			add_timed_idea = { idea = SPE_GOG_shared_workshop_manuals days = 180 }
+			country_event = { id = spe_workshops.2 }
+		}
+		ai_chance = { factor = 5 }
+	}
+
+	option = {
+		name = spe_workshops.1.kits
+		trigger = {
+			SPE_GOG_workshop_order_possible = yes
+			NOT = { has_political_power < 15 }
+		}
+		add_political_power = -15
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 90 producer = SPE }
+		SPE = {
+			add_political_power = 15
+			country_event = { id = spe_workshops.2 }
+		}
+		ai_chance = { factor = 3 }
+	}
+}
+
+country_event = {
+	id = spe_workshops.2
+	title = spe_workshops.2.t
+	desc = spe_workshops.2.d
+	is_triggered_only = yes
+	option = { name = spe_workshops.2.a }
+}
+
+country_event = {
+	id = spe_workshops.3
+	title = spe_workshops.3.t
+	desc = spe_workshops.3.d
+	is_triggered_only = yes
+	option = { name = spe_workshops.3.a }
+}

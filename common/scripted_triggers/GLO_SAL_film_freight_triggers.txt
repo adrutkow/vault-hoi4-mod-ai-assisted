@@ -1,0 +1,16 @@
+GLO_SAL_film_freight_possible = {
+	country_exists = GLO
+	country_exists = SAL
+	GLO = { GLO_home_port_open = yes }
+	SAL = { SAL_cultural_network_open = yes }
+	OR = {
+		GLO = { SAL_active_exchange_partner = yes }
+		SAL = { GLO_active_trade_partner = yes }
+	}
+}
+
+GLO_SAL_film_freight_can_sign = {
+	GLO_SAL_film_freight_possible = yes
+	has_global_flag = GLO_SAL_film_freight_pending
+	NOT = { has_global_flag = GLO_SAL_film_freight_signed }
+}

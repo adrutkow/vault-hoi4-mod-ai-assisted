@@ -7,7 +7,7 @@ VAULT_works_clear_pledges = {
 VAULT_works_assign_role = {
 	if = {
 		limit = { NOT = { has_country_flag = VAULT_works_paid_subscription } }
-		add_political_power = -20
+		add_political_power = -15
 		set_country_flag = VAULT_works_paid_subscription
 	}
 	VAULT_works_clear_pledges = yes
@@ -36,6 +36,7 @@ VAULT_works_dispatch_program = {
 			}
 			clr_country_flag = VAULT_works_paid_subscription
 			clr_country_flag = VAULT_works_assignment_cooldown
+			clr_country_flag = VAULT_works_stores_drawn
 			VAULT_works_clear_pledges = yes
 			country_event = { id = vault_works.1 }
 		}

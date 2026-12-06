@@ -1,0 +1,14 @@
+ideas = {
+	country = {
+		DUB_SLA_mailboat_service = {
+			picture = generic_industrial_concern_1
+			allowed = { OR = { original_tag = DUB original_tag = SLA } }
+			cancel = { NOT = { DUB_winter_regatta_open = yes } }
+			removal_cost = -1
+			modifier = {
+				naval_attrition = -0.07
+				convoy_retreat_speed = 0.10
+			}
+		}
+	}
+}

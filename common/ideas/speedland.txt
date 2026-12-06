@@ -1,5 +1,24 @@
 ideas = {
 	country = {
+		SPE_recovered_machine_parts = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				country_resource_aluminium = 4
+				line_change_production_efficiency_factor = 0.05
+				repair_speed_factor = 0.06
+			}
+		}
+
+		SPE_GOG_shared_workshop_manuals = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.10
+				repair_speed_factor = 0.10
+			}
+		}
+
 		SPE_bakuganbot_repairs_1 = {
 			picture = idea_research
 			removal_cost = -1

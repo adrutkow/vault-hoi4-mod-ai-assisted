@@ -123,3 +123,25 @@ SPE_second_shift_facilities_open = {
 		is_core_of = SPE
 	}
 }
+
+SPE_GOG_workshop_order_possible = {
+	country_exists = SPE
+	country_exists = GOG
+	SPE = {
+		SPE_second_shift_facilities_open = yes
+		NOT = {
+			OR = {
+				has_war_with = GOG
+				is_embargoed_by = GOG
+				is_embargoing = GOG
+			}
+		}
+	}
+	GOG = {
+		has_capitulated = no
+		any_owned_state = {
+			is_controlled_by = GOG
+			is_core_of = GOG
+		}
+	}
+}

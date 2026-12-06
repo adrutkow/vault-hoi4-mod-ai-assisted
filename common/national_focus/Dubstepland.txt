@@ -293,6 +293,24 @@ focus_tree = {
 		ai_will_do = { factor = 4 }
 	}
 
+	focus = {
+		id = DUB_hand_cranked_relay_sets
+		icon = GFX_focus_DUB_play_me
+		x = 7
+		y = 4
+		cost = 4
+		prerequisite = { focus = DUB_wire_the_meowlcast }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = { DUB_frontier_office_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			recruit_character = DUB_mira_kotel
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = DUB }
+			add_tech_bonus = { name = DUB_hand_cranked_relay_sets bonus = 0.45 uses = 1 category = electronics }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
 	# The Northern Works
 
 	focus = {
@@ -1320,6 +1338,28 @@ focus_tree = {
 			add_ideas = DUB_public_noise_budget
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
+		id = DUB_letters_on_the_winter_run
+		icon = GFX_goal_generic_navy_cruiser
+		x = 64
+		y = 4
+		cost = 4
+		prerequisite = { focus = DUB_race_the_winter_convoys }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = DUB_SLA_mailboat_ports_ready_tt
+				DUB_SLA_mailboat_charter_available = yes
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			navy_experience = 6
+			SLA = { country_event = { id = dub_sla_mailboats.1 } }
+		}
+		ai_will_do = { factor = 4 }
 	}
 
 	focus = {

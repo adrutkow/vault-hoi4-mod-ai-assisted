@@ -210,4 +210,19 @@ characters = {
 			traits = { BIT_open_harbor_trait }
 		}
 	}
+	BIT_tinback = {
+		name = BIT_tinback
+		portraits = {
+			civilian = { small = GFX_idea_BIT_spitter }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = BIT_tinback
+			cost = 80
+			allowed = { original_tag = BIT }
+			available = { has_completed_focus = BIT_keep_the_spare_press }
+			traits = { BIT_press_keeper_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
 }
