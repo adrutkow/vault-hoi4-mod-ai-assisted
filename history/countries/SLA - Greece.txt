@@ -19,6 +19,28 @@ set_technology = {
 	gw_artillery = 1
 }
 
+# Starting escort and coastal patrol technologies.
+if = {
+	limit = { has_dlc = "Man the Guns" }
+	set_technology = {
+		early_ship_hull_light = 1
+		basic_ship_hull_light = 1
+		early_ship_hull_submarine = 1
+		early_ship_hull_cruiser = 1
+		basic_battery = 1
+		basic_torpedo = 1
+		basic_naval_mines = 1
+	}
+	else = {
+		set_technology = {
+			early_destroyer = 1
+			basic_destroyer = 1
+			early_submarine = 1
+			early_light_cruiser = 1
+		}
+	}
+}
+
 # Home reserves and a replacement stock for the starting units.
 add_manpower = 14000
 add_political_power = 35
