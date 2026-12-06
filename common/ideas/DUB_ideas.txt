@@ -16,6 +16,14 @@ ideas = {
 			}
 		}
 
+		DUB_wish_super_meowl_pops = {
+			picture = generic_agrarian_society
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.15
+			}
+		}
+
 		DUB_meowl_medical_1 = {
 			picture = generic_infantry_bonus
 			removal_cost = -1
@@ -173,6 +181,46 @@ ideas = {
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.04
+			}
+		}
+
+		DUB_wish_endless_works = {
+			picture = generic_industrial_concern_1
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.50
+				industrial_capacity_dockyard = 0.50
+				production_speed_buildings_factor = 0.50
+				production_factory_max_efficiency_factor = 0.25
+				consumer_goods_factor = -0.25
+				country_resource_steel = 48
+				country_resource_coal = 36
+				country_resource_aluminium = 24
+				country_resource_oil = 16
+				country_resource_tungsten = 12
+				country_resource_rubber = 12
+			}
+		}
+
+		DUB_wish_nine_lives = {
+			picture = generic_manpower_bonus
+			removal_cost = -1
+			modifier = {
+				conscription = 0.05
+				army_attack_factor = 0.35
+				army_defence_factor = 0.35
+				army_morale_factor = 0.40
+				supply_consumption_factor = -0.25
+			}
+		}
+
+		DUB_wish_impossible_signal = {
+			picture = generic_political_reform
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.40
+				political_power_factor = 0.35
+				planning_speed = 0.35
 			}
 		}
 

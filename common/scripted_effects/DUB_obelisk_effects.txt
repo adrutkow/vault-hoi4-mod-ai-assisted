@@ -1,0 +1,56 @@
+DUB_awaken_obelisk = {
+	DUB_announce_obelisk = yes
+	if = {
+		limit = {
+			DUB_can_choose_obelisk_wish = yes
+			NOT = { has_country_flag = DUB_obelisk_wish_pending }
+		}
+		DUB_show_obelisk_wish_page = { EVENT = dubstepland.1 }
+	}
+}
+
+DUB_show_obelisk_wish_page = {
+	set_country_flag = { flag = DUB_obelisk_wish_pending value = 1 days = 15 }
+	country_event = { id = $EVENT$ }
+}
+
+# One direct notification per country at awakening, independent of the wish.
+DUB_announce_obelisk = {
+	if = {
+		limit = {
+			tag = DUB
+			NOT = { has_global_flag = DUB_obelisk_awakening_announced }
+		}
+		set_global_flag = DUB_obelisk_awakening_announced
+		every_country = { country_event = { id = dubstepland.30 } }
+	}
+}
+
+DUB_commit_obelisk_wish = {
+	set_global_flag = DUB_obelisk_wish_granted
+	clr_country_flag = DUB_obelisk_wish_pending
+	# Replace the original plugged-in or fenced-off outcome in existing games.
+	remove_ideas = { DUB_live_obelisk DUB_sealed_obelisk }
+	# An older save can have the original focus event open before any broadcast.
+	DUB_announce_obelisk = yes
+}
+
+DUB_obelisk_annex_country = {
+	$TARGET$ = {
+		every_owned_state = {
+			limit = { is_core_of = $TARGET$ }
+			add_core_of = DUB
+		}
+	}
+	annex_country = { target = $TARGET$ transfer_troops = no }
+}
+
+DUB_obelisk_take_soviet_land = {
+	SOV = {
+		every_owned_state = {
+			limit = { DUB_obelisk_can_take_soviet_state = yes }
+			DUB = { transfer_state = PREV }
+			add_core_of = DUB
+		}
+	}
+}

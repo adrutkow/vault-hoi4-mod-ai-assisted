@@ -12,6 +12,7 @@ focus_tree = {
 	shortcut = { name = DUB_jump_industry target = DUB_industry_efforts }
 	shortcut = { name = DUB_jump_guard target = DUB_prepare_for_war }
 	shortcut = { name = DUB_jump_politics target = DUB_political_efforts }
+	shortcut = { name = DUB_obelisk_category target = DUB_obelisk }
 	shortcut = { name = DUB_jump_vault target = DUB_foreign_desk }
 
 	# The Homiki at Home
@@ -79,8 +80,14 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = DUB_tastier_snow }
 		completion_reward = {
-			add_ideas = DUB_meowl_pop_trade
-			add_political_power = 20
+			if = {
+				limit = { has_idea = DUB_wish_super_meowl_pops }
+				add_political_power = 100
+			}
+			else = {
+				add_ideas = DUB_meowl_pop_trade
+				add_political_power = 20
+			}
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -902,7 +909,9 @@ focus_tree = {
 		prerequisite = { focus = DUB_royal_audience focus = DUB_a_box_for_every_homik focus = DUB_ten_thousand_decibels focus = DUB_publish_the_noise_budget }
 		prerequisite = { focus = DUB_speaker_workshops }
 		completion_reward = {
-			country_event = { id = dubstepland.1 }
+			unlock_decision_category_tooltip = DUB_obelisk_category
+			custom_effect_tooltip = DUB_obelisk_awakening_tt
+			hidden_effect = { DUB_awaken_obelisk = yes }
 		}
 		ai_will_do = { factor = 2 }
 	}

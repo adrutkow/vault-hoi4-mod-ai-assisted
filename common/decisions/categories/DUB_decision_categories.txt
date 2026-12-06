@@ -4,8 +4,9 @@ DUB_vault_invites_category = {
 }
 
 DUB_obelisk_category = {
+	icon = GFX_decision_category_generic_industry
 	allowed = { original_tag = DUB }
-	visible = { has_idea = DUB_live_obelisk }
+	visible = { has_completed_focus = DUB_obelisk }
 }
 
 DUB_meowlcast_category = {

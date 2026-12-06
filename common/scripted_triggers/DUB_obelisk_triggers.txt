@@ -1,0 +1,23 @@
+DUB_can_choose_obelisk_wish = {
+	tag = DUB
+	DUB_frontier_office_open = yes
+	NOT = { has_global_flag = DUB_obelisk_wish_granted }
+}
+
+DUB_obelisk_annexation_target_exists = {
+	country_exists = $TARGET$
+	$TARGET$ = { any_owned_state = { always = yes } }
+}
+
+# Used in Soviet-owned states. The wish leaves the capital and Asian territory in Soviet hands.
+DUB_obelisk_can_take_soviet_state = {
+	is_on_continent = europe
+	is_core_of = SOV
+	is_controlled_by = SOV
+	is_capital = no
+}
+
+DUB_obelisk_can_take_soviet_land = {
+	country_exists = SOV
+	SOV = { any_owned_state = { DUB_obelisk_can_take_soviet_state = yes } }
+}
