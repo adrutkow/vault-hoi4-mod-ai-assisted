@@ -14,7 +14,15 @@ SAL_accept_provincial_charter = {
 		add_to_variable = { var = SAL_frontier_charters_signed value = 1 }
 		transfer_state = event_target:SAL_frontier_district
 		clr_country_flag = SAL_frontier_reply_pending
-		country_event = { id = anton_frontier.10 }
 	}
 	event_target:SAL_frontier_district = { set_state_flag = SAL_touring_charter_district }
+	SAL = { country_event = { id = anton_frontier.10 } }
+}
+
+SAL_integrate_frontier_district = {
+	if = {
+		limit = { SAL_frontier_district_can_integrate = yes }
+		add_core_of = SAL
+		set_state_flag = SAL_integrated_frontier_district
+	}
 }

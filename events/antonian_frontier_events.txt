@@ -9,7 +9,7 @@ country_event = {
 
 	option = {
 		name = anton_frontier.1.c
-		ai_chance = { factor = 2 }
+		ai_chance = { factor = 1 }
 		if = {
 			limit = { country_exists = SAL }
 			SAL = {
@@ -38,6 +38,7 @@ country_event = {
 		ai_chance = { factor = 3 }
 		add_timed_idea = { idea = SAL_frontier_touring_season days = 180 }
 		event_target:SAL_frontier_district = { set_state_flag = SAL_frontier_touring_terms_signed }
+		event_target:SAL_frontier_district = { clr_state_flag = SAL_frontier_proposal_recess }
 		SAL = {
 			subtract_from_variable = { var = SAL_cultural_reach value = 10 }
 			add_timed_idea = { idea = SAL_frontier_touring_season days = 180 }
@@ -59,7 +60,8 @@ country_event = {
 			}
 		}
 		ai_chance = {
-			factor = 3
+			factor = 6
+			modifier = { factor = 2 event_target:SAL_frontier_district = { has_state_flag = SAL_frontier_touring_terms_signed } }
 			modifier = { factor = 4 SAL = { check_variable = { SAL_cultural_reach > 74 } } }
 			modifier = { factor = 3 is_in_faction_with = SAL }
 			modifier = { factor = 3 event_target:SAL_frontier_district = { NOT = { is_core_of = ROOT } } }
@@ -104,17 +106,64 @@ country_event = {
 			factor = 4
 			modifier = { factor = 3 surrender_progress > 0.20 }
 		}
+		save_event_target_as = SAL_rail_armistice_partner
+		SAL = { country_event = { id = anton_frontier.3 } }
+	}
+}
+
+country_event = {
+	id = anton_frontier.3
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		white_peace = { tag = event_target:SAL_rail_armistice_partner }
+		country_event = { id = anton_frontier.14 days = 1 }
+	}
+}
+
+country_event = {
+	id = anton_frontier.4
+	title = anton_frontier.4.t
+	desc = anton_frontier.4.d
+	is_triggered_only = yes
+	timeout_days = 14
+
+	option = {
+		name = anton_frontier.4.b
+		ai_chance = { factor = 1 }
 		SAL = {
 			clr_country_flag = SAL_frontier_reply_pending
-			white_peace = { tag = ROOT }
-			if = {
-				limit = { NOT = { has_war_with = ROOT } }
-				transfer_state = event_target:SAL_frontier_district
-				set_truce = { target = ROOT days = 365 }
-				country_event = { id = anton_frontier.13 }
-			}
-			else = { country_event = { id = anton_frontier.12 } }
+			country_event = { id = anton_frontier.12 }
 		}
+	}
+
+	option = {
+		name = anton_frontier.4.a
+		trigger = {
+			SAL = {
+				has_country_flag = SAL_frontier_reply_pending
+				SAL_can_fund_development_compact = yes
+			}
+			event_target:SAL_frontier_district = { SAL_development_compact_district = yes }
+		}
+		ai_chance = {
+			factor = 8
+			modifier = { factor = 2 has_political_power < 60 }
+		}
+		add_political_power = 60
+		capital_scope = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		SAL = {
+			add_political_power = -60
+			add_to_variable = { var = SAL_development_compacts_signed value = 1 }
+			transfer_state = event_target:SAL_frontier_district
+			clr_country_flag = SAL_frontier_reply_pending
+		}
+		event_target:SAL_frontier_district = {
+			set_state_flag = SAL_development_compact_district
+			add_compliance = 25
+		}
+		SAL = { country_event = { id = anton_frontier.15 } }
 	}
 }
 
@@ -148,4 +197,50 @@ country_event = {
 	desc = anton_frontier.13.d
 	is_triggered_only = yes
 	option = { name = anton_frontier.10.a }
+}
+
+country_event = {
+	id = anton_frontier.14
+	hidden = yes
+	is_triggered_only = yes
+
+	immediate = {
+		clr_country_flag = SAL_frontier_reply_pending
+		if = {
+			limit = {
+				NOT = { has_war_with = event_target:SAL_rail_armistice_partner }
+				event_target:SAL_frontier_district = {
+					is_capital = no
+					has_state_flag = SAL_rail_frontier_claim
+					OR = {
+						AND = { is_owned_by = SAL is_controlled_by = SAL }
+						AND = {
+							is_owned_by = event_target:SAL_rail_armistice_partner
+							is_controlled_by = event_target:SAL_rail_armistice_partner
+						}
+					}
+				}
+			}
+			transfer_state = event_target:SAL_frontier_district
+			set_truce = { target = event_target:SAL_rail_armistice_partner days = 365 }
+			country_event = { id = anton_frontier.13 }
+		}
+		else = { country_event = { id = anton_frontier.16 } }
+	}
+}
+
+country_event = {
+	id = anton_frontier.15
+	title = anton_frontier.15.t
+	desc = anton_frontier.15.d
+	is_triggered_only = yes
+	option = { name = anton_frontier.10.a }
+}
+
+country_event = {
+	id = anton_frontier.16
+	title = anton_frontier.16.t
+	desc = anton_frontier.16.d
+	is_triggered_only = yes
+	option = { name = anton_frontier.12.a }
 }

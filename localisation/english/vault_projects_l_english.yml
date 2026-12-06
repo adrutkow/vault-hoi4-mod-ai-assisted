@@ -98,6 +98,7 @@
  VAULT_joint_project_affordable_tt:0 "Both governments can pay their share of the political power cost."
  VAULT_joint_proposals_open_tt:0 "No proposal is awaiting a reply or on its 90-day cooldown."
  GOG_jump_founding:0 "Founding"
+ GOG_jump_industry:0 "Industry"
  GOG_jump_coast:0 "Coast"
  GOG_jump_politics:0 "Politics"
  GOG_the_inner_forum:0 "The Inner Forum"
