@@ -1843,6 +1843,58 @@ focus_tree = {
 	}
 
 	focus = {
+		id = SAL_claim_the_western_railway
+		icon = GFX_focus_generic_railroad
+		x = 107
+		y = 1
+		cost = 8
+		prerequisite = { focus = SAL_the_moscow_frontier_congress }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		available = {
+			SAL_frontier_government_open = yes
+			owns_state = 242
+			controls_state = 242
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			# From Antonian Smolensk through the Soviet and Polish districts to Gdynia.
+			if = { limit = { NOT = { owns_state = 207 } } add_state_claim = 207 }
+			if = { limit = { NOT = { owns_state = 206 } } add_state_claim = 206 }
+			if = { limit = { NOT = { owns_state = 95 } } add_state_claim = 95 }
+			if = { limit = { NOT = { owns_state = 97 } } add_state_claim = 97 }
+			if = { limit = { NOT = { owns_state = 98 } } add_state_claim = 98 }
+			custom_effect_tooltip = SAL_western_railway_wargoals_tt
+			hidden_effect = {
+				every_country = {
+					limit = {
+						NOR = { tag = SAL tag = SPE }
+						has_capitulated = no
+						OR = {
+							owns_state = 207
+							owns_state = 206
+							owns_state = 95
+							owns_state = 97
+							owns_state = 98
+						}
+						SAL = {
+							NOR = {
+								has_war_with = PREV
+								has_wargoal_against = PREV
+								is_in_faction_with = PREV
+								has_war_together_with = PREV
+								has_truce_with = PREV
+								has_non_aggression_pact_with = PREV
+							}
+						}
+					}
+					SAL = { create_wargoal = { type = take_claimed_state target = PREV expire = 730 } }
+				}
+			}
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	focus = {
 		id = SAL_take_the_touring_circuit_abroad
 		icon = GFX_focus_SAL_cultural_delegation
 		x = 105
