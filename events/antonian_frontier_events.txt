@@ -95,7 +95,8 @@ country_event = {
 			country_exists = SAL
 			SAL = {
 				has_country_flag = SAL_frontier_reply_pending
-				SAL_can_make_a_limited_rail_peace = { DISTRICT = event_target:SAL_frontier_district }
+				SAL_frontier_government_open = yes
+				all_enemy_country = { tag = ROOT }
 			}
 			event_target:SAL_frontier_district = {
 				is_owned_by = ROOT
@@ -243,4 +244,36 @@ country_event = {
 	desc = anton_frontier.16.d
 	is_triggered_only = yes
 	option = { name = anton_frontier.12.a }
+}
+
+country_event = {
+	id = anton_frontier.17
+	title = anton_frontier.17.t
+	desc = anton_frontier.17.d
+	is_triggered_only = yes
+	option = { name = anton_frontier.17.a }
+}
+
+country_event = {
+	id = anton_frontier.18
+	title = anton_frontier.18.t
+	desc = anton_frontier.18.d
+	is_triggered_only = yes
+	option = { name = anton_frontier.17.a }
+}
+
+country_event = {
+	id = anton_frontier.19
+	title = anton_frontier.19.t
+	desc = anton_frontier.19.d
+	is_triggered_only = yes
+	option = { name = anton_frontier.17.a }
+}
+
+country_event = {
+	id = anton_frontier.20
+	title = anton_frontier.20.t
+	desc = anton_frontier.20.d
+	is_triggered_only = yes
+	option = { name = anton_frontier.17.a }
 }

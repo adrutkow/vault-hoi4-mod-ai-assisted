@@ -1,7 +1,12 @@
-# The per-state recess is set when the proposal is dispatched. One Antonian
-# delegation can be abroad at once, and the reply window is two weeks.
-SAL_mark_frontier_offer_pending = {
-	set_country_flag = { flag = SAL_frontier_reply_pending value = 1 days = 21 }
+# State scope. Keep the selected district with both events in the offer chain.
+SAL_dispatch_frontier_offer = {
+	save_event_target_as = SAL_frontier_district
+	set_state_flag = { flag = $RECESS_FLAG$ value = 1 days = $RECESS_DAYS$ }
+	SAL = {
+		set_country_flag = { flag = SAL_frontier_reply_pending value = 1 days = 21 }
+		country_event = { id = anton_frontier.17 }
+	}
+	owner = { country_event = { id = $OFFER$ } }
 }
 
 # Evaluated from the government hosting the delegation. These effects use the
@@ -17,12 +22,4 @@ SAL_accept_provincial_charter = {
 	}
 	event_target:SAL_frontier_district = { set_state_flag = SAL_touring_charter_district }
 	SAL = { country_event = { id = anton_frontier.10 } }
-}
-
-SAL_integrate_frontier_district = {
-	if = {
-		limit = { SAL_frontier_district_can_integrate = yes }
-		add_core_of = SAL
-		set_state_flag = SAL_integrated_frontier_district
-	}
 }

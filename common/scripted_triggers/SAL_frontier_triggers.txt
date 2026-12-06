@@ -33,6 +33,17 @@ SAL_frontier_can_host_tour = {
 	}
 }
 
+SAL_frontier_can_schedule_tour = {
+	SAL_frontier_can_host_tour = yes
+	NOT = { has_state_flag = SAL_frontier_tour_ready }
+}
+
+SAL_frontier_can_request_charter = {
+	SAL_frontier_can_host_tour = yes
+	has_state_flag = SAL_frontier_tour_ready
+	NOT = { has_state_flag = SAL_frontier_proposal_recess }
+}
+
 SAL_can_fund_frontier_charter = {
 	SAL_cultural_frontier_open = yes
 	has_completed_focus = SAL_offer_provincial_charters
@@ -79,13 +90,16 @@ SAL_rail_district_can_be_settled = {
 	}
 }
 
-# Country scope. The proposed district must belong to Antonland's only opponent.
+SAL_rail_district_can_receive_an_offer = {
+	SAL_rail_district_can_be_settled = yes
+	NOT = { has_state_flag = SAL_frontier_proposal_recess }
+}
+
+# Country scope. A limited settlement may end only a bilateral war.
 SAL_can_make_a_limited_rail_peace = {
 	SAL_frontier_government_open = yes
 	has_war = yes
-	all_enemy_country = {
-		$DISTRICT$ = { is_owned_by = PREV }
-	}
+	NOT = { any_enemy_country = { count = 2 always = yes } }
 }
 
 SAL_frontier_district_can_integrate = {
