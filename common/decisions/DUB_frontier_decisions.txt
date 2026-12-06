@@ -31,11 +31,8 @@ DUB_northern_frontier_category = {
 
 	DUB_press_a_northern_claim = {
 		icon = generic_prepare_civil_war
-		state_target = europe
-		on_map_mode = map_and_decisions_view
 		cost = 35
 		visible = { has_completed_focus = DUB_prepare_for_war }
-		target_trigger = { FROM = { DUB_can_claim_northern_district = yes } }
 		available = {
 			DUB_frontier_office_open = yes
 			is_subject = no
@@ -48,31 +45,59 @@ DUB_northern_frontier_category = {
 			NOT = { has_truce_with = SOV }
 			NOT = { has_non_aggression_pact_with = SOV }
 			NOT = { has_wargoal_against = SOV }
+			custom_trigger_tooltip = {
+				tooltip = DUB_northern_claim_district_tt
+				SOV = { any_owned_state = { DUB_can_claim_northern_district = yes } }
+			}
 		}
 		complete_effect = {
-			set_country_flag = { flag = DUB_northern_claim_recess value = 1 days = 180 }
-			FROM = { set_state_flag = DUB_northern_claim_filed }
-			add_state_claim = FROM
-			create_wargoal = { type = take_state_focus target = SOV generator = { FROM } }
+			custom_effect_tooltip = DUB_northern_claim_filed_tt
+			hidden_effect = {
+				SOV = {
+					random_owned_state = {
+						limit = { DUB_can_claim_northern_district = yes }
+						set_state_flag = DUB_northern_claim_filed
+						save_event_target_as = DUB_northern_district
+						DUB = {
+							set_country_flag = { flag = DUB_northern_claim_recess value = 1 days = 180 }
+							add_state_claim = event_target:DUB_northern_district
+							create_wargoal = {
+								type = take_state_focus
+								target = SOV
+								generator = { event_target:DUB_northern_district }
+							}
+							country_event = { id = dub_frontier.4 }
+						}
+					}
+				}
+			}
 		}
 		ai_will_do = { factor = 0 }
 	}
 
 	DUB_integrate_a_northern_district = {
 		icon = generic_political_discourse
-		state_target = any_owned_state
-		on_map_mode = map_and_decisions_view
 		cost = 25
-		target_trigger = {
-			FROM = {
-				is_owned_by = DUB
-				is_controlled_by = DUB
-				has_state_flag = DUB_northern_claim_filed
-				NOT = { is_core_of = DUB }
+		visible = { has_completed_focus = DUB_prepare_for_war }
+		available = {
+			DUB_frontier_office_open = yes
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = DUB_northern_integration_district_tt
+				any_owned_state = { DUB_can_integrate_northern_district = yes }
 			}
 		}
-		available = { DUB_frontier_office_open = yes has_war = no }
-		complete_effect = { FROM = { add_core_of = DUB } }
+		complete_effect = {
+			custom_effect_tooltip = DUB_northern_district_integrated_tt
+			hidden_effect = {
+				random_owned_controlled_state = {
+					limit = { DUB_can_integrate_northern_district = yes }
+					add_core_of = DUB
+					save_event_target_as = DUB_northern_district
+					DUB = { country_event = { id = dub_frontier.5 } }
+				}
+			}
+		}
 		ai_will_do = { factor = 4 }
 	}
 }

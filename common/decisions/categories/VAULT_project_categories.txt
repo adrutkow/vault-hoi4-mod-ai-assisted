@@ -11,6 +11,14 @@ VAULT_joint_projects_category = {
 			AND = { tag = SPO has_completed_focus = SPO_put_the_lanterns_on_the_map }
 			AND = { tag = SLA has_completed_focus = SLA_serving_windows_at_the_quays }
 			AND = { tag = SAL has_completed_focus = SAL_canteens_for_the_touring_crews }
+			AND = { tag = SPE has_completed_focus = SPE_put_the_bridge_kits_on_offer }
+			AND = { tag = GOG has_completed_focus = GOG_draw_up_the_bridge_catalogue }
+			AND = { tag = BIT has_completed_focus = BIT_mark_the_hibernation_paths }
+			AND = { tag = SPO has_completed_focus = SPO_open_the_brood_crossings }
+			AND = { tag = DUB has_completed_focus = DUB_book_the_midnight_cinema }
+			AND = { tag = SAL has_completed_focus = SAL_offer_a_midnight_programme }
+			AND = { tag = GLO has_completed_focus = GLO_bid_on_the_aegean_casks }
+			AND = { tag = SLA has_completed_focus = SLA_open_the_barrel_exchange }
 		}
 	}
 }

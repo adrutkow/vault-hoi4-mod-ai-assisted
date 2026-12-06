@@ -27,6 +27,12 @@ VAULT_joint_proposals_open = {
 	}
 }
 
+VAULT_joint_terms_can_be_signed = {
+	has_global_flag = $PENDING$
+	NOT = { has_global_flag = $SIGNED$ }
+	VAULT_joint_project_affordable = { FIRST = $FIRST$ SECOND = $SECOND$ COST = $COST$ }
+}
+
 VAULT_parts_catalogue_ready = {
 	VAULT_joint_partners_open = { FIRST = SPE SECOND = GLO }
 	SPE = {
@@ -59,4 +65,22 @@ VAULT_canteen_circuit_ready = {
 	VAULT_joint_partners_open = { FIRST = SLA SECOND = SAL }
 	SLA_lean_lake_open = yes
 	SAL = { SAL_cultural_network_open = yes }
+}
+
+VAULT_winter_crossings_ready = {
+	VAULT_joint_partners_open = { FIRST = BIT SECOND = SPO }
+	BIT = { BIT_nests_survive = yes }
+	SPO = { SPO_helsinki_open = yes }
+}
+
+VAULT_midnight_cinema_ready = {
+	VAULT_joint_partners_open = { FIRST = DUB SECOND = SAL }
+	DUB = { DUB_frontier_office_open = yes }
+	SAL = { SAL_cultural_network_open = yes }
+}
+
+VAULT_barrel_exchange_ready = {
+	VAULT_joint_partners_open = { FIRST = GLO SECOND = SLA }
+	GLO = { GLO_home_port_open = yes }
+	SLA_lean_lake_open = yes
 }

@@ -1,5 +1,14 @@
 ideas = {
 	country = {
+		SAL_padded_parcels = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				attrition = -0.05
+			}
+		}
+
 		SAL_frontier_touring_season = {
 			picture = generic_goods_red_bonus
 			allowed = { always = no }

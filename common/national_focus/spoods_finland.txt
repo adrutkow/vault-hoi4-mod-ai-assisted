@@ -795,4 +795,34 @@
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	focus = {
+		id = SPO_hang_bells_in_the_pines
+		icon = GFX_goal_generic_army_doctrines
+		x = 10
+		y = 2
+		cost = 4
+		prerequisite = { focus = SPO_raise_the_lantern_patrols }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = SPO }
+			army_experience = 8
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPO_open_the_brood_crossings
+		icon = GFX_goal_generic_improve_relations
+		x = 10
+		y = 3
+		cost = 4
+		prerequisite = { focus = SPO_hang_bells_in_the_pines }
+		search_filters = { FOCUS_FILTER_ARMY_XP FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 15
+			custom_effect_tooltip = VAULT_winter_crossings_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

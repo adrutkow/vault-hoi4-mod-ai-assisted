@@ -1,5 +1,44 @@
 ideas = {
 	country = {
+		VAULT_reusable_bridge_kits = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_speed_rail_way_factor = 0.12
+				production_speed_infrastructure_factor = 0.10
+			}
+		}
+
+		VAULT_marked_winter_crossings = {
+			picture = generic_infantry_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.10
+				attrition = -0.05
+			}
+		}
+
+		VAULT_midnight_screenings = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.03
+			}
+		}
+
+		VAULT_bonded_barrel_shipping = {
+			picture = generic_industrial_concern_1
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				production_speed_dockyard_factor = 0.10
+				naval_attrition = -0.06
+			}
+		}
+
 		SPE_sealed_racks = {
 			picture = generic_industrial_concern_1
 			allowed = { always = no }

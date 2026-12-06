@@ -2260,4 +2260,34 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	focus = {
+		id = SLA_stamp_the_export_barrels
+		icon = GFX_goal_generic_production
+		x = 53
+		y = 2
+		cost = 4
+		prerequisite = { focus = SLA_riga_freight }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 8 producer = SLA }
+			add_tech_bonus = { name = SLA_stamp_the_export_barrels bonus = 0.30 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_open_the_barrel_exchange
+		icon = GFX_goal_generic_construct_naval_dockyard
+		x = 53
+		y = 3
+		cost = 4
+		prerequisite = { focus = SLA_stamp_the_export_barrels }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 15
+			custom_effect_tooltip = VAULT_barrel_exchange_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

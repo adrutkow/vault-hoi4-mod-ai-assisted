@@ -2384,4 +2384,34 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	focus = {
+		id = SPE_cast_bridge_sections
+		icon = GFX_goal_generic_production
+		x = 39
+		y = 9
+		cost = 4
+		prerequisite = { focus = SPE_logistic_bots }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			SPE_change_pollution = { AMOUNT = -5 }
+			add_tech_bonus = { name = SPE_cast_bridge_sections bonus = 0.30 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_put_the_bridge_kits_on_offer
+		icon = GFX_focus_GLO_gogapolis_route
+		x = 39
+		y = 10
+		cost = 4
+		prerequisite = { focus = SPE_cast_bridge_sections }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 15
+			custom_effect_tooltip = VAULT_bridge_catalogue_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

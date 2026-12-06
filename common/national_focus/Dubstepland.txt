@@ -1510,4 +1510,34 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	focus = {
+		id = DUB_keep_the_radio_mics
+		icon = GFX_goal_generic_production
+		x = 1
+		y = 6
+		cost = 4
+		prerequisite = { focus = DUB_the_meowlcast_news_desk }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_tech_bonus = { name = DUB_keep_the_radio_mics bonus = 0.30 uses = 1 category = electronics }
+			add_stability = 0.01
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = DUB_book_the_midnight_cinema
+		icon = GFX_focus_generic_ally_antonland
+		x = 1
+		y = 7
+		cost = 4
+		prerequisite = { focus = DUB_keep_the_radio_mics }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 15
+			custom_effect_tooltip = VAULT_midnight_cinema_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

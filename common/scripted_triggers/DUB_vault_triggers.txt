@@ -61,3 +61,10 @@ DUB_can_claim_northern_district = {
 	is_capital = no
 	any_neighbor_state = { is_owned_by = DUB is_controlled_by = DUB is_core_of = DUB }
 }
+
+DUB_can_integrate_northern_district = {
+	is_owned_by = DUB
+	is_controlled_by = DUB
+	has_state_flag = DUB_northern_claim_filed
+	NOT = { is_core_of = DUB }
+}

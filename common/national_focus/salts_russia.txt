@@ -2005,6 +2005,21 @@ focus_tree = {
 	}
 
 	focus = {
+		id = SAL_bubble_wrap
+		icon = GFX_goal_generic_production
+		x = 36
+		y = 7
+		cost = 4
+		prerequisite = { focus = SAL_fit_the_parcel_buses }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_ideas = SAL_padded_parcels
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 3 }
+	}
+
+	focus = {
 		id = SAL_foreign_post_charter
 		icon = GFX_focus_SAL_cultural_delegation
 		x = 33
@@ -2212,5 +2227,36 @@ focus_tree = {
 			add_ideas = SAL_stage_wagon_pool
 		}
 		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_wrap_the_projection_reels
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 36
+		y = 8
+		cost = 4
+		prerequisite = { focus = SAL_bubble_wrap }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_to_variable = { var = SAL_cultural_reach value = 12 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = SAL }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_offer_a_midnight_programme
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 36
+		y = 9
+		cost = 4
+		prerequisite = { focus = SAL_wrap_the_projection_reels }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 15
+			custom_effect_tooltip = VAULT_midnight_cinema_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
 	}
 }

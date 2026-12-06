@@ -1,6 +1,10 @@
 ﻿l_english:
  SAL_fit_the_parcel_buses:0 "Fit the Parcel Buses"
  SAL_fit_the_parcel_buses_desc:0 "The lending rooms have books and a list of villages waiting for them. Refit the surplus vans for bigger sacks and send a spare engine with the first route."
+ SAL_bubble_wrap:0 "Bubble Wrap"
+ SAL_bubble_wrap_desc:0 "A postal workshop has worked out how to seal rows of air pockets between two thin sheets. Film reels and radio valves now survive the bumps between villages. The canteen has asked the clerks to stop popping the leftovers."
+ SAL_padded_parcels:0 "Padded Parcels"
+ SAL_padded_parcels_desc:0 "The postal service shares its bubble wrap with the quartermasters. More of the equipment sent down rough roads arrives ready to use."
  SAL_foreign_post_charter:0 "Write to the Forum"
  SAL_foreign_post_charter_desc:0 "Gogapolis has a courier who maps every road he travels. Ask Allus to give the foreign post a common manifest and room for one of our lending cases."
  SAL_reading_room_dispatches:0 "The Lending Libraries Catalogue"

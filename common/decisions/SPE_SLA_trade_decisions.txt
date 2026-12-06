@@ -54,6 +54,13 @@ SPE_SLA_bilateral_decisions = {
 				NOT = { is_in_faction_with = SLA }
 			}
 			SLA = { is_subject = no }
+			custom_trigger_tooltip = {
+				tooltip = SPE_SLA_rice_treaties_allow_escalation_tt
+				SPE = {
+					NOT = { has_truce_with = SLA }
+					NOT = { has_non_aggression_pact_with = SLA }
+				}
+			}
 			OR = {
 				AND = {
 					tag = SPE

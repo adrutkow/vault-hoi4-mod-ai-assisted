@@ -1739,4 +1739,35 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	focus = {
+		id = BIT_warm_the_sleeping_burrows
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 94
+		y = 2
+		cost = 4
+		prerequisite = { focus = BIT_snow_in_the_burrows }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_to_variable = { var = BIT_evolution value = 8 }
+			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+			add_manpower = 1600
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = BIT_mark_the_hibernation_paths
+		icon = GFX_goal_generic_improve_relations
+		x = 94
+		y = 3
+		cost = 4
+		prerequisite = { focus = BIT_warm_the_sleeping_burrows }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 15
+			custom_effect_tooltip = VAULT_winter_crossings_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

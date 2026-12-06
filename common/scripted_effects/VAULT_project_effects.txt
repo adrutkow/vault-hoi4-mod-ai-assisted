@@ -1,8 +1,8 @@
-# The caller rechecks availability before dispatching to the partner in FROM.
+# Fixed partners can use an ordinary decision without relying on a map target.
 VAULT_send_joint_project_offer = {
 	set_global_flag = { flag = $PENDING$ value = 1 days = 21 }
 	set_global_flag = { flag = $RECESS$ value = 1 days = 90 }
-	FROM = { country_event = { id = $OFFER$ } }
+	VAULT_notify_project_partner = { FIRST = $FIRST$ SECOND = $SECOND$ RESULT = $OFFER$ }
 }
 
 VAULT_sign_joint_project = {

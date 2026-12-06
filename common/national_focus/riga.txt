@@ -2155,4 +2155,35 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	focus = {
+		id = GLO_open_the_barrel_ledger
+		icon = GFX_focus_GLO_lean_route
+		x = 88
+		y = 2
+		cost = 4
+		prerequisite = { focus = GLO_the_foreign_quay }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 12 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 8 producer = GLO }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_bid_on_the_aegean_casks
+		icon = GFX_focus_GLO_lean_route
+		x = 88
+		y = 3
+		cost = 4
+		prerequisite = { focus = GLO_open_the_barrel_ledger }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 15
+			custom_effect_tooltip = VAULT_barrel_exchange_unlock_tt
+		}
+		ai_will_do = { factor = 3 }
+	}
 }
