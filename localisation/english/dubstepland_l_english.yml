@@ -308,12 +308,15 @@
 
  # Events
  dubstepland.1.t:0 "The Obelisk Grants One Wish"
- dubstepland.1.d:0 "Every loudspeaker in the yard speaks at once. The electrical inspector, holding both ends of the disconnected cable, writes down what it says. The Obelisk will grant the Homiki one wish. The cabinet has brought factory plans, a muster roll, a radio, a crate of Meowl Pops and an atlas."
+ dubstepland.1.d:0 "The unplugged loudspeaker crackles. The Homiki have one wish. The cabinet lays out factory plans, a radio, a muster roll, a crate of Meowl Pops and an atlas."
  dubstepland.1.a:0 "I wish our factories would build themselves."
  dubstepland.1.b:0 "I wish the Homik Guard had nine lives."
  dubstepland.1.c:0 "I wish we could hear tomorrow's broadcasts."
  dubstepland.1.defer:0 "Give the cabinet time to think."
  dubstepland.1.pops:0 "I wish Meowl Pops were five times better."
+ dubstepland.1.works:0 "Look to the factories and the future."
+ dubstepland.1.guard:0 "Look to the Guard and the canteens."
+ dubstepland.1.back:0 "Back to the other wishes."
  dubstepland.1.map:0 "Redraw the map."
 
  dubstepland.10.t:0 "Wheels for Wires"
@@ -416,3 +419,18 @@
  dubstepland.31.germany:0 "I wish for all of Germany."
  dubstepland.31.russia:0 "I wish for the Soviet lands across Europe."
  dubstepland.31.back:0 "Close the atlas and hear the other wishes."
+ dubstepland.31.west:0 "Turn to France and Belgium."
+ dubstepland.31.east:0 "Turn to Germany and the Soviet Union."
+ dubstepland.31.atlas:0 "Back to the atlas."
+
+ dubstepland.32.t:0 "Factories or the Future"
+ dubstepland.32.d:0 "The Obelisk waits beside a set of factory plans and a radio tuned to tomorrow."
+
+ dubstepland.33.t:0 "Nine Lives or Meowl Pops"
+ dubstepland.33.d:0 "Set the muster roll and a crate of Meowl Pops beside the stone."
+
+ dubstepland.34.t:0 "France and Belgium"
+ dubstepland.34.d:0 "The borders of France and Belgium glow on the page."
+
+ dubstepland.35.t:0 "Germany and the Soviet Union"
+ dubstepland.35.d:0 "The atlas opens to Germany and the European Soviet lands."

@@ -19,75 +19,17 @@ country_event = {
 	}
 
 	option = {
-		name = dubstepland.1.a
+		name = dubstepland.1.works
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { DUB_commit_obelisk_wish = yes }
-		add_ideas = DUB_wish_endless_works
-		add_offsite_building = { type = industrial_complex level = 12 }
-		add_offsite_building = { type = arms_factory level = 12 }
-		add_offsite_building = { type = dockyard level = 6 }
-		custom_effect_tooltip = DUB_wish_endless_works_tt
-		ai_chance = {
-			factor = 5
-			modifier = { factor = 2 num_of_factories < 25 }
-		}
+		hidden_effect = { country_event = { id = dubstepland.32 } }
+		ai_chance = { factor = 8 }
 	}
 
 	option = {
-		name = dubstepland.1.b
+		name = dubstepland.1.guard
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { DUB_commit_obelisk_wish = yes }
-		add_ideas = DUB_wish_nine_lives
-		add_manpower = 150000
-		set_technology = { gw_artillery = 1 }
-		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12000 producer = DUB }
-		add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = DUB }
-		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1000 producer = DUB }
-		army_experience = 75
-		custom_effect_tooltip = DUB_wish_nine_lives_tt
-		ai_chance = {
-			factor = 3
-			modifier = { factor = 3 has_war = yes }
-			modifier = { factor = 2 has_manpower < 20000 }
-		}
-	}
-
-	option = {
-		name = dubstepland.1.c
-		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { DUB_commit_obelisk_wish = yes }
-		add_ideas = DUB_wish_impossible_signal
-		add_research_slot = 3
-		add_political_power = 300
-		add_tech_bonus = {
-			name = DUB_wish_impossible_signal
-			bonus = 1.5
-			ahead_reduction = 3
-			uses = 6
-			category = electronics
-			category = industry
-			category = infantry_weapons
-			category = armor
-		}
-		custom_effect_tooltip = DUB_wish_impossible_signal_tt
-		ai_chance = { factor = 3 }
-	}
-
-	option = {
-		name = dubstepland.1.pops
-		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { DUB_commit_obelisk_wish = yes }
-		if = {
-			limit = { has_idea = DUB_meowl_pop_trade }
-			swap_ideas = { remove_idea = DUB_meowl_pop_trade add_idea = DUB_wish_super_meowl_pops }
-		}
-		else = { add_ideas = DUB_wish_super_meowl_pops }
-		if = {
-			limit = { has_completed_focus = DUB_meowl_pops }
-			add_political_power = 80
-		}
-		custom_effect_tooltip = DUB_super_meowl_pops_tt
-		ai_chance = { factor = 3 }
+		hidden_effect = { country_event = { id = dubstepland.33 } }
+		ai_chance = { factor = 6 }
 	}
 
 	option = {
@@ -475,9 +417,159 @@ country_event = {
 	trigger = { DUB_can_choose_obelisk_wish = yes }
 
 	option = {
-		name = dubstepland.1.defer
-		custom_effect_tooltip = DUB_obelisk_defer_tt
-		ai_chance = { factor = 1 }
+		name = dubstepland.31.back
+		trigger = { DUB_can_choose_obelisk_wish = yes }
+		hidden_effect = { country_event = { id = dubstepland.1 } }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = dubstepland.31.west
+		trigger = {
+			DUB_can_choose_obelisk_wish = yes
+			OR = {
+				DUB_obelisk_annexation_target_exists = { TARGET = FRA }
+				DUB_obelisk_annexation_target_exists = { TARGET = BEL }
+			}
+		}
+		hidden_effect = { country_event = { id = dubstepland.34 } }
+		ai_chance = { factor = 0 }
+	}
+
+	option = {
+		name = dubstepland.31.east
+		trigger = {
+			DUB_can_choose_obelisk_wish = yes
+			OR = {
+				DUB_obelisk_annexation_target_exists = { TARGET = GER }
+				DUB_obelisk_can_take_soviet_land = yes
+			}
+		}
+		hidden_effect = { country_event = { id = dubstepland.35 } }
+		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = {
+	id = dubstepland.32
+	title = dubstepland.32.t
+	desc = dubstepland.32.d
+	picture = GFX_event_DUB_obelisk_awakening
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { DUB_can_choose_obelisk_wish = yes }
+
+	option = {
+		name = dubstepland.1.a
+		trigger = { DUB_can_choose_obelisk_wish = yes }
+		hidden_effect = { DUB_commit_obelisk_wish = yes }
+		add_ideas = DUB_wish_endless_works
+		add_offsite_building = { type = industrial_complex level = 12 }
+		add_offsite_building = { type = arms_factory level = 12 }
+		add_offsite_building = { type = dockyard level = 6 }
+		custom_effect_tooltip = DUB_wish_endless_works_tt
+		ai_chance = {
+			factor = 5
+			modifier = { factor = 2 num_of_factories < 25 }
+		}
+	}
+
+	option = {
+		name = dubstepland.1.c
+		trigger = { DUB_can_choose_obelisk_wish = yes }
+		hidden_effect = { DUB_commit_obelisk_wish = yes }
+		add_ideas = DUB_wish_impossible_signal
+		add_research_slot = 3
+		add_political_power = 300
+		add_tech_bonus = {
+			name = DUB_wish_impossible_signal
+			bonus = 1.5
+			ahead_reduction = 3
+			uses = 6
+			category = electronics
+			category = industry
+			category = infantry_weapons
+			category = armor
+		}
+		custom_effect_tooltip = DUB_wish_impossible_signal_tt
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = dubstepland.1.back
+		trigger = { DUB_can_choose_obelisk_wish = yes }
+		hidden_effect = { country_event = { id = dubstepland.1 } }
+		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = {
+	id = dubstepland.33
+	title = dubstepland.33.t
+	desc = dubstepland.33.d
+	picture = GFX_event_DUB_obelisk_awakening
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { DUB_can_choose_obelisk_wish = yes }
+
+	option = {
+		name = dubstepland.1.b
+		trigger = { DUB_can_choose_obelisk_wish = yes }
+		hidden_effect = { DUB_commit_obelisk_wish = yes }
+		add_ideas = DUB_wish_nine_lives
+		add_manpower = 150000
+		set_technology = { gw_artillery = 1 }
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12000 producer = DUB }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = DUB }
+		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1000 producer = DUB }
+		army_experience = 75
+		custom_effect_tooltip = DUB_wish_nine_lives_tt
+		ai_chance = {
+			factor = 3
+			modifier = { factor = 3 has_war = yes }
+			modifier = { factor = 2 has_manpower < 20000 }
+		}
+	}
+
+	option = {
+		name = dubstepland.1.pops
+		trigger = { DUB_can_choose_obelisk_wish = yes }
+		hidden_effect = { DUB_commit_obelisk_wish = yes }
+		if = {
+			limit = { has_idea = DUB_meowl_pop_trade }
+			swap_ideas = { remove_idea = DUB_meowl_pop_trade add_idea = DUB_wish_super_meowl_pops }
+		}
+		else = { add_ideas = DUB_wish_super_meowl_pops }
+		if = {
+			limit = { has_completed_focus = DUB_meowl_pops }
+			add_political_power = 80
+		}
+		custom_effect_tooltip = DUB_super_meowl_pops_tt
+		ai_chance = { factor = 3 }
+	}
+
+	option = {
+		name = dubstepland.1.back
+		trigger = { DUB_can_choose_obelisk_wish = yes }
+		hidden_effect = { country_event = { id = dubstepland.1 } }
+		ai_chance = { factor = 0 }
+	}
+}
+
+country_event = {
+	id = dubstepland.34
+	title = dubstepland.34.t
+	desc = dubstepland.34.d
+	picture = GFX_event_DUB_obelisk_awakening
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { DUB_can_choose_obelisk_wish = yes }
+
+	option = {
+		name = dubstepland.31.atlas
+		trigger = { DUB_can_choose_obelisk_wish = yes }
+		hidden_effect = { country_event = { id = dubstepland.31 } }
+		ai_chance = { factor = 0 }
 	}
 
 	option = {
@@ -507,6 +599,23 @@ country_event = {
 		custom_effect_tooltip = DUB_obelisk_annex_belgium_tt
 		ai_chance = { factor = 0 }
 	}
+}
+
+country_event = {
+	id = dubstepland.35
+	title = dubstepland.35.t
+	desc = dubstepland.35.d
+	picture = GFX_event_DUB_obelisk_awakening
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { DUB_can_choose_obelisk_wish = yes }
+
+	option = {
+		name = dubstepland.31.atlas
+		trigger = { DUB_can_choose_obelisk_wish = yes }
+		hidden_effect = { country_event = { id = dubstepland.31 } }
+		ai_chance = { factor = 0 }
+	}
 
 	option = {
 		name = dubstepland.31.germany
@@ -533,13 +642,6 @@ country_event = {
 			DUB_obelisk_take_soviet_land = yes
 		}
 		custom_effect_tooltip = DUB_obelisk_soviet_land_tt
-		ai_chance = { factor = 0 }
-	}
-
-	option = {
-		name = dubstepland.31.back
-		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { country_event = { id = dubstepland.1 } }
 		ai_chance = { factor = 0 }
 	}
 }
