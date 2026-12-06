@@ -45,6 +45,24 @@ focus_tree = {
 	}
 
 	focus = {
+		id = DUB_register_the_boxside_reserves
+		icon = GFX_focus_DUB_stacked_homiki
+		x = 0
+		y = 2
+		cost = 4
+		prerequisite = { focus = DUB_branling }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		available = { DUB_frontier_office_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = DUB_boxside_reserves
+			add_manpower = 2500
+			custom_effect_tooltip = DUB_boxside_callup_tt
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
 		id = DUB_tastier_snow
 		icon = GFX_focus_DUB_tastier_snow
 		x = 6

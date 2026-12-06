@@ -16,7 +16,7 @@ set_technology = {
 }
 
 # Home reserves and a replacement stock for the starting units.
-add_manpower = 17500
+add_manpower = 21000
 add_political_power = 40
 add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 525 producer = DUB }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = DUB }

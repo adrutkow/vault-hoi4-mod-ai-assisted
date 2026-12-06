@@ -58,6 +58,16 @@ ideas = {
 			}
 		}
 
+		DUB_boxside_reserves = {
+			picture = generic_manpower_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				conscription = 0.01
+				mobilization_speed = 0.10
+			}
+		}
+
 		DUB_hamster_grid = {
 			picture = generic_industrial_concern_1
 			removal_cost = -1

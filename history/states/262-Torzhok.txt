@@ -2,7 +2,7 @@
 state = {
 	id = 262
 	name = "STATE_262" # Torzhok
-	manpower = 510000
+	manpower = 775000
 	
 	state_category = rural
 	

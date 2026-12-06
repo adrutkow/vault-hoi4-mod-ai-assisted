@@ -2,12 +2,18 @@ DUB_northern_frontier_category = {
 	DUB_call_up_the_touring_guard = {
 		icon = generic_prepare_civil_war
 		cost = 25
-		days_re_enable = 120
+		days_re_enable = 90
 		available = {
 			DUB_frontier_office_open = yes
 			has_manpower < 20000
 		}
-		complete_effect = { add_manpower = 4500 }
+		complete_effect = {
+			add_manpower = 6000
+			if = {
+				limit = { has_completed_focus = DUB_register_the_boxside_reserves }
+				add_manpower = 2000
+			}
+		}
 		ai_will_do = { factor = 4 modifier = { factor = 0 has_manpower > 9000 } }
 	}
 
