@@ -1,29 +1,26 @@
-SPE_pollution_decisions_category = {
+SPE_biter_frontier_category = {
 	SPE_order_the_nest_offensive = {
 		icon = generic_prepare_civil_war
 		cost = 35
-		visible = {
-			country_exists = BIT
-			OR = {
-				has_completed_focus = SPE_biter_perimeter
-				has_country_flag = SPE_biter_raid_seen
-			}
-		}
+		visible = { country_exists = BIT NOT = { has_war_with = BIT } }
 		available = {
-			SPE_second_shift_facilities_open = yes
-			is_subject = no
 			custom_trigger_tooltip = {
 				tooltip = SPE_nest_offensive_relations_tt
-				SPE_can_face_biters = yes
-				BIT = { NOT = { has_country_flag = BIT_ultimatum_pending } }
+				SPE_can_launch_nest_offensive = yes
 			}
 		}
 		complete_effect = {
 			declare_war_on = { target = BIT type = annex_everything }
+			if = {
+				limit = { has_war_with = BIT }
+				BIT = { clr_country_flag = BIT_ultimatum_pending }
+			}
 		}
 		ai_will_do = { factor = 0 }
 	}
+}
 
+SPE_pollution_decisions_category = {
 	SPE_clean_the_fumes = {
 		icon = generic_industry
 		cost = 25

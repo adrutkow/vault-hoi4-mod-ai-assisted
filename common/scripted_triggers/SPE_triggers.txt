@@ -19,6 +19,13 @@ SPE_can_face_biters = {
 	}
 }
 
+SPE_can_launch_nest_offensive = {
+	tag = SPE
+	is_subject = no
+	SPE_second_shift_facilities_open = yes
+	SPE_can_face_biters = yes
+}
+
 SPE_can_offer_warsaw_pact = {
 	is_subject = no
 	has_capitulated = no

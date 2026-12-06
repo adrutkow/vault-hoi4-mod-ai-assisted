@@ -16,6 +16,7 @@ focus_tree = {
 	shortcut = { name = SPE_jump_reinforcements target = SPE_the_second_shift_lab }
 	shortcut = { name = SPE_jump_joint_projects target = SPE_stamp_the_replacement_parts }
 	shortcut = { name = SPE_jump_diplomacy target = SPE_baltic_crossroads }
+	shortcut = { name = SPE_jump_biter_frontier target = SPE_biter_perimeter }
 	shortcut = { name = SPE_jump_antoshkin target = SPE_antonian_arrivals }
 	shortcut = { name = SPE_jump_bakuganbot target = SPE_investigate_bakuganbot }
 
@@ -1460,12 +1461,39 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = SPE_biter_perimeter_idea
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = SPE }
-			custom_effect_tooltip = SPE_nest_offensive_unlock_tt
 		}
 		ai_will_do = {
 			factor = 2
 			modifier = { factor = 5 check_variable = { SPE_pollution > 54 } }
 		}
+	}
+
+	focus = {
+		id = SPE_strike_at_the_nests
+		icon = GFX_focus_SPE_biter_captivity
+		x = 25
+		y = 4
+		cost = 4
+		prerequisite = { focus = SPE_biter_perimeter }
+		search_filters = { FOCUS_FILTER_WAR_SUPPORT }
+		bypass = {
+			OR = {
+				NOT = { country_exists = BIT }
+				has_war_with = BIT
+				has_wargoal_against = BIT
+			}
+		}
+		available = {
+			custom_trigger_tooltip = {
+				tooltip = SPE_nest_offensive_relations_tt
+				SPE_can_launch_nest_offensive = yes
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			create_wargoal = { target = BIT type = annex_everything }
+		}
+		ai_will_do = { factor = 0 }
 	}
 
 	focus = {
