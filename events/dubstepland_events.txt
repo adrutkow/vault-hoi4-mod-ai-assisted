@@ -11,7 +11,6 @@ country_event = {
 
 	option = {
 		name = dubstepland.1.defer
-		clr_country_flag = DUB_obelisk_wish_pending
 		custom_effect_tooltip = DUB_obelisk_defer_tt
 		ai_chance = {
 			factor = 1
@@ -103,7 +102,7 @@ country_event = {
 			}
 		}
 		custom_effect_tooltip = DUB_obelisk_map_wishes_tt
-		hidden_effect = { DUB_show_obelisk_wish_page = { EVENT = dubstepland.31 } }
+		hidden_effect = { country_event = { id = dubstepland.31 } }
 		ai_chance = { factor = 0 }
 	}
 }
@@ -456,7 +455,7 @@ news_event = {
 	option = { name = dubstepland.29.a }
 }
 
-# Received directly by every existing country, including Dubstepland.
+# The wish event is Dubstepland's own notification.
 country_event = {
 	id = dubstepland.30
 	title = dubstepland.30.t
@@ -477,7 +476,6 @@ country_event = {
 
 	option = {
 		name = dubstepland.1.defer
-		clr_country_flag = DUB_obelisk_wish_pending
 		custom_effect_tooltip = DUB_obelisk_defer_tt
 		ai_chance = { factor = 1 }
 	}
@@ -541,7 +539,7 @@ country_event = {
 	option = {
 		name = dubstepland.31.back
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { DUB_show_obelisk_wish_page = { EVENT = dubstepland.1 } }
+		hidden_effect = { country_event = { id = dubstepland.1 } }
 		ai_chance = { factor = 0 }
 	}
 }

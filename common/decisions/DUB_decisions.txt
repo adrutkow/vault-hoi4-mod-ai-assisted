@@ -17,11 +17,9 @@ DUB_obelisk_category = {
 	DUB_return_to_the_obelisk = {
 		icon = generic_political_discourse
 		cost = 0
+		days_re_enable = 2
 		visible = { NOT = { has_global_flag = DUB_obelisk_wish_granted } }
-		available = {
-			DUB_can_choose_obelisk_wish = yes
-			NOT = { has_country_flag = DUB_obelisk_wish_pending }
-		}
+		available = { DUB_can_choose_obelisk_wish = yes }
 		complete_effect = {
 			custom_effect_tooltip = DUB_obelisk_return_tt
 			hidden_effect = { DUB_awaken_obelisk = yes }
