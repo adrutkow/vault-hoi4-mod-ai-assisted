@@ -17,6 +17,7 @@ characters = {
 	SPE_adam_the_first = {
 		name = SPE_adam_the_first
 		portraits = {
+			army = { small = GFX_idea_SPE_adam_the_first }
 			civilian = {
 				large = GFX_SPE_adam_the_first
 				small = GFX_idea_SPE_adam_the_first

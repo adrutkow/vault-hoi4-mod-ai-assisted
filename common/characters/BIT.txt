@@ -160,6 +160,15 @@ characters = {
 			available = { has_completed_focus = BIT_spitter_batteries }
 			traits = { army_artillery_2 }
 		}
+		advisor = {
+			slot = air_chief
+			idea_token = BIT_big_spitter_air_chief
+			ledger = air
+			cost = 90
+			allowed = { original_tag = BIT }
+			traits = { air_chief_ground_support_1 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	BIT_behemoth_spitter = {
@@ -198,6 +207,7 @@ characters = {
 	BIT_gay_spitter = {
 		name = BIT_gay_spitter
 		portraits = {
+			navy = { small = GFX_idea_BIT_gay_spitter }
 			civilian = { large = GFX_BIT_gay_spitter small = GFX_idea_BIT_gay_spitter }
 			army = { large = GFX_BIT_gay_spitter small = GFX_idea_BIT_gay_spitter }
 		}
@@ -208,6 +218,15 @@ characters = {
 			allowed = { original_tag = BIT }
 			available = { has_completed_focus = BIT_leave_the_gate_open }
 			traits = { BIT_open_harbor_trait }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = BIT_gay_spitter_navy_chief
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = BIT }
+			traits = { navy_chief_commerce_raiding_1 }
+			ai_will_do = { factor = 1 }
 		}
 	}
 	BIT_tinback = {

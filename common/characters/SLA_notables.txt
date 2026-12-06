@@ -40,6 +40,15 @@ characters = {
 			traits = { army_regrouping_2 }
 			ai_will_do = { factor = 1 }
 		}
+		advisor = {
+			slot = army_chief
+			idea_token = SLA_jermatidis_army_chief
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SLA }
+			traits = { army_chief_drill_1 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	SLA_lean_midgetidis_slavionas = {

@@ -94,6 +94,7 @@ characters = {
 		name = GLO_maris_veja
 		portraits = {
 			army = { small = GFX_idea_generic_political_advisor_europe_3 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_3 }
 		}
 		advisor = {
 			cost = 100
@@ -110,6 +111,15 @@ characters = {
 			cost = 90
 			allowed = { original_tag = GLO }
 			traits = { navy_fleet_logistics_2 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = GLO_maris_veja_theorist
+			ledger = navy
+			cost = 85
+			allowed = { original_tag = GLO }
+			traits = { naval_theorist }
 			ai_will_do = { factor = 1 }
 		}
 	}

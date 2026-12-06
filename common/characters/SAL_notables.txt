@@ -98,6 +98,15 @@ characters = {
 			traits = { army_infantry_2 }
 			ai_will_do = { factor = 1 }
 		}
+		advisor = {
+			slot = army_chief
+			idea_token = SAL_lukas_army_chief
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SAL }
+			traits = { army_chief_defensive_1 }
+			ai_will_do = { factor = 1 }
+		}
 	}
 
 	SAL_ajonjon = {

@@ -84,7 +84,10 @@ characters = {
 
 	SPO_eero_kivi = {
 		name = "Eero Kivi"
-		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_3 } }
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_3 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_3 }
+		}
 		advisor = {
 			slot = high_command
 			idea_token = SPO_eero_kivi_staff
@@ -92,6 +95,15 @@ characters = {
 			cost = 90
 			allowed = { original_tag = SPO }
 			traits = { navy_fleet_logistics_2 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SPO_eero_kivi_theorist
+			ledger = navy
+			cost = 85
+			allowed = { original_tag = SPO }
+			traits = { naval_theorist }
 			ai_will_do = { factor = 1 }
 		}
 	}

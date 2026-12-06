@@ -1,0 +1,76 @@
+# Recruit the same baseline roster in a new game and when upgrading an existing save.
+VAULT_register_starting_staff = {
+	if = {
+		limit = { NOT = { has_country_flag = VAULT_starting_staff_registered } }
+		if = {
+			limit = { tag = BIT }
+			recruit_character = BIT_mudskipper
+			recruit_character = BIT_gliding_spitter
+			recruit_character = BIT_nest_mender
+			recruit_character = BIT_brood_keeper
+			recruit_character = BIT_tunnel_scout
+		}
+		else_if = {
+			limit = { tag = DUB }
+			recruit_character = DUB_admiral_herring
+			recruit_character = DUB_dj_whisker
+			recruit_character = DUB_skipper_biscuit
+			recruit_character = DUB_meowrick
+		}
+		else_if = {
+			limit = { tag = GLO }
+			recruit_character = GLO_marta_ozola
+			recruit_character = GLO_valdis_vilks
+			recruit_character = GLO_arturs_kalnins
+			recruit_character = GLO_ilze_krastina
+			recruit_character = GLO_leons_priedis
+			recruit_character = GLO_maija_upite
+			recruit_character = GLO_juris_liepa
+		}
+		else_if = {
+			limit = { tag = GOG }
+			recruit_character = GOG_lucius_severus
+			recruit_character = GOG_decimus_portus
+			recruit_character = GOG_aelia_volans
+			recruit_character = GOG_titus_vector
+			recruit_character = GOG_flavia_aquila
+			recruit_character = GOG_octavia_annona
+			recruit_character = GOG_numa_fabius
+			recruit_character = GOG_horatia_vesta
+		}
+		else_if = {
+			limit = { tag = SAL }
+			recruit_character = SAL_vera_morskaya
+			recruit_character = SAL_leonid_sokolov
+			recruit_character = SAL_mikhail_belyaev
+			recruit_character = SAL_irina_volkova
+			recruit_character = SAL_nadya_morozova
+		}
+		else_if = {
+			limit = { tag = SLA }
+			recruit_character = SLA_eleni_papadaki
+			recruit_character = SLA_stavros_marinakis
+			recruit_character = SLA_nikolaos_kyriakou
+		}
+		else_if = {
+			limit = { tag = SPE }
+			recruit_character = SPE_helena_zalewska
+			recruit_character = SPE_marek_sztorm
+			recruit_character = SPE_iga_chmiel
+			recruit_character = SPE_tomasz_rybak
+			recruit_character = SPE_karolina_lis
+		}
+		else_if = {
+			limit = { tag = SPO }
+			SPO_register_winter_staff = yes
+			recruit_character = SPO_kari_niemi
+			recruit_character = SPO_ari_vesa
+			recruit_character = SPO_leena_halla
+			recruit_character = SPO_mikko_tuuli
+			recruit_character = SPO_ilona_lehto
+			recruit_character = SPO_juhani_korpi
+			recruit_character = SPO_riikka_salo
+		}
+		set_country_flag = VAULT_starting_staff_registered
+	}
+}

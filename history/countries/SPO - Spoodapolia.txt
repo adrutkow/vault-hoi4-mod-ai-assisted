@@ -124,7 +124,7 @@ set_popularities = {
 }
 
 recruit_character = SPO_spood
-SPO_register_winter_staff = yes
+VAULT_register_starting_staff = yes
 
 1939.1.1 = {
 	set_politics = {

@@ -32,6 +32,7 @@ recruit_character = DUB_peprika
 recruit_character = DUB_peter_griffin
 recruit_character = DUB_play_me
 recruit_character = DUB_sidorovich
+VAULT_register_starting_staff = yes
 
 set_convoys = 26
 

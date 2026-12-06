@@ -50,6 +50,7 @@ recruit_character = BIT_spitter
 recruit_character = BIT_big_spitter
 recruit_character = BIT_behemoth_spitter
 recruit_character = BIT_gay_spitter
+VAULT_register_starting_staff = yes
 
 1939.1.1 = {
 	set_technology = {

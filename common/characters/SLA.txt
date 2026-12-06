@@ -126,6 +126,7 @@ characters = {
 	SLA_aristotle_onassis = {
 		name = "Aristotle Onassis"
 		portraits = {
+			navy = { small = GFX_idea_generic_political_advisor_europe_3 }
 			civilian = { large = GFX_portrait_gre_emmanouil_tsouderos }
 			army = {
 				small = GFX_idea_generic_political_advisor_europe_3
@@ -136,6 +137,15 @@ characters = {
 			idea_token = SLA_aristotle_onassis
 			allowed = { original_tag = SLA }
 			traits = { gifted_shipping_magnate }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SLA_aristotle_onassis_navy_chief
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = SLA }
+			traits = { navy_chief_reform_1 }
+			ai_will_do = { factor = 1 }
 		}
 	}
 

@@ -24,6 +24,7 @@ characters = {
 			}
 			army = {
 				large = GFX_DUB_albanian_terumi
+				small = GFX_idea_DUB_albanian_terumi
 			}
 		}
 		country_leader = {
@@ -184,6 +185,7 @@ characters = {
 			}
 			army = {
 				large = GFX_DUB_meal
+				small = GFX_idea_DUB_meal
 			}
 		}
 		country_leader = {
@@ -213,6 +215,7 @@ characters = {
 			}
 			army = {
 				large = GFX_DUB_peprika
+				small = GFX_idea_DUB_peprika
 			}
 		}
 
@@ -295,6 +298,7 @@ characters = {
 			}
 			army = {
 				large = GFX_DUB_sidorovich
+				small = GFX_idea_DUB_sidorovich
 			}
 		}
 
@@ -328,6 +332,15 @@ characters = {
 			cost = 90
 			allowed = { original_tag = DUB }
 			traits = { army_logistics_2 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = army_chief
+			idea_token = DUB_sidorovich_army_chief
+			ledger = army
+			cost = 90
+			allowed = { original_tag = DUB }
+			traits = { army_chief_organizational_1 }
 			ai_will_do = { factor = 1 }
 		}
 	}

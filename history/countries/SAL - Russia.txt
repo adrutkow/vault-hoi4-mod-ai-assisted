@@ -43,6 +43,7 @@ recruit_character = SAL_katya_sokolova
 recruit_character = SAL_pavel_zhuravlev
 recruit_character = SAL_nika
 SAL_register_provincial_notables = yes
+VAULT_register_starting_staff = yes
 
 add_ideas = {
 	volunteer_only

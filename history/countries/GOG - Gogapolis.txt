@@ -34,3 +34,4 @@ recruit_character = GOG_goga
 recruit_character = GOG_allus_earus
 recruit_character = GOG_livia_quintana
 recruit_character = GOG_marcus_vallo
+VAULT_register_starting_staff = yes

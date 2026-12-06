@@ -31,6 +31,7 @@ recruit_character = SPE_musta_hardgas
 recruit_character = SPE_eintevan_torio
 recruit_character = SPE_dietz_nutoriosus
 recruit_character = SPE_remag_torio
+VAULT_register_starting_staff = yes
 
 set_convoys = 32
 

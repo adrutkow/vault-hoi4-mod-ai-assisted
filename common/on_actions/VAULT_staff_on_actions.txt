@@ -1,0 +1,13 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			if = {
+				limit = {
+					OR = { tag = BIT tag = DUB tag = GLO tag = GOG tag = SAL tag = SLA tag = SPE tag = SPO }
+					NOT = { has_country_flag = VAULT_starting_staff_registered }
+				}
+				VAULT_register_starting_staff = yes
+			}
+		}
+	}
+}

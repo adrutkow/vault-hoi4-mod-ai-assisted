@@ -1,0 +1,774 @@
+characters = {
+	# BIT
+	BIT_mudskipper = {
+		name = BIT_mudskipper
+		portraits = {
+			army = { small = GFX_idea_BIT_biter }
+			navy = { small = GFX_idea_BIT_biter }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = BIT_mudskipper
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = BIT }
+			traits = { navy_anti_submarine_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = BIT_mudskipper_theorist
+			ledger = navy
+			cost = 85
+			allowed = { original_tag = BIT }
+			traits = { naval_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	BIT_gliding_spitter = {
+		name = BIT_gliding_spitter
+		portraits = { army = { small = GFX_idea_BIT_big_spitter } }
+		advisor = {
+			slot = high_command
+			idea_token = BIT_gliding_spitter
+			ledger = air
+			cost = 90
+			allowed = { original_tag = BIT }
+			traits = { air_close_air_support_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = BIT_gliding_spitter_theorist
+			ledger = air
+			cost = 85
+			allowed = { original_tag = BIT }
+			traits = { air_warfare_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	BIT_nest_mender = {
+		name = BIT_nest_mender
+		portraits = { civilian = { small = GFX_idea_BIT_big_biter } }
+		advisor = {
+			slot = political_advisor
+			idea_token = BIT_nest_mender
+			cost = 90
+			allowed = { original_tag = BIT }
+			traits = { captain_of_industry }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	BIT_brood_keeper = {
+		name = BIT_brood_keeper
+		portraits = { civilian = { small = GFX_idea_BIT_behemoth_biter } }
+		advisor = {
+			slot = political_advisor
+			idea_token = BIT_brood_keeper
+			cost = 90
+			allowed = { original_tag = BIT }
+			traits = { backroom_backstabber }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	BIT_tunnel_scout = {
+		name = BIT_tunnel_scout
+		portraits = { civilian = { small = GFX_idea_BIT_gay_spitter } }
+		advisor = {
+			slot = political_advisor
+			idea_token = BIT_tunnel_scout
+			cost = 90
+			allowed = { original_tag = BIT }
+			traits = { quartermaster_general }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# DUB
+	DUB_admiral_herring = {
+		name = DUB_admiral_herring
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_2 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_2 }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = DUB_admiral_herring
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = DUB }
+			traits = { navy_chief_maneuver_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	DUB_dj_whisker = {
+		name = DUB_dj_whisker
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_3 } }
+		advisor = {
+			slot = air_chief
+			idea_token = DUB_dj_whisker
+			ledger = air
+			cost = 90
+			allowed = { original_tag = DUB }
+			traits = { air_chief_ground_support_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	DUB_skipper_biscuit = {
+		name = DUB_skipper_biscuit
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_3 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_3 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = DUB_skipper_biscuit
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = DUB }
+			traits = { navy_fleet_logistics_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = DUB_skipper_biscuit_theorist
+			ledger = navy
+			cost = 85
+			allowed = { original_tag = DUB }
+			traits = { naval_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	DUB_meowrick = {
+		name = DUB_meowrick
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = high_command
+			idea_token = DUB_meowrick
+			ledger = air
+			cost = 90
+			allowed = { original_tag = DUB }
+			traits = { air_pilot_training_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = DUB_meowrick_theorist
+			ledger = air
+			cost = 85
+			allowed = { original_tag = DUB }
+			traits = { air_warfare_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# GLO
+	GLO_marta_ozola = {
+		name = GLO_marta_ozola
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = army_chief
+			idea_token = GLO_marta_ozola
+			ledger = army
+			cost = 90
+			allowed = { original_tag = GLO }
+			traits = { army_chief_defensive_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GLO_valdis_vilks = {
+		name = GLO_valdis_vilks
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_2 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_2 }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = GLO_valdis_vilks
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = GLO }
+			traits = { navy_chief_maneuver_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GLO_arturs_kalnins = {
+		name = GLO_arturs_kalnins
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_3 } }
+		advisor = {
+			slot = air_chief
+			idea_token = GLO_arturs_kalnins
+			ledger = air
+			cost = 90
+			allowed = { original_tag = GLO }
+			traits = { air_chief_safety_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GLO_ilze_krastina = {
+		name = GLO_ilze_krastina
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = high_command
+			idea_token = GLO_ilze_krastina
+			ledger = air
+			cost = 90
+			allowed = { original_tag = GLO }
+			traits = { air_naval_strike_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = GLO_ilze_krastina_theorist
+			ledger = air
+			cost = 85
+			allowed = { original_tag = GLO }
+			traits = { air_warfare_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GLO_leons_priedis = {
+		name = GLO_leons_priedis
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_2 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = GLO_leons_priedis
+			cost = 90
+			allowed = { original_tag = GLO }
+			traits = { financial_expert }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GLO_maija_upite = {
+		name = GLO_maija_upite
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = GLO_maija_upite
+			cost = 90
+			allowed = { original_tag = GLO }
+			traits = { backroom_backstabber }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GLO_juris_liepa = {
+		name = GLO_juris_liepa
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_3 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = GLO_juris_liepa
+			cost = 90
+			allowed = { original_tag = GLO }
+			traits = { quartermaster_general }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# GOG
+	GOG_lucius_severus = {
+		name = GOG_lucius_severus
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_3 } }
+		advisor = {
+			slot = army_chief
+			idea_token = GOG_lucius_severus
+			ledger = army
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { army_chief_drill_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GOG_decimus_portus = {
+		name = GOG_decimus_portus
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_2 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_2 }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = GOG_decimus_portus
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { navy_chief_reform_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GOG_aelia_volans = {
+		name = GOG_aelia_volans
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = air_chief
+			idea_token = GOG_aelia_volans
+			ledger = air
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { air_chief_reform_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GOG_titus_vector = {
+		name = GOG_titus_vector
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_3 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_3 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = GOG_titus_vector
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { navy_fleet_logistics_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = GOG_titus_vector_theorist
+			ledger = navy
+			cost = 85
+			allowed = { original_tag = GOG }
+			traits = { naval_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GOG_flavia_aquila = {
+		name = GOG_flavia_aquila
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = high_command
+			idea_token = GOG_flavia_aquila
+			ledger = air
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { air_bomber_interception_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = GOG_flavia_aquila_theorist
+			ledger = air
+			cost = 85
+			allowed = { original_tag = GOG }
+			traits = { air_warfare_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GOG_octavia_annona = {
+		name = GOG_octavia_annona
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = GOG_octavia_annona
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { captain_of_industry }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GOG_numa_fabius = {
+		name = GOG_numa_fabius
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_2 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = GOG_numa_fabius
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { backroom_backstabber }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GOG_horatia_vesta = {
+		name = GOG_horatia_vesta
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = GOG_horatia_vesta
+			cost = 90
+			allowed = { original_tag = GOG }
+			traits = { financial_expert }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# SAL
+	SAL_vera_morskaya = {
+		name = SAL_vera_morskaya
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_5 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_5 }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SAL_vera_morskaya
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = SAL }
+			traits = { navy_chief_reform_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_leonid_sokolov = {
+		name = SAL_leonid_sokolov
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_3 } }
+		advisor = {
+			slot = air_chief
+			idea_token = SAL_leonid_sokolov
+			ledger = air
+			cost = 90
+			allowed = { original_tag = SAL }
+			traits = { air_chief_safety_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_mikhail_belyaev = {
+		name = SAL_mikhail_belyaev
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_2 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_2 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SAL_mikhail_belyaev
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = SAL }
+			traits = { navy_fleet_logistics_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SAL_mikhail_belyaev_theorist
+			ledger = navy
+			cost = 85
+			allowed = { original_tag = SAL }
+			traits = { naval_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_irina_volkova = {
+		name = SAL_irina_volkova
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = high_command
+			idea_token = SAL_irina_volkova
+			ledger = air
+			cost = 90
+			allowed = { original_tag = SAL }
+			traits = { air_tactical_bombing_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SAL_irina_volkova_theorist
+			ledger = air
+			cost = 85
+			allowed = { original_tag = SAL }
+			traits = { air_warfare_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_nadya_morozova = {
+		name = SAL_nadya_morozova
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = SAL_nadya_morozova
+			cost = 90
+			allowed = { original_tag = SAL }
+			traits = { captain_of_industry }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# SLA
+	SLA_eleni_papadaki = {
+		name = SLA_eleni_papadaki
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = air_chief
+			idea_token = SLA_eleni_papadaki
+			ledger = air
+			cost = 90
+			allowed = { original_tag = SLA }
+			traits = { air_chief_ground_support_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SLA_stavros_marinakis = {
+		name = SLA_stavros_marinakis
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_3 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_3 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SLA_stavros_marinakis
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = SLA }
+			traits = { navy_anti_submarine_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SLA_stavros_marinakis_theorist
+			ledger = navy
+			cost = 85
+			allowed = { original_tag = SLA }
+			traits = { naval_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SLA_nikolaos_kyriakou = {
+		name = SLA_nikolaos_kyriakou
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_3 } }
+		advisor = {
+			slot = high_command
+			idea_token = SLA_nikolaos_kyriakou
+			ledger = air
+			cost = 90
+			allowed = { original_tag = SLA }
+			traits = { air_naval_strike_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SLA_nikolaos_kyriakou_theorist
+			ledger = air
+			cost = 85
+			allowed = { original_tag = SLA }
+			traits = { air_warfare_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# SPE
+	SPE_helena_zalewska = {
+		name = SPE_helena_zalewska
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = army_chief
+			idea_token = SPE_helena_zalewska
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SPE }
+			traits = { army_chief_planning_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPE_marek_sztorm = {
+		name = SPE_marek_sztorm
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_2 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_2 }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SPE_marek_sztorm
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = SPE }
+			traits = { navy_chief_maneuver_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPE_iga_chmiel = {
+		name = SPE_iga_chmiel
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = air_chief
+			idea_token = SPE_iga_chmiel
+			ledger = air
+			cost = 90
+			allowed = { original_tag = SPE }
+			traits = { air_chief_safety_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPE_tomasz_rybak = {
+		name = SPE_tomasz_rybak
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_3 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_3 }
+		}
+		advisor = {
+			slot = high_command
+			idea_token = SPE_tomasz_rybak
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = SPE }
+			traits = { navy_fleet_logistics_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SPE_tomasz_rybak_theorist
+			ledger = navy
+			cost = 85
+			allowed = { original_tag = SPE }
+			traits = { naval_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPE_karolina_lis = {
+		name = SPE_karolina_lis
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = high_command
+			idea_token = SPE_karolina_lis
+			ledger = air
+			cost = 90
+			allowed = { original_tag = SPE }
+			traits = { air_close_air_support_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SPE_karolina_lis_theorist
+			ledger = air
+			cost = 85
+			allowed = { original_tag = SPE }
+			traits = { air_warfare_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	# SPO
+	SPO_kari_niemi = {
+		name = SPO_kari_niemi
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_2 } }
+		advisor = {
+			slot = army_chief
+			idea_token = SPO_kari_niemi
+			ledger = army
+			cost = 90
+			allowed = { original_tag = SPO }
+			traits = { army_chief_maneuver_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPO_ari_vesa = {
+		name = SPO_ari_vesa
+		portraits = {
+			army = { small = GFX_idea_generic_political_advisor_europe_3 }
+			navy = { small = GFX_idea_generic_political_advisor_europe_3 }
+		}
+		advisor = {
+			slot = navy_chief
+			idea_token = SPO_ari_vesa
+			ledger = navy
+			cost = 90
+			allowed = { original_tag = SPO }
+			traits = { navy_chief_reform_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPO_leena_halla = {
+		name = SPO_leena_halla
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = air_chief
+			idea_token = SPO_leena_halla
+			ledger = air
+			cost = 90
+			allowed = { original_tag = SPO }
+			traits = { air_chief_all_weather_1 }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPO_mikko_tuuli = {
+		name = SPO_mikko_tuuli
+		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_3 } }
+		advisor = {
+			slot = high_command
+			idea_token = SPO_mikko_tuuli
+			ledger = air
+			cost = 90
+			allowed = { original_tag = SPO }
+			traits = { air_bomber_interception_1 }
+			ai_will_do = { factor = 1 }
+		}
+		advisor = {
+			slot = theorist
+			idea_token = SPO_mikko_tuuli_theorist
+			ledger = air
+			cost = 85
+			allowed = { original_tag = SPO }
+			traits = { air_warfare_theorist }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPO_ilona_lehto = {
+		name = SPO_ilona_lehto
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = SPO_ilona_lehto
+			cost = 90
+			allowed = { original_tag = SPO }
+			traits = { captain_of_industry }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPO_juhani_korpi = {
+		name = SPO_juhani_korpi
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_2 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = SPO_juhani_korpi
+			cost = 90
+			allowed = { original_tag = SPO }
+			traits = { quartermaster_general }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPO_riikka_salo = {
+		name = SPO_riikka_salo
+		portraits = { civilian = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		advisor = {
+			slot = political_advisor
+			idea_token = SPO_riikka_salo
+			cost = 90
+			allowed = { original_tag = SPO }
+			traits = { financial_expert }
+			ai_will_do = { factor = 1 }
+		}
+	}
+}
