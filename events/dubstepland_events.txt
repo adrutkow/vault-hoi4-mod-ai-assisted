@@ -21,14 +21,14 @@ country_event = {
 	option = {
 		name = dubstepland.1.works
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { country_event = { id = dubstepland.32 } }
+		country_event = { id = dubstepland.32 hours = 1 tooltip = DUB_obelisk_works_wishes_tt }
 		ai_chance = { factor = 8 }
 	}
 
 	option = {
 		name = dubstepland.1.guard
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { country_event = { id = dubstepland.33 } }
+		country_event = { id = dubstepland.33 hours = 1 tooltip = DUB_obelisk_guard_wishes_tt }
 		ai_chance = { factor = 6 }
 	}
 
@@ -37,14 +37,11 @@ country_event = {
 		trigger = {
 			DUB_can_choose_obelisk_wish = yes
 			OR = {
-				DUB_obelisk_annexation_target_exists = { TARGET = FRA }
-				DUB_obelisk_annexation_target_exists = { TARGET = BEL }
-				DUB_obelisk_annexation_target_exists = { TARGET = GER }
-				DUB_obelisk_can_take_soviet_land = yes
+				DUB_obelisk_has_western_wishes = yes
+				DUB_obelisk_has_eastern_wishes = yes
 			}
 		}
-		custom_effect_tooltip = DUB_obelisk_map_wishes_tt
-		hidden_effect = { country_event = { id = dubstepland.31 } }
+		country_event = { id = dubstepland.31 hours = 1 tooltip = DUB_obelisk_map_wishes_tt }
 		ai_chance = { factor = 0 }
 	}
 }
@@ -419,7 +416,7 @@ country_event = {
 	option = {
 		name = dubstepland.31.back
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { country_event = { id = dubstepland.1 } }
+		country_event = { id = dubstepland.1 hours = 1 }
 		ai_chance = { factor = 0 }
 	}
 
@@ -427,12 +424,9 @@ country_event = {
 		name = dubstepland.31.west
 		trigger = {
 			DUB_can_choose_obelisk_wish = yes
-			OR = {
-				DUB_obelisk_annexation_target_exists = { TARGET = FRA }
-				DUB_obelisk_annexation_target_exists = { TARGET = BEL }
-			}
+			DUB_obelisk_has_western_wishes = yes
 		}
-		hidden_effect = { country_event = { id = dubstepland.34 } }
+		country_event = { id = dubstepland.34 hours = 1 tooltip = DUB_obelisk_western_wishes_tt }
 		ai_chance = { factor = 0 }
 	}
 
@@ -440,12 +434,9 @@ country_event = {
 		name = dubstepland.31.east
 		trigger = {
 			DUB_can_choose_obelisk_wish = yes
-			OR = {
-				DUB_obelisk_annexation_target_exists = { TARGET = GER }
-				DUB_obelisk_can_take_soviet_land = yes
-			}
+			DUB_obelisk_has_eastern_wishes = yes
 		}
-		hidden_effect = { country_event = { id = dubstepland.35 } }
+		country_event = { id = dubstepland.35 hours = 1 tooltip = DUB_obelisk_eastern_wishes_tt }
 		ai_chance = { factor = 0 }
 	}
 }
@@ -498,7 +489,7 @@ country_event = {
 	option = {
 		name = dubstepland.1.back
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { country_event = { id = dubstepland.1 } }
+		country_event = { id = dubstepland.1 hours = 1 }
 		ai_chance = { factor = 0 }
 	}
 }
@@ -551,7 +542,7 @@ country_event = {
 	option = {
 		name = dubstepland.1.back
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { country_event = { id = dubstepland.1 } }
+		country_event = { id = dubstepland.1 hours = 1 }
 		ai_chance = { factor = 0 }
 	}
 }
@@ -568,7 +559,7 @@ country_event = {
 	option = {
 		name = dubstepland.31.atlas
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { country_event = { id = dubstepland.31 } }
+		country_event = { id = dubstepland.31 hours = 1 }
 		ai_chance = { factor = 0 }
 	}
 
@@ -613,7 +604,7 @@ country_event = {
 	option = {
 		name = dubstepland.31.atlas
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { country_event = { id = dubstepland.31 } }
+		country_event = { id = dubstepland.31 hours = 1 }
 		ai_chance = { factor = 0 }
 	}
 

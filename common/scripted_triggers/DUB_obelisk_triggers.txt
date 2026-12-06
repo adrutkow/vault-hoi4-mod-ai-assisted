@@ -4,6 +4,20 @@ DUB_can_choose_obelisk_wish = {
 	NOT = { has_global_flag = DUB_obelisk_wish_granted }
 }
 
+DUB_obelisk_has_western_wishes = {
+	OR = {
+		DUB_obelisk_annexation_target_exists = { TARGET = FRA }
+		DUB_obelisk_annexation_target_exists = { TARGET = BEL }
+	}
+}
+
+DUB_obelisk_has_eastern_wishes = {
+	OR = {
+		DUB_obelisk_annexation_target_exists = { TARGET = GER }
+		DUB_obelisk_can_take_soviet_land = yes
+	}
+}
+
 DUB_obelisk_annexation_target_exists = {
 	country_exists = $TARGET$
 	$TARGET$ = { any_owned_state = { always = yes } }

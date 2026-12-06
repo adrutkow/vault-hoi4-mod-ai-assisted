@@ -27,6 +27,60 @@ DUB_obelisk_category = {
 		ai_will_do = { factor = 5 }
 	}
 
+	DUB_browse_obelisk_works = {
+		icon = generic_industry
+		cost = 0
+		days_re_enable = 2
+		visible = { NOT = { has_global_flag = DUB_obelisk_wish_granted } }
+		available = { DUB_can_choose_obelisk_wish = yes }
+		complete_effect = {
+			country_event = { id = dubstepland.32 tooltip = DUB_obelisk_works_wishes_tt }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	DUB_browse_obelisk_guard = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		days_re_enable = 2
+		visible = { NOT = { has_global_flag = DUB_obelisk_wish_granted } }
+		available = { DUB_can_choose_obelisk_wish = yes }
+		complete_effect = {
+			country_event = { id = dubstepland.33 tooltip = DUB_obelisk_guard_wishes_tt }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	DUB_browse_obelisk_west = {
+		icon = generic_political_discourse
+		cost = 0
+		days_re_enable = 2
+		visible = {
+			NOT = { has_global_flag = DUB_obelisk_wish_granted }
+			DUB_obelisk_has_western_wishes = yes
+		}
+		available = { DUB_can_choose_obelisk_wish = yes }
+		complete_effect = {
+			country_event = { id = dubstepland.34 tooltip = DUB_obelisk_western_wishes_tt }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	DUB_browse_obelisk_east = {
+		icon = generic_political_discourse
+		cost = 0
+		days_re_enable = 2
+		visible = {
+			NOT = { has_global_flag = DUB_obelisk_wish_granted }
+			DUB_obelisk_has_eastern_wishes = yes
+		}
+		available = { DUB_can_choose_obelisk_wish = yes }
+		complete_effect = {
+			country_event = { id = dubstepland.35 tooltip = DUB_obelisk_eastern_wishes_tt }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
 	DUB_print_an_assembly_line = {
 		icon = generic_industry
 		cost = 30
