@@ -1,4 +1,4 @@
-# State scope. Keep the selected district with both events in the offer chain.
+# State scope. Only offers that require another player's or government's answer use an event target.
 SAL_dispatch_frontier_offer = {
 	save_event_target_as = SAL_frontier_district
 	set_state_flag = { flag = $RECESS_FLAG$ value = 1 days = $RECESS_DAYS$ }
@@ -9,26 +9,194 @@ SAL_dispatch_frontier_offer = {
 	owner = { country_event = { id = $OFFER$ } }
 }
 
-# State scope. Transfer this district directly and charge only after it changes hands.
+# Antonland scope. Charge and compensate the seller only after the actual transfer.
 SAL_ratify_provincial_charter = {
-	save_event_target_as = SAL_frontier_district
-	owner = { save_event_target_as = SAL_frontier_charter_host }
-	clr_state_flag = SAL_frontier_charter_awaiting_reply
-	SAL = {
-		clr_country_flag = SAL_frontier_reply_pending
-		transfer_state = PREV
-		if = {
-			limit = { PREV = { is_owned_by = SAL } }
-			add_political_power = -45
-			subtract_from_variable = { var = SAL_cultural_reach value = 35 }
-			add_to_variable = { var = SAL_frontier_charters_signed value = 1 }
-			PREV = {
-				set_state_flag = SAL_touring_charter_district
-				clr_state_flag = SAL_frontier_tour_ready
-			}
-			event_target:SAL_frontier_charter_host = { add_political_power = 45 }
-			country_event = { id = anton_frontier.10 }
+	$DISTRICT$ = {
+		save_event_target_as = SAL_frontier_district
+		owner = { save_event_target_as = SAL_frontier_seller }
+	}
+	transfer_state = $DISTRICT$
+	if = {
+		limit = { owns_state = $DISTRICT$ controls_state = $DISTRICT$ }
+		add_political_power = -45
+		subtract_from_variable = { var = SAL_cultural_reach value = 35 }
+		add_to_variable = { var = SAL_frontier_charters_signed value = 1 }
+		$DISTRICT$ = {
+			set_state_flag = SAL_touring_charter_district
+			clr_state_flag = SAL_frontier_charter_awaiting_reply
 		}
-		else = { country_event = { id = anton_frontier.21 } }
+		event_target:SAL_frontier_seller = { add_political_power = 45 }
+		country_event = { id = anton_frontier.10 }
+	}
+	else = { country_event = { id = anton_frontier.21 } }
+}
+
+SAL_submit_provincial_charter = {
+	if = {
+		limit = {
+			SAL_can_fund_frontier_charter = yes
+			NOT = { has_country_flag = SAL_frontier_reply_pending }
+			$DISTRICT$ = { SAL_named_charter_district = yes }
+		}
+		if = {
+			limit = { $DISTRICT$ = { owner = { is_ai = yes OR = { tag = SOV tag = POL } } } }
+			SAL_ratify_provincial_charter = { DISTRICT = $DISTRICT$ }
+		}
+		else = {
+			$DISTRICT$ = {
+				set_state_flag = { flag = SAL_frontier_charter_awaiting_reply value = 1 days = 21 }
+				SAL_dispatch_frontier_offer = {
+					OFFER = anton_frontier.1
+					RECESS_FLAG = SAL_frontier_proposal_recess
+					RECESS_DAYS = 60
+				}
+			}
+		}
+	}
+}
+
+SAL_ratify_development_compact = {
+	transfer_state = $DISTRICT$
+	if = {
+		limit = { owns_state = $DISTRICT$ controls_state = $DISTRICT$ }
+		add_political_power = -60
+		add_to_variable = { var = SAL_development_compacts_signed value = 1 }
+		$DISTRICT$ = {
+			set_state_flag = SAL_development_compact_district
+			save_event_target_as = SAL_frontier_district
+		}
+		SOV = {
+			add_political_power = 60
+			capital_scope = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		}
+		country_event = { id = anton_frontier.15 }
+	}
+	else = { country_event = { id = anton_frontier.21 } }
+}
+
+SAL_submit_development_compact = {
+	if = {
+		limit = {
+			SAL_can_fund_development_compact = yes
+			NOT = { has_country_flag = SAL_frontier_reply_pending }
+			$DISTRICT$ = { SAL_development_compact_can_be_offered = yes }
+		}
+		if = {
+			limit = { SOV = { is_ai = yes } }
+			SAL_ratify_development_compact = { DISTRICT = $DISTRICT$ }
+		}
+		else = {
+			$DISTRICT$ = {
+				SAL_dispatch_frontier_offer = {
+					OFFER = anton_frontier.4
+					RECESS_FLAG = SAL_development_compact_recess
+					RECESS_DAYS = 90
+				}
+			}
+		}
+	}
+}
+
+# The five literal state IDs keep each wargoal's generator tied to land its target owns.
+SAL_register_western_railway_district = {
+	$DISTRICT$ = {
+		if = {
+			limit = { NOR = { is_owned_by = SAL is_owned_by = SPE } }
+			add_claim_by = SAL
+			set_state_flag = SAL_rail_frontier_claim
+			if = {
+				limit = { SAL_western_railway_can_be_pressed = yes }
+				owner = {
+					SAL = {
+						create_wargoal = {
+							type = take_state_focus
+							target = PREV
+							generator = { $DISTRICT$ }
+							expire = 730
+						}
+					}
+				}
+			}
+		}
+	}
+}
+
+SAL_register_western_railway_claims = {
+	SAL_register_western_railway_district = { DISTRICT = 207 }
+	SAL_register_western_railway_district = { DISTRICT = 206 }
+	SAL_register_western_railway_district = { DISTRICT = 95 }
+	SAL_register_western_railway_district = { DISTRICT = 97 }
+	SAL_register_western_railway_district = { DISTRICT = 98 }
+}
+
+# State scope.
+SAL_integrate_frontier_district = {
+	add_core_of = SAL
+	set_state_flag = SAL_integrated_frontier_district
+	clr_state_flag = SAL_frontier_integration_destination
+}
+
+# Restore older saves whose offers were counted before ownership actually changed.
+SAL_reconcile_frontier_sales = {
+	set_country_flag = SAL_frontier_sales_reconciled
+	set_variable = { var = SAL_frontier_charters_signed value = 0 }
+	set_variable = { var = SAL_development_compacts_signed value = 0 }
+	every_state = {
+		limit = {
+			OR = {
+				has_state_flag = SAL_touring_charter_district
+				has_state_flag = SAL_development_compact_district
+			}
+		}
+		if = {
+			limit = { OR = { is_owned_by = SAL is_core_of = SAL } }
+			if = {
+				limit = { has_state_flag = SAL_touring_charter_district }
+				SAL = { add_to_variable = { var = SAL_frontier_charters_signed value = 1 } }
+			}
+			if = {
+				limit = { has_state_flag = SAL_development_compact_district }
+				SAL = { add_to_variable = { var = SAL_development_compacts_signed value = 1 } }
+			}
+		}
+		else = {
+			clr_state_flag = SAL_touring_charter_district
+			clr_state_flag = SAL_development_compact_district
+			clr_state_flag = SAL_frontier_proposal_recess
+			clr_state_flag = SAL_development_compact_recess
+		}
+	}
+}
+
+# Already-paid tours and integrations from saves made before the rework.
+SAL_recover_frontier_orders = {
+	if = {
+		limit = { has_country_flag = SAL_frontier_tour_active }
+		clr_country_flag = SAL_frontier_tour_active
+		add_political_power = 10
+		add_to_variable = { var = SAL_cultural_reach value = 20 }
+		clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+	}
+	if = {
+		limit = { has_country_flag = SAL_frontier_office_busy }
+		clr_country_flag = SAL_frontier_office_busy
+		if = {
+			limit = {
+				SAL_frontier_government_open = yes
+				has_war = no
+				any_owned_state = {
+					has_state_flag = SAL_frontier_integration_destination
+					SAL_frontier_district_can_integrate = yes
+				}
+			}
+			every_owned_state = {
+				limit = {
+					has_state_flag = SAL_frontier_integration_destination
+					SAL_frontier_district_can_integrate = yes
+				}
+				SAL_integrate_frontier_district = yes
+			}
+		}
+		else = { add_political_power = 30 }
 	}
 }

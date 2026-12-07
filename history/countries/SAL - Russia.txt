@@ -8,6 +8,9 @@ set_war_support = 0.36
 add_ideas = civilian_economy
 
 set_variable = { var = SAL_cultural_reach value = 16 }
+set_variable = { var = SAL_frontier_charters_signed value = 0 }
+set_variable = { var = SAL_development_compacts_signed value = 0 }
+set_country_flag = SAL_frontier_sales_reconciled
 
 set_technology = {
 	infantry_weapons = 1

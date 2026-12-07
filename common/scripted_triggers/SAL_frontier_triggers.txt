@@ -1,4 +1,5 @@
 SAL_frontier_government_open = {
+	tag = SAL
 	is_subject = no
 	has_capitulated = no
 	any_owned_state = { is_controlled_by = SAL is_core_of = SAL }
@@ -10,17 +11,18 @@ SAL_cultural_frontier_open = {
 	has_war = no
 }
 
-# State scope. New requests travel outward from held and integrated territory.
-SAL_frontier_district_neighbors_a_core = {
-	is_capital = no
-	NOT = { is_owned_by = SAL }
-	any_neighbor_state = { is_owned_by = SAL is_controlled_by = SAL is_core_of = SAL }
+SAL_holds_frontier_core = {
+	is_owned_by = SAL
+	is_controlled_by = SAL
+	is_core_of = SAL
 }
 
-SAL_frontier_can_host_tour = {
-	SAL_frontier_district_neighbors_a_core = yes
-	is_controlled_by = OWNER
+# State scope. Human owners and cooperating Vault countries can answer an offer.
+SAL_frontier_charter_host = {
+	is_capital = no
+	NOT = { is_owned_by = SAL }
 	owner = {
+		has_full_control_of_state = PREV
 		is_subject = no
 		has_capitulated = no
 		VAULT_can_work_with = { PARTNER = SAL }
@@ -33,31 +35,43 @@ SAL_frontier_can_host_tour = {
 	}
 }
 
-SAL_frontier_can_schedule_tour = {
-	SAL_frontier_can_host_tour = yes
-	NOT = { has_state_flag = SAL_frontier_tour_ready }
+SAL_named_charter_district = {
+	SAL_frontier_charter_host = yes
+	NOT = { has_state_flag = SAL_touring_charter_district }
+	NOT = { has_state_flag = SAL_frontier_proposal_recess }
+	SAL_charter_corridor_open = yes
 }
 
-SAL_frontier_has_standard_charter_terms = {
-	owner = { is_ai = yes OR = { tag = SOV tag = POL } }
-}
-
-SAL_frontier_can_request_charter = {
-	SAL_frontier_can_host_tour = yes
-	has_state_flag = SAL_frontier_tour_ready
+SAL_charter_corridor_open = {
+	# These are the land borders on the mod map. Integrating a district opens the next.
 	OR = {
-		NOT = { has_state_flag = SAL_frontier_proposal_recess }
-		SAL_frontier_has_standard_charter_terms = yes
+		AND = { state = 207 242 = { SAL_holds_frontier_core = yes } }
+		AND = { state = 206 207 = { SAL_holds_frontier_core = yes } }
+		AND = {
+			state = 264
+			OR = {
+				246 = { SAL_holds_frontier_core = yes }
+				247 = { SAL_holds_frontier_core = yes }
+				248 = { SAL_holds_frontier_core = yes }
+			}
+		}
+		AND = { state = 216 264 = { SAL_holds_frontier_core = yes } }
+		AND = { state = 215 216 = { SAL_holds_frontier_core = yes } }
 	}
 }
 
-# Existing offers may only have the state saved on the event.
-SAL_frontier_charter_awaits_reply = {
-	SAL_frontier_can_host_tour = yes
-	has_state_flag = SAL_frontier_tour_ready
+SAL_frontier_charter_can_be_answered = {
+	SAL_frontier_charter_host = yes
 	OR = {
-		has_state_flag = SAL_frontier_charter_awaiting_reply
-		state = event_target:SAL_frontier_district
+		AND = {
+			has_state_flag = SAL_frontier_charter_awaiting_reply
+			SAL_charter_corridor_open = yes
+		}
+		# A reply to a tour-based offer sent before the rework.
+		AND = {
+			has_state_flag = SAL_frontier_tour_ready
+			any_neighbor_state = { SAL_holds_frontier_core = yes }
+		}
 	}
 }
 
@@ -65,90 +79,23 @@ SAL_can_fund_frontier_charter = {
 	SAL_cultural_frontier_open = yes
 	has_completed_focus = SAL_offer_provincial_charters
 	NOT = { check_variable = { SAL_frontier_charters_signed > 3 } }
-	NOT = { has_political_power < 45 }
-	NOT = { check_variable = { SAL_cultural_reach < 35 } }
-}
-
-SAL_can_file_rail_ultimatum = {
-	SAL_frontier_district_neighbors_a_core = yes
-	is_controlled_by = OWNER
-	owner = {
-		OR = { tag = SOV tag = POL tag = DUB }
-		is_subject = no
-		has_capitulated = no
-		NOT = { has_war_with = SAL }
-		NOT = { is_in_faction_with = SAL }
-		NOT = { has_war_together_with = SAL }
-		NOT = { has_truce_with = SAL }
-		NOT = { has_non_aggression_pact_with = SAL }
-		NOT = { has_wargoal_against = SAL }
-		SAL = { NOT = { has_wargoal_against = PREV } }
-		OR = {
-			NOT = { tag = DUB }
-			AND = {
-				NOT = { has_country_flag = DUB_antonland_corridor_signed }
-				SAL = { NOT = { has_country_flag = SAL_tver_stagecoach_signed } }
-			}
-		}
+	custom_trigger_tooltip = {
+		tooltip = SAL_frontier_charter_budget_tt
+		NOT = { has_political_power < 45 }
+		NOT = { check_variable = { SAL_cultural_reach < 35 } }
 	}
-}
-
-# State scope. Separate peace is only offered in a two-country war.
-SAL_rail_district_can_be_settled = {
-	is_capital = no
-	NOT = { is_owned_by = SAL }
-	is_controlled_by = SAL
-	has_state_flag = SAL_rail_frontier_claim
-	owner = {
-		is_subject = no
-		has_capitulated = no
-		has_war_with = SAL
-		NOT = { any_enemy_country = { NOT = { tag = SAL } } }
-	}
-}
-
-SAL_rail_district_can_receive_an_offer = {
-	SAL_rail_district_can_be_settled = yes
-	NOT = { has_state_flag = SAL_frontier_proposal_recess }
-}
-
-# Country scope. A limited settlement may end only a bilateral war.
-SAL_can_make_a_limited_rail_peace = {
-	SAL_frontier_government_open = yes
-	has_war = yes
-	NOT = { any_enemy_country = { count = 2 always = yes } }
-}
-
-SAL_frontier_district_can_integrate = {
-	is_owned_by = SAL
-	is_controlled_by = SAL
-	NOT = { is_core_of = SAL }
-	OR = {
-		has_state_flag = SAL_touring_charter_district
-		has_state_flag = SAL_rail_frontier_claim
-		has_state_flag = SAL_development_compact_district
-	}
-}
-
-SAL_frontier_port_open = {
-	is_owned_by = SAL
-	is_controlled_by = SAL
-	is_core_of = SAL
-	is_coastal = yes
-	has_state_flag = SAL_integrated_frontier_district
 }
 
 SAL_can_fund_development_compact = {
 	SAL_frontier_government_open = yes
-	has_completed_focus = SAL_the_upper_volga_compact
 	has_war = no
 	NOT = { has_political_power < 60 }
 	NOT = { check_variable = { SAL_development_compacts_signed > 1 } }
 }
 
-# State scope. A compact can only move the border outward from a held core.
+# State scope. Ivanovo and Ryazan border Nizhny Novgorod, and Ryazan also borders Penza.
 SAL_development_compact_district = {
-	SAL_frontier_district_neighbors_a_core = yes
+	is_capital = no
 	is_owned_by = SOV
 	is_controlled_by = SOV
 	SOV = {
@@ -157,9 +104,94 @@ SAL_development_compact_district = {
 		has_capitulated = no
 		VAULT_can_work_with = { PARTNER = SAL }
 	}
+	OR = {
+		AND = {
+			state = 252
+			OR = {
+				253 = { SAL_holds_frontier_core = yes }
+				254 = { SAL_holds_frontier_core = yes }
+			}
+		}
+		AND = { state = 255 254 = { SAL_holds_frontier_core = yes } }
+	}
 }
 
 SAL_development_compact_can_be_offered = {
 	SAL_development_compact_district = yes
 	NOT = { has_state_flag = SAL_development_compact_recess }
+}
+
+SAL_western_railway_district = {
+	OR = {
+		state = 207
+		state = 206
+		state = 95
+		state = 97
+		state = 98
+	}
+}
+
+# State scope. The wargoal goes to the current owner, including after a border change.
+SAL_western_railway_can_be_pressed = {
+	SAL_western_railway_district = yes
+	owner = {
+		controls_state = PREV
+		NOR = { tag = SAL tag = SPE }
+		has_capitulated = no
+		NOT = { has_war_with = SAL }
+		NOT = { is_in_faction_with = SAL }
+		NOT = { has_war_together_with = SAL }
+		NOT = { has_truce_with = SAL }
+		NOT = { has_non_aggression_pact_with = SAL }
+		SAL = { NOT = { has_wargoal_against = PREV } }
+	}
+}
+
+# Read older claims as well as the new corridor claims.
+SAL_frontier_rail_claim = {
+	OR = {
+		has_state_flag = SAL_rail_frontier_claim
+		AND = {
+			SAL_western_railway_district = yes
+			is_claimed_by = SAL
+		}
+	}
+}
+
+SAL_rail_district_can_be_settled = {
+	is_capital = no
+	NOT = { is_owned_by = SAL }
+	is_controlled_by = SAL
+	SAL = { has_full_control_of_state = PREV }
+	SAL_frontier_rail_claim = yes
+}
+
+# Country scope, the enemy that can cede its occupied claims in a bilateral war.
+SAL_rail_armistice_partner = {
+	is_subject = no
+	has_capitulated = no
+	has_war_with = SAL
+	NOT = { any_enemy_country = { NOT = { tag = SAL } } }
+	SAL = {
+		SAL_frontier_government_open = yes
+		NOT = { any_enemy_country = { count = 2 always = yes } }
+	}
+	any_owned_state = { SAL_rail_district_can_be_settled = yes }
+}
+
+SAL_frontier_district_can_integrate = {
+	is_owned_by = SAL
+	is_controlled_by = SAL
+	NOT = { is_core_of = SAL }
+	OR = {
+		has_state_flag = SAL_touring_charter_district
+		has_state_flag = SAL_development_compact_district
+		SAL_frontier_rail_claim = yes
+	}
+}
+
+SAL_frontier_port_open = {
+	SAL_holds_frontier_core = yes
+	is_coastal = yes
+	has_state_flag = SAL_integrated_frontier_district
 }

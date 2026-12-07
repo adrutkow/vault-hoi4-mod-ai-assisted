@@ -1857,39 +1857,9 @@ focus_tree = {
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
-			# From Antonian Smolensk through the Soviet and Polish districts to Gdynia.
-			if = { limit = { NOT = { owns_state = 207 } } add_state_claim = 207 }
-			if = { limit = { NOT = { owns_state = 206 } } add_state_claim = 206 }
-			if = { limit = { NOT = { owns_state = 95 } } add_state_claim = 95 }
-			if = { limit = { NOT = { owns_state = 97 } } add_state_claim = 97 }
-			if = { limit = { NOT = { owns_state = 98 } } add_state_claim = 98 }
+			unlock_decision_category_tooltip = SAL_frontier_category
 			custom_effect_tooltip = SAL_western_railway_wargoals_tt
-			hidden_effect = {
-				every_country = {
-					limit = {
-						NOR = { tag = SAL tag = SPE }
-						has_capitulated = no
-						OR = {
-							owns_state = 207
-							owns_state = 206
-							owns_state = 95
-							owns_state = 97
-							owns_state = 98
-						}
-						SAL = {
-							NOR = {
-								has_war_with = PREV
-								has_wargoal_against = PREV
-								is_in_faction_with = PREV
-								has_war_together_with = PREV
-								has_truce_with = PREV
-								has_non_aggression_pact_with = PREV
-							}
-						}
-					}
-					SAL = { create_wargoal = { type = take_claimed_state target = PREV expire = 730 } }
-				}
-			}
+			hidden_effect = { SAL_register_western_railway_claims = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -1909,7 +1879,6 @@ focus_tree = {
 		cancel_if_invalid = yes
 		completion_reward = {
 			clamp_variable = { var = SAL_cultural_reach min = 65 max = 100 }
-			unlock_decision_category_tooltip = SAL_frontier_category
 			custom_effect_tooltip = SAL_frontier_tour_unlock_tt
 		}
 		ai_will_do = { factor = 4 }
@@ -1927,6 +1896,7 @@ focus_tree = {
 		cancel_if_invalid = yes
 		completion_reward = {
 			add_political_power = 20
+			unlock_decision_category_tooltip = SAL_frontier_category
 			custom_effect_tooltip = SAL_provincial_charters_unlock_tt
 		}
 		ai_will_do = { factor = 4 }
@@ -2001,6 +1971,16 @@ focus_tree = {
 		completion_reward = {
 			unlock_decision_category_tooltip = SAL_frontier_category
 			custom_effect_tooltip = SAL_development_compact_unlock_tt
+			hidden_effect = {
+				if = {
+					limit = { 252 = { SAL_development_compact_can_be_offered = yes } }
+					SAL_submit_development_compact = { DISTRICT = 252 }
+				}
+				else_if = {
+					limit = { 255 = { SAL_development_compact_can_be_offered = yes } }
+					SAL_submit_development_compact = { DISTRICT = 255 }
+				}
+			}
 		}
 		ai_will_do = { factor = 4 }
 	}

@@ -1,129 +1,172 @@
 SAL_frontier_category = {
-	SAL_open_a_border_touring_season = {
+	SAL_charter_vitebsk = {
 		icon = generic_political_discourse
-		cost = 10
-		days_remove = 28
-		visible = { has_completed_focus = SAL_take_the_touring_circuit_abroad }
-		available = {
-			SAL_cultural_frontier_open = yes
-			NOT = { check_variable = { SAL_frontier_charters_signed > 3 } }
-			custom_trigger_tooltip = {
-				tooltip = SAL_reach_20_tt
-				check_variable = { SAL_cultural_reach > 19 }
-			}
-			NOT = { has_country_flag = SAL_frontier_tour_active }
-			custom_trigger_tooltip = {
-				tooltip = SAL_frontier_tour_district_tt
-				any_state = { SAL_frontier_can_schedule_tour = yes }
-			}
-		}
-		complete_effect = {
-			custom_effect_tooltip = SAL_frontier_tour_start_tt
-			hidden_effect = {
-				random_state = {
-					limit = { SAL_frontier_can_schedule_tour = yes }
-					prioritize = { 252 }
-					set_state_flag = { flag = SAL_frontier_tour_destination value = 1 days = 30 }
-					save_event_target_as = SAL_frontier_district
-					SAL = {
-						set_country_flag = { flag = SAL_frontier_tour_active value = 1 days = 29 }
-						subtract_from_variable = { var = SAL_cultural_reach value = 20 }
-						country_event = { id = anton_frontier.19 }
-					}
-				}
-			}
-		}
-		cancel_trigger = { NOT = { SAL_cultural_frontier_open = yes } }
-		cancel_effect = {
-			clr_country_flag = SAL_frontier_tour_active
-			every_state = {
-				limit = { has_state_flag = SAL_frontier_tour_destination }
-				clr_state_flag = SAL_frontier_tour_destination
-			}
-		}
-		remove_effect = {
-			clr_country_flag = SAL_frontier_tour_active
-			every_state = {
-				limit = { has_state_flag = SAL_frontier_tour_destination }
-				clr_state_flag = SAL_frontier_tour_destination
-				if = {
-					limit = {
-						SAL = { SAL_cultural_frontier_open = yes }
-						SAL_frontier_can_host_tour = yes
-					}
-					set_state_flag = SAL_frontier_tour_ready
-				}
-			}
-		}
-		ai_will_do = { factor = 1 modifier = { factor = 0 check_variable = { SAL_cultural_reach < 60 } } }
-	}
-
-	SAL_request_a_provincial_charter = {
-		icon = generic_political_discourse
+		desc = SAL_named_charter_desc
 		cost = 0
-		visible = { has_completed_focus = SAL_offer_provincial_charters }
+		visible = {
+			has_completed_focus = SAL_offer_provincial_charters
+			NOT = { owns_state = 207 }
+		}
 		available = {
 			SAL_can_fund_frontier_charter = yes
 			NOT = { has_country_flag = SAL_frontier_reply_pending }
-			custom_trigger_tooltip = {
-				tooltip = SAL_frontier_charter_district_tt
-				any_state = { SAL_frontier_can_request_charter = yes }
-			}
+			207 = { SAL_named_charter_district = yes }
 		}
 		complete_effect = {
 			custom_effect_tooltip = SAL_frontier_charter_offer_tt
-			hidden_effect = {
-				random_state = {
-					limit = { SAL_frontier_can_request_charter = yes }
-					prioritize = { 252 }
-					if = {
-						limit = { SAL_frontier_has_standard_charter_terms = yes }
-						SAL_ratify_provincial_charter = yes
-					}
-					else = {
-						set_state_flag = { flag = SAL_frontier_charter_awaiting_reply value = 1 days = 21 }
-						SAL_dispatch_frontier_offer = { OFFER = anton_frontier.1 RECESS_FLAG = SAL_frontier_proposal_recess RECESS_DAYS = 60 }
-					}
-				}
-			}
+			hidden_effect = { SAL_submit_provincial_charter = { DISTRICT = 207 } }
 		}
-		ai_will_do = { factor = 2 }
+		ai_will_do = { factor = 1 }
+	}
+
+	SAL_charter_minsk = {
+		icon = generic_political_discourse
+		desc = SAL_named_charter_desc
+		cost = 0
+		visible = {
+			has_completed_focus = SAL_offer_provincial_charters
+			NOT = { owns_state = 206 }
+		}
+		available = {
+			SAL_can_fund_frontier_charter = yes
+			NOT = { has_country_flag = SAL_frontier_reply_pending }
+			206 = { SAL_named_charter_district = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = SAL_frontier_charter_offer_tt
+			hidden_effect = { SAL_submit_provincial_charter = { DISTRICT = 206 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	SAL_charter_tikhvin = {
+		icon = generic_political_discourse
+		desc = SAL_named_charter_desc
+		cost = 0
+		visible = {
+			has_completed_focus = SAL_offer_provincial_charters
+			NOT = { owns_state = 264 }
+		}
+		available = {
+			SAL_can_fund_frontier_charter = yes
+			NOT = { has_country_flag = SAL_frontier_reply_pending }
+			264 = { SAL_named_charter_district = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = SAL_frontier_charter_offer_tt
+			hidden_effect = { SAL_submit_provincial_charter = { DISTRICT = 264 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	SAL_charter_olonets = {
+		icon = generic_political_discourse
+		desc = SAL_named_charter_desc
+		cost = 0
+		visible = {
+			has_completed_focus = SAL_offer_provincial_charters
+			NOT = { owns_state = 216 }
+		}
+		available = {
+			SAL_can_fund_frontier_charter = yes
+			NOT = { has_country_flag = SAL_frontier_reply_pending }
+			216 = { SAL_named_charter_district = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = SAL_frontier_charter_offer_tt
+			hidden_effect = { SAL_submit_provincial_charter = { DISTRICT = 216 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	SAL_charter_eastern_karelia = {
+		icon = generic_political_discourse
+		desc = SAL_named_charter_desc
+		cost = 0
+		visible = {
+			has_completed_focus = SAL_offer_provincial_charters
+			NOT = { owns_state = 215 }
+		}
+		available = {
+			SAL_can_fund_frontier_charter = yes
+			NOT = { has_country_flag = SAL_frontier_reply_pending }
+			215 = { SAL_named_charter_district = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = SAL_frontier_charter_offer_tt
+			hidden_effect = { SAL_submit_provincial_charter = { DISTRICT = 215 } }
+		}
+		ai_will_do = { factor = 0 }
+	}
+
+	SAL_propose_a_border_development_compact = {
+		icon = generic_political_discourse
+		desc = SAL_named_development_compact_desc
+		cost = 0
+		visible = {
+			has_completed_focus = SAL_the_upper_volga_compact
+			NOT = { owns_state = 252 }
+		}
+		available = {
+			SAL_can_fund_development_compact = yes
+			NOT = { has_country_flag = SAL_frontier_reply_pending }
+			252 = { SAL_development_compact_can_be_offered = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = SAL_frontier_compact_offer_tt
+			hidden_effect = { SAL_submit_development_compact = { DISTRICT = 252 } }
+		}
+		ai_will_do = { factor = 1 }
+	}
+
+	SAL_buy_penza = {
+		icon = generic_political_discourse
+		desc = SAL_named_development_compact_desc
+		cost = 0
+		visible = {
+			has_completed_focus = SAL_the_upper_volga_compact
+			NOT = { owns_state = 255 }
+		}
+		available = {
+			SAL_can_fund_development_compact = yes
+			NOT = { has_country_flag = SAL_frontier_reply_pending }
+			255 = { SAL_development_compact_can_be_offered = yes }
+		}
+		complete_effect = {
+			custom_effect_tooltip = SAL_frontier_compact_offer_tt
+			hidden_effect = { SAL_submit_development_compact = { DISTRICT = 255 } }
+		}
+		ai_will_do = { factor = 1 }
 	}
 
 	SAL_file_a_rail_ultimatum = {
 		icon = generic_prepare_civil_war
-		cost = 35
-		visible = { has_completed_focus = SAL_survey_the_rail_frontier }
+		cost = 20
+		days_re_enable = 90
+		visible = {
+			OR = {
+				has_completed_focus = SAL_survey_the_rail_frontier
+				has_completed_focus = SAL_claim_the_western_railway
+			}
+		}
 		available = {
 			SAL_frontier_government_open = yes
-			has_war = no
-			NOT = { has_country_flag = SAL_rail_ultimatum_recess }
+			owns_state = 242
+			controls_state = 242
 			custom_trigger_tooltip = {
 				tooltip = SAL_frontier_rail_district_tt
-				any_state = { SAL_can_file_rail_ultimatum = yes }
+				OR = {
+					207 = { SAL_western_railway_can_be_pressed = yes }
+					206 = { SAL_western_railway_can_be_pressed = yes }
+					95 = { SAL_western_railway_can_be_pressed = yes }
+					97 = { SAL_western_railway_can_be_pressed = yes }
+					98 = { SAL_western_railway_can_be_pressed = yes }
+				}
 			}
 		}
 		complete_effect = {
-			custom_effect_tooltip = SAL_frontier_rail_claim_tt
-			hidden_effect = {
-				random_state = {
-					limit = { SAL_can_file_rail_ultimatum = yes }
-					prioritize = { 252 }
-					set_state_flag = SAL_rail_frontier_claim
-					save_event_target_as = SAL_frontier_district
-					owner = { save_event_target_as = SAL_rail_claim_owner }
-					SAL = {
-						set_country_flag = { flag = SAL_rail_ultimatum_recess value = 1 days = 180 }
-						add_state_claim = event_target:SAL_frontier_district
-						create_wargoal = {
-							type = take_state_focus
-							target = event_target:SAL_rail_claim_owner
-							generator = { event_target:SAL_frontier_district }
-						}
-						country_event = { id = anton_frontier.18 }
-					}
-				}
-			}
+			custom_effect_tooltip = SAL_western_railway_wargoals_tt
+			hidden_effect = { SAL_register_western_railway_claims = yes }
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -131,24 +174,27 @@ SAL_frontier_category = {
 	SAL_offer_a_rail_armistice = {
 		icon = generic_political_discourse
 		cost = 15
-		visible = { has_completed_focus = SAL_delegate_the_rail_armistice }
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = SAL_rail_armistice_bilateral_tt
-				SAL_can_make_a_limited_rail_peace = yes
+		days_re_enable = 60
+		visible = {
+			OR = {
+				has_completed_focus = SAL_delegate_the_rail_armistice
+				has_completed_focus = SAL_claim_the_western_railway
 			}
+		}
+		available = {
 			NOT = { has_country_flag = SAL_frontier_reply_pending }
 			custom_trigger_tooltip = {
-				tooltip = SAL_frontier_armistice_district_tt
-				any_state = { SAL_rail_district_can_receive_an_offer = yes }
+				tooltip = SAL_rail_armistice_bilateral_tt
+				any_enemy_country = { SAL_rail_armistice_partner = yes }
 			}
 		}
 		complete_effect = {
 			custom_effect_tooltip = SAL_frontier_armistice_offer_tt
 			hidden_effect = {
-				random_state = {
-					limit = { SAL_rail_district_can_receive_an_offer = yes }
-					SAL_dispatch_frontier_offer = { OFFER = anton_frontier.2 RECESS_FLAG = SAL_frontier_proposal_recess RECESS_DAYS = 120 }
+				every_enemy_country = {
+					limit = { SAL_rail_armistice_partner = yes }
+					SAL = { set_country_flag = { flag = SAL_frontier_reply_pending value = 1 days = 21 } }
+					country_event = { id = anton_frontier.2 }
 				}
 			}
 		}
@@ -157,11 +203,11 @@ SAL_frontier_category = {
 
 	SAL_integrate_a_frontier_district = {
 		icon = generic_political_discourse
-		cost = 30
-		days_remove = 42
+		cost = 0
 		available = {
 			SAL_frontier_government_open = yes
 			has_war = no
+			NOT = { has_political_power < 30 }
 			NOT = { has_country_flag = SAL_frontier_office_busy }
 			custom_trigger_tooltip = {
 				tooltip = SAL_frontier_integration_district_tt
@@ -169,76 +215,19 @@ SAL_frontier_category = {
 			}
 		}
 		complete_effect = {
-			custom_effect_tooltip = SAL_frontier_integration_start_tt
+			custom_effect_tooltip = SAL_frontier_integration_tt
 			hidden_effect = {
-				random_owned_controlled_state = {
-					limit = { SAL_frontier_district_can_integrate = yes }
-					set_state_flag = { flag = SAL_frontier_integration_destination value = 1 days = 44 }
-					SAL = { set_country_flag = { flag = SAL_frontier_office_busy value = 1 days = 43 } }
-				}
-			}
-		}
-		cancel_trigger = {
-			OR = {
-				NOT = { SAL_frontier_government_open = yes }
-				has_war = yes
-			}
-		}
-		cancel_effect = {
-			clr_country_flag = SAL_frontier_office_busy
-			every_state = {
-				limit = { has_state_flag = SAL_frontier_integration_destination }
-				clr_state_flag = SAL_frontier_integration_destination
-			}
-		}
-		remove_effect = {
-			clr_country_flag = SAL_frontier_office_busy
-			every_state = {
-				limit = { has_state_flag = SAL_frontier_integration_destination }
-				clr_state_flag = SAL_frontier_integration_destination
-				if = {
+				every_owned_state = {
 					limit = {
-						SAL = { SAL_frontier_government_open = yes has_war = no }
 						SAL_frontier_district_can_integrate = yes
+						SAL = { NOT = { has_political_power < 30 } }
 					}
-					add_core_of = SAL
-					set_state_flag = SAL_integrated_frontier_district
-					save_event_target_as = SAL_frontier_district
-					SAL = { country_event = { id = anton_frontier.20 } }
+					SAL = { add_political_power = -30 }
+					SAL_integrate_frontier_district = yes
 				}
+				country_event = { id = anton_frontier.20 }
 			}
 		}
-		ai_will_do = { factor = 4 }
-	}
-
-	SAL_propose_a_border_development_compact = {
-		icon = generic_political_discourse
-		cost = 0
-		days_re_enable = 90
-		visible = {
-			has_completed_focus = SAL_the_upper_volga_compact
-			NOT = { check_variable = { SAL_development_compacts_signed > 1 } }
-		}
-		available = {
-			SAL_can_fund_development_compact = yes
-			NOT = { has_country_flag = SAL_frontier_reply_pending }
-			custom_trigger_tooltip = {
-				tooltip = SAL_development_compact_district_tt
-				SOV = { any_owned_state = { SAL_development_compact_can_be_offered = yes } }
-			}
-		}
-		complete_effect = {
-			custom_effect_tooltip = SAL_frontier_compact_offer_tt
-			hidden_effect = {
-				SOV = {
-					random_owned_state = {
-						limit = { SAL_development_compact_can_be_offered = yes }
-						prioritize = { 252 }
-						SAL_dispatch_frontier_offer = { OFFER = anton_frontier.4 RECESS_FLAG = SAL_development_compact_recess RECESS_DAYS = 120 }
-					}
-				}
-			}
-		}
-		ai_will_do = { factor = 2 modifier = { factor = 0 has_political_power < 90 } }
+		ai_will_do = { factor = 3 }
 	}
 }

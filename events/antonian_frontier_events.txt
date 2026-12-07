@@ -26,65 +26,42 @@ country_event = {
 	option = {
 		name = anton_frontier.1.b
 		trigger = {
-			country_exists = SAL
 			SAL = {
 				has_country_flag = SAL_frontier_reply_pending
 				SAL_cultural_frontier_open = yes
 				NOT = { check_variable = { SAL_cultural_reach < 10 } }
 			}
-			any_owned_state = {
-				SAL_frontier_charter_awaits_reply = yes
+			event_target:SAL_frontier_district = {
+				is_owned_by = ROOT
+				SAL_frontier_charter_can_be_answered = yes
 				NOT = { has_state_flag = SAL_frontier_touring_terms_signed }
 			}
 		}
 		ai_chance = { factor = 3 }
-		random_owned_state = {
-			limit = {
-				SAL_frontier_charter_awaits_reply = yes
-				NOT = { has_state_flag = SAL_frontier_touring_terms_signed }
-			}
+		event_target:SAL_frontier_district = {
 			set_state_flag = SAL_frontier_touring_terms_signed
 			clr_state_flag = SAL_frontier_charter_awaiting_reply
 			clr_state_flag = SAL_frontier_proposal_recess
-			owner = { add_timed_idea = { idea = SAL_frontier_touring_season days = 180 } }
-			SAL = {
-				subtract_from_variable = { var = SAL_cultural_reach value = 10 }
-				add_timed_idea = { idea = SAL_frontier_touring_season days = 180 }
-				clr_country_flag = SAL_frontier_reply_pending
-				country_event = { id = anton_frontier.11 }
-			}
+		}
+		add_timed_idea = { idea = SAL_frontier_touring_season days = 180 }
+		SAL = {
+			subtract_from_variable = { var = SAL_cultural_reach value = 10 }
+			add_timed_idea = { idea = SAL_frontier_touring_season days = 180 }
+			clr_country_flag = SAL_frontier_reply_pending
+			country_event = { id = anton_frontier.11 }
 		}
 	}
 
 	option = {
 		name = anton_frontier.1.a
 		trigger = {
-			country_exists = SAL
 			SAL = { has_country_flag = SAL_frontier_reply_pending SAL_can_fund_frontier_charter = yes }
-			any_owned_state = { SAL_frontier_charter_awaits_reply = yes }
+			event_target:SAL_frontier_district = { is_owned_by = ROOT SAL_frontier_charter_can_be_answered = yes }
 		}
-		ai_chance = {
-			factor = 6
-			modifier = {
-				factor = 2
-				any_owned_state = {
-					SAL_frontier_charter_awaits_reply = yes
-					has_state_flag = SAL_frontier_touring_terms_signed
-				}
-			}
-			modifier = { factor = 4 SAL = { check_variable = { SAL_cultural_reach > 74 } } }
-			modifier = { factor = 3 is_in_faction_with = SAL }
-			modifier = {
-				factor = 3
-				any_owned_state = {
-					SAL_frontier_charter_awaits_reply = yes
-					NOT = { is_core_of = ROOT }
-				}
-			}
-		}
-		random_owned_state = {
-			limit = { SAL_frontier_charter_awaits_reply = yes }
-			SAL_ratify_provincial_charter = yes
+		ai_chance = { factor = 6 modifier = { factor = 3 is_in_faction_with = SAL } }
+		SAL = {
+			clr_country_flag = SAL_frontier_reply_pending
+			SAL_ratify_provincial_charter = { DISTRICT = event_target:SAL_frontier_district }
 		}
 	}
 }
@@ -98,7 +75,10 @@ country_event = {
 
 	option = {
 		name = anton_frontier.2.b
-		ai_chance = { factor = 3 }
+		ai_chance = {
+			factor = 1
+			modifier = { factor = 0 SAL_rail_armistice_partner = yes }
+		}
 		if = {
 			limit = { country_exists = SAL }
 			SAL = {
@@ -111,22 +91,15 @@ country_event = {
 	option = {
 		name = anton_frontier.2.a
 		trigger = {
-			country_exists = SAL
-			SAL = {
-				has_country_flag = SAL_frontier_reply_pending
-				SAL_frontier_government_open = yes
-				all_enemy_country = { tag = ROOT }
-			}
-			event_target:SAL_frontier_district = {
-				is_owned_by = ROOT
-				SAL_rail_district_can_be_settled = yes
-			}
+			SAL = { has_country_flag = SAL_frontier_reply_pending }
+			SAL_rail_armistice_partner = yes
 		}
-		ai_chance = {
-			factor = 4
-			modifier = { factor = 3 surrender_progress > 0.20 }
-		}
+		ai_chance = { factor = 1 }
 		save_event_target_as = SAL_rail_armistice_partner
+		every_owned_state = {
+			limit = { SAL_rail_district_can_be_settled = yes }
+			set_state_flag = { flag = SAL_rail_armistice_cession value = 1 days = 3 }
+		}
 		SAL = { country_event = { id = anton_frontier.3 } }
 	}
 }
@@ -165,25 +138,13 @@ country_event = {
 				has_country_flag = SAL_frontier_reply_pending
 				SAL_can_fund_development_compact = yes
 			}
-			event_target:SAL_frontier_district = { SAL_development_compact_district = yes }
+			event_target:SAL_frontier_district = { is_owned_by = ROOT SAL_development_compact_district = yes }
 		}
-		ai_chance = {
-			factor = 8
-			modifier = { factor = 2 has_political_power < 60 }
-		}
-		add_political_power = 60
-		capital_scope = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		ai_chance = { factor = 1 }
 		SAL = {
-			add_political_power = -60
-			add_to_variable = { var = SAL_development_compacts_signed value = 1 }
-			transfer_state = event_target:SAL_frontier_district
 			clr_country_flag = SAL_frontier_reply_pending
+			SAL_ratify_development_compact = { DISTRICT = event_target:SAL_frontier_district }
 		}
-		event_target:SAL_frontier_district = {
-			set_state_flag = SAL_development_compact_district
-			add_compliance = 25
-		}
-		SAL = { country_event = { id = anton_frontier.15 } }
 	}
 }
 
@@ -226,22 +187,42 @@ country_event = {
 
 	immediate = {
 		clr_country_flag = SAL_frontier_reply_pending
+		clr_country_flag = SAL_frontier_rail_transfer_succeeded
 		if = {
 			limit = {
+				country_exists = event_target:SAL_rail_armistice_partner
 				NOT = { has_war_with = event_target:SAL_rail_armistice_partner }
-				event_target:SAL_frontier_district = {
-					is_capital = no
-					has_state_flag = SAL_rail_frontier_claim
-					OR = {
-						AND = { is_owned_by = SAL is_controlled_by = SAL }
-						AND = {
-							is_owned_by = event_target:SAL_rail_armistice_partner
-							is_controlled_by = event_target:SAL_rail_armistice_partner
+			}
+			event_target:SAL_rail_armistice_partner = {
+				every_owned_state = {
+					limit = {
+						is_capital = no
+						SAL_frontier_rail_claim = yes
+						OR = {
+							has_state_flag = SAL_rail_armistice_cession
+							AND = {
+								has_event_target = SAL_frontier_district
+								state = event_target:SAL_frontier_district
+							}
 						}
+						OR = {
+							owner = { controls_state = PREV }
+							is_controlled_by = SAL
+						}
+					}
+					transfer_state_to = SAL
+					clr_state_flag = SAL_rail_armistice_cession
+					if = {
+						limit = { is_owned_by = SAL is_controlled_by = SAL }
+						set_state_flag = SAL_rail_frontier_claim
+						SAL = { set_country_flag = SAL_frontier_rail_transfer_succeeded }
 					}
 				}
 			}
-			transfer_state = event_target:SAL_frontier_district
+		}
+		if = {
+			limit = { has_country_flag = SAL_frontier_rail_transfer_succeeded }
+			clr_country_flag = SAL_frontier_rail_transfer_succeeded
 			set_truce = { target = event_target:SAL_rail_armistice_partner days = 365 }
 			country_event = { id = anton_frontier.13 }
 		}
@@ -273,6 +254,7 @@ country_event = {
 	option = { name = anton_frontier.17.a }
 }
 
+# Keep the old dispatches available to games saved while their popups were open.
 country_event = {
 	id = anton_frontier.18
 	title = anton_frontier.18.t

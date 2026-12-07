@@ -1,4 +1,17 @@
 on_actions = {
+	on_daily = {
+		effect = {
+			if = {
+				limit = {
+					tag = SAL
+					NOT = { has_country_flag = SAL_frontier_sales_reconciled }
+				}
+				SAL_reconcile_frontier_sales = yes
+				SAL_recover_frontier_orders = yes
+			}
+		}
+	}
+
 	on_weekly = {
 		effect = {
 			if = {
