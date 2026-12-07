@@ -1558,4 +1558,68 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Domestic and trade follow-through
+
+	focus = {
+		id = DUB_tarzaneds_scrim_nights
+		icon = GFX_focus_DUB_elite_homiki
+		x = 31
+		y = 4
+		cost = 4
+		prerequisite = { focus = DUB_elite_homiki }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 15
+			add_timed_idea = { idea = DUB_rehearsed_scrims days = 180 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = DUB_stock_the_nine_lives_wards
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 10
+		y = 6
+		cost = 4
+		prerequisite = { focus = DUB_nine_lives_clinics }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = DUB_ward_dressing_kits
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = DUB }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = DUB_reuse_the_speaker_cabinets
+		icon = GFX_goal_generic_production
+		x = 18
+		y = 3
+		cost = 4
+		prerequisite = { focus = DUB_speaker_workshops }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 15
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 55 producer = DUB }
+			add_timed_idea = { idea = DUB_reclaimed_components days = 180 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = DUB_pack_meowl_pops_for_athens
+		icon = GFX_focus_DUB_meowl_pops
+		x = 8
+		y = 3
+		cost = 4
+		prerequisite = { focus = DUB_meowl_pops }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 15
+			add_stability = 0.02
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

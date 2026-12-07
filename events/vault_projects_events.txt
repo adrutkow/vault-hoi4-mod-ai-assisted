@@ -6,57 +6,84 @@ country_event = {
 	desc = vault_projects.1.d
 	is_triggered_only = yes
 	timeout_days = 14
-	trigger = { OR = { tag = SPE tag = GLO } has_global_flag = VAULT_parts_catalogue_pending }
+	trigger = {
+		OR = { tag = SPE tag = GLO }
+		has_global_flag = VAULT_parts_catalogue_pending
+		NOT = { has_global_flag = VAULT_parts_catalogue_signed }
+	}
 
 	option = {
 		name = vault_projects_decline
-		clr_global_flag = VAULT_parts_catalogue_pending
-		VAULT_notify_project_partner = { FIRST = SPE SECOND = GLO RESULT = vault_projects.9 }
-		ai_chance = { factor = 1 }
+		VAULT_decline_parts_catalogue = yes
+		ai_chance = { base = 1 }
 	}
 
 	option = {
 		name = vault_projects.1.a
-		trigger = {
-			has_global_flag = VAULT_parts_catalogue_pending
-			NOT = { has_global_flag = VAULT_parts_catalogue_signed }
-			VAULT_parts_catalogue_ready = yes
-			VAULT_joint_project_affordable = { FIRST = SPE SECOND = GLO COST = 15 }
-			GLO = { NOT = { check_variable = { GLO_trade_reserves < 20 } } }
+		trigger = { VAULT_parts_catalogue_full_terms = yes }
+		if = {
+			limit = { VAULT_parts_catalogue_full_terms = yes }
+			clr_global_flag = VAULT_parts_catalogue_pending
+			set_global_flag = VAULT_parts_catalogue_signed
+			SPE = {
+				add_political_power = -15
+				add_timed_idea = { idea = SPE_certified_parts_run days = 240 }
+				add_to_variable = { var = SPE_pollution value = -8 }
+				clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			}
+			GLO = {
+				add_political_power = -15
+				subtract_from_variable = { var = GLO_trade_reserves value = 20 }
+				add_timed_idea = { idea = GLO_frame_contracts days = 240 }
+			}
+			if = {
+				limit = { tag = SPE }
+				GLO = { country_event = { id = vault_projects.10 } }
+			}
+			else_if = {
+				limit = { tag = GLO }
+				SPE = { country_event = { id = vault_projects.10 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = SPE SECOND = GLO PAYMENT = -15 PENDING = VAULT_parts_catalogue_pending SIGNED = VAULT_parts_catalogue_signed }
-		SPE = {
-			add_timed_idea = { idea = SPE_certified_parts_run days = 240 }
-			SPE_change_pollution = { AMOUNT = -8 }
+		else = {
+			VAULT_decline_parts_catalogue = yes
+			country_event = { id = vault_projects.91 }
 		}
-		GLO = {
-			subtract_from_variable = { var = GLO_trade_reserves value = 20 }
-			add_timed_idea = { idea = GLO_frame_contracts days = 240 }
-		}
-		VAULT_notify_project_partner = { FIRST = SPE SECOND = GLO RESULT = vault_projects.10 }
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 
 	option = {
 		name = vault_projects.1.b
-		trigger = {
-			has_global_flag = VAULT_parts_catalogue_pending
-			NOT = { has_global_flag = VAULT_parts_catalogue_signed }
-			VAULT_parts_catalogue_ready = yes
-			VAULT_joint_project_affordable = { FIRST = SPE SECOND = GLO COST = 10 }
+		trigger = { VAULT_parts_catalogue_limited_terms = yes }
+		if = {
+			limit = { VAULT_parts_catalogue_limited_terms = yes }
+			clr_global_flag = VAULT_parts_catalogue_pending
+			set_global_flag = VAULT_parts_catalogue_signed
+			SPE = {
+				add_political_power = -10
+				add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = GLO }
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = GLO }
+			}
+			GLO = {
+				add_political_power = -10
+				add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = SPE }
+				add_to_variable = { var = GLO_trade_reserves value = 8 }
+				clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			}
+			if = {
+				limit = { tag = SPE }
+				GLO = { country_event = { id = vault_projects.11 } }
+			}
+			else_if = {
+				limit = { tag = GLO }
+				SPE = { country_event = { id = vault_projects.11 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = SPE SECOND = GLO PAYMENT = -10 PENDING = VAULT_parts_catalogue_pending SIGNED = VAULT_parts_catalogue_signed }
-		SPE = {
-			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = GLO }
-			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = GLO }
+		else = {
+			VAULT_decline_parts_catalogue = yes
+			country_event = { id = vault_projects.91 }
 		}
-		GLO = {
-			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = SPE }
-			add_to_variable = { var = GLO_trade_reserves value = 8 }
-			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
-		}
-		VAULT_notify_project_partner = { FIRST = SPE SECOND = GLO RESULT = vault_projects.11 }
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 }
 
@@ -66,60 +93,97 @@ country_event = {
 	desc = vault_projects.2.d
 	is_triggered_only = yes
 	timeout_days = 14
-	trigger = { OR = { tag = BIT tag = DUB } has_global_flag = VAULT_crate_exchange_pending }
+	trigger = {
+		OR = { tag = BIT tag = DUB }
+		has_global_flag = VAULT_crate_exchange_pending
+		NOT = { has_global_flag = VAULT_crate_exchange_signed }
+	}
 
 	option = {
 		name = vault_projects_decline
-		clr_global_flag = VAULT_crate_exchange_pending
-		VAULT_notify_project_partner = { FIRST = BIT SECOND = DUB RESULT = vault_projects.9 }
-		ai_chance = { factor = 1 }
+		VAULT_decline_crate_exchange = yes
+		ai_chance = { base = 1 }
 	}
 
 	option = {
 		name = vault_projects.2.a
-		trigger = {
-			has_global_flag = VAULT_crate_exchange_pending
-			NOT = { has_global_flag = VAULT_crate_exchange_signed }
-			VAULT_crate_exchange_ready = yes
-			VAULT_joint_project_affordable = { FIRST = BIT SECOND = DUB COST = 15 }
+		trigger = { VAULT_crate_exchange_full_terms = yes }
+		if = {
+			limit = { VAULT_crate_exchange_full_terms = yes }
+			clr_global_flag = VAULT_crate_exchange_pending
+			set_global_flag = VAULT_crate_exchange_signed
+			BIT = {
+				add_political_power = -15
+				add_to_variable = { var = BIT_evolution value = 8 }
+				clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+				add_timed_idea = { idea = BIT_sorted_salvage days = 240 }
+			}
+			DUB = {
+				add_political_power = -15
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = BIT }
+				add_timed_idea = { idea = DUB_crate_receipts days = 240 }
+			}
+			if = {
+				limit = { tag = BIT }
+				DUB = { country_event = { id = vault_projects.20 } }
+			}
+			else_if = {
+				limit = { tag = DUB }
+				BIT = { country_event = { id = vault_projects.20 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = BIT SECOND = DUB PAYMENT = -15 PENDING = VAULT_crate_exchange_pending SIGNED = VAULT_crate_exchange_signed }
-		BIT = {
-			add_to_variable = { var = BIT_evolution value = 8 }
-			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
-			add_timed_idea = { idea = BIT_sorted_salvage days = 240 }
+		else = {
+			VAULT_decline_crate_exchange = yes
+			country_event = { id = vault_projects.91 }
 		}
-		DUB = {
-			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = BIT }
-			add_timed_idea = { idea = DUB_crate_receipts days = 240 }
-		}
-		VAULT_notify_project_partner = { FIRST = BIT SECOND = DUB RESULT = vault_projects.20 }
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 
 	option = {
 		name = vault_projects.2.b
-		trigger = {
-			has_global_flag = VAULT_crate_exchange_pending
-			NOT = { has_global_flag = VAULT_crate_exchange_signed }
-			VAULT_crate_exchange_ready = yes
-			VAULT_joint_project_affordable = { FIRST = BIT SECOND = DUB COST = 10 }
+		trigger = { VAULT_crate_exchange_limited_terms = yes }
+		if = {
+			limit = { VAULT_crate_exchange_limited_terms = yes }
+			clr_global_flag = VAULT_crate_exchange_pending
+			set_global_flag = VAULT_crate_exchange_signed
+			BIT = {
+				add_political_power = -10
+				army_experience = 10
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = DUB }
+				add_timed_idea = { idea = VAULT_joint_route_escorts days = 180 }
+			}
+			DUB = {
+				add_political_power = -10
+				army_experience = 10
+				add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 60 producer = DUB }
+				add_timed_idea = { idea = VAULT_joint_route_escorts days = 180 }
+			}
+			if = {
+				limit = { tag = BIT }
+				DUB = { country_event = { id = vault_projects.21 } }
+			}
+			else_if = {
+				limit = { tag = DUB }
+				BIT = { country_event = { id = vault_projects.21 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = BIT SECOND = DUB PAYMENT = -10 PENDING = VAULT_crate_exchange_pending SIGNED = VAULT_crate_exchange_signed }
-		BIT = {
-			army_experience = 10
-			add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = DUB }
-			add_timed_idea = { idea = VAULT_joint_route_escorts days = 180 }
+		else = {
+			VAULT_decline_crate_exchange = yes
+			country_event = { id = vault_projects.91 }
 		}
-		DUB = {
-			army_experience = 10
-			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 60 producer = DUB }
-			add_timed_idea = { idea = VAULT_joint_route_escorts days = 180 }
-		}
-		VAULT_notify_project_partner = { FIRST = BIT SECOND = DUB RESULT = vault_projects.21 }
 		ai_chance = {
-			factor = 2
-			modifier = { factor = 3 OR = { BIT = { has_war = yes } DUB = { has_war = yes } } }
+			base = 2
+			modifier = {
+				factor = 3
+				OR = {
+					BIT = {
+						has_war = yes
+					}
+					DUB = {
+						has_war = yes
+					}
+				}
+			}
 		}
 	}
 }
@@ -130,57 +194,106 @@ country_event = {
 	desc = vault_projects.3.d
 	is_triggered_only = yes
 	timeout_days = 14
-	trigger = { OR = { tag = GOG tag = SPO } has_global_flag = VAULT_lantern_exchange_pending }
+	trigger = {
+		OR = { tag = GOG tag = SPO }
+		has_global_flag = VAULT_lantern_exchange_pending
+		NOT = { has_global_flag = VAULT_lantern_exchange_signed }
+	}
 
 	option = {
 		name = vault_projects_decline
-		clr_global_flag = VAULT_lantern_exchange_pending
-		VAULT_notify_project_partner = { FIRST = GOG SECOND = SPO RESULT = vault_projects.9 }
-		ai_chance = { factor = 1 }
+		VAULT_decline_lantern_exchange = yes
+		ai_chance = { base = 1 }
 	}
 
 	option = {
 		name = vault_projects.3.a
-		trigger = {
-			has_global_flag = VAULT_lantern_exchange_pending
-			NOT = { has_global_flag = VAULT_lantern_exchange_signed }
-			VAULT_lantern_exchange_ready = yes
-			VAULT_joint_project_affordable = { FIRST = GOG SECOND = SPO COST = 15 }
+		trigger = { VAULT_lantern_exchange_full_terms = yes }
+		if = {
+			limit = { VAULT_lantern_exchange_full_terms = yes }
+			clr_global_flag = VAULT_lantern_exchange_pending
+			set_global_flag = VAULT_lantern_exchange_signed
+			GOG = {
+				add_political_power = -15
+				if = {
+					limit = { 198 = { infrastructure < 5 } }
+					198 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+				}
+				else = {
+					add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 }
+				}
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = GOG }
+			}
+			SPO = {
+				add_political_power = -15
+				if = {
+					limit = { 111 = { infrastructure < 5 } }
+					111 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+				}
+				else = {
+					add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 }
+				}
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SPO }
+			}
+			if = {
+				limit = { tag = GOG }
+				SPO = { country_event = { id = vault_projects.30 } }
+			}
+			else_if = {
+				limit = { tag = SPO }
+				GOG = { country_event = { id = vault_projects.30 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = GOG SECOND = SPO PAYMENT = -15 PENDING = VAULT_lantern_exchange_pending SIGNED = VAULT_lantern_exchange_signed }
-		GOG = {
-			VAULT_improve_lantern_depot = { STATE = 198 }
-			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = GOG }
+		else = {
+			VAULT_decline_lantern_exchange = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SPO = {
-			VAULT_improve_lantern_depot = { STATE = 111 }
-			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SPO }
-		}
-		VAULT_notify_project_partner = { FIRST = GOG SECOND = SPO RESULT = vault_projects.30 }
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 
 	option = {
 		name = vault_projects.3.b
-		trigger = {
-			has_global_flag = VAULT_lantern_exchange_pending
-			NOT = { has_global_flag = VAULT_lantern_exchange_signed }
-			VAULT_lantern_exchange_ready = yes
-			VAULT_joint_project_affordable = { FIRST = GOG SECOND = SPO COST = 10 }
+		trigger = { VAULT_lantern_exchange_limited_terms = yes }
+		if = {
+			limit = { VAULT_lantern_exchange_limited_terms = yes }
+			clr_global_flag = VAULT_lantern_exchange_pending
+			set_global_flag = VAULT_lantern_exchange_signed
+			GOG = {
+				add_political_power = -10
+				army_experience = 10
+				add_timed_idea = { idea = VAULT_lantern_field_course days = 240 }
+			}
+			SPO = {
+				add_political_power = -10
+				army_experience = 10
+				add_timed_idea = { idea = VAULT_lantern_field_course days = 240 }
+			}
+			if = {
+				limit = { tag = GOG }
+				SPO = { country_event = { id = vault_projects.31 } }
+			}
+			else_if = {
+				limit = { tag = SPO }
+				GOG = { country_event = { id = vault_projects.31 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = GOG SECOND = SPO PAYMENT = -10 PENDING = VAULT_lantern_exchange_pending SIGNED = VAULT_lantern_exchange_signed }
-		GOG = {
-			army_experience = 10
-			add_timed_idea = { idea = VAULT_lantern_field_course days = 240 }
+		else = {
+			VAULT_decline_lantern_exchange = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SPO = {
-			army_experience = 10
-			add_timed_idea = { idea = VAULT_lantern_field_course days = 240 }
-		}
-		VAULT_notify_project_partner = { FIRST = GOG SECOND = SPO RESULT = vault_projects.31 }
 		ai_chance = {
-			factor = 2
-			modifier = { factor = 3 OR = { GOG = { has_war = yes } SPO = { has_war = yes } } }
+			base = 2
+			modifier = {
+				factor = 3
+				OR = {
+					GOG = {
+						has_war = yes
+					}
+					SPO = {
+						has_war = yes
+					}
+				}
+			}
 		}
 	}
 }
@@ -191,58 +304,95 @@ country_event = {
 	desc = vault_projects.4.d
 	is_triggered_only = yes
 	timeout_days = 14
-	trigger = { OR = { tag = SLA tag = SAL } has_global_flag = VAULT_canteen_circuit_pending }
+	trigger = {
+		OR = { tag = SLA tag = SAL }
+		has_global_flag = VAULT_canteen_circuit_pending
+		NOT = { has_global_flag = VAULT_canteen_circuit_signed }
+	}
 
 	option = {
 		name = vault_projects_decline
-		clr_global_flag = VAULT_canteen_circuit_pending
-		VAULT_notify_project_partner = { FIRST = SLA SECOND = SAL RESULT = vault_projects.9 }
-		ai_chance = { factor = 1 }
+		VAULT_decline_canteen_circuit = yes
+		ai_chance = { base = 1 }
 	}
 
 	option = {
 		name = vault_projects.4.a
-		trigger = {
-			has_global_flag = VAULT_canteen_circuit_pending
-			NOT = { has_global_flag = VAULT_canteen_circuit_signed }
-			VAULT_canteen_circuit_ready = yes
-			VAULT_joint_project_affordable = { FIRST = SLA SECOND = SAL COST = 15 }
+		trigger = { VAULT_canteen_circuit_full_terms = yes }
+		if = {
+			limit = { VAULT_canteen_circuit_full_terms = yes }
+			clr_global_flag = VAULT_canteen_circuit_pending
+			set_global_flag = VAULT_canteen_circuit_signed
+			SLA = {
+				add_political_power = -15
+				add_stability = 0.02
+				add_timed_idea = { idea = VAULT_touring_kitchens days = 240 }
+			}
+			SAL = {
+				add_political_power = -15
+				add_to_variable = { var = SAL_cultural_reach value = 10 }
+				clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+				add_timed_idea = { idea = VAULT_touring_kitchens days = 240 }
+			}
+			if = {
+				limit = { tag = SLA }
+				SAL = { country_event = { id = vault_projects.40 } }
+			}
+			else_if = {
+				limit = { tag = SAL }
+				SLA = { country_event = { id = vault_projects.40 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = SLA SECOND = SAL PAYMENT = -15 PENDING = VAULT_canteen_circuit_pending SIGNED = VAULT_canteen_circuit_signed }
-		SLA = {
-			add_stability = 0.02
-			add_timed_idea = { idea = VAULT_touring_kitchens days = 240 }
+		else = {
+			VAULT_decline_canteen_circuit = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SAL = {
-			add_to_variable = { var = SAL_cultural_reach value = 10 }
-			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
-			add_timed_idea = { idea = VAULT_touring_kitchens days = 240 }
-		}
-		VAULT_notify_project_partner = { FIRST = SLA SECOND = SAL RESULT = vault_projects.40 }
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 
 	option = {
 		name = vault_projects.4.b
-		trigger = {
-			has_global_flag = VAULT_canteen_circuit_pending
-			NOT = { has_global_flag = VAULT_canteen_circuit_signed }
-			VAULT_canteen_circuit_ready = yes
-			VAULT_joint_project_affordable = { FIRST = SLA SECOND = SAL COST = 10 }
+		trigger = { VAULT_canteen_circuit_limited_terms = yes }
+		if = {
+			limit = { VAULT_canteen_circuit_limited_terms = yes }
+			clr_global_flag = VAULT_canteen_circuit_pending
+			set_global_flag = VAULT_canteen_circuit_signed
+			SLA = {
+				add_political_power = -10
+				add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 65 producer = SAL }
+				add_timed_idea = { idea = VAULT_field_stage_crews days = 180 }
+			}
+			SAL = {
+				add_political_power = -10
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 producer = SLA }
+				add_timed_idea = { idea = VAULT_field_stage_crews days = 180 }
+			}
+			if = {
+				limit = { tag = SLA }
+				SAL = { country_event = { id = vault_projects.41 } }
+			}
+			else_if = {
+				limit = { tag = SAL }
+				SLA = { country_event = { id = vault_projects.41 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = SLA SECOND = SAL PAYMENT = -10 PENDING = VAULT_canteen_circuit_pending SIGNED = VAULT_canteen_circuit_signed }
-		SLA = {
-			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 65 producer = SAL }
-			add_timed_idea = { idea = VAULT_field_stage_crews days = 180 }
+		else = {
+			VAULT_decline_canteen_circuit = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SAL = {
-			add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 producer = SLA }
-			add_timed_idea = { idea = VAULT_field_stage_crews days = 180 }
-		}
-		VAULT_notify_project_partner = { FIRST = SLA SECOND = SAL RESULT = vault_projects.41 }
 		ai_chance = {
-			factor = 2
-			modifier = { factor = 3 OR = { SLA = { has_war = yes } SAL = { has_war = yes } } }
+			base = 2
+			modifier = {
+				factor = 3
+				OR = {
+					SLA = {
+						has_war = yes
+					}
+					SAL = {
+						has_war = yes
+					}
+				}
+			}
 		}
 	}
 }
@@ -325,51 +475,83 @@ country_event = {
 	desc = vault_projects.5.d
 	is_triggered_only = yes
 	timeout_days = 14
-	trigger = { OR = { tag = SPE tag = GOG } has_global_flag = VAULT_bridge_catalogue_pending }
+	trigger = {
+		OR = { tag = SPE tag = GOG }
+		has_global_flag = VAULT_bridge_catalogue_pending
+		NOT = { has_global_flag = VAULT_bridge_catalogue_signed }
+	}
 
 	option = {
 		name = vault_projects_decline
-		clr_global_flag = VAULT_bridge_catalogue_pending
-		VAULT_notify_project_partner = { FIRST = SPE SECOND = GOG RESULT = vault_projects.9 }
-		ai_chance = { factor = 1 }
+		VAULT_decline_bridge_catalogue = yes
+		ai_chance = { base = 1 }
 	}
 
 	option = {
 		name = vault_projects.5.a
-		trigger = {
-			SPE_GOG_workshop_order_possible = yes
-			VAULT_joint_terms_can_be_signed = { FIRST = SPE SECOND = GOG PENDING = VAULT_bridge_catalogue_pending SIGNED = VAULT_bridge_catalogue_signed COST = 15 }
+		trigger = { VAULT_bridge_catalogue_full_terms = yes }
+		if = {
+			limit = { VAULT_bridge_catalogue_full_terms = yes }
+			clr_global_flag = VAULT_bridge_catalogue_pending
+			set_global_flag = VAULT_bridge_catalogue_signed
+			SPE = {
+				add_political_power = -15
+				add_timed_idea = { idea = VAULT_reusable_bridge_kits days = 180 }
+				add_to_variable = { var = SPE_pollution value = -6 }
+				clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			}
+			GOG = {
+				add_political_power = -15
+				add_timed_idea = { idea = VAULT_reusable_bridge_kits days = 180 }
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = SPE }
+			}
+			if = {
+				limit = { tag = SPE }
+				GOG = { country_event = { id = vault_projects.50 } }
+			}
+			else_if = {
+				limit = { tag = GOG }
+				SPE = { country_event = { id = vault_projects.50 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = SPE SECOND = GOG PAYMENT = -15 PENDING = VAULT_bridge_catalogue_pending SIGNED = VAULT_bridge_catalogue_signed }
-		SPE = {
-			add_timed_idea = { idea = VAULT_reusable_bridge_kits days = 180 }
-			SPE_change_pollution = { AMOUNT = -6 }
+		else = {
+			VAULT_decline_bridge_catalogue = yes
+			country_event = { id = vault_projects.91 }
 		}
-		GOG = {
-			add_timed_idea = { idea = VAULT_reusable_bridge_kits days = 180 }
-			add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = SPE }
-		}
-		VAULT_notify_project_partner = { FIRST = SPE SECOND = GOG RESULT = vault_projects.50 }
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 
 	option = {
 		name = vault_projects.5.b
-		trigger = {
-			SPE_GOG_workshop_order_possible = yes
-			VAULT_joint_terms_can_be_signed = { FIRST = SPE SECOND = GOG PENDING = VAULT_bridge_catalogue_pending SIGNED = VAULT_bridge_catalogue_signed COST = 10 }
+		trigger = { VAULT_bridge_catalogue_limited_terms = yes }
+		if = {
+			limit = { VAULT_bridge_catalogue_limited_terms = yes }
+			clr_global_flag = VAULT_bridge_catalogue_pending
+			set_global_flag = VAULT_bridge_catalogue_signed
+			SPE = {
+				add_political_power = -10
+				army_experience = 10
+				add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = SPE }
+			}
+			GOG = {
+				add_political_power = -10
+				army_experience = 10
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = SPE }
+			}
+			if = {
+				limit = { tag = SPE }
+				GOG = { country_event = { id = vault_projects.51 } }
+			}
+			else_if = {
+				limit = { tag = GOG }
+				SPE = { country_event = { id = vault_projects.51 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = SPE SECOND = GOG PAYMENT = -10 PENDING = VAULT_bridge_catalogue_pending SIGNED = VAULT_bridge_catalogue_signed }
-		SPE = {
-			army_experience = 10
-			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 50 producer = SPE }
+		else = {
+			VAULT_decline_bridge_catalogue = yes
+			country_event = { id = vault_projects.91 }
 		}
-		GOG = {
-			army_experience = 10
-			add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = SPE }
-		}
-		VAULT_notify_project_partner = { FIRST = SPE SECOND = GOG RESULT = vault_projects.51 }
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 	}
 }
 
@@ -395,50 +577,81 @@ country_event = {
 	desc = vault_projects.6.d
 	is_triggered_only = yes
 	timeout_days = 14
-	trigger = { OR = { tag = BIT tag = SPO } has_global_flag = VAULT_winter_crossings_pending }
+	trigger = {
+		OR = { tag = BIT tag = SPO }
+		has_global_flag = VAULT_winter_crossings_pending
+		NOT = { has_global_flag = VAULT_winter_crossings_signed }
+	}
 
 	option = {
 		name = vault_projects_decline
-		clr_global_flag = VAULT_winter_crossings_pending
-		VAULT_notify_project_partner = { FIRST = BIT SECOND = SPO RESULT = vault_projects.9 }
-		ai_chance = { factor = 1 }
+		VAULT_decline_winter_crossings = yes
+		ai_chance = { base = 1 }
 	}
 
 	option = {
 		name = vault_projects.6.a
-		trigger = {
-			VAULT_winter_crossings_ready = yes
-			VAULT_joint_terms_can_be_signed = { FIRST = BIT SECOND = SPO PENDING = VAULT_winter_crossings_pending SIGNED = VAULT_winter_crossings_signed COST = 15 }
+		trigger = { VAULT_winter_crossings_full_terms = yes }
+		if = {
+			limit = { VAULT_winter_crossings_full_terms = yes }
+			clr_global_flag = VAULT_winter_crossings_pending
+			set_global_flag = VAULT_winter_crossings_signed
+			BIT = {
+				add_political_power = -15
+				add_timed_idea = { idea = VAULT_marked_winter_crossings days = 180 }
+			}
+			SPO = {
+				add_political_power = -15
+				add_timed_idea = { idea = VAULT_marked_winter_crossings days = 180 }
+			}
+			if = {
+				limit = { tag = BIT }
+				SPO = { country_event = { id = vault_projects.60 } }
+			}
+			else_if = {
+				limit = { tag = SPO }
+				BIT = { country_event = { id = vault_projects.60 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = BIT SECOND = SPO PAYMENT = -15 PENDING = VAULT_winter_crossings_pending SIGNED = VAULT_winter_crossings_signed }
-		BIT = {
-			add_timed_idea = { idea = VAULT_marked_winter_crossings days = 180 }
+		else = {
+			VAULT_decline_winter_crossings = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SPO = {
-			add_timed_idea = { idea = VAULT_marked_winter_crossings days = 180 }
-		}
-		VAULT_notify_project_partner = { FIRST = BIT SECOND = SPO RESULT = vault_projects.60 }
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 
 	option = {
 		name = vault_projects.6.b
-		trigger = {
-			VAULT_winter_crossings_ready = yes
-			VAULT_joint_terms_can_be_signed = { FIRST = BIT SECOND = SPO PENDING = VAULT_winter_crossings_pending SIGNED = VAULT_winter_crossings_signed COST = 10 }
+		trigger = { VAULT_winter_crossings_limited_terms = yes }
+		if = {
+			limit = { VAULT_winter_crossings_limited_terms = yes }
+			clr_global_flag = VAULT_winter_crossings_pending
+			set_global_flag = VAULT_winter_crossings_signed
+			BIT = {
+				add_political_power = -10
+				army_experience = 12
+				add_to_variable = { var = BIT_evolution value = 10 }
+				clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+			}
+			SPO = {
+				add_political_power = -10
+				army_experience = 12
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = SPO }
+			}
+			if = {
+				limit = { tag = BIT }
+				SPO = { country_event = { id = vault_projects.61 } }
+			}
+			else_if = {
+				limit = { tag = SPO }
+				BIT = { country_event = { id = vault_projects.61 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = BIT SECOND = SPO PAYMENT = -10 PENDING = VAULT_winter_crossings_pending SIGNED = VAULT_winter_crossings_signed }
-		BIT = {
-			army_experience = 12
-			add_to_variable = { var = BIT_evolution value = 10 }
-			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+		else = {
+			VAULT_decline_winter_crossings = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SPO = {
-			army_experience = 12
-			add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = SPO }
-		}
-		VAULT_notify_project_partner = { FIRST = BIT SECOND = SPO RESULT = vault_projects.61 }
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 	}
 }
 
@@ -464,50 +677,81 @@ country_event = {
 	desc = vault_projects.7.d
 	is_triggered_only = yes
 	timeout_days = 14
-	trigger = { OR = { tag = DUB tag = SAL } has_global_flag = VAULT_midnight_cinema_pending }
+	trigger = {
+		OR = { tag = DUB tag = SAL }
+		has_global_flag = VAULT_midnight_cinema_pending
+		NOT = { has_global_flag = VAULT_midnight_cinema_signed }
+	}
 
 	option = {
 		name = vault_projects_decline
-		clr_global_flag = VAULT_midnight_cinema_pending
-		VAULT_notify_project_partner = { FIRST = DUB SECOND = SAL RESULT = vault_projects.9 }
-		ai_chance = { factor = 1 }
+		VAULT_decline_midnight_cinema = yes
+		ai_chance = { base = 1 }
 	}
 
 	option = {
 		name = vault_projects.7.a
-		trigger = {
-			VAULT_midnight_cinema_ready = yes
-			VAULT_joint_terms_can_be_signed = { FIRST = DUB SECOND = SAL PENDING = VAULT_midnight_cinema_pending SIGNED = VAULT_midnight_cinema_signed COST = 15 }
+		trigger = { VAULT_midnight_cinema_full_terms = yes }
+		if = {
+			limit = { VAULT_midnight_cinema_full_terms = yes }
+			clr_global_flag = VAULT_midnight_cinema_pending
+			set_global_flag = VAULT_midnight_cinema_signed
+			DUB = {
+				add_political_power = -15
+				add_timed_idea = { idea = VAULT_midnight_screenings days = 180 }
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = SAL }
+			}
+			SAL = {
+				add_political_power = -15
+				add_timed_idea = { idea = VAULT_midnight_screenings days = 180 }
+				add_to_variable = { var = SAL_cultural_reach value = 14 }
+				clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			}
+			if = {
+				limit = { tag = DUB }
+				SAL = { country_event = { id = vault_projects.70 } }
+			}
+			else_if = {
+				limit = { tag = SAL }
+				DUB = { country_event = { id = vault_projects.70 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = DUB SECOND = SAL PAYMENT = -15 PENDING = VAULT_midnight_cinema_pending SIGNED = VAULT_midnight_cinema_signed }
-		DUB = {
-			add_timed_idea = { idea = VAULT_midnight_screenings days = 180 }
-			add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = SAL }
+		else = {
+			VAULT_decline_midnight_cinema = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SAL = {
-			add_timed_idea = { idea = VAULT_midnight_screenings days = 180 }
-			add_to_variable = { var = SAL_cultural_reach value = 14 }
-			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
-		}
-		VAULT_notify_project_partner = { FIRST = DUB SECOND = SAL RESULT = vault_projects.70 }
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 
 	option = {
 		name = vault_projects.7.b
-		trigger = {
-			VAULT_midnight_cinema_ready = yes
-			VAULT_joint_terms_can_be_signed = { FIRST = DUB SECOND = SAL PENDING = VAULT_midnight_cinema_pending SIGNED = VAULT_midnight_cinema_signed COST = 10 }
+		trigger = { VAULT_midnight_cinema_limited_terms = yes }
+		if = {
+			limit = { VAULT_midnight_cinema_limited_terms = yes }
+			clr_global_flag = VAULT_midnight_cinema_pending
+			set_global_flag = VAULT_midnight_cinema_signed
+			DUB = {
+				add_political_power = -10
+				add_tech_bonus = { name = VAULT_midnight_radio_diagrams bonus = 0.50 uses = 1 category = electronics }
+			}
+			SAL = {
+				add_political_power = -10
+				add_tech_bonus = { name = VAULT_midnight_radio_diagrams bonus = 0.50 uses = 1 category = electronics }
+			}
+			if = {
+				limit = { tag = DUB }
+				SAL = { country_event = { id = vault_projects.71 } }
+			}
+			else_if = {
+				limit = { tag = SAL }
+				DUB = { country_event = { id = vault_projects.71 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = DUB SECOND = SAL PAYMENT = -10 PENDING = VAULT_midnight_cinema_pending SIGNED = VAULT_midnight_cinema_signed }
-		DUB = {
-			add_tech_bonus = { name = VAULT_midnight_radio_diagrams bonus = 0.50 uses = 1 category = electronics }
+		else = {
+			VAULT_decline_midnight_cinema = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SAL = {
-			add_tech_bonus = { name = VAULT_midnight_radio_diagrams bonus = 0.50 uses = 1 category = electronics }
-		}
-		VAULT_notify_project_partner = { FIRST = DUB SECOND = SAL RESULT = vault_projects.71 }
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 	}
 }
 
@@ -533,56 +777,83 @@ country_event = {
 	desc = vault_projects.8.d
 	is_triggered_only = yes
 	timeout_days = 14
-	trigger = { OR = { tag = GLO tag = SLA } has_global_flag = VAULT_barrel_exchange_pending }
+	trigger = {
+		OR = { tag = GLO tag = SLA }
+		has_global_flag = VAULT_barrel_exchange_pending
+		NOT = { has_global_flag = VAULT_barrel_exchange_signed }
+	}
 
 	option = {
 		name = vault_projects_decline
-		clr_global_flag = VAULT_barrel_exchange_pending
-		VAULT_notify_project_partner = { FIRST = GLO SECOND = SLA RESULT = vault_projects.9 }
-		ai_chance = { factor = 1 }
+		VAULT_decline_barrel_exchange = yes
+		ai_chance = { base = 1 }
 	}
 
 	option = {
 		name = vault_projects.8.a
-		trigger = {
-			VAULT_barrel_exchange_ready = yes
-			VAULT_joint_terms_can_be_signed = { FIRST = GLO SECOND = SLA PENDING = VAULT_barrel_exchange_pending SIGNED = VAULT_barrel_exchange_signed COST = 15 }
-			custom_trigger_tooltip = {
-				tooltip = VAULT_barrel_exchange_reserves_tt
-				GLO = { NOT = { check_variable = { GLO_trade_reserves < 12 } } }
+		trigger = { VAULT_barrel_exchange_full_terms = yes }
+		if = {
+			limit = { VAULT_barrel_exchange_full_terms = yes }
+			clr_global_flag = VAULT_barrel_exchange_pending
+			set_global_flag = VAULT_barrel_exchange_signed
+			GLO = {
+				add_political_power = -15
+				subtract_from_variable = { var = GLO_trade_reserves value = 12 }
+				add_fuel = 3000
+				add_timed_idea = { idea = VAULT_bonded_barrel_shipping days = 180 }
+			}
+			SLA = {
+				add_political_power = -15
+				add_equipment_to_stockpile = { type = convoy_1 amount = 14 producer = GLO }
+				add_timed_idea = { idea = VAULT_bonded_barrel_shipping days = 180 }
+			}
+			if = {
+				limit = { tag = GLO }
+				SLA = { country_event = { id = vault_projects.80 } }
+			}
+			else_if = {
+				limit = { tag = SLA }
+				GLO = { country_event = { id = vault_projects.80 } }
 			}
 		}
-		VAULT_sign_joint_project = { FIRST = GLO SECOND = SLA PAYMENT = -15 PENDING = VAULT_barrel_exchange_pending SIGNED = VAULT_barrel_exchange_signed }
-		GLO = {
-			subtract_from_variable = { var = GLO_trade_reserves value = 12 }
-			add_fuel = 3000
-			add_timed_idea = { idea = VAULT_bonded_barrel_shipping days = 180 }
+		else = {
+			VAULT_decline_barrel_exchange = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SLA = {
-			add_equipment_to_stockpile = { type = convoy_1 amount = 14 producer = GLO }
-			add_timed_idea = { idea = VAULT_bonded_barrel_shipping days = 180 }
-		}
-		VAULT_notify_project_partner = { FIRST = GLO SECOND = SLA RESULT = vault_projects.80 }
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 
 	option = {
 		name = vault_projects.8.b
-		trigger = {
-			VAULT_barrel_exchange_ready = yes
-			VAULT_joint_terms_can_be_signed = { FIRST = GLO SECOND = SLA PENDING = VAULT_barrel_exchange_pending SIGNED = VAULT_barrel_exchange_signed COST = 10 }
+		trigger = { VAULT_barrel_exchange_limited_terms = yes }
+		if = {
+			limit = { VAULT_barrel_exchange_limited_terms = yes }
+			clr_global_flag = VAULT_barrel_exchange_pending
+			set_global_flag = VAULT_barrel_exchange_signed
+			GLO = {
+				add_political_power = -10
+				add_to_variable = { var = GLO_trade_reserves value = 12 }
+				clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			}
+			SLA = {
+				add_political_power = -10
+				add_equipment_to_stockpile = { type = convoy_1 amount = 8 producer = GLO }
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = GLO }
+			}
+			if = {
+				limit = { tag = GLO }
+				SLA = { country_event = { id = vault_projects.81 } }
+			}
+			else_if = {
+				limit = { tag = SLA }
+				GLO = { country_event = { id = vault_projects.81 } }
+			}
 		}
-		VAULT_sign_joint_project = { FIRST = GLO SECOND = SLA PAYMENT = -10 PENDING = VAULT_barrel_exchange_pending SIGNED = VAULT_barrel_exchange_signed }
-		GLO = {
-			add_to_variable = { var = GLO_trade_reserves value = 12 }
-			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		else = {
+			VAULT_decline_barrel_exchange = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SLA = {
-			add_equipment_to_stockpile = { type = convoy_1 amount = 8 producer = GLO }
-			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = GLO }
-		}
-		VAULT_notify_project_partner = { FIRST = GLO SECOND = SLA RESULT = vault_projects.81 }
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 	}
 }
 
@@ -598,6 +869,22 @@ country_event = {
 	id = vault_projects.81
 	title = vault_projects.81.t
 	desc = vault_projects.81.d
+	is_triggered_only = yes
+	option = { name = vault_projects_acknowledge }
+}
+
+country_event = {
+	id = vault_projects.90
+	title = vault_projects.90.t
+	desc = vault_projects.90.d
+	is_triggered_only = yes
+	option = { name = vault_projects_acknowledge }
+}
+
+country_event = {
+	id = vault_projects.91
+	title = vault_projects.91.t
+	desc = vault_projects.91.d
 	is_triggered_only = yes
 	option = { name = vault_projects_acknowledge }
 }

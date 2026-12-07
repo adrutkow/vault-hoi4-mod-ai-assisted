@@ -1,4 +1,20 @@
 characters = {
+	GLO_jollibee = {
+		name = GLO_jollibee
+		portraits = {
+			civilian = { small = GFX_idea_GLO_jollibee }
+			army = { small = GFX_idea_GLO_jollibee }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = GLO_jollibee
+			cost = 100
+			allowed = { original_tag = GLO }
+			traits = { GLO_jollibee_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
 	GLO_youssef = {
 		name = GLO_youssef
 		portraits = {

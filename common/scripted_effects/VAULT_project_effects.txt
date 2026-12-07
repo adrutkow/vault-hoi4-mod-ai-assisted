@@ -1,36 +1,198 @@
-# Fixed partners can use an ordinary decision without relying on a map target.
-VAULT_send_joint_project_offer = {
-	set_global_flag = { flag = $PENDING$ value = 1 days = 21 }
-	set_global_flag = { flag = $RECESS$ value = 1 days = 90 }
-	VAULT_notify_project_partner = { FIRST = $FIRST$ SECOND = $SECOND$ RESULT = $OFFER$ }
-}
-
-VAULT_sign_joint_project = {
-	clr_global_flag = $PENDING$
-	set_global_flag = $SIGNED$
-	$FIRST$ = { add_political_power = $PAYMENT$ }
-	$SECOND$ = { add_political_power = $PAYMENT$ }
-}
-
-# The delegations know their partners without relying on persistent event targets.
-VAULT_notify_project_partner = {
+# A reply only closes an outstanding proposal. The recess survives a refusal.
+VAULT_decline_parts_catalogue = {
 	if = {
-		limit = { tag = $FIRST$ country_exists = $SECOND$ }
-		$SECOND$ = { country_event = { id = $RESULT$ } }
-	}
-	else_if = {
-		limit = { tag = $SECOND$ country_exists = $FIRST$ }
-		$FIRST$ = { country_event = { id = $RESULT$ } }
+		limit = {
+			has_global_flag = VAULT_parts_catalogue_pending
+			NOT = { has_global_flag = VAULT_parts_catalogue_signed }
+		}
+		clr_global_flag = VAULT_parts_catalogue_pending
+		if = {
+			limit = { tag = SPE country_exists = GLO }
+			GLO = { country_event = { id = vault_projects.9 } }
+		}
+		else_if = {
+			limit = { tag = GLO country_exists = SPE }
+			SPE = { country_event = { id = vault_projects.9 } }
+		}
 	}
 }
 
-# Keep the depot grant useful even when its infrastructure has already been upgraded.
-VAULT_improve_lantern_depot = {
+VAULT_decline_crate_exchange = {
 	if = {
-		limit = { $STATE$ = { infrastructure < 5 } }
-		$STATE$ = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+		limit = {
+			has_global_flag = VAULT_crate_exchange_pending
+			NOT = { has_global_flag = VAULT_crate_exchange_signed }
+		}
+		clr_global_flag = VAULT_crate_exchange_pending
+		if = {
+			limit = { tag = BIT country_exists = DUB }
+			DUB = { country_event = { id = vault_projects.9 } }
+		}
+		else_if = {
+			limit = { tag = DUB country_exists = BIT }
+			BIT = { country_event = { id = vault_projects.9 } }
+		}
 	}
-	else = {
-		add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 }
+}
+
+VAULT_decline_lantern_exchange = {
+	if = {
+		limit = {
+			has_global_flag = VAULT_lantern_exchange_pending
+			NOT = { has_global_flag = VAULT_lantern_exchange_signed }
+		}
+		clr_global_flag = VAULT_lantern_exchange_pending
+		if = {
+			limit = { tag = GOG country_exists = SPO }
+			SPO = { country_event = { id = vault_projects.9 } }
+		}
+		else_if = {
+			limit = { tag = SPO country_exists = GOG }
+			GOG = { country_event = { id = vault_projects.9 } }
+		}
+	}
+}
+
+VAULT_decline_canteen_circuit = {
+	if = {
+		limit = {
+			has_global_flag = VAULT_canteen_circuit_pending
+			NOT = { has_global_flag = VAULT_canteen_circuit_signed }
+		}
+		clr_global_flag = VAULT_canteen_circuit_pending
+		if = {
+			limit = { tag = SLA country_exists = SAL }
+			SAL = { country_event = { id = vault_projects.9 } }
+		}
+		else_if = {
+			limit = { tag = SAL country_exists = SLA }
+			SLA = { country_event = { id = vault_projects.9 } }
+		}
+	}
+}
+
+VAULT_decline_bridge_catalogue = {
+	if = {
+		limit = {
+			has_global_flag = VAULT_bridge_catalogue_pending
+			NOT = { has_global_flag = VAULT_bridge_catalogue_signed }
+		}
+		clr_global_flag = VAULT_bridge_catalogue_pending
+		if = {
+			limit = { tag = SPE country_exists = GOG }
+			GOG = { country_event = { id = vault_projects.9 } }
+		}
+		else_if = {
+			limit = { tag = GOG country_exists = SPE }
+			SPE = { country_event = { id = vault_projects.9 } }
+		}
+	}
+}
+
+VAULT_decline_winter_crossings = {
+	if = {
+		limit = {
+			has_global_flag = VAULT_winter_crossings_pending
+			NOT = { has_global_flag = VAULT_winter_crossings_signed }
+		}
+		clr_global_flag = VAULT_winter_crossings_pending
+		if = {
+			limit = { tag = BIT country_exists = SPO }
+			SPO = { country_event = { id = vault_projects.9 } }
+		}
+		else_if = {
+			limit = { tag = SPO country_exists = BIT }
+			BIT = { country_event = { id = vault_projects.9 } }
+		}
+	}
+}
+
+VAULT_decline_midnight_cinema = {
+	if = {
+		limit = {
+			has_global_flag = VAULT_midnight_cinema_pending
+			NOT = { has_global_flag = VAULT_midnight_cinema_signed }
+		}
+		clr_global_flag = VAULT_midnight_cinema_pending
+		if = {
+			limit = { tag = DUB country_exists = SAL }
+			SAL = { country_event = { id = vault_projects.9 } }
+		}
+		else_if = {
+			limit = { tag = SAL country_exists = DUB }
+			DUB = { country_event = { id = vault_projects.9 } }
+		}
+	}
+}
+
+VAULT_decline_barrel_exchange = {
+	if = {
+		limit = {
+			has_global_flag = VAULT_barrel_exchange_pending
+			NOT = { has_global_flag = VAULT_barrel_exchange_signed }
+		}
+		clr_global_flag = VAULT_barrel_exchange_pending
+		if = {
+			limit = { tag = GLO country_exists = SLA }
+			SLA = { country_event = { id = vault_projects.9 } }
+		}
+		else_if = {
+			limit = { tag = SLA country_exists = GLO }
+			GLO = { country_event = { id = vault_projects.9 } }
+		}
+	}
+}
+
+VAULT_decline_forum_bonds = {
+	if = {
+		limit = {
+			has_global_flag = VAULT_forum_bonds_pending
+			NOT = { has_global_flag = VAULT_forum_bonds_signed }
+		}
+		clr_global_flag = VAULT_forum_bonds_pending
+		if = {
+			limit = { tag = GOG country_exists = GLO }
+			GLO = { country_event = { id = vault_projects.9 } }
+		}
+		else_if = {
+			limit = { tag = GLO country_exists = GOG }
+			GOG = { country_event = { id = vault_projects.9 } }
+		}
+	}
+}
+
+VAULT_decline_projection_vans = {
+	if = {
+		limit = {
+			has_global_flag = VAULT_projection_vans_pending
+			NOT = { has_global_flag = VAULT_projection_vans_signed }
+		}
+		clr_global_flag = VAULT_projection_vans_pending
+		if = {
+			limit = { tag = SPE country_exists = SAL }
+			SAL = { country_event = { id = vault_projects.9 } }
+		}
+		else_if = {
+			limit = { tag = SAL country_exists = SPE }
+			SPE = { country_event = { id = vault_projects.9 } }
+		}
+	}
+}
+
+VAULT_decline_meowl_rations = {
+	if = {
+		limit = {
+			has_global_flag = VAULT_meowl_rations_pending
+			NOT = { has_global_flag = VAULT_meowl_rations_signed }
+		}
+		clr_global_flag = VAULT_meowl_rations_pending
+		if = {
+			limit = { tag = DUB country_exists = SLA }
+			SLA = { country_event = { id = vault_projects.9 } }
+		}
+		else_if = {
+			limit = { tag = SLA country_exists = DUB }
+			DUB = { country_event = { id = vault_projects.9 } }
+		}
 	}
 }

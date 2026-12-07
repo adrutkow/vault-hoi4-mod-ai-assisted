@@ -38,6 +38,43 @@ VAULT_can_work_with = {
 	NOT = { is_embargoed_by = $PARTNER$ }
 }
 
+# Evaluated from the other government in a decision or reply.
+VAULT_relief_target_open = {
+	exists = yes
+	NOT = { tag = ROOT }
+	NOT = { has_war_with = ROOT }
+	NOT = { is_embargoing = ROOT }
+	NOT = { is_embargoed_by = ROOT }
+}
+
+VAULT_can_request_relief = {
+	VAULT_needs_relief = yes
+	VAULT_relief_office_free = yes
+	NOT = { has_country_flag = VAULT_relief_request_cooldown }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_relief_donor_ready_tt
+		FROM = {
+			VAULT_relief_target_open = yes
+			VAULT_relief_office_free = yes
+			NOT = { has_political_power < 15 }
+		}
+	}
+}
+
+VAULT_can_offer_relief = {
+	VAULT_relief_office_free = yes
+	NOT = { has_political_power < 15 }
+	NOT = { has_country_flag = VAULT_relief_offer_cooldown }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_relief_recipient_ready_tt
+		FROM = {
+			VAULT_relief_target_open = yes
+			VAULT_needs_relief = yes
+			VAULT_relief_office_free = yes
+		}
+	}
+}
+
 # Evaluated from the prospective donor when the request is answered.
 VAULT_can_accept_relief_request = {
 	VAULT_relief_available_for_work = yes
@@ -50,7 +87,7 @@ VAULT_can_accept_relief_request = {
 			VAULT_relief_available_for_work = yes
 			has_country_flag = VAULT_relief_offer_pending
 			VAULT_needs_relief = yes
-			VAULT_can_work_with = { PARTNER = ROOT }
+			VAULT_relief_target_open = yes
 		}
 	}
 }
@@ -67,7 +104,7 @@ VAULT_can_accept_relief_offer = {
 			VAULT_relief_available_for_work = yes
 			has_country_flag = VAULT_relief_offer_pending
 			NOT = { has_political_power < 15 }
-			VAULT_can_work_with = { PARTNER = ROOT }
+			VAULT_relief_target_open = yes
 		}
 	}
 }

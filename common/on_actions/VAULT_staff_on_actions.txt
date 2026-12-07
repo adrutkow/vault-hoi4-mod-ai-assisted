@@ -1,6 +1,7 @@
 on_actions = {
 	on_weekly = {
 		effect = {
+			VAULT_register_guest_advisors = yes
 			if = {
 				limit = {
 					OR = { tag = BIT tag = DUB tag = GLO tag = GOG tag = SAL tag = SLA tag = SPE tag = SPO }

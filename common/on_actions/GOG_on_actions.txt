@@ -1,0 +1,18 @@
+on_actions = {
+	on_weekly = {
+		effect = {
+			# Restore the roster in saves that predate recruiting these advisors in history.
+			if = {
+				limit = { tag = GOG }
+				if = {
+					limit = { NOT = { has_character = GOG_tertia_nerva } }
+					recruit_character = GOG_tertia_nerva
+				}
+				if = {
+					limit = { NOT = { has_character = GOG_junia_maris } }
+					recruit_character = GOG_junia_maris
+				}
+			}
+		}
+	}
+}

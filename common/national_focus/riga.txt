@@ -2186,4 +2186,79 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Domestic and trade follow-through
+
+	focus = {
+		id = GLO_jollibees_harbor_kitchens
+		icon = GFX_focus_GLO_port_charter
+		x = 6
+		y = 3
+		cost = 4
+		prerequisite = { focus = GLO_silk_road_trading }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 12 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_subscribe_to_forum_bonds
+		icon = GFX_focus_GLO_gogapolis_route
+		x = 7
+		y = 5
+		cost = 4
+		prerequisite = { focus = GLO_amber_bank }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 8 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_political_power = 10
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_supply_burgan_pump_spares
+		icon = GFX_focus_GLO_port_charter
+		x = 1
+		y = 7
+		cost = 4
+		prerequisite = { focus = GLO_the_burgan_tanker_run }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { GLO_kuwait_shipping_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = GLO_trade_reserves value = 12 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = GLO }
+			KUW = { add_political_power = 15 }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GLO_stock_the_embargo_warehouses
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 115
+		y = 5
+		cost = 4
+		prerequisite = { focus = GLO_replace_french_suppliers }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { GLO_home_port_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_timed_idea = { idea = GLO_substitute_shipments days = 240 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 producer = GLO }
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

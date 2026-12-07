@@ -1,5 +1,9 @@
 spriteTypes = {
 	spriteType = {
+		name = GFX_idea_DUB_tarzaned
+		texturefile = "gfx/interface/DUB/idea_DUB_tarzaned.dds"
+	}
+	spriteType = {
 		name = GFX_event_DUB_obelisk_awakening
 		texturefile = "gfx/interface/DUB/event_DUB_obelisk_awakening.dds"
 	}

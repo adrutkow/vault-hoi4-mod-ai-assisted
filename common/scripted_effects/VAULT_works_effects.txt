@@ -4,14 +4,13 @@ VAULT_works_clear_pledges = {
 	clr_country_flag = VAULT_works_civic_pledge
 }
 
-VAULT_works_assign_role = {
+VAULT_works_register_pledge = {
 	if = {
 		limit = { NOT = { has_country_flag = VAULT_works_paid_subscription } }
 		add_political_power = -15
 		set_country_flag = VAULT_works_paid_subscription
 	}
 	VAULT_works_clear_pledges = yes
-	set_country_flag = $ROLE$
 	set_country_flag = { flag = VAULT_works_assignment_cooldown value = 1 days = 30 }
 }
 

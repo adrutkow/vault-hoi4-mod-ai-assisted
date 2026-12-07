@@ -3,31 +3,29 @@ VAULT_relief_category = {
 		icon = generic_political_discourse
 		targets = { SPE BIT DUB SLA GLO SAL SPO GOG }
 		cost = 15
+		fire_only_once = no
 		target_trigger = {
-			FROM = {
-				exists = yes
-				VAULT_can_work_with = { PARTNER = ROOT }
-			}
+			FROM = { VAULT_relief_target_open = yes }
 		}
-		available = {
-			VAULT_needs_relief = yes
-			VAULT_relief_office_free = yes
-			NOT = { has_country_flag = VAULT_relief_request_cooldown }
-			custom_trigger_tooltip = {
-				tooltip = VAULT_relief_donor_ready_tt
+		available = { VAULT_can_request_relief = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_can_request_relief = yes }
+				save_event_target_as = VAULT_relief_requester
+				set_country_flag = { flag = VAULT_relief_offer_pending value = 1 days = 21 }
+				set_country_flag = { flag = VAULT_relief_request_cooldown value = 1 days = 35 }
 				FROM = {
-					VAULT_relief_office_free = yes
-					NOT = { has_political_power < 15 }
+					set_country_flag = { flag = VAULT_relief_offer_pending value = 1 days = 21 }
+					country_event = { id = vault_relief.1 hours = 1 }
+				}
+				if = {
+					limit = { is_ai = no }
+					country_event = { id = vault_relief.7 }
 				}
 			}
-		}
-		complete_effect = {
-			save_event_target_as = VAULT_relief_requester
-			set_country_flag = { flag = VAULT_relief_offer_pending value = 1 days = 21 }
-			set_country_flag = { flag = VAULT_relief_request_cooldown value = 1 days = 35 }
-			FROM = {
-				set_country_flag = { flag = VAULT_relief_offer_pending value = 1 days = 21 }
-				country_event = { id = vault_relief.1 }
+			else = {
+				add_political_power = 15
+				country_event = { id = vault_relief.8 }
 			}
 		}
 		ai_will_do = {
@@ -42,30 +40,30 @@ VAULT_relief_category = {
 		icon = generic_political_discourse
 		targets = { SPE BIT DUB SLA GLO SAL SPO GOG }
 		cost = 0
+		fire_only_once = no
 		target_trigger = {
 			FROM = {
-				exists = yes
+				VAULT_relief_target_open = yes
 				VAULT_needs_relief = yes
-				VAULT_can_work_with = { PARTNER = ROOT }
 			}
 		}
-		available = {
-			VAULT_relief_office_free = yes
-			NOT = { has_political_power < 15 }
-			NOT = { has_country_flag = VAULT_relief_offer_cooldown }
-			custom_trigger_tooltip = {
-				tooltip = VAULT_relief_recipient_ready_tt
-				FROM = { VAULT_relief_office_free = yes }
-			}
-		}
+		available = { VAULT_can_offer_relief = yes }
 		complete_effect = {
-			save_event_target_as = VAULT_relief_donor
-			set_country_flag = { flag = VAULT_relief_offer_pending value = 1 days = 21 }
-			set_country_flag = { flag = VAULT_relief_offer_cooldown value = 1 days = 35 }
-			FROM = {
+			if = {
+				limit = { VAULT_can_offer_relief = yes }
+				save_event_target_as = VAULT_relief_donor
 				set_country_flag = { flag = VAULT_relief_offer_pending value = 1 days = 21 }
-				country_event = { id = vault_relief.4 }
+				set_country_flag = { flag = VAULT_relief_offer_cooldown value = 1 days = 35 }
+				FROM = {
+					set_country_flag = { flag = VAULT_relief_offer_pending value = 1 days = 21 }
+					country_event = { id = vault_relief.4 hours = 1 }
+				}
+				if = {
+					limit = { is_ai = no }
+					country_event = { id = vault_relief.7 }
+				}
 			}
+			else = { country_event = { id = vault_relief.8 } }
 		}
 		ai_will_do = {
 			factor = 2

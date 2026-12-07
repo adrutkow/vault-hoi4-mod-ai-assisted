@@ -6,55 +6,59 @@ country_event = {
 	desc = vault_post.1.d
 	is_triggered_only = yes
 	timeout_days = 14
+	trigger = {
+		OR = { tag = SAL tag = GOG }
+		has_global_flag = VAULT_post_charter_pending
+	}
 
 	option = {
 		name = vault_post.1.c
-		clr_global_flag = VAULT_post_charter_pending
-		if = {
-			limit = { country_exists = event_target:VAULT_post_proposer }
-			event_target:VAULT_post_proposer = { country_event = { id = vault_post.3 } }
-		}
-		ai_chance = { factor = 1 }
+		VAULT_post_decline_charter = yes
+		ai_chance = { base = 1 }
 	}
 
 	option = {
 		name = vault_post.1.a
-		trigger = {
-			has_global_flag = VAULT_post_charter_pending
-			NOT = { has_global_flag = VAULT_post_charter_signed }
-			VAULT_post_route_open = yes
-			VAULT_post_can_fund_exchange = yes
+		trigger = { VAULT_post_can_sign_charter = yes }
+		if = {
+			limit = { VAULT_post_can_sign_charter = yes }
+			VAULT_post_sign_charter = yes
+			GOG = {
+				add_timed_idea = { idea = VAULT_post_parcel_schedule days = 180 }
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = GOG }
+			}
+			SAL = {
+				add_timed_idea = { idea = VAULT_post_parcel_schedule days = 180 }
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SAL }
+			}
 		}
-		VAULT_post_sign_charter = yes
-		GOG = {
-			add_timed_idea = { idea = VAULT_post_parcel_schedule days = 180 }
-			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = GOG }
+		else = {
+			VAULT_post_decline_charter = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SAL = {
-			add_timed_idea = { idea = VAULT_post_parcel_schedule days = 180 }
-			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SAL }
-		}
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 	}
 
 	option = {
 		name = vault_post.1.b
-		trigger = {
-			has_global_flag = VAULT_post_charter_pending
-			NOT = { has_global_flag = VAULT_post_charter_signed }
-			VAULT_post_route_open = yes
-			VAULT_post_can_fund_exchange = yes
+		trigger = { VAULT_post_can_sign_charter = yes }
+		if = {
+			limit = { VAULT_post_can_sign_charter = yes }
+			VAULT_post_sign_charter = yes
+			GOG = {
+				add_stability = 0.025
+				add_tech_bonus = { name = VAULT_post_translated_manuals bonus = 0.40 uses = 1 category = industry }
+			}
+			SAL = {
+				add_to_variable = { var = SAL_cultural_reach value = 15 }
+				clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			}
 		}
-		VAULT_post_sign_charter = yes
-		GOG = {
-			add_stability = 0.025
-			add_tech_bonus = { name = VAULT_post_translated_manuals bonus = 0.40 uses = 1 category = industry }
+		else = {
+			VAULT_post_decline_charter = yes
+			country_event = { id = vault_projects.91 }
 		}
-		SAL = {
-			add_to_variable = { var = SAL_cultural_reach value = 15 }
-			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
-		}
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 	}
 }
 

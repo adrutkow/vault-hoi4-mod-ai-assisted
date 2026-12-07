@@ -2414,4 +2414,89 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Domestic and trade follow-through
+
+	focus = {
+		id = SPE_apprentices_on_the_clock
+		icon = GFX_focus_SPE_tough_work
+		x = 43
+		y = 3
+		cost = 4
+		prerequisite = { focus = SPE_write_the_maintenance_roster }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_manpower = 2400
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPE }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_tool_the_projection_lines
+		icon = GFX_focus_processing_units
+		x = 47
+		y = 4
+		cost = 4
+		prerequisite = { focus = SPE_automation_2 }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 15
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 30 producer = SPE }
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_furnish_the_minion_mess
+		icon = GFX_focus_SPE_biolabs
+		x = 30
+		y = 8
+		cost = 4
+		prerequisite = { focus = SPE_run_the_vats_in_shifts }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = { SPE_second_shift_facilities_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_manpower = 3500
+			army_experience = 8
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 220 producer = SPE }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_sentry_spares_by_rail
+		icon = GFX_focus_SPE_bots
+		x = 37
+		y = 9
+		cost = 5
+		prerequisite = { focus = SPE_armor_the_sentry_line }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		available = { SPE_second_shift_facilities_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SPE_sentry_repair_wagons
+			army_experience = 10
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPE }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_close_the_condensate_loop
+		icon = GFX_focus_automation_3
+		x = 43
+		y = 8
+		cost = 5
+		prerequisite = { focus = SPE_reclaim_factory_heat }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_to_variable = { var = SPE_pollution value = -7 }
+			clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			add_tech_bonus = { name = SPE_condensate_loop bonus = 0.40 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

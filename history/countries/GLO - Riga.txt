@@ -44,6 +44,7 @@ recruit_character = GLO_liz
 recruit_character = GLO_elza_dzintara
 recruit_character = GLO_maris_veja
 VAULT_register_starting_staff = yes
+VAULT_register_guest_advisors = yes
 
 add_ideas = {
 	limited_conscription

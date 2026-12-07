@@ -29,20 +29,40 @@ GOG_soviet_handover_open = {
 	SOV = { is_subject = no has_war = no has_capitulated = no }
 }
 
-GOG_founder_province_reachable = {
+GOG_zhytomyr_reachable = {
 	OR = {
-		$STATE$ = { is_owned_by = GOG is_controlled_by = GOG }
+		201 = { is_owned_by = GOG is_controlled_by = GOG }
 		AND = {
 			GOG_soviet_handover_open = yes
-			$STATE$ = { is_owned_by = SOV is_controlled_by = SOV }
+			201 = { is_owned_by = SOV is_controlled_by = SOV }
+		}
+	}
+}
+
+GOG_western_kyiv_reachable = {
+	OR = {
+		202 = { is_owned_by = GOG is_controlled_by = GOG }
+		AND = {
+			GOG_soviet_handover_open = yes
+			202 = { is_owned_by = SOV is_controlled_by = SOV }
+		}
+	}
+}
+
+GOG_cherkasy_reachable = {
+	OR = {
+		203 = { is_owned_by = GOG is_controlled_by = GOG }
+		AND = {
+			GOG_soviet_handover_open = yes
+			203 = { is_owned_by = SOV is_controlled_by = SOV }
 		}
 	}
 }
 
 GOG_founder_provinces_reachable = {
-	GOG_founder_province_reachable = { STATE = 201 }
-	GOG_founder_province_reachable = { STATE = 202 }
-	GOG_founder_province_reachable = { STATE = 203 }
+	GOG_zhytomyr_reachable = yes
+	GOG_western_kyiv_reachable = yes
+	GOG_cherkasy_reachable = yes
 }
 
 GOG_founder_provinces_held = {

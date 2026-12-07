@@ -35,10 +35,36 @@ VAULT_works_can_change_pledge = {
 	}
 }
 
-VAULT_works_role_is_filled = {
+VAULT_works_rail_is_filled = {
 	any_country = {
 		VAULT_works_is_active = yes
-		has_country_flag = $ROLE$
+		has_country_flag = VAULT_works_paid_subscription
+		has_country_flag = VAULT_works_rail_pledge
+	}
+}
+
+VAULT_works_workshop_is_filled = {
+	any_country = {
+		VAULT_works_is_active = yes
+		has_country_flag = VAULT_works_paid_subscription
+		has_country_flag = VAULT_works_workshop_pledge
+	}
+}
+
+VAULT_works_civic_is_filled = {
+	any_country = {
+		VAULT_works_is_active = yes
+		has_country_flag = VAULT_works_paid_subscription
+		has_country_flag = VAULT_works_civic_pledge
+	}
+}
+
+VAULT_works_has_unclaimed_stores = {
+	NOT = { has_country_flag = VAULT_works_stores_drawn }
+	OR = {
+		has_idea = VAULT_works_through_freight
+		has_idea = VAULT_works_common_tooling
+		has_idea = VAULT_works_joint_contracts
 	}
 }
 
@@ -48,14 +74,14 @@ VAULT_works_can_commission = {
 	NOT = { has_global_flag = VAULT_works_program_in_progress }
 	custom_trigger_tooltip = {
 		tooltip = VAULT_works_requires_rail_tt
-		VAULT_works_role_is_filled = { ROLE = VAULT_works_rail_pledge }
+		VAULT_works_rail_is_filled = yes
 	}
 	custom_trigger_tooltip = {
 		tooltip = VAULT_works_requires_workshop_tt
-		VAULT_works_role_is_filled = { ROLE = VAULT_works_workshop_pledge }
+		VAULT_works_workshop_is_filled = yes
 	}
 	custom_trigger_tooltip = {
 		tooltip = VAULT_works_requires_civic_tt
-		VAULT_works_role_is_filled = { ROLE = VAULT_works_civic_pledge }
+		VAULT_works_civic_is_filled = yes
 	}
 }

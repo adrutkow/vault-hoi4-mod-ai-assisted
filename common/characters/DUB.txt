@@ -1,4 +1,20 @@
 characters = {
+	DUB_tarzaned = {
+		name = DUB_tarzaned
+		portraits = {
+			civilian = { small = GFX_idea_DUB_tarzaned }
+			army = { small = GFX_idea_DUB_tarzaned }
+		}
+		advisor = {
+			slot = political_advisor
+			idea_token = DUB_tarzaned
+			cost = 100
+			allowed = { original_tag = DUB }
+			traits = { DUB_tarzaned_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
 	DUB_mira_kotel = {
 		name = DUB_mira_kotel
 		portraits = {

@@ -1,0 +1,277 @@
+add_namespace = vault_procurement
+
+country_event = {
+	id = vault_procurement.1
+	title = vault_procurement.1.t
+	desc = vault_procurement.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = {
+		OR = { tag = GOG tag = GLO }
+		has_global_flag = VAULT_forum_bonds_pending
+		NOT = { has_global_flag = VAULT_forum_bonds_signed }
+	}
+
+	option = {
+		name = vault_projects_decline
+		VAULT_decline_forum_bonds = yes
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = vault_procurement.1.a
+		trigger = { VAULT_forum_bonds_full_terms = yes }
+		if = {
+			limit = { VAULT_forum_bonds_full_terms = yes }
+			clr_global_flag = VAULT_forum_bonds_pending
+			set_global_flag = VAULT_forum_bonds_signed
+			GOG = {
+				add_political_power = -15
+				if = {
+					limit = { 198 = { infrastructure < 5 } }
+					198 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+				}
+				else = {
+					add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 }
+				}
+				add_timed_idea = { idea = VAULT_forum_transport_contracts days = 240 }
+			}
+			GLO = {
+				add_political_power = -15
+				subtract_from_variable = { var = GLO_trade_reserves value = 12 }
+				add_timed_idea = { idea = VAULT_forum_transport_contracts days = 240 }
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = GOG }
+			}
+			if = {
+				limit = { tag = GOG }
+				GLO = { country_event = { id = vault_procurement.4 } }
+			}
+			else_if = {
+				limit = { tag = GLO }
+				GOG = { country_event = { id = vault_procurement.4 } }
+			}
+		}
+		else = {
+			VAULT_decline_forum_bonds = yes
+			country_event = { id = vault_projects.91 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = vault_procurement.1.b
+		trigger = { VAULT_forum_bonds_limited_terms = yes }
+		if = {
+			limit = { VAULT_forum_bonds_limited_terms = yes }
+			clr_global_flag = VAULT_forum_bonds_pending
+			set_global_flag = VAULT_forum_bonds_signed
+			GOG = {
+				add_political_power = -10
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = GLO }
+				add_tech_bonus = { name = VAULT_forum_road_survey bonus = 0.40 uses = 1 category = industry }
+			}
+			GLO = {
+				add_political_power = -10
+				add_tech_bonus = { name = VAULT_forum_road_survey bonus = 0.40 uses = 1 category = industry }
+			}
+			if = {
+				limit = { tag = GOG }
+				GLO = { country_event = { id = vault_procurement.5 } }
+			}
+			else_if = {
+				limit = { tag = GLO }
+				GOG = { country_event = { id = vault_procurement.5 } }
+			}
+		}
+		else = {
+			VAULT_decline_forum_bonds = yes
+			country_event = { id = vault_projects.91 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = vault_procurement.2
+	title = vault_procurement.2.t
+	desc = vault_procurement.2.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = {
+		OR = { tag = SPE tag = SAL }
+		has_global_flag = VAULT_projection_vans_pending
+		NOT = { has_global_flag = VAULT_projection_vans_signed }
+	}
+
+	option = {
+		name = vault_projects_decline
+		VAULT_decline_projection_vans = yes
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = vault_procurement.2.a
+		trigger = { VAULT_projection_vans_full_terms = yes }
+		if = {
+			limit = { VAULT_projection_vans_full_terms = yes }
+			clr_global_flag = VAULT_projection_vans_pending
+			set_global_flag = VAULT_projection_vans_signed
+			SPE = {
+				add_political_power = -15
+				add_timed_idea = { idea = SPE_projection_van_orders days = 180 }
+				add_to_variable = { var = SPE_pollution value = 6 }
+				clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			}
+			SAL = {
+				add_political_power = -15
+				add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 100 producer = SPE }
+				add_to_variable = { var = SAL_cultural_reach value = 10 }
+				clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			}
+			if = {
+				limit = { tag = SPE }
+				SAL = { country_event = { id = vault_procurement.4 } }
+			}
+			else_if = {
+				limit = { tag = SAL }
+				SPE = { country_event = { id = vault_procurement.4 } }
+			}
+		}
+		else = {
+			VAULT_decline_projection_vans = yes
+			country_event = { id = vault_projects.91 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = vault_procurement.2.b
+		trigger = { VAULT_projection_vans_limited_terms = yes }
+		if = {
+			limit = { VAULT_projection_vans_limited_terms = yes }
+			clr_global_flag = VAULT_projection_vans_pending
+			set_global_flag = VAULT_projection_vans_signed
+			SPE = {
+				add_political_power = -10
+				add_tech_bonus = { name = VAULT_projection_van_drawings bonus = 0.40 uses = 1 category = industry }
+			}
+			SAL = {
+				add_political_power = -10
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPE }
+				add_tech_bonus = { name = VAULT_projection_van_drawings bonus = 0.40 uses = 1 category = industry }
+			}
+			if = {
+				limit = { tag = SPE }
+				SAL = { country_event = { id = vault_procurement.5 } }
+			}
+			else_if = {
+				limit = { tag = SAL }
+				SPE = { country_event = { id = vault_procurement.5 } }
+			}
+		}
+		else = {
+			VAULT_decline_projection_vans = yes
+			country_event = { id = vault_projects.91 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = vault_procurement.3
+	title = vault_procurement.3.t
+	desc = vault_procurement.3.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = {
+		OR = { tag = DUB tag = SLA }
+		has_global_flag = VAULT_meowl_rations_pending
+		NOT = { has_global_flag = VAULT_meowl_rations_signed }
+	}
+
+	option = {
+		name = vault_projects_decline
+		VAULT_decline_meowl_rations = yes
+		ai_chance = { base = 1 }
+	}
+
+	option = {
+		name = vault_procurement.3.a
+		trigger = { VAULT_meowl_rations_full_terms = yes }
+		if = {
+			limit = { VAULT_meowl_rations_full_terms = yes }
+			clr_global_flag = VAULT_meowl_rations_pending
+			set_global_flag = VAULT_meowl_rations_signed
+			DUB = {
+				add_political_power = -15
+				add_timed_idea = { idea = VAULT_meowl_field_ration days = 240 }
+			}
+			SLA = {
+				add_political_power = -15
+				add_timed_idea = { idea = VAULT_meowl_field_ration days = 240 }
+			}
+			if = {
+				limit = { tag = DUB }
+				SLA = { country_event = { id = vault_procurement.4 } }
+			}
+			else_if = {
+				limit = { tag = SLA }
+				DUB = { country_event = { id = vault_procurement.4 } }
+			}
+		}
+		else = {
+			VAULT_decline_meowl_rations = yes
+			country_event = { id = vault_projects.91 }
+		}
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = vault_procurement.3.b
+		trigger = { VAULT_meowl_rations_limited_terms = yes }
+		if = {
+			limit = { VAULT_meowl_rations_limited_terms = yes }
+			clr_global_flag = VAULT_meowl_rations_pending
+			set_global_flag = VAULT_meowl_rations_signed
+			DUB = {
+				add_political_power = -10
+				add_stability = 0.025
+				army_experience = 10
+			}
+			SLA = {
+				add_political_power = -10
+				add_stability = 0.025
+				army_experience = 10
+			}
+			if = {
+				limit = { tag = DUB }
+				SLA = { country_event = { id = vault_procurement.5 } }
+			}
+			else_if = {
+				limit = { tag = SLA }
+				DUB = { country_event = { id = vault_procurement.5 } }
+			}
+		}
+		else = {
+			VAULT_decline_meowl_rations = yes
+			country_event = { id = vault_projects.91 }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = vault_procurement.4
+	title = vault_procurement.4.t
+	desc = vault_procurement.4.d
+	is_triggered_only = yes
+	option = { name = vault_procurement_received }
+}
+
+country_event = {
+	id = vault_procurement.5
+	title = vault_procurement.5.t
+	desc = vault_procurement.5.d
+	is_triggered_only = yes
+	option = { name = vault_procurement_received }
+}

@@ -59,7 +59,7 @@ characters = {
 			idea_token = panos
 			allowed = { original_tag = SLA }
 			ledger = army
-			traits = { army_infantry_2 }
+			traits = { army_infantry_3 }
 		}
 		corps_commander = {
 			traits = { trait_mountaineer hill_fighter }

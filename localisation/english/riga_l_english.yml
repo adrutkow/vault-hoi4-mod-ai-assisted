@@ -497,3 +497,7 @@
  GLO_reserves_14_tt:0 "At least §Y14 trade reserves§!"
  GLO_book_quayside_coal:0 "Book a Quayside Fuel Cargo"
  GLO_book_quayside_coal_desc:0 "Spend 14 trade reserves to bring in 8 coal and 4 steel for 90 days. The shipment occupies the booking slot used by the other port cargoes."
+
+ GLO_jollibee:0 "Jollibee"
+ GLO_jollibee_desc:0 "Jollibee keeps the harbor canteens open and organizes meal deliveries for troops on the move."
+ GLO_jollibee_trait:0 "Canteen Organizer"

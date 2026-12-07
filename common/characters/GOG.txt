@@ -109,6 +109,7 @@ characters = {
 			idea_token = GOG_tertia_nerva
 			cost = 90
 			allowed = { original_tag = GOG }
+			available = { has_completed_focus = GOG_open_the_public_granaries }
 			traits = { GOG_keeper_of_the_granaries }
 			ai_will_do = { factor = 1 }
 		}
@@ -125,7 +126,10 @@ characters = {
 			idea_token = GOG_junia_maris
 			cost = 100
 			allowed = { original_tag = GOG }
-			available = { GOG_has_odessa_port = yes }
+			available = {
+				has_completed_focus = GOG_sound_the_odessa_approaches
+				GOG_has_odessa_port = yes
+			}
 			traits = { GOG_harbormaster_of_odessa }
 			ai_will_do = { factor = 1 }
 		}

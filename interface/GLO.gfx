@@ -1,5 +1,9 @@
 spriteTypes = {
 	spriteType = {
+		name = GFX_idea_GLO_jollibee
+		texturefile = "gfx/interface/GLO/idea_GLO_jollibee.dds"
+	}
+	spriteType = {
 		name = GFX_GLO_youssef
 		texturefile = "gfx/leaders/GLO/portrait_GLO_youssef.dds"
 	}

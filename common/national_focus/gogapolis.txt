@@ -8,9 +8,12 @@ focus_tree = {
 		}
 	}
 	default = no
-	initial_show_position = { focus = GOG_muster_the_guard }
+	initial_show_position = { focus = GOG_a_city_appears }
+	continuous_focus_position = { x = 70 y = 1220 }
 	shortcut = { name = GOG_jump_founding target = GOG_a_city_appears }
 	shortcut = { name = GOG_jump_industry target = GOG_pave_the_first_road }
+	shortcut = { name = GOG_jump_guard target = GOG_muster_the_guard }
+	shortcut = { name = GOG_jump_post target = GOG_envoys_with_maps }
 	shortcut = { name = GOG_jump_joint_projects target = GOG_allus_marks_the_winter_mile }
 	shortcut = { name = GOG_jump_coast target = GOG_allus_at_the_black_sea }
 	shortcut = { name = GOG_jump_politics target = GOG_convene_the_forum }
@@ -20,7 +23,7 @@ focus_tree = {
 		icon = GFX_goal_generic_political_pressure
 		x = 10
 		y = 0
-		cost = 0.1
+		cost = 0.2
 		completion_reward = {
 			add_political_power = 25
 		}
@@ -31,7 +34,7 @@ focus_tree = {
 		icon = GFX_goal_generic_demand_territory
 		x = 7
 		y = 1
-		cost = 0.1
+		cost = 0.2
 		prerequisite = { focus = GOG_a_city_appears }
 		mutually_exclusive = { focus = GOG_rome_wasnt_built_in_a_day }
 		cancel_if_invalid = yes
@@ -98,7 +101,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = GOG_rome_wasnt_built_in_a_day }
 		cancel_if_invalid = yes
-		available = { GOG_founder_province_reachable = { STATE = 201 } }
+		available = { GOG_zhytomyr_reachable = yes }
 		completion_reward = {
 			if = {
 				limit = { NOT = { owns_state = 201 } }
@@ -119,7 +122,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = GOG_the_road_to_zhytomyr }
 		cancel_if_invalid = yes
-		available = { GOG_founder_province_reachable = { STATE = 202 } }
+		available = { GOG_western_kyiv_reachable = yes }
 		completion_reward = {
 			if = {
 				limit = { NOT = { owns_state = 202 } }
@@ -141,7 +144,7 @@ focus_tree = {
 		cost = 5
 		prerequisite = { focus = GOG_welcome_kyiv }
 		cancel_if_invalid = yes
-		available = { GOG_founder_province_reachable = { STATE = 203 } }
+		available = { GOG_cherkasy_reachable = yes }
 		completion_reward = {
 			if = {
 				limit = { NOT = { owns_state = 203 } }
@@ -234,7 +237,6 @@ focus_tree = {
 				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 			}
 			add_stability = 0.02
-			recruit_character = GOG_tertia_nerva
 			custom_effect_tooltip = GOG_unlock_tertia_tt
 		}
 		ai_will_do = { factor = 4 }
@@ -631,7 +633,6 @@ focus_tree = {
 		available = { GOG_has_odessa_port = yes }
 		cancel_if_invalid = yes
 		completion_reward = {
-			recruit_character = GOG_junia_maris
 			custom_effect_tooltip = GOG_unlock_junia_tt
 			navy_experience = 15
 			add_tech_bonus = { name = GOG_sound_the_odessa_approaches bonus = 0.5 uses = 1 category = naval_equipment }
@@ -718,8 +719,8 @@ focus_tree = {
 	focus = {
 		id = GOG_convene_the_forum
 		icon = GFX_focus_GOG_forum_budget
-		x = 33
-		y = 0
+		x = 8
+		y = 8
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
@@ -731,8 +732,8 @@ focus_tree = {
 	focus = {
 		id = GOG_first_crown_of_the_forum
 		icon = GFX_goal_generic_national_unity
-		x = 27
-		y = 1
+		x = 2
+		y = 9
 		cost = 5
 		prerequisite = { focus = GOG_convene_the_forum }
 		mutually_exclusive = { focus = GOG_publish_the_civic_rolls focus = GOG_arm_the_legate focus = GOG_constitute_the_guilds }
@@ -753,8 +754,8 @@ focus_tree = {
 	focus = {
 		id = GOG_goga_keeps_the_ledger
 		icon = GFX_focus_GOG_forum_budget
-		x = 27
-		y = 2
+		x = 2
+		y = 10
 		cost = 5
 		prerequisite = { focus = GOG_first_crown_of_the_forum }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -772,8 +773,8 @@ focus_tree = {
 	focus = {
 		id = GOG_goga_walks_the_mile
 		icon = GFX_goal_generic_army_doctrines
-		x = 27
-		y = 3
+		x = 2
+		y = 11
 		cost = 5
 		prerequisite = { focus = GOG_goga_keeps_the_ledger }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -792,8 +793,8 @@ focus_tree = {
 	focus = {
 		id = GOG_publish_the_civic_rolls
 		icon = GFX_goal_generic_national_unity
-		x = 31
-		y = 1
+		x = 6
+		y = 9
 		cost = 5
 		prerequisite = { focus = GOG_convene_the_forum }
 		mutually_exclusive = { focus = GOG_first_crown_of_the_forum focus = GOG_arm_the_legate focus = GOG_constitute_the_guilds }
@@ -818,8 +819,8 @@ focus_tree = {
 	focus = {
 		id = GOG_elected_road_commissions
 		icon = GFX_focus_generic_railroad
-		x = 31
-		y = 2
+		x = 6
+		y = 10
 		cost = 5
 		prerequisite = { focus = GOG_publish_the_civic_rolls }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -841,8 +842,8 @@ focus_tree = {
 	focus = {
 		id = GOG_arm_the_legate
 		icon = GFX_focus_generic_military_dictatorship
-		x = 35
-		y = 1
+		x = 10
+		y = 9
 		cost = 5
 		prerequisite = { focus = GOG_convene_the_forum }
 		mutually_exclusive = { focus = GOG_first_crown_of_the_forum focus = GOG_publish_the_civic_rolls focus = GOG_constitute_the_guilds }
@@ -867,8 +868,8 @@ focus_tree = {
 	focus = {
 		id = GOG_assign_the_marching_camps
 		icon = GFX_goal_generic_army_doctrines
-		x = 35
-		y = 2
+		x = 10
+		y = 10
 		cost = 5
 		prerequisite = { focus = GOG_arm_the_legate }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -886,8 +887,8 @@ focus_tree = {
 	focus = {
 		id = GOG_constitute_the_guilds
 		icon = GFX_goal_generic_political_pressure
-		x = 39
-		y = 1
+		x = 14
+		y = 9
 		cost = 5
 		prerequisite = { focus = GOG_convene_the_forum }
 		mutually_exclusive = { focus = GOG_first_crown_of_the_forum focus = GOG_publish_the_civic_rolls focus = GOG_arm_the_legate }
@@ -912,8 +913,8 @@ focus_tree = {
 	focus = {
 		id = GOG_shared_tools_register
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 39
-		y = 2
+		x = 14
+		y = 10
 		cost = 5
 		prerequisite = { focus = GOG_constitute_the_guilds }
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1031,5 +1032,126 @@ focus_tree = {
 			custom_effect_tooltip = VAULT_bridge_catalogue_unlock_tt
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# Domestic and trade follow-through
+
+	focus = {
+		id = GOG_put_bread_on_the_road
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 1
+		y = 4
+		cost = 4
+		prerequisite = { focus = GOG_lay_the_mill_sidings }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { VAULT_post_southern_depot_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_timed_idea = { idea = GOG_granary_rations days = 180 }
+			add_manpower = 1200
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_a_clerk_for_every_district
+		icon = GFX_focus_GOG_forum_budget
+		x = 8
+		y = 4
+		cost = 4
+		prerequisite = { focus = GOG_return_the_census_rolls }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { GOG_founder_provinces_held = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_manpower = 2200
+			add_stability = 0.025
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_set_the_provincial_milestones
+		icon = GFX_goal_generic_construct_infrastructure
+		x = 13
+		y = 6
+		cost = 4
+		prerequisite = { focus = GOG_link_the_provincial_post }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { owns_state = 201 controls_state = 201 }
+		cancel_if_invalid = yes
+		completion_reward = {
+			201 = { add_building_construction = { type = infrastructure level = 1 instant_build = yes } }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = GOG }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = GOG }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_billet_the_reserve_legion
+		icon = GFX_goal_generic_allies_build_infantry
+		x = 13
+		y = 7
+		cost = 5
+		prerequisite = { focus = GOG_engineers_of_the_second_legion }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_manpower = 2100
+			army_experience = 12
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = GOG }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_allus_prices_the_roadworks
+		icon = GFX_focus_GOG_forum_budget
+		x = 26
+		y = 3
+		cost = 4
+		prerequisite = { focus = GOG_allus_relay_register }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_political_power = 15
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = GOG }
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_light_the_harbour_towers
+		icon = GFX_goal_generic_radar
+		x = 17
+		y = 10
+		cost = 4
+		prerequisite = { focus = GOG_sound_the_odessa_approaches }
+		search_filters = { FOCUS_FILTER_NAVY_XP }
+		available = { GOG_has_odessa_port = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			192 = { add_building_construction = { type = radar_station level = 1 instant_build = yes } }
+			navy_experience = 10
+			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = GOG }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_hear_the_ward_tribunes
+		icon = GFX_focus_GOG_forum_budget
+		x = 8
+		y = 12
+		cost = 5
+		prerequisite = { focus = GOG_goga_walks_the_mile focus = GOG_elected_road_commissions focus = GOG_assign_the_marching_camps focus = GOG_shared_tools_register }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { has_capitulated = no }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GOG_ward_tribunes
+			add_political_power = 25
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

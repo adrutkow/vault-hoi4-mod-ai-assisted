@@ -28,7 +28,7 @@
  GOG_postmasters_school_staff:0 "The Postmasters’ School"
  GOG_postmasters_school_staff_desc:0 "Allus is teaching the next intake of postmasters to maintain the roads, replace missing waybills, and keep every part of a route open."
  vault_post.1.t:0 "A Route for the North–South Post"
- vault_post.1.d:0 "[event_target:VAULT_post_proposer.GetNameDefCap] proposes a joint dispatch office. We can reserve carriages for freight or lend a season’s worth of manuals and books. Either agreement commits 15 Political Power from each government."
+ vault_post.1.d:0 "Gogapolis and Antonland are considering a joint dispatch office. We can reserve carriages for freight or lend a season’s worth of manuals and books. Either agreement commits 15 Political Power from each government."
  vault_post.1.a:0 "Reserve freight space on the return journey."
  vault_post.1.b:0 "Send manuals and books."
  vault_post.1.c:0 "We can run our own post."

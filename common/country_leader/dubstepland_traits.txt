@@ -1,4 +1,11 @@
 leader_traits = {
+	DUB_tarzaned_trait = {
+		random = no
+		sprite = 13
+		planning_speed = 0.08
+		army_morale_factor = 0.04
+	}
+
 	DUB_field_wireless_officer = {
 		random = no
 		sprite = 13

@@ -1,4 +1,11 @@
 leader_traits = {
+	GLO_jollibee_trait = {
+		random = no
+		sprite = 13
+		stability_factor = 0.03
+		supply_consumption_factor = -0.04
+	}
+
 	GLO_keeper_of_the_ledger = {
 		random = no
 		sprite = 13

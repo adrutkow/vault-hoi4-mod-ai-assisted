@@ -9,5 +9,24 @@ VAULT_post_sign_charter = {
 		add_political_power = -15
 		add_opinion_modifier = { target = SAL modifier = medium_increase }
 	}
-	event_target:VAULT_post_proposer = { country_event = { id = vault_post.2 } }
+	if = {
+		limit = { tag = SAL }
+		GOG = { country_event = { id = vault_post.2 } }
+	}
+	else = { SAL = { country_event = { id = vault_post.2 } } }
+}
+
+VAULT_post_decline_charter = {
+	if = {
+		limit = { has_global_flag = VAULT_post_charter_pending }
+		clr_global_flag = VAULT_post_charter_pending
+		if = {
+			limit = { tag = SAL country_exists = GOG }
+			GOG = { country_event = { id = vault_post.3 } }
+		}
+		else_if = {
+			limit = { tag = GOG country_exists = SAL }
+			SAL = { country_event = { id = vault_post.3 } }
+		}
+	}
 }

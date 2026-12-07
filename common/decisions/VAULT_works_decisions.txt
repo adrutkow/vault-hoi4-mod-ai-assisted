@@ -2,6 +2,7 @@ VAULT_works_category = {
 	VAULT_works_join = {
 		icon = generic_political_discourse
 		cost = 20
+		fire_only_once = no
 		visible = { NOT = { has_country_flag = VAULT_works_member } }
 		available = {
 			has_capitulated = no
@@ -18,57 +19,79 @@ VAULT_works_category = {
 	VAULT_works_assign_rail = {
 		icon = generic_industry
 		cost = 0
+		fire_only_once = no
 		visible = { has_country_flag = VAULT_works_member }
 		available = {
 			VAULT_works_can_change_pledge = yes
 			NOT = { has_country_flag = VAULT_works_rail_pledge }
 		}
-		complete_effect = { VAULT_works_assign_role = { ROLE = VAULT_works_rail_pledge } }
+		complete_effect = {
+			if = {
+				limit = { VAULT_works_can_change_pledge = yes }
+				VAULT_works_register_pledge = yes
+				set_country_flag = VAULT_works_rail_pledge
+			}
+		}
 		ai_will_do = {
 			factor = 4
 			modifier = { factor = 0 has_country_flag = VAULT_works_paid_subscription }
 			modifier = { factor = 0 has_political_power < 35 }
-			modifier = { factor = 0 VAULT_works_role_is_filled = { ROLE = VAULT_works_rail_pledge } }
+			modifier = { factor = 0 VAULT_works_rail_is_filled = yes }
 		}
 	}
 
 	VAULT_works_assign_workshop = {
 		icon = generic_industry
 		cost = 0
+		fire_only_once = no
 		visible = { has_country_flag = VAULT_works_member }
 		available = {
 			VAULT_works_can_change_pledge = yes
 			NOT = { has_country_flag = VAULT_works_workshop_pledge }
 		}
-		complete_effect = { VAULT_works_assign_role = { ROLE = VAULT_works_workshop_pledge } }
+		complete_effect = {
+			if = {
+				limit = { VAULT_works_can_change_pledge = yes }
+				VAULT_works_register_pledge = yes
+				set_country_flag = VAULT_works_workshop_pledge
+			}
+		}
 		ai_will_do = {
 			factor = 4
 			modifier = { factor = 0 has_country_flag = VAULT_works_paid_subscription }
 			modifier = { factor = 0 has_political_power < 35 }
-			modifier = { factor = 0 VAULT_works_role_is_filled = { ROLE = VAULT_works_workshop_pledge } }
+			modifier = { factor = 0 VAULT_works_workshop_is_filled = yes }
 		}
 	}
 
 	VAULT_works_assign_civic = {
 		icon = generic_industry
 		cost = 0
+		fire_only_once = no
 		visible = { has_country_flag = VAULT_works_member }
 		available = {
 			VAULT_works_can_change_pledge = yes
 			NOT = { has_country_flag = VAULT_works_civic_pledge }
 		}
-		complete_effect = { VAULT_works_assign_role = { ROLE = VAULT_works_civic_pledge } }
+		complete_effect = {
+			if = {
+				limit = { VAULT_works_can_change_pledge = yes }
+				VAULT_works_register_pledge = yes
+				set_country_flag = VAULT_works_civic_pledge
+			}
+		}
 		ai_will_do = {
 			factor = 4
 			modifier = { factor = 0 has_country_flag = VAULT_works_paid_subscription }
 			modifier = { factor = 0 has_political_power < 35 }
-			modifier = { factor = 0 VAULT_works_role_is_filled = { ROLE = VAULT_works_civic_pledge } }
+			modifier = { factor = 0 VAULT_works_civic_is_filled = yes }
 		}
 	}
 
 	VAULT_works_commission = {
 		icon = generic_industry
 		cost = 0
+		fire_only_once = no
 		visible = { has_country_flag = VAULT_works_member }
 		available = { VAULT_works_can_commission = yes }
 		complete_effect = {
@@ -83,30 +106,32 @@ VAULT_works_category = {
 	VAULT_works_draw_on_joint_stores = {
 		icon = generic_industry
 		cost = 15
-		visible = {
-			OR = {
-				has_idea = VAULT_works_through_freight
-				has_idea = VAULT_works_common_tooling
-				has_idea = VAULT_works_joint_contracts
-			}
-			NOT = { has_country_flag = VAULT_works_stores_drawn }
-		}
+		fire_only_once = no
+		visible = { VAULT_works_has_unclaimed_stores = yes }
 		available = { VAULT_works_is_active = yes }
 		complete_effect = {
-			set_country_flag = VAULT_works_stores_drawn
 			if = {
-				limit = { has_idea = VAULT_works_through_freight }
-				add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 }
-				add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 80 }
+				limit = {
+					VAULT_works_is_active = yes
+					VAULT_works_has_unclaimed_stores = yes
+				}
+				set_country_flag = VAULT_works_stores_drawn
+				if = {
+					limit = { has_idea = VAULT_works_through_freight }
+					add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 }
+					add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 80 }
+				}
+				else_if = {
+					limit = { has_idea = VAULT_works_common_tooling }
+					add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 250 }
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 }
+				}
+				else = {
+					add_offsite_building = { type = industrial_complex level = 1 }
+				}
 			}
-			else_if = {
-				limit = { has_idea = VAULT_works_common_tooling }
-				add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 250 }
-				add_equipment_to_stockpile = { type = support_equipment_1 amount = 100 }
-			}
-			else_if = {
-				limit = { has_idea = VAULT_works_joint_contracts }
-				add_offsite_building = { type = industrial_complex level = 1 }
+			else = {
+				add_political_power = 15
 			}
 		}
 		ai_will_do = {
@@ -118,6 +143,7 @@ VAULT_works_category = {
 	VAULT_works_withdraw = {
 		icon = generic_political_discourse
 		cost = 0
+		fire_only_once = no
 		visible = { has_country_flag = VAULT_works_member }
 		complete_effect = {
 			clr_country_flag = VAULT_works_member

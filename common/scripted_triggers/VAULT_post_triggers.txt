@@ -9,7 +9,9 @@ VAULT_post_route_open = {
 	country_exists = GOG
 	SAL = {
 		SAL_cultural_network_open = yes
-		VAULT_can_work_with = { PARTNER = GOG }
+		NOT = { has_war_with = GOG }
+		NOT = { is_embargoing = GOG }
+		NOT = { is_embargoed_by = GOG }
 	}
 	GOG = { VAULT_post_southern_depot_open = yes }
 }
@@ -17,4 +19,19 @@ VAULT_post_route_open = {
 VAULT_post_can_fund_exchange = {
 	SAL = { NOT = { has_political_power < 15 } }
 	GOG = { NOT = { has_political_power < 15 } }
+}
+
+VAULT_post_can_propose_charter = {
+	VAULT_post_route_open = yes
+	VAULT_post_can_fund_exchange = yes
+	NOT = { has_global_flag = VAULT_post_charter_signed }
+	NOT = { has_global_flag = VAULT_post_charter_pending }
+	NOT = { has_global_flag = VAULT_post_proposals_in_recess }
+}
+
+VAULT_post_can_sign_charter = {
+	VAULT_post_route_open = yes
+	VAULT_post_can_fund_exchange = yes
+	has_global_flag = VAULT_post_charter_pending
+	NOT = { has_global_flag = VAULT_post_charter_signed }
 }

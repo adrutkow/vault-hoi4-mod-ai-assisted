@@ -2,6 +2,7 @@ VAULT_joint_projects_category = {
 	VAULT_offer_parts_catalogue = {
 		icon = generic_industry
 		cost = 0
+		fire_only_once = no
 		visible = {
 			OR = {
 				AND = { tag = SPE has_completed_focus = SPE_stamp_the_replacement_parts }
@@ -9,33 +10,43 @@ VAULT_joint_projects_category = {
 			}
 			NOT = { has_global_flag = VAULT_parts_catalogue_signed }
 		}
-		available = {
-			VAULT_parts_catalogue_ready = yes
-			VAULT_joint_proposals_open = { SIGNED = VAULT_parts_catalogue_signed PENDING = VAULT_parts_catalogue_pending RECESS = VAULT_parts_catalogue_recess }
-			VAULT_joint_project_affordable = { FIRST = SPE SECOND = GLO COST = 10 }
-		}
+		available = { VAULT_can_offer_parts_catalogue = yes }
 		complete_effect = {
 			custom_effect_tooltip = VAULT_joint_project_send_tt
-			if = {
-				limit = {
-					VAULT_parts_catalogue_ready = yes
-					VAULT_joint_proposals_open = { SIGNED = VAULT_parts_catalogue_signed PENDING = VAULT_parts_catalogue_pending RECESS = VAULT_parts_catalogue_recess }
-					VAULT_joint_project_affordable = { FIRST = SPE SECOND = GLO COST = 10 }
+			hidden_effect = {
+				if = {
+					limit = { VAULT_can_offer_parts_catalogue = yes }
+					set_global_flag = { flag = VAULT_parts_catalogue_pending value = 1 days = 21 }
+					set_global_flag = { flag = VAULT_parts_catalogue_recess value = 1 days = 90 }
+					if = {
+						limit = { tag = SPE }
+						GLO = { country_event = { id = vault_projects.1 hours = 1 } }
+					}
+					else_if = {
+						limit = { tag = GLO }
+						SPE = { country_event = { id = vault_projects.1 hours = 1 } }
+					}
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = vault_projects.90 }
+					}
 				}
-				hidden_effect = {
-					VAULT_send_joint_project_offer = { FIRST = SPE SECOND = GLO PENDING = VAULT_parts_catalogue_pending RECESS = VAULT_parts_catalogue_recess OFFER = vault_projects.1 }
-				}
+				else = { country_event = { id = vault_projects.91 } }
 			}
 		}
 		ai_will_do = {
 			factor = 3
-			modifier = { factor = 0 has_political_power < 45 }
+			modifier = {
+				factor = 0
+				has_political_power < 45
+			}
 		}
 	}
 
 	VAULT_offer_crate_exchange = {
 		icon = generic_industry
 		cost = 0
+		fire_only_once = no
 		visible = {
 			OR = {
 				AND = { tag = BIT has_completed_focus = BIT_sort_scrap_by_scent }
@@ -43,33 +54,43 @@ VAULT_joint_projects_category = {
 			}
 			NOT = { has_global_flag = VAULT_crate_exchange_signed }
 		}
-		available = {
-			VAULT_crate_exchange_ready = yes
-			VAULT_joint_proposals_open = { SIGNED = VAULT_crate_exchange_signed PENDING = VAULT_crate_exchange_pending RECESS = VAULT_crate_exchange_recess }
-			VAULT_joint_project_affordable = { FIRST = BIT SECOND = DUB COST = 10 }
-		}
+		available = { VAULT_can_offer_crate_exchange = yes }
 		complete_effect = {
 			custom_effect_tooltip = VAULT_joint_project_send_tt
-			if = {
-				limit = {
-					VAULT_crate_exchange_ready = yes
-					VAULT_joint_proposals_open = { SIGNED = VAULT_crate_exchange_signed PENDING = VAULT_crate_exchange_pending RECESS = VAULT_crate_exchange_recess }
-					VAULT_joint_project_affordable = { FIRST = BIT SECOND = DUB COST = 10 }
+			hidden_effect = {
+				if = {
+					limit = { VAULT_can_offer_crate_exchange = yes }
+					set_global_flag = { flag = VAULT_crate_exchange_pending value = 1 days = 21 }
+					set_global_flag = { flag = VAULT_crate_exchange_recess value = 1 days = 90 }
+					if = {
+						limit = { tag = BIT }
+						DUB = { country_event = { id = vault_projects.2 hours = 1 } }
+					}
+					else_if = {
+						limit = { tag = DUB }
+						BIT = { country_event = { id = vault_projects.2 hours = 1 } }
+					}
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = vault_projects.90 }
+					}
 				}
-				hidden_effect = {
-					VAULT_send_joint_project_offer = { FIRST = BIT SECOND = DUB PENDING = VAULT_crate_exchange_pending RECESS = VAULT_crate_exchange_recess OFFER = vault_projects.2 }
-				}
+				else = { country_event = { id = vault_projects.91 } }
 			}
 		}
 		ai_will_do = {
 			factor = 3
-			modifier = { factor = 0 has_political_power < 45 }
+			modifier = {
+				factor = 0
+				has_political_power < 45
+			}
 		}
 	}
 
 	VAULT_offer_lantern_exchange = {
 		icon = generic_industry
 		cost = 0
+		fire_only_once = no
 		visible = {
 			OR = {
 				AND = { tag = GOG has_completed_focus = GOG_allus_marks_the_winter_mile }
@@ -77,33 +98,43 @@ VAULT_joint_projects_category = {
 			}
 			NOT = { has_global_flag = VAULT_lantern_exchange_signed }
 		}
-		available = {
-			VAULT_lantern_exchange_ready = yes
-			VAULT_joint_proposals_open = { SIGNED = VAULT_lantern_exchange_signed PENDING = VAULT_lantern_exchange_pending RECESS = VAULT_lantern_exchange_recess }
-			VAULT_joint_project_affordable = { FIRST = GOG SECOND = SPO COST = 10 }
-		}
+		available = { VAULT_can_offer_lantern_exchange = yes }
 		complete_effect = {
 			custom_effect_tooltip = VAULT_joint_project_send_tt
-			if = {
-				limit = {
-					VAULT_lantern_exchange_ready = yes
-					VAULT_joint_proposals_open = { SIGNED = VAULT_lantern_exchange_signed PENDING = VAULT_lantern_exchange_pending RECESS = VAULT_lantern_exchange_recess }
-					VAULT_joint_project_affordable = { FIRST = GOG SECOND = SPO COST = 10 }
+			hidden_effect = {
+				if = {
+					limit = { VAULT_can_offer_lantern_exchange = yes }
+					set_global_flag = { flag = VAULT_lantern_exchange_pending value = 1 days = 21 }
+					set_global_flag = { flag = VAULT_lantern_exchange_recess value = 1 days = 90 }
+					if = {
+						limit = { tag = GOG }
+						SPO = { country_event = { id = vault_projects.3 hours = 1 } }
+					}
+					else_if = {
+						limit = { tag = SPO }
+						GOG = { country_event = { id = vault_projects.3 hours = 1 } }
+					}
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = vault_projects.90 }
+					}
 				}
-				hidden_effect = {
-					VAULT_send_joint_project_offer = { FIRST = GOG SECOND = SPO PENDING = VAULT_lantern_exchange_pending RECESS = VAULT_lantern_exchange_recess OFFER = vault_projects.3 }
-				}
+				else = { country_event = { id = vault_projects.91 } }
 			}
 		}
 		ai_will_do = {
 			factor = 3
-			modifier = { factor = 0 has_political_power < 45 }
+			modifier = {
+				factor = 0
+				has_political_power < 45
+			}
 		}
 	}
 
 	VAULT_offer_canteen_circuit = {
 		icon = generic_political_discourse
 		cost = 0
+		fire_only_once = no
 		visible = {
 			OR = {
 				AND = { tag = SLA has_completed_focus = SLA_serving_windows_at_the_quays }
@@ -111,33 +142,43 @@ VAULT_joint_projects_category = {
 			}
 			NOT = { has_global_flag = VAULT_canteen_circuit_signed }
 		}
-		available = {
-			VAULT_canteen_circuit_ready = yes
-			VAULT_joint_proposals_open = { SIGNED = VAULT_canteen_circuit_signed PENDING = VAULT_canteen_circuit_pending RECESS = VAULT_canteen_circuit_recess }
-			VAULT_joint_project_affordable = { FIRST = SLA SECOND = SAL COST = 10 }
-		}
+		available = { VAULT_can_offer_canteen_circuit = yes }
 		complete_effect = {
 			custom_effect_tooltip = VAULT_joint_project_send_tt
-			if = {
-				limit = {
-					VAULT_canteen_circuit_ready = yes
-					VAULT_joint_proposals_open = { SIGNED = VAULT_canteen_circuit_signed PENDING = VAULT_canteen_circuit_pending RECESS = VAULT_canteen_circuit_recess }
-					VAULT_joint_project_affordable = { FIRST = SLA SECOND = SAL COST = 10 }
+			hidden_effect = {
+				if = {
+					limit = { VAULT_can_offer_canteen_circuit = yes }
+					set_global_flag = { flag = VAULT_canteen_circuit_pending value = 1 days = 21 }
+					set_global_flag = { flag = VAULT_canteen_circuit_recess value = 1 days = 90 }
+					if = {
+						limit = { tag = SLA }
+						SAL = { country_event = { id = vault_projects.4 hours = 1 } }
+					}
+					else_if = {
+						limit = { tag = SAL }
+						SLA = { country_event = { id = vault_projects.4 hours = 1 } }
+					}
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = vault_projects.90 }
+					}
 				}
-				hidden_effect = {
-					VAULT_send_joint_project_offer = { FIRST = SLA SECOND = SAL PENDING = VAULT_canteen_circuit_pending RECESS = VAULT_canteen_circuit_recess OFFER = vault_projects.4 }
-				}
+				else = { country_event = { id = vault_projects.91 } }
 			}
 		}
 		ai_will_do = {
 			factor = 3
-			modifier = { factor = 0 has_political_power < 45 }
+			modifier = {
+				factor = 0
+				has_political_power < 45
+			}
 		}
 	}
 
 	VAULT_offer_bridge_catalogue = {
 		icon = generic_industry
 		cost = 0
+		fire_only_once = no
 		visible = {
 			OR = {
 				AND = { tag = SPE has_completed_focus = SPE_put_the_bridge_kits_on_offer }
@@ -145,36 +186,43 @@ VAULT_joint_projects_category = {
 			}
 			NOT = { has_global_flag = VAULT_bridge_catalogue_signed }
 		}
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = VAULT_bridge_catalogue_ready_tt
-				SPE_GOG_workshop_order_possible = yes
-			}
-			VAULT_joint_proposals_open = { SIGNED = VAULT_bridge_catalogue_signed PENDING = VAULT_bridge_catalogue_pending RECESS = VAULT_bridge_catalogue_recess }
-			VAULT_joint_project_affordable = { FIRST = SPE SECOND = GOG COST = 10 }
-		}
+		available = { VAULT_can_offer_bridge_catalogue = yes }
 		complete_effect = {
 			custom_effect_tooltip = VAULT_joint_project_send_tt
 			hidden_effect = {
 				if = {
-					limit = {
-						SPE_GOG_workshop_order_possible = yes
-						VAULT_joint_proposals_open = { SIGNED = VAULT_bridge_catalogue_signed PENDING = VAULT_bridge_catalogue_pending RECESS = VAULT_bridge_catalogue_recess }
-						VAULT_joint_project_affordable = { FIRST = SPE SECOND = GOG COST = 10 }
+					limit = { VAULT_can_offer_bridge_catalogue = yes }
+					set_global_flag = { flag = VAULT_bridge_catalogue_pending value = 1 days = 21 }
+					set_global_flag = { flag = VAULT_bridge_catalogue_recess value = 1 days = 90 }
+					if = {
+						limit = { tag = SPE }
+						GOG = { country_event = { id = vault_projects.5 hours = 1 } }
 					}
-					VAULT_send_joint_project_offer = { FIRST = SPE SECOND = GOG PENDING = VAULT_bridge_catalogue_pending RECESS = VAULT_bridge_catalogue_recess OFFER = vault_projects.5 }
+					else_if = {
+						limit = { tag = GOG }
+						SPE = { country_event = { id = vault_projects.5 hours = 1 } }
+					}
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = vault_projects.90 }
+					}
 				}
+				else = { country_event = { id = vault_projects.91 } }
 			}
 		}
 		ai_will_do = {
 			factor = 2
-			modifier = { factor = 0 has_political_power < 45 }
+			modifier = {
+				factor = 0
+				has_political_power < 45
+			}
 		}
 	}
 
 	VAULT_offer_winter_crossings = {
 		icon = generic_industry
 		cost = 0
+		fire_only_once = no
 		visible = {
 			OR = {
 				AND = { tag = BIT has_completed_focus = BIT_mark_the_hibernation_paths }
@@ -182,36 +230,43 @@ VAULT_joint_projects_category = {
 			}
 			NOT = { has_global_flag = VAULT_winter_crossings_signed }
 		}
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = VAULT_winter_crossings_ready_tt
-				VAULT_winter_crossings_ready = yes
-			}
-			VAULT_joint_proposals_open = { SIGNED = VAULT_winter_crossings_signed PENDING = VAULT_winter_crossings_pending RECESS = VAULT_winter_crossings_recess }
-			VAULT_joint_project_affordable = { FIRST = BIT SECOND = SPO COST = 10 }
-		}
+		available = { VAULT_can_offer_winter_crossings = yes }
 		complete_effect = {
 			custom_effect_tooltip = VAULT_joint_project_send_tt
 			hidden_effect = {
 				if = {
-					limit = {
-						VAULT_winter_crossings_ready = yes
-						VAULT_joint_proposals_open = { SIGNED = VAULT_winter_crossings_signed PENDING = VAULT_winter_crossings_pending RECESS = VAULT_winter_crossings_recess }
-						VAULT_joint_project_affordable = { FIRST = BIT SECOND = SPO COST = 10 }
+					limit = { VAULT_can_offer_winter_crossings = yes }
+					set_global_flag = { flag = VAULT_winter_crossings_pending value = 1 days = 21 }
+					set_global_flag = { flag = VAULT_winter_crossings_recess value = 1 days = 90 }
+					if = {
+						limit = { tag = BIT }
+						SPO = { country_event = { id = vault_projects.6 hours = 1 } }
 					}
-					VAULT_send_joint_project_offer = { FIRST = BIT SECOND = SPO PENDING = VAULT_winter_crossings_pending RECESS = VAULT_winter_crossings_recess OFFER = vault_projects.6 }
+					else_if = {
+						limit = { tag = SPO }
+						BIT = { country_event = { id = vault_projects.6 hours = 1 } }
+					}
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = vault_projects.90 }
+					}
 				}
+				else = { country_event = { id = vault_projects.91 } }
 			}
 		}
 		ai_will_do = {
 			factor = 2
-			modifier = { factor = 0 has_political_power < 45 }
+			modifier = {
+				factor = 0
+				has_political_power < 45
+			}
 		}
 	}
 
 	VAULT_offer_midnight_cinema = {
 		icon = generic_industry
 		cost = 0
+		fire_only_once = no
 		visible = {
 			OR = {
 				AND = { tag = DUB has_completed_focus = DUB_book_the_midnight_cinema }
@@ -219,36 +274,43 @@ VAULT_joint_projects_category = {
 			}
 			NOT = { has_global_flag = VAULT_midnight_cinema_signed }
 		}
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = VAULT_midnight_cinema_ready_tt
-				VAULT_midnight_cinema_ready = yes
-			}
-			VAULT_joint_proposals_open = { SIGNED = VAULT_midnight_cinema_signed PENDING = VAULT_midnight_cinema_pending RECESS = VAULT_midnight_cinema_recess }
-			VAULT_joint_project_affordable = { FIRST = DUB SECOND = SAL COST = 10 }
-		}
+		available = { VAULT_can_offer_midnight_cinema = yes }
 		complete_effect = {
 			custom_effect_tooltip = VAULT_joint_project_send_tt
 			hidden_effect = {
 				if = {
-					limit = {
-						VAULT_midnight_cinema_ready = yes
-						VAULT_joint_proposals_open = { SIGNED = VAULT_midnight_cinema_signed PENDING = VAULT_midnight_cinema_pending RECESS = VAULT_midnight_cinema_recess }
-						VAULT_joint_project_affordable = { FIRST = DUB SECOND = SAL COST = 10 }
+					limit = { VAULT_can_offer_midnight_cinema = yes }
+					set_global_flag = { flag = VAULT_midnight_cinema_pending value = 1 days = 21 }
+					set_global_flag = { flag = VAULT_midnight_cinema_recess value = 1 days = 90 }
+					if = {
+						limit = { tag = DUB }
+						SAL = { country_event = { id = vault_projects.7 hours = 1 } }
 					}
-					VAULT_send_joint_project_offer = { FIRST = DUB SECOND = SAL PENDING = VAULT_midnight_cinema_pending RECESS = VAULT_midnight_cinema_recess OFFER = vault_projects.7 }
+					else_if = {
+						limit = { tag = SAL }
+						DUB = { country_event = { id = vault_projects.7 hours = 1 } }
+					}
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = vault_projects.90 }
+					}
 				}
+				else = { country_event = { id = vault_projects.91 } }
 			}
 		}
 		ai_will_do = {
 			factor = 2
-			modifier = { factor = 0 has_political_power < 45 }
+			modifier = {
+				factor = 0
+				has_political_power < 45
+			}
 		}
 	}
 
 	VAULT_offer_barrel_exchange = {
 		icon = generic_industry
 		cost = 0
+		fire_only_once = no
 		visible = {
 			OR = {
 				AND = { tag = GLO has_completed_focus = GLO_bid_on_the_aegean_casks }
@@ -256,30 +318,168 @@ VAULT_joint_projects_category = {
 			}
 			NOT = { has_global_flag = VAULT_barrel_exchange_signed }
 		}
-		available = {
-			custom_trigger_tooltip = {
-				tooltip = VAULT_barrel_exchange_ready_tt
-				VAULT_barrel_exchange_ready = yes
-			}
-			VAULT_joint_proposals_open = { SIGNED = VAULT_barrel_exchange_signed PENDING = VAULT_barrel_exchange_pending RECESS = VAULT_barrel_exchange_recess }
-			VAULT_joint_project_affordable = { FIRST = GLO SECOND = SLA COST = 10 }
-		}
+		available = { VAULT_can_offer_barrel_exchange = yes }
 		complete_effect = {
 			custom_effect_tooltip = VAULT_joint_project_send_tt
 			hidden_effect = {
 				if = {
-					limit = {
-						VAULT_barrel_exchange_ready = yes
-						VAULT_joint_proposals_open = { SIGNED = VAULT_barrel_exchange_signed PENDING = VAULT_barrel_exchange_pending RECESS = VAULT_barrel_exchange_recess }
-						VAULT_joint_project_affordable = { FIRST = GLO SECOND = SLA COST = 10 }
+					limit = { VAULT_can_offer_barrel_exchange = yes }
+					set_global_flag = { flag = VAULT_barrel_exchange_pending value = 1 days = 21 }
+					set_global_flag = { flag = VAULT_barrel_exchange_recess value = 1 days = 90 }
+					if = {
+						limit = { tag = GLO }
+						SLA = { country_event = { id = vault_projects.8 hours = 1 } }
 					}
-					VAULT_send_joint_project_offer = { FIRST = GLO SECOND = SLA PENDING = VAULT_barrel_exchange_pending RECESS = VAULT_barrel_exchange_recess OFFER = vault_projects.8 }
+					else_if = {
+						limit = { tag = SLA }
+						GLO = { country_event = { id = vault_projects.8 hours = 1 } }
+					}
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = vault_projects.90 }
+					}
 				}
+				else = { country_event = { id = vault_projects.91 } }
 			}
 		}
 		ai_will_do = {
 			factor = 2
-			modifier = { factor = 0 has_political_power < 45 }
+			modifier = {
+				factor = 0
+				has_political_power < 45
+			}
+		}
+	}
+
+	VAULT_offer_forum_bonds = {
+		icon = generic_industry
+		cost = 0
+		fire_only_once = no
+		visible = {
+			OR = {
+				AND = { tag = GOG has_completed_focus = GOG_allus_prices_the_roadworks }
+				AND = { tag = GLO has_completed_focus = GLO_subscribe_to_forum_bonds }
+			}
+			NOT = { has_global_flag = VAULT_forum_bonds_signed }
+		}
+		available = { VAULT_can_offer_forum_bonds = yes }
+		complete_effect = {
+			custom_effect_tooltip = VAULT_joint_project_send_tt
+			hidden_effect = {
+				if = {
+					limit = { VAULT_can_offer_forum_bonds = yes }
+					set_global_flag = { flag = VAULT_forum_bonds_pending value = 1 days = 21 }
+					set_global_flag = { flag = VAULT_forum_bonds_recess value = 1 days = 90 }
+					if = {
+						limit = { tag = GOG }
+						GLO = { country_event = { id = vault_procurement.1 hours = 1 } }
+					}
+					else_if = {
+						limit = { tag = GLO }
+						GOG = { country_event = { id = vault_procurement.1 hours = 1 } }
+					}
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = vault_projects.90 }
+					}
+				}
+				else = { country_event = { id = vault_projects.91 } }
+			}
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 0
+				has_political_power < 45
+			}
+		}
+	}
+
+	VAULT_offer_projection_vans = {
+		icon = generic_industry
+		cost = 0
+		fire_only_once = no
+		visible = {
+			OR = {
+				AND = { tag = SPE has_completed_focus = SPE_tool_the_projection_lines }
+				AND = { tag = SAL has_completed_focus = SAL_refit_the_projection_vans }
+			}
+			NOT = { has_global_flag = VAULT_projection_vans_signed }
+		}
+		available = { VAULT_can_offer_projection_vans = yes }
+		complete_effect = {
+			custom_effect_tooltip = VAULT_joint_project_send_tt
+			hidden_effect = {
+				if = {
+					limit = { VAULT_can_offer_projection_vans = yes }
+					set_global_flag = { flag = VAULT_projection_vans_pending value = 1 days = 21 }
+					set_global_flag = { flag = VAULT_projection_vans_recess value = 1 days = 90 }
+					if = {
+						limit = { tag = SPE }
+						SAL = { country_event = { id = vault_procurement.2 hours = 1 } }
+					}
+					else_if = {
+						limit = { tag = SAL }
+						SPE = { country_event = { id = vault_procurement.2 hours = 1 } }
+					}
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = vault_projects.90 }
+					}
+				}
+				else = { country_event = { id = vault_projects.91 } }
+			}
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 0
+				has_political_power < 45
+			}
+		}
+	}
+
+	VAULT_offer_meowl_rations = {
+		icon = generic_industry
+		cost = 0
+		fire_only_once = no
+		visible = {
+			OR = {
+				AND = { tag = DUB has_completed_focus = DUB_pack_meowl_pops_for_athens }
+				AND = { tag = SLA has_completed_focus = SLA_trial_the_meowl_ration }
+			}
+			NOT = { has_global_flag = VAULT_meowl_rations_signed }
+		}
+		available = { VAULT_can_offer_meowl_rations = yes }
+		complete_effect = {
+			custom_effect_tooltip = VAULT_joint_project_send_tt
+			hidden_effect = {
+				if = {
+					limit = { VAULT_can_offer_meowl_rations = yes }
+					set_global_flag = { flag = VAULT_meowl_rations_pending value = 1 days = 21 }
+					set_global_flag = { flag = VAULT_meowl_rations_recess value = 1 days = 90 }
+					if = {
+						limit = { tag = DUB }
+						SLA = { country_event = { id = vault_procurement.3 hours = 1 } }
+					}
+					else_if = {
+						limit = { tag = SLA }
+						DUB = { country_event = { id = vault_procurement.3 hours = 1 } }
+					}
+					if = {
+						limit = { is_ai = no }
+						country_event = { id = vault_projects.90 }
+					}
+				}
+				else = { country_event = { id = vault_projects.91 } }
+			}
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = {
+				factor = 0
+				has_political_power < 45
+			}
 		}
 	}
 }

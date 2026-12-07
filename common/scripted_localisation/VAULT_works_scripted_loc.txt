@@ -1,7 +1,7 @@
 defined_text = {
 	name = GetVaultWorksRailStatus
 	text = {
-		trigger = { VAULT_works_role_is_filled = { ROLE = VAULT_works_rail_pledge } }
+		trigger = { VAULT_works_rail_is_filled = yes }
 		localization_key = VAULT_works_role_ready
 	}
 	text = { localization_key = VAULT_works_role_missing }
@@ -10,7 +10,7 @@ defined_text = {
 defined_text = {
 	name = GetVaultWorksWorkshopStatus
 	text = {
-		trigger = { VAULT_works_role_is_filled = { ROLE = VAULT_works_workshop_pledge } }
+		trigger = { VAULT_works_workshop_is_filled = yes }
 		localization_key = VAULT_works_role_ready
 	}
 	text = { localization_key = VAULT_works_role_missing }
@@ -19,7 +19,7 @@ defined_text = {
 defined_text = {
 	name = GetVaultWorksCivicStatus
 	text = {
-		trigger = { VAULT_works_role_is_filled = { ROLE = VAULT_works_civic_pledge } }
+		trigger = { VAULT_works_civic_is_filled = yes }
 		localization_key = VAULT_works_role_ready
 	}
 	text = { localization_key = VAULT_works_role_missing }

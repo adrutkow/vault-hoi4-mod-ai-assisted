@@ -4,12 +4,14 @@ leader_traits = {
 		sprite = 13
 		attrition = -0.07
 		supply_consumption_factor = -0.06
+		dig_in_speed_factor = 0.10
 	}
 
 	SLA_ultra_leanstinct_jew_jewson_trait = {
 		random = no
 		sprite = 13
-		army_org_factor = 0.035
+		army_attack_factor = 0.035
+		army_org_factor = 0.045
 		training_time_army_factor = -0.055
 	}
 
@@ -37,6 +39,7 @@ leader_traits = {
 	SLA_dwanos_petros_johnsonopoulos_trait = {
 		random = no
 		sprite = 13
+		army_defence_factor = 0.07
 		training_time_army_factor = -0.065
 		land_reinforce_rate = 0.02
 	}

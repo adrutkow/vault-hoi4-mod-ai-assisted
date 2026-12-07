@@ -2,51 +2,85 @@
 VAULT_dispatch_relief = {
 	add_political_power = -15
 	add_timed_idea = { idea = VAULT_relief_provider days = 180 }
-	add_opinion_modifier = { target = $RECIPIENT$ modifier = medium_increase }
+	add_opinion_modifier = { target = event_target:VAULT_relief_recipient modifier = medium_increase }
 	clr_country_flag = VAULT_relief_offer_pending
-	$RECIPIENT$ = {
+	event_target:VAULT_relief_recipient = {
 		add_opinion_modifier = { target = PREV modifier = medium_increase }
 		clr_country_flag = VAULT_relief_offer_pending
-		add_timed_idea = { idea = $MISSION$ days = 180 }
 		add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = PREV }
 	}
 	if = {
 		limit = { tag = SPE }
-		$RECIPIENT$ = {
+		event_target:VAULT_relief_recipient = {
 			add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SPE }
 		}
 	}
 	else_if = {
 		limit = { tag = BIT }
-		$RECIPIENT$ = {
+		event_target:VAULT_relief_recipient = {
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 producer = BIT }
 		}
 	}
 	else_if = {
 		limit = { tag = DUB }
-		$RECIPIENT$ = { add_war_support = 0.025 }
+		event_target:VAULT_relief_recipient = { add_war_support = 0.025 }
 	}
 	else_if = {
 		limit = { tag = SLA }
-		$RECIPIENT$ = { add_manpower = 800 }
+		event_target:VAULT_relief_recipient = { add_manpower = 800 }
 	}
 	else_if = {
 		limit = { tag = GLO }
-		$RECIPIENT$ = {
+		event_target:VAULT_relief_recipient = {
 			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = GLO }
 		}
 	}
 	else_if = {
 		limit = { tag = SAL }
-		$RECIPIENT$ = { add_stability = 0.02 }
+		event_target:VAULT_relief_recipient = { add_stability = 0.02 }
 	}
 	else_if = {
 		limit = { tag = SPO }
-		$RECIPIENT$ = { add_fuel = 1800 }
+		event_target:VAULT_relief_recipient = { add_fuel = 1800 }
 	}
 	else_if = {
 		limit = { tag = GOG }
-		$RECIPIENT$ = { army_experience = 10 }
+		event_target:VAULT_relief_recipient = { army_experience = 10 }
 	}
-	$RECIPIENT$ = { country_event = { id = vault_relief.2 } }
+	event_target:VAULT_relief_recipient = { country_event = { id = vault_relief.2 } }
+}
+
+VAULT_decline_relief_request = {
+	if = {
+		limit = { has_country_flag = VAULT_relief_offer_pending }
+		clr_country_flag = VAULT_relief_offer_pending
+		if = {
+			limit = {
+				country_exists = event_target:VAULT_relief_requester
+				event_target:VAULT_relief_requester = { has_country_flag = VAULT_relief_offer_pending }
+			}
+			event_target:VAULT_relief_requester = {
+				clr_country_flag = VAULT_relief_offer_pending
+				add_political_power = 10
+				country_event = { id = vault_relief.3 }
+			}
+		}
+	}
+}
+
+VAULT_decline_relief_offer = {
+	if = {
+		limit = { has_country_flag = VAULT_relief_offer_pending }
+		clr_country_flag = VAULT_relief_offer_pending
+		if = {
+			limit = {
+				country_exists = event_target:VAULT_relief_donor
+				event_target:VAULT_relief_donor = { has_country_flag = VAULT_relief_offer_pending }
+			}
+			event_target:VAULT_relief_donor = {
+				clr_country_flag = VAULT_relief_offer_pending
+				country_event = { id = vault_relief.6 }
+			}
+		}
+	}
 }

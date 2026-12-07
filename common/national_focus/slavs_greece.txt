@@ -647,14 +647,17 @@ focus_tree = {
 		y = 1
 		cost = 5
 		prerequisite = { focus = build_an_army }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		available = {
 			SLA_lean_lake_open = yes
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
 			47 = {
-				add_building_construction = { type = coastal_bunker level = 2 province = 4109 instant_build = yes }
+				add_building_construction = { type = bunker level = 1 province = 4109 instant_build = yes }
+				add_building_construction = { type = coastal_bunker level = 1 province = 4109 instant_build = yes }
 			}
+			army_experience = 15
 			add_war_support = 0.03
 		}
 		ai_will_do = { factor = 3 }
@@ -761,17 +764,17 @@ focus_tree = {
 		y = 4
 		cost = 5
 		prerequisite = { focus = SLA_aegean_lantern_service }
-		search_filters = { FOCUS_FILTER_NAVY_XP }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
 		available = {
 			SLA_lean_lake_open = yes
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
 			47 = { add_building_construction = { type = radar_station level = 1 instant_build = yes } }
-			navy_experience = 12
+			army_experience = 15
 			if = {
-			    limit = { has_country_flag = DUB_winter_regatta_signed }
-			    navy_experience = 8
+				limit = { has_country_flag = DUB_winter_regatta_signed }
+				army_experience = 8
 			}
 		}
 		ai_will_do = { factor = 3 }
@@ -1957,14 +1960,14 @@ focus_tree = {
 		y = 4
 		cost = 5
 		prerequisite = { focus = SLA_the_kings_auditors }
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		available = {
 			has_government = neutrality
 			has_country_leader = { character = SLA_anastasis_slav_papadopoulos ruling_only = yes }
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
-			navy_experience = 15
+			army_experience = 15
 			add_country_leader_trait = SLA_guardian_king
 		}
 		ai_will_do = { factor = 3 }
@@ -1999,7 +2002,7 @@ focus_tree = {
 		y = 5
 		cost = 5
 		prerequisite = { focus = SLA_raise_the_crowned_cross }
-		search_filters = { FOCUS_FILTER_POLITICAL }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
 		available = {
 			has_government = neutrality
 			SLA_lean_lake_open = yes
@@ -2007,8 +2010,9 @@ focus_tree = {
 		cancel_if_invalid = yes
 		completion_reward = {
 			add_ideas = SLA_coastal_reserve_rolls
-			add_manpower = 2200
-			navy_experience = 10
+			add_manpower = 3000
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = SLA }
+			army_experience = 10
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -2054,7 +2058,7 @@ focus_tree = {
 
 	focus = {
 		id = SLA_elected_harbor_boards
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_goal_generic_construct_mil_factory
 		x = 40
 		y = 4
 		cost = 5
@@ -2068,9 +2072,9 @@ focus_tree = {
 		completion_reward = {
 			47 = {
 				add_extra_state_shared_building_slots = 1
-				add_building_construction = { type = dockyard level = 1 instant_build = yes }
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
-			add_equipment_to_stockpile = { type = convoy_1 amount = 12 producer = SLA }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = SLA }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -2289,5 +2293,71 @@ focus_tree = {
 			custom_effect_tooltip = VAULT_barrel_exchange_unlock_tt
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# Domestic and trade follow-through
+
+	focus = {
+		id = SLA_panniers_for_the_mortars
+		icon = GFX_goal_generic_army_doctrines
+		x = 26
+		y = 4
+		cost = 4
+		prerequisite = { focus = SLA_mule_columns }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_timed_idea = { idea = SLA_pannier_drill days = 240 }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_run_the_field_surgeons_course
+		icon = GFX_goal_generic_army_doctrines
+		x = 27
+		y = 5
+		cost = 5
+		prerequisite = { focus = SLA_staff_college }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		completion_reward = {
+			set_technology = { tech_field_hospital = 1 }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = SLA }
+			army_experience = 10
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_prepare_the_guard_airstrip
+		icon = GFX_goal_generic_fortify_city
+		x = 24
+		y = 4
+		cost = 4
+		prerequisite = { focus = SLA_stock_the_hill_depots }
+		search_filters = { FOCUS_FILTER_AIR_XP }
+		available = { SLA_lean_lake_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			47 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			air_experience = 15
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_trial_the_meowl_ration
+		icon = GFX_focus_DUB_meowl_pops
+		x = 14
+		y = 6
+		cost = 4
+		prerequisite = { focus = SLA_test_the_lean_intakes }
+		search_filters = { FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 8
+			add_stability = 0.02
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

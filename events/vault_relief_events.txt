@@ -9,20 +9,9 @@ country_event = {
 
 	option = {
 		name = vault_relief.1.c
-		clr_country_flag = VAULT_relief_offer_pending
-		if = {
-			limit = {
-				country_exists = event_target:VAULT_relief_requester
-				event_target:VAULT_relief_requester = { has_country_flag = VAULT_relief_offer_pending }
-			}
-			event_target:VAULT_relief_requester = {
-				clr_country_flag = VAULT_relief_offer_pending
-				add_political_power = 10
-				country_event = { id = vault_relief.3 }
-			}
-		}
+		VAULT_decline_relief_request = yes
 		ai_chance = {
-			factor = 2
+			base = 2
 			modifier = { factor = 3 has_war = yes }
 		}
 	}
@@ -30,9 +19,20 @@ country_event = {
 	option = {
 		name = vault_relief.1.a
 		trigger = { VAULT_can_accept_relief_request = yes }
-		VAULT_dispatch_relief = { MISSION = VAULT_civilian_relief RECIPIENT = event_target:VAULT_relief_requester }
+		if = {
+			limit = { VAULT_can_accept_relief_request = yes }
+			event_target:VAULT_relief_requester = {
+				save_event_target_as = VAULT_relief_recipient
+				add_timed_idea = { idea = VAULT_civilian_relief days = 180 }
+			}
+			VAULT_dispatch_relief = yes
+		}
+		else = {
+			VAULT_decline_relief_request = yes
+			country_event = { id = vault_relief.8 }
+		}
 		ai_chance = {
-			factor = 4
+			base = 4
 			modifier = { factor = 2 event_target:VAULT_relief_requester = { has_stability < 0.50 } }
 		}
 	}
@@ -43,9 +43,23 @@ country_event = {
 			VAULT_can_accept_relief_request = yes
 			event_target:VAULT_relief_requester = { has_war = yes }
 		}
-		VAULT_dispatch_relief = { MISSION = VAULT_field_relief RECIPIENT = event_target:VAULT_relief_requester }
+		if = {
+			limit = {
+				VAULT_can_accept_relief_request = yes
+				event_target:VAULT_relief_requester = { has_war = yes }
+			}
+			event_target:VAULT_relief_requester = {
+				save_event_target_as = VAULT_relief_recipient
+				add_timed_idea = { idea = VAULT_field_relief days = 180 }
+			}
+			VAULT_dispatch_relief = yes
+		}
+		else = {
+			VAULT_decline_relief_request = yes
+			country_event = { id = vault_relief.8 }
+		}
 		ai_chance = {
-			factor = 4
+			base = 4
 			modifier = { factor = 2 is_in_faction_with = event_target:VAULT_relief_requester }
 		}
 	}
@@ -78,29 +92,28 @@ country_event = {
 
 	option = {
 		name = vault_relief.4.c
-		clr_country_flag = VAULT_relief_offer_pending
-		if = {
-			limit = {
-				country_exists = event_target:VAULT_relief_donor
-				event_target:VAULT_relief_donor = { has_country_flag = VAULT_relief_offer_pending }
-			}
-			event_target:VAULT_relief_donor = {
-				clr_country_flag = VAULT_relief_offer_pending
-				country_event = { id = vault_relief.6 }
-			}
-		}
-		ai_chance = { factor = 1 }
+		VAULT_decline_relief_offer = yes
+		ai_chance = { base = 1 }
 	}
 
 	option = {
 		name = vault_relief.4.a
 		trigger = { VAULT_can_accept_relief_offer = yes }
-		event_target:VAULT_relief_donor = {
-			VAULT_dispatch_relief = { MISSION = VAULT_civilian_relief RECIPIENT = ROOT }
-			country_event = { id = vault_relief.5 }
+		if = {
+			limit = { VAULT_can_accept_relief_offer = yes }
+			save_event_target_as = VAULT_relief_recipient
+			add_timed_idea = { idea = VAULT_civilian_relief days = 180 }
+			event_target:VAULT_relief_donor = {
+				VAULT_dispatch_relief = yes
+				country_event = { id = vault_relief.5 }
+			}
+		}
+		else = {
+			VAULT_decline_relief_offer = yes
+			country_event = { id = vault_relief.8 }
 		}
 		ai_chance = {
-			factor = 5
+			base = 5
 			modifier = { factor = 2 has_stability < 0.50 }
 		}
 	}
@@ -108,11 +121,20 @@ country_event = {
 	option = {
 		name = vault_relief.4.b
 		trigger = { VAULT_can_accept_relief_offer = yes has_war = yes }
-		event_target:VAULT_relief_donor = {
-			VAULT_dispatch_relief = { MISSION = VAULT_field_relief RECIPIENT = ROOT }
-			country_event = { id = vault_relief.5 }
+		if = {
+			limit = { VAULT_can_accept_relief_offer = yes has_war = yes }
+			save_event_target_as = VAULT_relief_recipient
+			add_timed_idea = { idea = VAULT_field_relief days = 180 }
+			event_target:VAULT_relief_donor = {
+				VAULT_dispatch_relief = yes
+				country_event = { id = vault_relief.5 }
+			}
 		}
-		ai_chance = { factor = 8 }
+		else = {
+			VAULT_decline_relief_offer = yes
+			country_event = { id = vault_relief.8 }
+		}
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -132,4 +154,22 @@ country_event = {
 	is_triggered_only = yes
 
 	option = { name = vault_relief.6.a }
+}
+
+country_event = {
+	id = vault_relief.7
+	title = vault_relief.7.t
+	desc = vault_relief.7.d
+	is_triggered_only = yes
+
+	option = { name = vault_relief.7.a }
+}
+
+country_event = {
+	id = vault_relief.8
+	title = vault_relief.8.t
+	desc = vault_relief.8.d
+	is_triggered_only = yes
+
+	option = { name = vault_relief.8.a }
 }

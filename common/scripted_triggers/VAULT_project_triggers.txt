@@ -1,41 +1,11 @@
-VAULT_joint_partners_open = {
-	country_exists = $FIRST$
-	country_exists = $SECOND$
-	$FIRST$ = {
-		has_capitulated = no
-		VAULT_can_work_with = { PARTNER = $SECOND$ }
-	}
-	$SECOND$ = { has_capitulated = no }
-}
-
-VAULT_joint_project_affordable = {
-	custom_trigger_tooltip = {
-		tooltip = VAULT_joint_project_affordable_tt
-		$FIRST$ = { NOT = { has_political_power < $COST$ } }
-		$SECOND$ = { NOT = { has_political_power < $COST$ } }
-	}
-}
-
-VAULT_joint_proposals_open = {
-	NOT = { has_global_flag = $SIGNED$ }
-	custom_trigger_tooltip = {
-		tooltip = VAULT_joint_proposals_open_tt
-		NOR = {
-			has_global_flag = $PENDING$
-			has_global_flag = $RECESS$
-		}
-	}
-}
-
-VAULT_joint_terms_can_be_signed = {
-	has_global_flag = $PENDING$
-	NOT = { has_global_flag = $SIGNED$ }
-	VAULT_joint_project_affordable = { FIRST = $FIRST$ SECOND = $SECOND$ COST = $COST$ }
-}
-
 VAULT_parts_catalogue_ready = {
-	VAULT_joint_partners_open = { FIRST = SPE SECOND = GLO }
+	country_exists = SPE
+	country_exists = GLO
 	SPE = {
+		has_capitulated = no
+		NOT = { has_war_with = GLO }
+		NOT = { is_embargoing = GLO }
+		NOT = { is_embargoed_by = GLO }
 		OR = {
 			AND = { owns_state = 85 controls_state = 85 }
 			AND = { owns_state = 807 controls_state = 807 }
@@ -44,10 +14,50 @@ VAULT_parts_catalogue_ready = {
 	GLO = { GLO_home_port_open = yes }
 }
 
+VAULT_can_offer_parts_catalogue = {
+	VAULT_parts_catalogue_ready = yes
+	NOT = { has_global_flag = VAULT_parts_catalogue_signed }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOT = { has_global_flag = VAULT_parts_catalogue_pending }
+		NOT = { has_global_flag = VAULT_parts_catalogue_recess }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		SPE = { NOT = { has_political_power < 10 } }
+		GLO = { NOT = { has_political_power < 10 } }
+	}
+}
+
+VAULT_parts_catalogue_limited_terms = {
+	VAULT_parts_catalogue_ready = yes
+	has_global_flag = VAULT_parts_catalogue_pending
+	NOT = { has_global_flag = VAULT_parts_catalogue_signed }
+	SPE = { NOT = { has_political_power < 10 } }
+	GLO = { NOT = { has_political_power < 10 } }
+}
+
+VAULT_parts_catalogue_full_terms = {
+	VAULT_parts_catalogue_limited_terms = yes
+	SPE = { NOT = { has_political_power < 15 } }
+	GLO = {
+		NOT = { has_political_power < 15 }
+		NOT = { check_variable = { GLO_trade_reserves < 20 } }
+	}
+}
+
 VAULT_crate_exchange_ready = {
-	VAULT_joint_partners_open = { FIRST = BIT SECOND = DUB }
-	BIT = { BIT_nests_survive = yes }
+	country_exists = BIT
+	country_exists = DUB
+	BIT = {
+		has_capitulated = no
+		NOT = { has_war_with = DUB }
+		NOT = { is_embargoing = DUB }
+		NOT = { is_embargoed_by = DUB }
+		BIT_nests_survive = yes
+	}
 	DUB = {
+		has_capitulated = no
 		OR = {
 			AND = { owns_state = 825 controls_state = 825 }
 			AND = { owns_state = 262 controls_state = 262 }
@@ -55,32 +65,433 @@ VAULT_crate_exchange_ready = {
 	}
 }
 
+VAULT_can_offer_crate_exchange = {
+	VAULT_crate_exchange_ready = yes
+	NOT = { has_global_flag = VAULT_crate_exchange_signed }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOT = { has_global_flag = VAULT_crate_exchange_pending }
+		NOT = { has_global_flag = VAULT_crate_exchange_recess }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		BIT = { NOT = { has_political_power < 10 } }
+		DUB = { NOT = { has_political_power < 10 } }
+	}
+}
+
+VAULT_crate_exchange_limited_terms = {
+	VAULT_crate_exchange_ready = yes
+	has_global_flag = VAULT_crate_exchange_pending
+	NOT = { has_global_flag = VAULT_crate_exchange_signed }
+	BIT = { NOT = { has_political_power < 10 } }
+	DUB = { NOT = { has_political_power < 10 } }
+}
+
+VAULT_crate_exchange_full_terms = {
+	VAULT_crate_exchange_limited_terms = yes
+	BIT = { NOT = { has_political_power < 15 } }
+	DUB = { NOT = { has_political_power < 15 } }
+}
+
 VAULT_lantern_exchange_ready = {
-	VAULT_joint_partners_open = { FIRST = GOG SECOND = SPO }
-	GOG = { VAULT_post_southern_depot_open = yes }
+	country_exists = GOG
+	country_exists = SPO
+	GOG = {
+		has_capitulated = no
+		NOT = { has_war_with = SPO }
+		NOT = { is_embargoing = SPO }
+		NOT = { is_embargoed_by = SPO }
+		VAULT_post_southern_depot_open = yes
+	}
 	SPO = { SPO_helsinki_open = yes }
+}
+
+VAULT_can_offer_lantern_exchange = {
+	VAULT_lantern_exchange_ready = yes
+	NOT = { has_global_flag = VAULT_lantern_exchange_signed }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOT = { has_global_flag = VAULT_lantern_exchange_pending }
+		NOT = { has_global_flag = VAULT_lantern_exchange_recess }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		GOG = { NOT = { has_political_power < 10 } }
+		SPO = { NOT = { has_political_power < 10 } }
+	}
+}
+
+VAULT_lantern_exchange_limited_terms = {
+	VAULT_lantern_exchange_ready = yes
+	has_global_flag = VAULT_lantern_exchange_pending
+	NOT = { has_global_flag = VAULT_lantern_exchange_signed }
+	GOG = { NOT = { has_political_power < 10 } }
+	SPO = { NOT = { has_political_power < 10 } }
+}
+
+VAULT_lantern_exchange_full_terms = {
+	VAULT_lantern_exchange_limited_terms = yes
+	GOG = { NOT = { has_political_power < 15 } }
+	SPO = { NOT = { has_political_power < 15 } }
 }
 
 VAULT_canteen_circuit_ready = {
-	VAULT_joint_partners_open = { FIRST = SLA SECOND = SAL }
-	SLA_lean_lake_open = yes
+	country_exists = SLA
+	country_exists = SAL
+	SLA = {
+		has_capitulated = no
+		NOT = { has_war_with = SAL }
+		NOT = { is_embargoing = SAL }
+		NOT = { is_embargoed_by = SAL }
+	}
 	SAL = { SAL_cultural_network_open = yes }
+	SLA_lean_lake_open = yes
+}
+
+VAULT_can_offer_canteen_circuit = {
+	VAULT_canteen_circuit_ready = yes
+	NOT = { has_global_flag = VAULT_canteen_circuit_signed }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOT = { has_global_flag = VAULT_canteen_circuit_pending }
+		NOT = { has_global_flag = VAULT_canteen_circuit_recess }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		SLA = { NOT = { has_political_power < 10 } }
+		SAL = { NOT = { has_political_power < 10 } }
+	}
+}
+
+VAULT_canteen_circuit_limited_terms = {
+	VAULT_canteen_circuit_ready = yes
+	has_global_flag = VAULT_canteen_circuit_pending
+	NOT = { has_global_flag = VAULT_canteen_circuit_signed }
+	SLA = { NOT = { has_political_power < 10 } }
+	SAL = { NOT = { has_political_power < 10 } }
+}
+
+VAULT_canteen_circuit_full_terms = {
+	VAULT_canteen_circuit_limited_terms = yes
+	SLA = { NOT = { has_political_power < 15 } }
+	SAL = { NOT = { has_political_power < 15 } }
+}
+
+VAULT_can_offer_bridge_catalogue = {
+	custom_trigger_tooltip = {
+		tooltip = VAULT_bridge_catalogue_ready_tt
+		SPE_GOG_workshop_order_possible = yes
+	}
+	NOT = { has_global_flag = VAULT_bridge_catalogue_signed }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOT = { has_global_flag = VAULT_bridge_catalogue_pending }
+		NOT = { has_global_flag = VAULT_bridge_catalogue_recess }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		SPE = { NOT = { has_political_power < 10 } }
+		GOG = { NOT = { has_political_power < 10 } }
+	}
+}
+
+VAULT_bridge_catalogue_limited_terms = {
+	SPE_GOG_workshop_order_possible = yes
+	has_global_flag = VAULT_bridge_catalogue_pending
+	NOT = { has_global_flag = VAULT_bridge_catalogue_signed }
+	SPE = { NOT = { has_political_power < 10 } }
+	GOG = { NOT = { has_political_power < 10 } }
+}
+
+VAULT_bridge_catalogue_full_terms = {
+	VAULT_bridge_catalogue_limited_terms = yes
+	SPE = { NOT = { has_political_power < 15 } }
+	GOG = { NOT = { has_political_power < 15 } }
 }
 
 VAULT_winter_crossings_ready = {
-	VAULT_joint_partners_open = { FIRST = BIT SECOND = SPO }
-	BIT = { BIT_nests_survive = yes }
+	country_exists = BIT
+	country_exists = SPO
+	BIT = {
+		has_capitulated = no
+		NOT = { has_war_with = SPO }
+		NOT = { is_embargoing = SPO }
+		NOT = { is_embargoed_by = SPO }
+		BIT_nests_survive = yes
+	}
 	SPO = { SPO_helsinki_open = yes }
 }
 
+VAULT_can_offer_winter_crossings = {
+	custom_trigger_tooltip = {
+		tooltip = VAULT_winter_crossings_ready_tt
+		VAULT_winter_crossings_ready = yes
+	}
+	NOT = { has_global_flag = VAULT_winter_crossings_signed }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOT = { has_global_flag = VAULT_winter_crossings_pending }
+		NOT = { has_global_flag = VAULT_winter_crossings_recess }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		BIT = { NOT = { has_political_power < 10 } }
+		SPO = { NOT = { has_political_power < 10 } }
+	}
+}
+
+VAULT_winter_crossings_limited_terms = {
+	VAULT_winter_crossings_ready = yes
+	has_global_flag = VAULT_winter_crossings_pending
+	NOT = { has_global_flag = VAULT_winter_crossings_signed }
+	BIT = { NOT = { has_political_power < 10 } }
+	SPO = { NOT = { has_political_power < 10 } }
+}
+
+VAULT_winter_crossings_full_terms = {
+	VAULT_winter_crossings_limited_terms = yes
+	BIT = { NOT = { has_political_power < 15 } }
+	SPO = { NOT = { has_political_power < 15 } }
+}
+
 VAULT_midnight_cinema_ready = {
-	VAULT_joint_partners_open = { FIRST = DUB SECOND = SAL }
-	DUB = { DUB_frontier_office_open = yes }
+	country_exists = DUB
+	country_exists = SAL
+	DUB = {
+		has_capitulated = no
+		NOT = { has_war_with = SAL }
+		NOT = { is_embargoing = SAL }
+		NOT = { is_embargoed_by = SAL }
+		DUB_frontier_office_open = yes
+	}
 	SAL = { SAL_cultural_network_open = yes }
 }
 
+VAULT_can_offer_midnight_cinema = {
+	custom_trigger_tooltip = {
+		tooltip = VAULT_midnight_cinema_ready_tt
+		VAULT_midnight_cinema_ready = yes
+	}
+	NOT = { has_global_flag = VAULT_midnight_cinema_signed }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOT = { has_global_flag = VAULT_midnight_cinema_pending }
+		NOT = { has_global_flag = VAULT_midnight_cinema_recess }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		DUB = { NOT = { has_political_power < 10 } }
+		SAL = { NOT = { has_political_power < 10 } }
+	}
+}
+
+VAULT_midnight_cinema_limited_terms = {
+	VAULT_midnight_cinema_ready = yes
+	has_global_flag = VAULT_midnight_cinema_pending
+	NOT = { has_global_flag = VAULT_midnight_cinema_signed }
+	DUB = { NOT = { has_political_power < 10 } }
+	SAL = { NOT = { has_political_power < 10 } }
+}
+
+VAULT_midnight_cinema_full_terms = {
+	VAULT_midnight_cinema_limited_terms = yes
+	DUB = { NOT = { has_political_power < 15 } }
+	SAL = { NOT = { has_political_power < 15 } }
+}
+
 VAULT_barrel_exchange_ready = {
-	VAULT_joint_partners_open = { FIRST = GLO SECOND = SLA }
-	GLO = { GLO_home_port_open = yes }
+	country_exists = GLO
+	country_exists = SLA
+	GLO = {
+		has_capitulated = no
+		NOT = { has_war_with = SLA }
+		NOT = { is_embargoing = SLA }
+		NOT = { is_embargoed_by = SLA }
+		GLO_home_port_open = yes
+	}
+	SLA = {
+		has_capitulated = no
+	}
 	SLA_lean_lake_open = yes
+}
+
+VAULT_can_offer_barrel_exchange = {
+	custom_trigger_tooltip = {
+		tooltip = VAULT_barrel_exchange_ready_tt
+		VAULT_barrel_exchange_ready = yes
+	}
+	NOT = { has_global_flag = VAULT_barrel_exchange_signed }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOT = { has_global_flag = VAULT_barrel_exchange_pending }
+		NOT = { has_global_flag = VAULT_barrel_exchange_recess }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		GLO = { NOT = { has_political_power < 10 } }
+		SLA = { NOT = { has_political_power < 10 } }
+	}
+}
+
+VAULT_barrel_exchange_limited_terms = {
+	VAULT_barrel_exchange_ready = yes
+	has_global_flag = VAULT_barrel_exchange_pending
+	NOT = { has_global_flag = VAULT_barrel_exchange_signed }
+	GLO = { NOT = { has_political_power < 10 } }
+	SLA = { NOT = { has_political_power < 10 } }
+}
+
+VAULT_barrel_exchange_full_terms = {
+	VAULT_barrel_exchange_limited_terms = yes
+	GLO = { NOT = { has_political_power < 15 } }
+	SLA = { NOT = { has_political_power < 15 } }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_barrel_exchange_reserves_tt
+		GLO = {
+			NOT = { check_variable = { GLO_trade_reserves < 12 } }
+		}
+	}
+}
+
+VAULT_forum_bonds_ready = {
+	country_exists = GOG
+	country_exists = GLO
+	GOG = {
+		has_capitulated = no
+		NOT = { has_war_with = GLO }
+		NOT = { is_embargoing = GLO }
+		NOT = { is_embargoed_by = GLO }
+		VAULT_post_southern_depot_open = yes
+	}
+	GLO = { GLO_home_port_open = yes }
+}
+
+VAULT_can_offer_forum_bonds = {
+	custom_trigger_tooltip = {
+		tooltip = VAULT_forum_bonds_ready_tt
+		VAULT_forum_bonds_ready = yes
+	}
+	NOT = { has_global_flag = VAULT_forum_bonds_signed }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOT = { has_global_flag = VAULT_forum_bonds_pending }
+		NOT = { has_global_flag = VAULT_forum_bonds_recess }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		GOG = { NOT = { has_political_power < 10 } }
+		GLO = { NOT = { has_political_power < 10 } }
+	}
+}
+
+VAULT_forum_bonds_limited_terms = {
+	VAULT_forum_bonds_ready = yes
+	has_global_flag = VAULT_forum_bonds_pending
+	NOT = { has_global_flag = VAULT_forum_bonds_signed }
+	GOG = { NOT = { has_political_power < 10 } }
+	GLO = { NOT = { has_political_power < 10 } }
+}
+
+VAULT_forum_bonds_full_terms = {
+	VAULT_forum_bonds_limited_terms = yes
+	GOG = { NOT = { has_political_power < 15 } }
+	GLO = {
+		NOT = { has_political_power < 15 }
+		NOT = { check_variable = { GLO_trade_reserves < 12 } }
+	}
+}
+
+VAULT_projection_vans_ready = {
+	country_exists = SPE
+	country_exists = SAL
+	SPE = {
+		has_capitulated = no
+		NOT = { has_war_with = SAL }
+		NOT = { is_embargoing = SAL }
+		NOT = { is_embargoed_by = SAL }
+		SPE_second_shift_facilities_open = yes
+	}
+	SAL = { SAL_cultural_network_open = yes }
+}
+
+VAULT_can_offer_projection_vans = {
+	custom_trigger_tooltip = {
+		tooltip = VAULT_projection_vans_ready_tt
+		VAULT_projection_vans_ready = yes
+	}
+	NOT = { has_global_flag = VAULT_projection_vans_signed }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOT = { has_global_flag = VAULT_projection_vans_pending }
+		NOT = { has_global_flag = VAULT_projection_vans_recess }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		SPE = { NOT = { has_political_power < 10 } }
+		SAL = { NOT = { has_political_power < 10 } }
+	}
+}
+
+VAULT_projection_vans_limited_terms = {
+	VAULT_projection_vans_ready = yes
+	has_global_flag = VAULT_projection_vans_pending
+	NOT = { has_global_flag = VAULT_projection_vans_signed }
+	SPE = { NOT = { has_political_power < 10 } }
+	SAL = { NOT = { has_political_power < 10 } }
+}
+
+VAULT_projection_vans_full_terms = {
+	VAULT_projection_vans_limited_terms = yes
+	SPE = { NOT = { has_political_power < 15 } }
+	SAL = { NOT = { has_political_power < 15 } }
+}
+
+VAULT_meowl_rations_ready = {
+	country_exists = DUB
+	country_exists = SLA
+	DUB = {
+		has_capitulated = no
+		NOT = { has_war_with = SLA }
+		NOT = { is_embargoing = SLA }
+		NOT = { is_embargoed_by = SLA }
+		DUB_frontier_office_open = yes
+		has_completed_focus = DUB_meowl_pops
+	}
+	SLA = {
+		has_capitulated = no
+	}
+	SLA_lean_lake_open = yes
+}
+
+VAULT_can_offer_meowl_rations = {
+	custom_trigger_tooltip = {
+		tooltip = VAULT_meowl_rations_ready_tt
+		VAULT_meowl_rations_ready = yes
+	}
+	NOT = { has_global_flag = VAULT_meowl_rations_signed }
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_proposals_open_tt
+		NOT = { has_global_flag = VAULT_meowl_rations_pending }
+		NOT = { has_global_flag = VAULT_meowl_rations_recess }
+	}
+	custom_trigger_tooltip = {
+		tooltip = VAULT_joint_project_affordable_tt
+		DUB = { NOT = { has_political_power < 10 } }
+		SLA = { NOT = { has_political_power < 10 } }
+	}
+}
+
+VAULT_meowl_rations_limited_terms = {
+	VAULT_meowl_rations_ready = yes
+	has_global_flag = VAULT_meowl_rations_pending
+	NOT = { has_global_flag = VAULT_meowl_rations_signed }
+	DUB = { NOT = { has_political_power < 10 } }
+	SLA = { NOT = { has_political_power < 10 } }
+}
+
+VAULT_meowl_rations_full_terms = {
+	VAULT_meowl_rations_limited_terms = yes
+	DUB = { NOT = { has_political_power < 15 } }
+	SLA = { NOT = { has_political_power < 15 } }
 }

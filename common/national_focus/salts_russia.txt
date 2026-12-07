@@ -2291,4 +2291,78 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Domestic and trade follow-through
+
+	focus = {
+		id = SAL_train_village_projectionists
+		icon = GFX_focus_SAL_cultural_delegation
+		x = 1
+		y = 4
+		cost = 4
+		prerequisite = { focus = SAL_provincial_screening_network }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SAL_cultural_network_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_to_variable = { var = SAL_cultural_reach value = 12 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_refit_the_projection_vans
+		icon = GFX_goal_generic_army_motorized
+		x = 1
+		y = 5
+		cost = 4
+		prerequisite = { focus = SAL_stage_the_mobile_cinemas }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SAL_cultural_network_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 15
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 30 producer = SAL }
+			unlock_decision_category_tooltip = VAULT_joint_projects_category
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_archive_the_workshop_patterns
+		icon = GFX_goal_generic_production
+		x = 29
+		y = 5
+		cost = 4
+		prerequisite = { focus = SAL_buy_machine_licenses focus = SAL_local_machine_patterns }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		completion_reward = {
+			add_tech_bonus = { name = SAL_workshop_patterns bonus = 0.40 uses = 1 category = industry }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SAL }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SAL_open_the_new_provincial_workshops
+		icon = GFX_goal_generic_construct_civ_factory
+		x = 111
+		y = 3
+		cost = 5
+		prerequisite = { focus = SAL_offer_provincial_charters focus = SAL_delegate_the_rail_armistice focus = SAL_the_upper_volga_compact focus = SAL_claim_the_western_railway }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { has_capitulated = no any_owned_state = { is_controlled_by = SAL is_core_of = SAL has_state_flag = SAL_integrated_frontier_district } }
+		cancel_if_invalid = yes
+		completion_reward = {
+			random_owned_state = {
+				limit = { is_controlled_by = SAL is_core_of = SAL has_state_flag = SAL_integrated_frontier_district }
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
+			}
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

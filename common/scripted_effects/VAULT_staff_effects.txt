@@ -74,3 +74,15 @@ VAULT_register_starting_staff = {
 		set_country_flag = VAULT_starting_staff_registered
 	}
 }
+
+# Register the new advisors in both fresh and ongoing campaigns.
+VAULT_register_guest_advisors = {
+	if = {
+		limit = { tag = DUB NOT = { has_character = DUB_tarzaned } }
+		recruit_character = DUB_tarzaned
+	}
+	else_if = {
+		limit = { tag = GLO NOT = { has_character = GLO_jollibee } }
+		recruit_character = GLO_jollibee
+	}
+}
