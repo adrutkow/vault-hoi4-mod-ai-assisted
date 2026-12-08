@@ -13,9 +13,16 @@ country_event = {
 		if = {
 			limit = { has_global_flag = GLO_SAL_film_freight_pending }
 			clr_global_flag = GLO_SAL_film_freight_pending
-			GLO_SAL_send_film_freight_event = { EVENT = glo_sal_film_freight.3 }
+			if = {
+				limit = { tag = GLO country_exists = SAL }
+				SAL = { country_event = { id = glo_sal_film_freight.3 } }
+			}
+			else_if = {
+				limit = { tag = SAL country_exists = GLO }
+				GLO = { country_event = { id = glo_sal_film_freight.3 } }
+			}
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -33,7 +40,7 @@ country_event = {
 		}
 		GLO_SAL_sign_film_freight = yes
 		ai_chance = {
-			factor = 5
+			base = 5
 			modifier = { factor = 2 SAL = { check_variable = { SAL_cultural_reach < 30 } } }
 		}
 	}
@@ -53,7 +60,7 @@ country_event = {
 		}
 		GLO_SAL_sign_film_freight = yes
 		ai_chance = {
-			factor = 4
+			base = 4
 			modifier = { factor = 2 GLO = { check_variable = { GLO_trade_reserves < 30 } } }
 		}
 	}

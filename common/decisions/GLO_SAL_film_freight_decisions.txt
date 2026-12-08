@@ -14,7 +14,14 @@ GLO_SAL_film_freight_category = {
 		complete_effect = {
 			set_global_flag = { flag = GLO_SAL_film_freight_pending value = 1 days = 15 }
 			set_global_flag = { flag = GLO_SAL_film_freight_recess value = 1 days = 90 }
-			GLO_SAL_send_film_freight_event = { EVENT = glo_sal_film_freight.1 }
+			if = {
+				limit = { tag = GLO country_exists = SAL }
+				SAL = { country_event = { id = glo_sal_film_freight.1 } }
+			}
+			else_if = {
+				limit = { tag = SAL country_exists = GLO }
+				GLO = { country_event = { id = glo_sal_film_freight.1 } }
+			}
 		}
 		ai_will_do = { factor = 4 }
 	}

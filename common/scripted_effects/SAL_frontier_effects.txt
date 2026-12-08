@@ -1,14 +1,3 @@
-# State scope. Only offers that require another player's or government's answer use an event target.
-SAL_dispatch_frontier_offer = {
-	save_event_target_as = SAL_frontier_district
-	set_state_flag = { flag = $RECESS_FLAG$ value = 1 days = $RECESS_DAYS$ }
-	SAL = {
-		set_country_flag = { flag = SAL_frontier_reply_pending value = 1 days = 21 }
-		country_event = { id = anton_frontier.17 }
-	}
-	owner = { country_event = { id = $OFFER$ } }
-}
-
 # Antonland scope. Charge and compensate the seller only after the actual transfer.
 SAL_ratify_provincial_charter = {
 	event_target:SAL_frontier_district = {
@@ -54,14 +43,13 @@ SAL_submit_provincial_charter = {
 }
 
 SAL_ratify_development_compact = {
-	transfer_state = $DISTRICT$
+	transfer_state = event_target:SAL_frontier_district
 	if = {
-		limit = { owns_state = $DISTRICT$ controls_state = $DISTRICT$ }
+		limit = { owns_state = event_target:SAL_frontier_district controls_state = event_target:SAL_frontier_district }
 		add_political_power = -60
 		add_to_variable = { var = SAL_development_compacts_signed value = 1 }
-		$DISTRICT$ = {
+		event_target:SAL_frontier_district = {
 			set_state_flag = SAL_development_compact_district
-			save_event_target_as = SAL_frontier_district
 		}
 		SOV = {
 			add_political_power = 60
@@ -77,29 +65,28 @@ SAL_submit_development_compact = {
 		limit = {
 			SAL_can_fund_development_compact = yes
 			NOT = { has_country_flag = SAL_frontier_reply_pending }
-			$DISTRICT$ = { SAL_development_compact_can_be_offered = yes }
+			event_target:SAL_frontier_district = { SAL_development_compact_can_be_offered = yes }
 		}
 		if = {
 			limit = { SOV = { is_ai = yes } }
-			SAL_ratify_development_compact = { DISTRICT = $DISTRICT$ }
+			SAL_ratify_development_compact = yes
 		}
 		else = {
-			$DISTRICT$ = {
-				SAL_dispatch_frontier_offer = {
-					OFFER = anton_frontier.4
-					RECESS_FLAG = SAL_development_compact_recess
-					RECESS_DAYS = 90
-				}
+			event_target:SAL_frontier_district = {
+				set_state_flag = { flag = SAL_development_compact_recess value = 1 days = 90 }
+				owner = { country_event = { id = anton_frontier.4 hours = 1 } }
 			}
+			set_country_flag = { flag = SAL_frontier_reply_pending value = 1 days = 21 }
+			country_event = { id = anton_frontier.17 }
 		}
 	}
 }
 
-# The five literal state IDs keep each wargoal's generator tied to land its target owns.
+# Only issue a wargoal against the country that currently owns the selected claim.
 SAL_register_western_railway_district = {
-	$DISTRICT$ = {
+	event_target:SAL_rail_claim_district = {
 		if = {
-			limit = { NOR = { is_owned_by = SAL is_owned_by = SPE } }
+			limit = { owner = { NOR = { tag = SAL tag = SPE } } }
 			add_claim_by = SAL
 			set_state_flag = SAL_rail_frontier_claim
 			if = {
@@ -109,7 +96,7 @@ SAL_register_western_railway_district = {
 						create_wargoal = {
 							type = take_state_focus
 							target = PREV
-							generator = { $DISTRICT$ }
+							generator = { event_target:SAL_rail_claim_district }
 							expire = 730
 						}
 					}
@@ -120,11 +107,16 @@ SAL_register_western_railway_district = {
 }
 
 SAL_register_western_railway_claims = {
-	SAL_register_western_railway_district = { DISTRICT = 207 }
-	SAL_register_western_railway_district = { DISTRICT = 206 }
-	SAL_register_western_railway_district = { DISTRICT = 95 }
-	SAL_register_western_railway_district = { DISTRICT = 97 }
-	SAL_register_western_railway_district = { DISTRICT = 98 }
+	207 = { save_event_target_as = SAL_rail_claim_district }
+	SAL_register_western_railway_district = yes
+	206 = { save_event_target_as = SAL_rail_claim_district }
+	SAL_register_western_railway_district = yes
+	95 = { save_event_target_as = SAL_rail_claim_district }
+	SAL_register_western_railway_district = yes
+	97 = { save_event_target_as = SAL_rail_claim_district }
+	SAL_register_western_railway_district = yes
+	98 = { save_event_target_as = SAL_rail_claim_district }
+	SAL_register_western_railway_district = yes
 }
 
 # State scope.

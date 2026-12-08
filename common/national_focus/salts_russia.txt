@@ -1974,11 +1974,13 @@ focus_tree = {
 			hidden_effect = {
 				if = {
 					limit = { 252 = { SAL_development_compact_can_be_offered = yes } }
-					SAL_submit_development_compact = { DISTRICT = 252 }
+					252 = { save_event_target_as = SAL_frontier_district }
+					SAL_submit_development_compact = yes
 				}
 				else_if = {
 					limit = { 255 = { SAL_development_compact_can_be_offered = yes } }
-					SAL_submit_development_compact = { DISTRICT = 255 }
+					255 = { save_event_target_as = SAL_frontier_district }
+					SAL_submit_development_compact = yes
 				}
 			}
 		}

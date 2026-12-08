@@ -129,7 +129,10 @@ SAL_frontier_category = {
 		}
 		complete_effect = {
 			custom_effect_tooltip = SAL_frontier_compact_offer_tt
-			hidden_effect = { SAL_submit_development_compact = { DISTRICT = 252 } }
+			hidden_effect = {
+				252 = { save_event_target_as = SAL_frontier_district }
+				SAL_submit_development_compact = yes
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -149,7 +152,10 @@ SAL_frontier_category = {
 		}
 		complete_effect = {
 			custom_effect_tooltip = SAL_frontier_compact_offer_tt
-			hidden_effect = { SAL_submit_development_compact = { DISTRICT = 255 } }
+			hidden_effect = {
+				255 = { save_event_target_as = SAL_frontier_district }
+				SAL_submit_development_compact = yes
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}

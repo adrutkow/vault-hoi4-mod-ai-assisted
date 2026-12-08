@@ -9,7 +9,7 @@ country_event = {
 
 	option = {
 		name = anton_frontier.1.c
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		every_owned_state = {
 			limit = { has_state_flag = SAL_frontier_charter_awaiting_reply }
 			clr_state_flag = SAL_frontier_charter_awaiting_reply
@@ -37,7 +37,7 @@ country_event = {
 				NOT = { has_state_flag = SAL_frontier_touring_terms_signed }
 			}
 		}
-		ai_chance = { factor = 3 }
+		ai_chance = { base = 3 }
 		event_target:SAL_frontier_district = {
 			set_state_flag = SAL_frontier_touring_terms_signed
 			clr_state_flag = SAL_frontier_charter_awaiting_reply
@@ -58,7 +58,7 @@ country_event = {
 			SAL = { has_country_flag = SAL_frontier_reply_pending SAL_can_fund_frontier_charter = yes }
 			event_target:SAL_frontier_district = { is_owned_by = ROOT SAL_frontier_charter_can_be_answered = yes }
 		}
-		ai_chance = { factor = 6 modifier = { factor = 3 is_in_faction_with = SAL } }
+		ai_chance = { base = 6 modifier = { factor = 3 is_in_faction_with = SAL } }
 		SAL = {
 			clr_country_flag = SAL_frontier_reply_pending
 			SAL_ratify_provincial_charter = yes
@@ -76,7 +76,7 @@ country_event = {
 	option = {
 		name = anton_frontier.2.b
 		ai_chance = {
-			factor = 1
+			base = 1
 			modifier = { factor = 0 SAL_rail_armistice_partner = yes }
 		}
 		if = {
@@ -94,7 +94,7 @@ country_event = {
 			SAL = { has_country_flag = SAL_frontier_reply_pending }
 			SAL_rail_armistice_partner = yes
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		save_event_target_as = SAL_rail_armistice_partner
 		every_owned_state = {
 			limit = { SAL_rail_district_can_be_settled = yes }
@@ -124,7 +124,7 @@ country_event = {
 
 	option = {
 		name = anton_frontier.4.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		SAL = {
 			clr_country_flag = SAL_frontier_reply_pending
 			country_event = { id = anton_frontier.12 }
@@ -140,10 +140,10 @@ country_event = {
 			}
 			event_target:SAL_frontier_district = { is_owned_by = ROOT SAL_development_compact_district = yes }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		SAL = {
 			clr_country_flag = SAL_frontier_reply_pending
-			SAL_ratify_development_compact = { DISTRICT = event_target:SAL_frontier_district }
+			SAL_ratify_development_compact = yes
 		}
 	}
 }

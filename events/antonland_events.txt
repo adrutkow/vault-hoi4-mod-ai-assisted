@@ -15,7 +15,7 @@ country_event = {
 			limit = { country_exists = SAL }
 			SAL = { country_event = { id = antonland.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -34,7 +34,7 @@ country_event = {
 			SAL = { add_tech_bonus = { name = SAL_exchange_reels_with_speedland bonus = 0.4 uses = 1 category = industry } }
 		}
 		SAL_register_exchange = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -53,7 +53,7 @@ country_event = {
 			limit = { country_exists = SAL }
 			SAL = { country_event = { id = antonland.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -74,7 +74,7 @@ country_event = {
 			set_country_flag = SAL_tver_stagecoach_signed
 		}
 		SAL_register_exchange = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -93,7 +93,7 @@ country_event = {
 			limit = { country_exists = SAL }
 			SAL = { country_event = { id = antonland.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -113,7 +113,7 @@ country_event = {
 			SAL = { add_timed_idea = { idea = SAL_athens_catering days = 365 } }
 		}
 		SAL_register_exchange = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -132,7 +132,7 @@ country_event = {
 			limit = { country_exists = SAL }
 			SAL = { country_event = { id = antonland.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -152,7 +152,7 @@ country_event = {
 			add_political_power = 20
 		}
 		SAL_register_exchange = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -171,7 +171,7 @@ country_event = {
 			limit = { country_exists = SAL }
 			SAL = { country_event = { id = antonland.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -196,7 +196,7 @@ country_event = {
 			SAL = { add_to_variable = { var = SAL_cultural_reach value = 5 } }
 		}
 		SAL_register_exchange = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -215,7 +215,7 @@ country_event = {
 			limit = { country_exists = SAL }
 			SAL = { country_event = { id = antonland.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -226,7 +226,7 @@ country_event = {
 		add_timed_idea = { idea = SAL_northern_tour days = 365 }
 		SAL = { add_timed_idea = { idea = SAL_northern_tour days = 365 } }
 		SAL_register_exchange = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -245,7 +245,7 @@ country_event = {
 			limit = { country_exists = SAL }
 			SAL = { country_event = { id = antonland.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -260,7 +260,7 @@ country_event = {
 			army_experience = 10
 		}
 		SAL_register_exchange = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -293,7 +293,7 @@ country_event = {
 
 	option = {
 		name = antonland.20.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -312,7 +312,7 @@ country_event = {
 			add_political_power = 30
 			SAL = { add_political_power = 30 }
 		}
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -325,7 +325,7 @@ country_event = {
 
 	option = {
 		name = antonland.21.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -337,7 +337,7 @@ country_event = {
 			add_to_variable = { var = SAL_cultural_reach value = 6 }
 			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
 		}
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -351,7 +351,7 @@ country_event = {
 
 	option = {
 		name = antonland.25.b
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 
 	option = {
@@ -373,7 +373,7 @@ country_event = {
 			SAL = { set_country_flag = SAL_bucket_help_arranged }
 		}
 		ai_chance = {
-			factor = 2
+			base = 2
 			modifier = { factor = 5 is_in_faction_with = SAL }
 		}
 	}
@@ -391,7 +391,7 @@ country_event = {
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = BIT }
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = BIT }
 		}
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 }
 
@@ -438,7 +438,7 @@ country_event = {
 	option = {
 		name = antonland.42.b
 		add_stability = 0.02
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 	}
 
 	option = {
@@ -450,7 +450,7 @@ country_event = {
 		}
 		promote_character = SAL_anton_ii
 		add_war_support = 0.02
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 }
 
@@ -468,7 +468,7 @@ country_event = {
 		add_timed_idea = { idea = SAL_explorers_detours days = 180 }
 		add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SAL }
 		ai_chance = {
-			factor = 3
+			base = 3
 			modifier = { factor = 2 has_war = yes }
 		}
 	}
@@ -478,7 +478,7 @@ country_event = {
 		add_stability = 0.02
 		add_to_variable = { var = SAL_cultural_reach value = 10 }
 		clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
-		ai_chance = { factor = 3 }
+		ai_chance = { base = 3 }
 	}
 }
 
@@ -495,7 +495,7 @@ country_event = {
 		add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SAL }
 		add_to_variable = { var = SAL_cultural_reach value = 7 }
 		clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
-		ai_chance = { factor = 3 }
+		ai_chance = { base = 3 }
 	}
 
 	option = {
@@ -503,6 +503,6 @@ country_event = {
 		add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 65 producer = SAL }
 		add_to_variable = { var = SAL_cultural_reach value = 5 }
 		clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
-		ai_chance = { factor = 3 }
+		ai_chance = { base = 3 }
 	}
 }

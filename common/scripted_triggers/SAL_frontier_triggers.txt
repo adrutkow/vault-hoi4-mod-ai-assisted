@@ -25,7 +25,9 @@ SAL_frontier_charter_host = {
 		has_full_control_of_state = PREV
 		is_subject = no
 		has_capitulated = no
-		VAULT_can_work_with = { PARTNER = SAL }
+		NOT = { has_war_with = SAL }
+		NOT = { is_embargoing = SAL }
+		NOT = { is_embargoed_by = SAL }
 		OR = {
 			tag = SOV
 			tag = POL
@@ -102,7 +104,9 @@ SAL_development_compact_district = {
 		has_war = no
 		is_subject = no
 		has_capitulated = no
-		VAULT_can_work_with = { PARTNER = SAL }
+		NOT = { has_war_with = SAL }
+		NOT = { is_embargoing = SAL }
+		NOT = { is_embargoed_by = SAL }
 	}
 	OR = {
 		AND = {
