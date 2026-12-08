@@ -11,17 +11,16 @@ SAL_dispatch_frontier_offer = {
 
 # Antonland scope. Charge and compensate the seller only after the actual transfer.
 SAL_ratify_provincial_charter = {
-	$DISTRICT$ = {
-		save_event_target_as = SAL_frontier_district
+	event_target:SAL_frontier_district = {
 		owner = { save_event_target_as = SAL_frontier_seller }
 	}
-	transfer_state = $DISTRICT$
+	transfer_state = event_target:SAL_frontier_district
 	if = {
-		limit = { owns_state = $DISTRICT$ controls_state = $DISTRICT$ }
+		limit = { owns_state = event_target:SAL_frontier_district controls_state = event_target:SAL_frontier_district }
 		add_political_power = -45
 		subtract_from_variable = { var = SAL_cultural_reach value = 35 }
 		add_to_variable = { var = SAL_frontier_charters_signed value = 1 }
-		$DISTRICT$ = {
+		event_target:SAL_frontier_district = {
 			set_state_flag = SAL_touring_charter_district
 			clr_state_flag = SAL_frontier_charter_awaiting_reply
 		}
@@ -36,21 +35,20 @@ SAL_submit_provincial_charter = {
 		limit = {
 			SAL_can_fund_frontier_charter = yes
 			NOT = { has_country_flag = SAL_frontier_reply_pending }
-			$DISTRICT$ = { SAL_named_charter_district = yes }
+			event_target:SAL_frontier_district = { SAL_named_charter_district = yes }
 		}
 		if = {
-			limit = { $DISTRICT$ = { owner = { is_ai = yes OR = { tag = SOV tag = POL } } } }
-			SAL_ratify_provincial_charter = { DISTRICT = $DISTRICT$ }
+			limit = { event_target:SAL_frontier_district = { owner = { is_ai = yes OR = { tag = SOV tag = POL } } } }
+			SAL_ratify_provincial_charter = yes
 		}
 		else = {
-			$DISTRICT$ = {
+			event_target:SAL_frontier_district = {
 				set_state_flag = { flag = SAL_frontier_charter_awaiting_reply value = 1 days = 21 }
-				SAL_dispatch_frontier_offer = {
-					OFFER = anton_frontier.1
-					RECESS_FLAG = SAL_frontier_proposal_recess
-					RECESS_DAYS = 60
-				}
+				set_state_flag = { flag = SAL_frontier_proposal_recess value = 1 days = 60 }
+				owner = { country_event = { id = anton_frontier.1 hours = 1 } }
 			}
+			set_country_flag = { flag = SAL_frontier_reply_pending value = 1 days = 21 }
+			country_event = { id = anton_frontier.17 }
 		}
 	}
 }

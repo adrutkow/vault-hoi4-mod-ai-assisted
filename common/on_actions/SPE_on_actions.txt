@@ -7,16 +7,31 @@ on_actions = {
 					85 = {
 						if = {
 							limit = { is_owned_by = SPE is_controlled_by = SPE }
-							SPE_restore_factory_floor = { BUILDING = industrial_complex LEVEL = 5 }
-							SPE_restore_factory_floor = { BUILDING = arms_factory LEVEL = 2 }
-							SPE_restore_factory_floor = { BUILDING = dockyard LEVEL = 3 }
+							if = {
+								limit = { industrial_complex < 5 }
+								set_building_level = { type = industrial_complex level = 5 instant_build = yes }
+							}
+							if = {
+								limit = { arms_factory < 2 }
+								set_building_level = { type = arms_factory level = 2 instant_build = yes }
+							}
+							if = {
+								limit = { dockyard < 3 }
+								set_building_level = { type = dockyard level = 3 instant_build = yes }
+							}
 						}
 					}
 					807 = {
 						if = {
 							limit = { is_owned_by = SPE is_controlled_by = SPE }
-							SPE_restore_factory_floor = { BUILDING = industrial_complex LEVEL = 4 }
-							SPE_restore_factory_floor = { BUILDING = arms_factory LEVEL = 2 }
+							if = {
+								limit = { industrial_complex < 4 }
+								set_building_level = { type = industrial_complex level = 4 instant_build = yes }
+							}
+							if = {
+								limit = { arms_factory < 2 }
+								set_building_level = { type = arms_factory level = 2 instant_build = yes }
+							}
 						}
 					}
 				}

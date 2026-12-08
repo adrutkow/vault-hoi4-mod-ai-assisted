@@ -14,7 +14,10 @@ SAL_frontier_category = {
 		}
 		complete_effect = {
 			custom_effect_tooltip = SAL_frontier_charter_offer_tt
-			hidden_effect = { SAL_submit_provincial_charter = { DISTRICT = 207 } }
+			hidden_effect = {
+				207 = { save_event_target_as = SAL_frontier_district }
+				SAL_submit_provincial_charter = yes
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -34,7 +37,10 @@ SAL_frontier_category = {
 		}
 		complete_effect = {
 			custom_effect_tooltip = SAL_frontier_charter_offer_tt
-			hidden_effect = { SAL_submit_provincial_charter = { DISTRICT = 206 } }
+			hidden_effect = {
+				206 = { save_event_target_as = SAL_frontier_district }
+				SAL_submit_provincial_charter = yes
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -54,7 +60,10 @@ SAL_frontier_category = {
 		}
 		complete_effect = {
 			custom_effect_tooltip = SAL_frontier_charter_offer_tt
-			hidden_effect = { SAL_submit_provincial_charter = { DISTRICT = 264 } }
+			hidden_effect = {
+				264 = { save_event_target_as = SAL_frontier_district }
+				SAL_submit_provincial_charter = yes
+			}
 		}
 		ai_will_do = { factor = 1 }
 	}
@@ -74,7 +83,10 @@ SAL_frontier_category = {
 		}
 		complete_effect = {
 			custom_effect_tooltip = SAL_frontier_charter_offer_tt
-			hidden_effect = { SAL_submit_provincial_charter = { DISTRICT = 216 } }
+			hidden_effect = {
+				216 = { save_event_target_as = SAL_frontier_district }
+				SAL_submit_provincial_charter = yes
+			}
 		}
 		ai_will_do = { factor = 0 }
 	}
@@ -94,7 +106,10 @@ SAL_frontier_category = {
 		}
 		complete_effect = {
 			custom_effect_tooltip = SAL_frontier_charter_offer_tt
-			hidden_effect = { SAL_submit_provincial_charter = { DISTRICT = 215 } }
+			hidden_effect = {
+				215 = { save_event_target_as = SAL_frontier_district }
+				SAL_submit_provincial_charter = yes
+			}
 		}
 		ai_will_do = { factor = 0 }
 	}

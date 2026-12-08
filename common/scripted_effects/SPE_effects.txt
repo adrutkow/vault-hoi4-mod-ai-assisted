@@ -186,11 +186,3 @@ SPE_change_pollution = {
 	add_to_variable = { var = SPE_pollution value = $AMOUNT$ }
 	clamp_variable = { var = SPE_pollution min = 0 max = 100 }
 }
-
-# State scope. Keep the 1936 floor in sync with the two coastal state histories.
-SPE_restore_factory_floor = {
-	if = {
-		limit = { $BUILDING$ < $LEVEL$ }
-		set_building_level = { type = $BUILDING$ level = $LEVEL$ instant_build = yes }
-	}
-}
