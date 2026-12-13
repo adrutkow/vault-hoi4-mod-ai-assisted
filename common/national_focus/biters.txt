@@ -284,7 +284,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_hatchery_medicine
-		icon = GFX_goal_generic_infantry_weapons
+		icon = GFX_idea_BIT_biter
 		x = 8
 		y = 3
 		cost = 5

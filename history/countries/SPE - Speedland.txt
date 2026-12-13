@@ -4,7 +4,7 @@ set_research_slots = 2
 set_stability = 0.62
 set_war_support = 0.35
 add_political_power = 45
-add_ideas = { limited_conscription early_mobilization export_focus }
+add_ideas = { limited_conscription low_economic_mobilisation export_focus }
 add_manpower = 17000
 
 set_technology = {
