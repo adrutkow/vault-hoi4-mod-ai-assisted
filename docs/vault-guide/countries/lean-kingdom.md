@@ -1,0 +1,13 @@
+# Lean Kingdom
+
+[Field Guide](../README.md) · [Shared mechanics](../shared-mechanics.md) · [Playtest index](../feature-index.md)
+
+Lean Kingdom starts in Greece, with its capital in Attica and the Lean Lake in Thessaly. Play the reconstruction branch to turn early economic recovery into a stronger army and regional diplomacy.
+
+- **Time to Rebuild** opens roads, railway repair, workshops, and the Reconstruction Board. The separate guard branch covers rifles, hill defense, supply, and field surgeons. Escort and coastal options support trade and the islands.
+- **The Lean Lake Pump Station** leads to local pumps or automated bottling. **The Lean Lake** decision category uses reserves for cargo, public canteens, and guards. Control of Thessaly keeps the lake economy working. Speedland can offer machinery and share the output. The Gdynia rice dispute offers a second negotiation.
+- **Lean Kingdom Will Rise Again** leads to the Emergency Mandate, Crown, Elected Parliament, or Workers’ Assembly. The parliamentary route includes **You Should Democratize…**, **Our Crippling Debt**, recovery bonds, and **Greatest of All Time**. The other routes strengthen the guard, court, or cooperatives.
+- **Call the Panhellenic Congress → Offer the Treaty of Athens → Unite Lean Kingdom** is the Greek union route. If negotiations fail, check **Greek Unification** for another attempt. The **Open the Balkan Expansion Desk** opens regional claims and local charters. Cyprus and Rhodes have their own talks. Later focuses can form the **United Lean Kingdom**.
+- **Found the Vault Pact** leads to separate invitations for each other custom country. Check **Vault Pact Diplomacy** for repeat invitations. Named staff include Anastasis, Markos Plierepoulos, Jermatidis, and Minion Sinson. Check the army and advisor slots for roster options.
+
+Other cross-country routes include Biters shoreline protection, Gogapolitan harbor pilots, the Dubstepland mailboat and ration projects, and Riga barrel exchange.

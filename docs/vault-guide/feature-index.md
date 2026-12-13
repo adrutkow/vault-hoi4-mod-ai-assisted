@@ -1,0 +1,39 @@
+# Feature index and playtest checklist
+
+[Field Guide](README.md) · [Shared mechanics](shared-mechanics.md)
+
+The expected results below are based on the mod scripts. Use **Pass** for a result observed in-game, **Fail** for a reproducible mismatch, and **Blocked** when a prerequisite or setup prevented the test. The status column starts open for playtesters. If testing only one half of a diplomatic pair, record which government was human-controlled.
+
+| Feature | Start here | Expected result or useful negative case | Live status |
+| --- | --- | --- | --- |
+| Country selection | **The Vault, 1936** | All eight Vault tags appear in the scrollable list and load their custom focus trees. | To test |
+| Speedland opening | **The First Shift Budget** and **Automation I** | Try dockside crews and the foundry payroll in separate saves. Each grants its listed reward once. The next weekly tick adds base Pollution. | To test |
+| Minions and robots | **Open the Second Shift Lab** | The minion route unlocks repeatable manpower. The robot route unlocks sentry improvements. Check the branch lockout. | To test |
+| Speedland’s faith | **Reject Unholy Technology** | Faith rises after the religious choice. Eligible decisions deduct Faith and deliver the listed reward. | To test |
+| Warsaw and Berlin | **The Baltic Crossroads** | Try each side in a separate save. Verify the ally’s answer, faction or guarantee outcome, and terms for a merger. | To test |
+| Antoshkin | **The Antonian Arrivals** | Accept, wait through the advisor gate, hire him, then verify the service requirement and the armor upgrade. Test refusal in a separate save. | To test |
+| Pollution crisis | **The Pollution Cloud** | Check 35, 70, and 100 with both countries eligible. Separately test cleanup and a Speedland-initiated offensive. | To test |
+| Biters’ combat and politics | **Brood Evolution**, **A Signal Between Nests** | Test one evolution decision, one alternate leader, and **KFC Biter’s Revolution** with an eligible Antonland. | To test |
+| Antonian provincial charter | **Offer Provincial Charters** | Check 35 Reach and 45 political power. Compare immediate AI transfer, human acceptance, and refusal. Integrate the district and look for the next charter. | To test |
+| Upper Volga purchase | **The Upper Volga Compact** | An eligible Soviet purchase transfers the district and costs 60 political power. An ineligible district cannot be bought. | To test |
+| Antonian rail corridor | **Claim the Western Railway** | Verify claims, a war goal against the current owner, occupied-state settlement through armistice, and postwar integration. | To test |
+| Antonian Touring Office | **A New Era** | Try a premiere or a matinee. Track Cultural Reach before and after the click and check provincial fallback conditions if Moscow is lost. | To test |
+| Homiki and northern expansion | **Register the Boxside Reserves**, **The Homik Guard and the Frontier** | Try the recruitable reserves, a Tver offer or claim, and integration after acquisition. | To test |
+| Obelisk | **The Obelisk by the Works** | Other countries get the awakening notice. All wish groups open and return correctly. The final choice pays out once. Test a territorial target that no longer exists. | To test |
+| Gogapolis founding | **A City Appears** | Check both mutually exclusive routes. Overnight ownership and cores are separate steps. The slower route opens contiguous expansion. | To test |
+| Riga trade | **Silk Road Trading Ledger** | Buy a cargo and verify its resource amount, duration, and reserve cost. | To test |
+| Riga expansion and France | **Draft the Baltic Maritime Charter**, **The French Manifest** | Compare a peaceful charter route with a claim, then try the boycott and a request for coalition participation. | To test |
+| Kuwait Accord | **The Kuwait Protectorate** | Verify the relevant country receives the offer, reserves are charged on success, and the tanker decision moves oil only while the terms hold. | To test |
+| Riga’s pony delegation | **An Equestrian Delegation** | Verify the unlocked ponies appear where expected and their portraits and effects load. | To test |
+| Lean reconstruction and defense | **Time to Rebuild**, **Rebuild the Arsenals** | Check building and supply rewards and confirm the guard focuses support an early land army. | To test |
+| Democratic Lean Kingdom | **Seat the Elected Parliament** | Follow the debt and recovery focuses through **Greatest of All Time** and check political and economic effects. | To test |
+| Greek union and Vault Pact | **Call the Panhellenic Congress**, **Found the Vault Pact** | Check Greek acceptance and refusal, the displayed name after union, and individual invitations to the other Vault countries. | To test |
+| Spoodapolia settlement | **Winner of the Vault War** | Check a border-demand tier and use **The Northern Settlement** on eligible land you hold. | To test |
+| Winter logistics and railway | **Light the Winter Channel**, **A Cold-Start Trial with Speedland** | Check the train and technical terms with both signatories and confirm the reply reaches the sender. | To test |
+| Rice and Lean machinery | **Speedland and the Lean Kingdom** | In separate saves, try sharing, buyout, and war. Sign a machinery deal and observe what happens if Thessaly is lost. | To test |
+| Bilateral charters | [Postal and freight agreements](shared-mechanics.md#postal-and-freight-agreements) | Send from both sides when possible. Check recipient choices, payment if applicable, and both countries’ rewards. | To test |
+| Eleven joint projects | [Sponsor focus table](shared-mechanics.md#joint-vault-projects) | Finish one sponsor focus. Test full terms, limited terms, and refusal. Check both countries’ balances and the retry timer. | To test |
+| Works Board | **Vault Works Board** | Three countries pledge different jobs. Commission a round and check one joint stores draw per active pledge. | To test |
+| Relief | **Vault Relief Service** | Test requests and unsolicited offers, civilian and field relief, and the partial refund on a refused request. | To test |
+
+If CWTools flags a feature, include the diagnostic code and the game behavior you saw. For timed cargo, compare the state’s resource production before the decision, after the click, and after expiry. For a popup with a blank country or state name, capture the popup even if the transfer or reward succeeded.
