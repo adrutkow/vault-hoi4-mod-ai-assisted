@@ -12,7 +12,7 @@ country_event = {
 		name = homiki_signal.1.c
 		clr_global_flag = DUB_GLO_signal_offer_pending
 		DUB_GLO_send_signal_reply = yes
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -23,7 +23,7 @@ country_event = {
 		DUB_GLO_run_a_joint_broadcast = yes
 		DUB_GLO_send_signal_reply = yes
 		ai_chance = {
-			factor = 3
+			base = 3
 			modifier = { factor = 2 has_war = yes }
 		}
 	}
@@ -36,7 +36,7 @@ country_event = {
 		DUB_GLO_run_a_joint_broadcast = yes
 		DUB_GLO_send_signal_reply = yes
 		ai_chance = {
-			factor = 3
+			base = 3
 			modifier = { factor = 2 has_war = no }
 		}
 	}

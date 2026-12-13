@@ -449,3 +449,6 @@
  SPE_contract_the_dockside_crews_desc:0 "Open a civilian factory at Gdynia, or in Danzig if Gdynia is unavailable. This uses the First Shift Budget."
  SPE_sign_the_foundry_payroll:0 "Sign the Foundry Payroll"
  SPE_sign_the_foundry_payroll_desc:0 "Call up 7,000 reservists and issue 240 rifles and 25 support equipment. This uses the First Shift Budget."
+
+ speedland_focus:0 "Speedland"
+ SPE_condensate_loop:0 "Condensate Loop"

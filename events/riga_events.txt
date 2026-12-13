@@ -15,7 +15,7 @@ country_event = {
 			limit = { country_exists = GLO }
 			GLO = { country_event = { id = riga.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -28,7 +28,7 @@ country_event = {
 		clamp_variable = { var = SPE_pollution min = 0 max = 100 }
 		GLO = { add_timed_idea = { idea = GLO_speedland_bearings days = 365 } }
 		GLO_register_trade_route = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -47,7 +47,7 @@ country_event = {
 			limit = { country_exists = GLO }
 			GLO = { country_event = { id = riga.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -61,7 +61,7 @@ country_event = {
 			add_tech_bonus = { name = GLO_antonian_timber bonus = 0.3 uses = 1 category = industry }
 		}
 		GLO_register_trade_route = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -80,7 +80,7 @@ country_event = {
 			limit = { country_exists = GLO }
 			GLO = { country_event = { id = riga.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -92,7 +92,7 @@ country_event = {
 		add_equipment_to_stockpile = { type = convoy_1 amount = 15 producer = GLO }
 		GLO = { add_timed_idea = { idea = GLO_lean_lake_charter days = 365 } }
 		GLO_register_trade_route = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -111,7 +111,7 @@ country_event = {
 			limit = { country_exists = GLO }
 			GLO = { country_event = { id = riga.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -123,7 +123,7 @@ country_event = {
 		add_political_power = 15
 		GLO = { add_stability = 0.02 }
 		GLO_register_trade_route = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -142,7 +142,7 @@ country_event = {
 			limit = { country_exists = GLO }
 			GLO = { country_event = { id = riga.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -156,7 +156,7 @@ country_event = {
 			add_timed_idea = { idea = GLO_regulated_scrap_exchange days = 365 }
 		}
 		GLO_register_trade_route = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -175,7 +175,7 @@ country_event = {
 			limit = { country_exists = GLO }
 			GLO = { country_event = { id = riga.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -186,7 +186,7 @@ country_event = {
 		add_timed_idea = { idea = GLO_winter_ice_service days = 365 }
 		GLO = { add_timed_idea = { idea = GLO_winter_ice_service days = 365 } }
 		GLO_register_trade_route = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -205,7 +205,7 @@ country_event = {
 			limit = { country_exists = GLO }
 			GLO = { country_event = { id = riga.18 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -221,7 +221,7 @@ country_event = {
 			GLO = { add_political_power = 15 }
 		}
 		GLO_register_trade_route = yes
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -258,7 +258,7 @@ country_event = {
 			limit = { country_exists = GLO }
 			GLO = { country_event = { id = riga.22 } }
 		}
-		ai_chance = { factor = 6 }
+		ai_chance = { base = 6 }
 	}
 
 	option = {
@@ -275,7 +275,7 @@ country_event = {
 			country_event = { id = riga.21 }
 		}
 		ai_chance = {
-			factor = 1
+			base = 1
 			modifier = { factor = 8 is_in_faction_with = GLO }
 			modifier = { factor = 7 is_subject_of = GLO }
 		}
@@ -318,7 +318,7 @@ country_event = {
 				country_event = { id = riga.32 }
 			}
 		}
-		ai_chance = { factor = 6 }
+		ai_chance = { base = 6 }
 	}
 
 	option = {
@@ -338,7 +338,7 @@ country_event = {
 			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
 			country_event = { id = riga.31 }
 		}
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 }
 
@@ -370,7 +370,7 @@ country_event = {
 	option = {
 		name = riga.33.b
 		clr_country_flag = GLO_pledge_reply_pending
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 
 	option = {
@@ -388,7 +388,7 @@ country_event = {
 			country_event = { id = riga.36 }
 		}
 		ai_chance = {
-			factor = 8
+			base = 8
 			modifier = { factor = 2 GLO_active_trade_partner = yes }
 		}
 	}
@@ -404,7 +404,7 @@ country_event = {
 	option = {
 		name = riga.34.b
 		clr_country_flag = GLO_front_reply_pending
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 
 	option = {
@@ -426,7 +426,7 @@ country_event = {
 			GLO = { country_event = { id = riga.37 } }
 		}
 		ai_chance = {
-			factor = 4
+			base = 4
 			modifier = { factor = 3 is_in_faction_with = GLO }
 			modifier = { factor = 0.2 num_divisions < 7 }
 		}
@@ -446,7 +446,7 @@ country_event = {
 			add_equipment_to_stockpile = { type = convoy_1 amount = 10 producer = ROOT }
 			country_event = { id = riga.38 }
 		}
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 }
 
@@ -460,7 +460,7 @@ country_event = {
 	option = {
 		name = riga.35.b
 		clr_country_flag = GLO_league_reply_pending
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 
 	option = {
@@ -474,7 +474,7 @@ country_event = {
 			add_to_faction = ROOT
 			country_event = { id = riga.39 }
 		}
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 }
 

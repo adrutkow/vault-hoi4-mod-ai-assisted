@@ -15,7 +15,7 @@ country_event = {
 			limit = { country_exists = SPE }
 			SPE = { country_event = { id = spe_workshops.3 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -31,7 +31,7 @@ country_event = {
 			add_timed_idea = { idea = SPE_GOG_shared_workshop_manuals days = 180 }
 			country_event = { id = spe_workshops.2 }
 		}
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 
 	option = {
@@ -46,7 +46,7 @@ country_event = {
 			add_political_power = 15
 			country_event = { id = spe_workshops.2 }
 		}
-		ai_chance = { factor = 3 }
+		ai_chance = { base = 3 }
 	}
 }
 

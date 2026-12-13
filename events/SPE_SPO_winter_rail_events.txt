@@ -10,8 +10,15 @@ country_event = {
 	option = {
 		name = winter_rail.1.c
 		clr_global_flag = SPE_SPO_rail_offer_pending
-		SPE_SPO_notify_rail_partner = { EVENT = winter_rail.3 }
-		ai_chance = { factor = 2 }
+		if = {
+			limit = { tag = SPE country_exists = SPO }
+			SPO = { country_event = { id = winter_rail.3 } }
+		}
+		else_if = {
+			limit = { tag = SPO country_exists = SPE }
+			SPE = { country_event = { id = winter_rail.3 } }
+		}
+		ai_chance = { base = 2 }
 	}
 
 	option = {
@@ -31,7 +38,7 @@ country_event = {
 			add_timed_idea = { idea = SPE_SPO_winter_rail_exchange days = 180 }
 		}
 		SPE_SPO_conclude_rail_talks = yes
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 	}
 
 	option = {
@@ -53,7 +60,7 @@ country_event = {
 			add_tech_bonus = { name = SPE_SPO_rail_patterns bonus = 0.35 uses = 1 category = electronics }
 		}
 		SPE_SPO_conclude_rail_talks = yes
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 }
 

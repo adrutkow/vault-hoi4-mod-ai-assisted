@@ -78,9 +78,9 @@
 		mutually_exclusive = { focus = take_land_mid focus = take_land_harsh }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			SPO_record_settlement_claim = { STATE = 213 }
-			SPO_record_settlement_claim = { STATE = 215 }
-			SPO_record_settlement_claim = { STATE = 216 }
+			213 = { SPO_record_settlement_claim = yes }
+			215 = { SPO_record_settlement_claim = yes }
+			216 = { SPO_record_settlement_claim = yes }
 			add_war_support = 0.020
 			army_experience = 8
 			unlock_decision_category_tooltip = SPO_northern_settlement_category
@@ -99,14 +99,14 @@
 		mutually_exclusive = { focus = take_land_light focus = take_land_harsh }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			SPO_record_settlement_claim = { STATE = 213 }
-			SPO_record_settlement_claim = { STATE = 215 }
-			SPO_record_settlement_claim = { STATE = 216 }
-			SPO_record_settlement_claim = { STATE = 214 }
-			SPO_record_settlement_claim = { STATE = 879 }
-			SPO_record_settlement_claim = { STATE = 581 }
-			SPO_record_settlement_claim = { STATE = 880 }
-			SPO_record_settlement_claim = { STATE = 397 }
+			213 = { SPO_record_settlement_claim = yes }
+			215 = { SPO_record_settlement_claim = yes }
+			216 = { SPO_record_settlement_claim = yes }
+			214 = { SPO_record_settlement_claim = yes }
+			879 = { SPO_record_settlement_claim = yes }
+			581 = { SPO_record_settlement_claim = yes }
+			880 = { SPO_record_settlement_claim = yes }
+			397 = { SPO_record_settlement_claim = yes }
 			add_war_support = 0.035
 			army_experience = 8
 			unlock_decision_category_tooltip = SPO_northern_settlement_category
@@ -125,20 +125,20 @@
 		mutually_exclusive = { focus = take_land_light focus = take_land_mid }
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		completion_reward = {
-			SPO_record_settlement_claim = { STATE = 213 }
-			SPO_record_settlement_claim = { STATE = 215 }
-			SPO_record_settlement_claim = { STATE = 216 }
-			SPO_record_settlement_claim = { STATE = 214 }
-			SPO_record_settlement_claim = { STATE = 879 }
-			SPO_record_settlement_claim = { STATE = 581 }
-			SPO_record_settlement_claim = { STATE = 880 }
-			SPO_record_settlement_claim = { STATE = 397 }
-			SPO_record_settlement_claim = { STATE = 398 }
-			SPO_record_settlement_claim = { STATE = 195 }
-			SPO_record_settlement_claim = { STATE = 208 }
-			SPO_record_settlement_claim = { STATE = 244 }
-			SPO_record_settlement_claim = { STATE = 825 }
-			SPO_record_settlement_claim = { STATE = 262 }
+			213 = { SPO_record_settlement_claim = yes }
+			215 = { SPO_record_settlement_claim = yes }
+			216 = { SPO_record_settlement_claim = yes }
+			214 = { SPO_record_settlement_claim = yes }
+			879 = { SPO_record_settlement_claim = yes }
+			581 = { SPO_record_settlement_claim = yes }
+			880 = { SPO_record_settlement_claim = yes }
+			397 = { SPO_record_settlement_claim = yes }
+			398 = { SPO_record_settlement_claim = yes }
+			195 = { SPO_record_settlement_claim = yes }
+			208 = { SPO_record_settlement_claim = yes }
+			244 = { SPO_record_settlement_claim = yes }
+			825 = { SPO_record_settlement_claim = yes }
+			262 = { SPO_record_settlement_claim = yes }
 			add_war_support = 0.050
 			army_experience = 8
 			unlock_decision_category_tooltip = SPO_northern_settlement_category

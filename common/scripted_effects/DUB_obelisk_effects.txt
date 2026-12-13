@@ -29,14 +29,12 @@ DUB_commit_obelisk_wish = {
 	DUB_announce_obelisk = yes
 }
 
-DUB_obelisk_annex_country = {
-	$TARGET$ = {
-		every_owned_state = {
-			limit = { is_core_of = $TARGET$ }
-			add_core_of = DUB
-		}
+# In the annexed country's scope, grant Dubstepland cores on its original territory.
+DUB_obelisk_core_annexed_country = {
+	every_owned_state = {
+		limit = { is_core_of = PREV }
+		add_core_of = DUB
 	}
-	annex_country = { target = $TARGET$ transfer_troops = no }
 }
 
 DUB_obelisk_take_soviet_land = {

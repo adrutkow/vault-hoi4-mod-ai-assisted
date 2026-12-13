@@ -22,7 +22,7 @@ country_event = {
 	# A human who lets the offer expire declines it.
 	option = {
 		name = spe_sla.2.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		clr_global_flag = SPE_SLA_rice_proposal_pending
 		set_global_flag = { flag = SPE_SLA_rice_negotiation_cooldown value = 1 days = 90 }
 		if = {
@@ -40,7 +40,7 @@ country_event = {
 			SPE_SLA_can_negotiate_rice = yes
 			has_global_flag = SPE_SLA_rice_proposal_pending
 		}
-		ai_chance = { factor = 9 }
+		ai_chance = { base = 9 }
 		set_global_flag = SPE_SLA_rice_settled
 		clr_global_flag = SPE_SLA_rice_proposal_pending
 		SPE = { add_timed_idea = { idea = SPE_SLA_shared_rice_stores days = 730 } }
@@ -64,7 +64,7 @@ country_event = {
 
 	option = {
 		name = spe_sla.3.b
-		ai_chance = { factor = 3 }
+		ai_chance = { base = 3 }
 		clr_global_flag = SPE_SLA_rice_proposal_pending
 		set_global_flag = { flag = SPE_SLA_rice_negotiation_cooldown value = 1 days = 90 }
 		if = {
@@ -83,7 +83,7 @@ country_event = {
 			SPE_SLA_rice_buyer_can_pay = yes
 			has_global_flag = SPE_SLA_rice_proposal_pending
 		}
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 		set_global_flag = SPE_SLA_rice_settled
 		clr_global_flag = SPE_SLA_rice_proposal_pending
 		add_political_power = 75
@@ -141,7 +141,7 @@ country_event = {
 
 	option = {
 		name = spe_sla.10.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		clr_global_flag = SPE_SLA_lean_proposal_pending
 		set_global_flag = { flag = SPE_SLA_lean_negotiation_cooldown value = 1 days = 120 }
 		if = {
@@ -159,7 +159,7 @@ country_event = {
 			SPE_SLA_can_offer_lean_machinery = yes
 			has_global_flag = SPE_SLA_lean_proposal_pending
 		}
-		ai_chance = { factor = 9 }
+		ai_chance = { base = 9 }
 		set_global_flag = SPE_SLA_lean_deal_signed
 		clr_global_flag = SPE_SLA_lean_proposal_pending
 		SPE = {

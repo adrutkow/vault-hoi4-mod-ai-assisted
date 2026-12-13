@@ -182,7 +182,3 @@ SPE_ensure_antoshkin_advisor = {
 }
 
 # Apply a one-time increase or cleanup from Speedland's scope.
-SPE_change_pollution = {
-	add_to_variable = { var = SPE_pollution value = $AMOUNT$ }
-	clamp_variable = { var = SPE_pollution min = 0 max = 100 }
-}

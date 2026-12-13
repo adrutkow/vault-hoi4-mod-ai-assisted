@@ -31,13 +31,6 @@ VAULT_relief_office_free = {
 	NOT = { has_country_flag = VAULT_relief_offer_pending }
 }
 
-VAULT_can_work_with = {
-	NOT = { tag = $PARTNER$ }
-	NOT = { has_war_with = $PARTNER$ }
-	NOT = { is_embargoing = $PARTNER$ }
-	NOT = { is_embargoed_by = $PARTNER$ }
-}
-
 # Evaluated from the other government in a decision or reply.
 VAULT_relief_target_open = {
 	exists = yes

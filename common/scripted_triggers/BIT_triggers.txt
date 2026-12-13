@@ -111,6 +111,9 @@ BIT_riga_spares_route_open = {
 		owns_state = 763
 		controls_state = 763
 		has_country_flag = BIT_riga_shipping_signed
-		VAULT_can_work_with = { PARTNER = GLO }
+		NOT = { tag = GLO }
+		NOT = { has_war_with = GLO }
+		NOT = { is_embargoing = GLO }
+		NOT = { is_embargoed_by = GLO }
 	}
 }

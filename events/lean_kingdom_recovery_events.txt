@@ -28,7 +28,7 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.10.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		SLA = { country_event = { id = lean_kingdom.2 } }
 	}
 
@@ -37,7 +37,7 @@ country_event = {
 		trigger = {
 			SLA_can_accept_offer = yes
 		}
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 		add_timed_idea = { idea = SLA_cartoon_coproduction days = 365 }
 		SLA = { add_timed_idea = { idea = SLA_cartoon_coproduction days = 365 } }
 		SLA = { country_event = { id = lean_kingdom.1 } }
@@ -54,7 +54,7 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.11.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		SLA = { country_event = { id = lean_kingdom.2 } }
 	}
 
@@ -63,7 +63,7 @@ country_event = {
 		trigger = {
 			SLA_can_accept_offer = yes
 		}
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 		add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = SLA }
 		SLA = {
 			add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 producer = SAL }
@@ -83,7 +83,7 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.12.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		SLA = { country_event = { id = lean_kingdom.2 } }
 	}
 
@@ -94,7 +94,7 @@ country_event = {
 			controls_state = 808
 			SLA_lean_lake_open = yes
 		}
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 		diplomatic_relation = { country = SLA relation = docking_rights active = yes }
 		add_timed_idea = { idea = SLA_riga_freight_spirit days = 365 }
 		SLA = {
@@ -115,7 +115,7 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.13.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		SLA = { country_event = { id = lean_kingdom.2 } }
 	}
 
@@ -124,7 +124,7 @@ country_event = {
 		trigger = {
 			SLA_can_accept_offer = yes
 		}
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 		add_tech_bonus = { name = SLA_gogapolis_exhibition bonus = 0.35 uses = 1 category = industry }
 		SLA = { add_tech_bonus = { name = SLA_gogapolis_exhibition bonus = 0.35 uses = 1 category = industry } }
 		SLA = { country_event = { id = lean_kingdom.1 } }
@@ -141,7 +141,7 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.14.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		SLA = { country_event = { id = lean_kingdom.2 } }
 	}
 
@@ -151,7 +151,7 @@ country_event = {
 			SLA_can_accept_offer = yes
 			SLA_lean_lake_open = yes
 		}
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 		add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = SLA }
 		SLA = { 47 = { add_resource = { type = steel amount = 4 } } }
 		SLA = { country_event = { id = lean_kingdom.1 } }
@@ -168,7 +168,7 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.15.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		SLA = { country_event = { id = lean_kingdom.2 } }
 	}
 
@@ -178,7 +178,7 @@ country_event = {
 			SLA_can_accept_offer = yes
 			SLA_lean_lake_open = yes
 		}
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 		add_timed_idea = { idea = SLA_winter_barrels days = 365 }
 		SLA = { add_timed_idea = { idea = SLA_winter_barrels days = 365 } }
 		SLA = { country_event = { id = lean_kingdom.1 } }
@@ -194,7 +194,7 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.20.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		clr_country_flag = SLA_vault_invite_pending
 		if = {
 			limit = { country_exists = SLA }
@@ -209,7 +209,7 @@ country_event = {
 			SLA_can_join_vault_pact = yes
 			SLA = { SLA_vault_pact_open = yes }
 		}
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 		clr_country_flag = SLA_vault_invite_pending
 		SLA = { add_to_faction = ROOT }
 		if = {
@@ -230,7 +230,7 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.31.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		SLA = { country_event = { id = lean_kingdom.2 } }
 	}
 
@@ -243,7 +243,7 @@ country_event = {
 			has_war = no
 			SLA = { is_subject = no }
 		}
-		ai_chance = { factor = 0 modifier = { add = 3 is_in_faction_with = SLA } }
+		ai_chance = { base = 0 modifier = { add = 3 is_in_faction_with = SLA } }
 		SLA = { transfer_state = 183 }
 		SLA = { country_event = { id = lean_kingdom.1 } }
 	}
@@ -259,7 +259,7 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.32.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		SLA = { country_event = { id = lean_kingdom.2 } }
 	}
 
@@ -272,7 +272,7 @@ country_event = {
 			has_war = no
 			SLA = { is_subject = no }
 		}
-		ai_chance = { factor = 0 modifier = { add = 3 is_in_faction_with = SLA } }
+		ai_chance = { base = 0 modifier = { add = 3 is_in_faction_with = SLA } }
 		SLA = { transfer_state = 164 }
 		SLA = { country_event = { id = lean_kingdom.1 } }
 	}
@@ -288,7 +288,7 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.33.b
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 		if = {
 			limit = { country_exists = SLA }
 			SLA = {
@@ -306,7 +306,7 @@ country_event = {
 			SLA = { has_political_power > 19 }
 		}
 		ai_chance = {
-			factor = 3
+			base = 3
 			modifier = { factor = 3 is_in_faction_with = SLA }
 		}
 		add_political_power = 20
@@ -331,7 +331,7 @@ country_event = {
 
 	option = {
 		name = lean_kingdom.34.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		if = {
 			limit = { country_exists = SLA }
 			SLA = {
@@ -348,7 +348,7 @@ country_event = {
 			SLA = { has_country_flag = SLA_greek_union_pending }
 		}
 		ai_chance = {
-			factor = 4
+			base = 4
 			modifier = { factor = 3 is_in_faction_with = SLA }
 			modifier = {
 				factor = 2

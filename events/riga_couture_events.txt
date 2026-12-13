@@ -15,7 +15,7 @@ country_event = {
 			limit = { country_exists = GLO }
 			GLO = { country_event = { id = riga_couture.3 } }
 		}
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 
 	option = {
@@ -36,7 +36,7 @@ country_event = {
 			country_event = { id = riga_couture.2 }
 		}
 		ai_chance = {
-			factor = 5
+			base = 5
 			modifier = { factor = 0.3 check_variable = { SAL_cultural_reach < 30 } }
 		}
 	}

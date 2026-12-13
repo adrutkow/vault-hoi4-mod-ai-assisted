@@ -10,7 +10,7 @@ country_event = {
 
 	option = {
 		name = vault_flags.1.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		if = {
 			limit = { country_exists = SPE }
 			SPE = { country_event = { id = vault_flags.4 } }
@@ -23,7 +23,7 @@ country_event = {
 			VAULT_riga_inspection_open = yes
 			NOT = { has_political_power < 15 }
 		}
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 		add_political_power = -15
 		add_timed_idea = { idea = VAULT_baltic_inspection_staff days = 240 }
 		add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = SPE }
@@ -44,7 +44,7 @@ country_event = {
 
 	option = {
 		name = vault_flags.2.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		if = {
 			limit = { country_exists = SLA }
 			SLA = { country_event = { id = vault_flags.4 } }
@@ -57,7 +57,7 @@ country_event = {
 			VAULT_northern_pilot_exchange_open = yes
 			NOT = { has_political_power < 15 }
 		}
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 		add_political_power = -15
 		add_timed_idea = { idea = VAULT_northern_pilot_staff days = 240 }
 		navy_experience = 12

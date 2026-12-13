@@ -12,7 +12,7 @@ country_event = {
 	option = {
 		name = riga_kuwait.1.b
 		GLO = { country_event = { id = riga_kuwait.4 } }
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -31,7 +31,7 @@ country_event = {
 			OVERLORD = { country_event = { id = riga_kuwait.2 } }
 		}
 		else = { GLO = { GLO_install_kuwait_protectorate = yes } }
-		ai_chance = { factor = 12 }
+		ai_chance = { base = 12 }
 	}
 }
 
@@ -46,7 +46,7 @@ country_event = {
 	option = {
 		name = riga_kuwait.2.b
 		GLO = { country_event = { id = riga_kuwait.4 } }
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -76,7 +76,7 @@ country_event = {
 			add_political_power = 25
 		}
 		GLO = { GLO_install_kuwait_protectorate = yes }
-		ai_chance = { factor = 12 }
+		ai_chance = { base = 12 }
 	}
 }
 

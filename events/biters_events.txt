@@ -10,7 +10,7 @@ country_event = {
 	option = {
 		name = biters.1.b
 		ai_chance = {
-			factor = 1
+			base = 1
 			modifier = {
 				factor = 0
 				BIT_can_confront_speedland = yes
@@ -28,7 +28,7 @@ country_event = {
 			SPE = { check_variable = { SPE_pollution > 89 } }
 		}
 		BIT_start_pollution_war = yes
-		ai_chance = { factor = 10 }
+		ai_chance = { base = 10 }
 	}
 }
 
@@ -75,7 +75,7 @@ country_event = {
 				}
 			}
 		}
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 
 	option = {
@@ -97,7 +97,7 @@ country_event = {
 			country_event = { id = biters.5 }
 		}
 		ai_chance = {
-			factor = 5
+			base = 5
 			modifier = { factor = 0.3 has_completed_focus = SPE_overclock_assemblers }
 		}
 	}
@@ -136,7 +136,7 @@ country_event = {
 			limit = { country_exists = BIT }
 			BIT = { country_event = { id = biters.31 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -147,7 +147,7 @@ country_event = {
 		add_equipment_to_stockpile = { type = train_equipment_1 amount = 8 producer = BIT }
 		BIT = { add_timed_idea = { idea = BIT_meowl_first_aid days = 365 } }
 		BIT = { BIT_register_gate_agreement = yes }
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -166,7 +166,7 @@ country_event = {
 			limit = { country_exists = BIT }
 			BIT = { country_event = { id = biters.31 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -178,7 +178,7 @@ country_event = {
 		add_tech_bonus = { name = BIT_lean_filters bonus = 0.35 uses = 1 category = industry }
 		BIT = { add_timed_idea = { idea = BIT_lake_filter_baskets days = 365 } }
 		BIT = { BIT_register_gate_agreement = yes }
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -197,7 +197,7 @@ country_event = {
 			limit = { country_exists = BIT }
 			BIT = { country_event = { id = biters.31 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -215,7 +215,7 @@ country_event = {
 			set_country_flag = BIT_riga_shipping_signed
 		}
 		BIT = { BIT_register_gate_agreement = yes }
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -234,7 +234,7 @@ country_event = {
 			limit = { country_exists = BIT }
 			BIT = { country_event = { id = biters.31 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -245,7 +245,7 @@ country_event = {
 		add_timed_idea = { idea = BIT_winter_stores days = 365 }
 		BIT = { add_timed_idea = { idea = BIT_winter_stores days = 365 } }
 		BIT = { BIT_register_gate_agreement = yes }
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -264,7 +264,7 @@ country_event = {
 			limit = { country_exists = BIT }
 			BIT = { country_event = { id = biters.31 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -280,7 +280,7 @@ country_event = {
 			BIT = { add_political_power = 15 }
 		}
 		BIT = { BIT_register_gate_agreement = yes }
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -299,7 +299,7 @@ country_event = {
 			limit = { country_exists = BIT }
 			BIT = { country_event = { id = biters.31 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -310,7 +310,7 @@ country_event = {
 		add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = BIT }
 		BIT = { add_timed_idea = { idea = BIT_antonian_timber_works days = 365 } }
 		BIT = { BIT_register_gate_agreement = yes }
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -329,7 +329,7 @@ country_event = {
 			limit = { country_exists = BIT }
 			BIT = { country_event = { id = biters.23 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -341,7 +341,7 @@ country_event = {
 		}
 		BIT_sign_bucket_supply_compact = yes
 		BIT = { country_event = { id = biters.22 } }
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 }
 
@@ -360,7 +360,7 @@ country_event = {
 			limit = { country_exists = SAL }
 			SAL = { country_event = { id = biters.23 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -372,7 +372,7 @@ country_event = {
 		}
 		BIT_sign_bucket_supply_compact = yes
 		SAL = { country_event = { id = biters.22 } }
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 }
 
@@ -422,7 +422,7 @@ country_event = {
 
 	option = {
 		name = biters.24.b
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 
 	option = {
@@ -442,7 +442,7 @@ country_event = {
 			BIT = { set_country_flag = BIT_antonian_help_arranged }
 		}
 		ai_chance = {
-			factor = 1
+			base = 1
 			modifier = { factor = 6 is_in_faction_with = BIT }
 		}
 	}
@@ -458,7 +458,7 @@ country_event = {
 			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 350 producer = SAL }
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = SAL }
 		}
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 }
 
@@ -472,7 +472,7 @@ country_event = {
 
 	option = {
 		name = biters.25.b
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -484,7 +484,7 @@ country_event = {
 			add_to_faction = SAL
 			country_event = { id = biters.26 }
 		}
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -512,7 +512,7 @@ country_event = {
 			limit = { country_exists = BIT }
 			BIT = { country_event = { id = biters.31 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -535,7 +535,7 @@ country_event = {
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = GLO }
 			country_event = { id = biters.33 }
 		}
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 }
 

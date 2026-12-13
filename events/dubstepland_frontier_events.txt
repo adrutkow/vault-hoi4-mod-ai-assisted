@@ -14,7 +14,7 @@ country_event = {
 			limit = { country_exists = DUB }
 			DUB = { country_event = { id = dub_frontier.3 } }
 		}
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 
 	option = {
@@ -28,7 +28,7 @@ country_event = {
 			country_event = { id = dub_frontier.2 }
 		}
 		ai_chance = {
-			factor = 4
+			base = 4
 			modifier = { factor = 2 is_in_faction_with = DUB }
 		}
 	}

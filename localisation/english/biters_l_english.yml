@@ -399,3 +399,10 @@
  biters.33.t:0 "The Spare Parts Arrive"
  biters.33.d:0 "Riga's ships arrived at the old berth under their own steam. The fitters have unloaded the tools and opened an extra dockyard for the next order."
  biters.33.a:0 "Put the tools to work."
+
+ biters_focus:0 "Biters"
+ BIT_salvage_metallurgy:0 "Salvage Metallurgy"
+ BIT_hatchery_sciences:0 "Hatchery Sciences"
+ BIT_swarm_maneuvers:0 "Swarm Maneuvers"
+ BIT_coast_cleanup:0 "Coastal Cleanup"
+ BIT_gate_congress:0 "Gate Congress"

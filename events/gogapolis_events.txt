@@ -9,13 +9,13 @@ country_event = {
 	option = {
 		name = gogapolis.1.a
 		add_ideas = GOG_public_works_charter
-		ai_chance = { factor = 3 }
+		ai_chance = { base = 3 }
 	}
 
 	option = {
 		name = gogapolis.1.b
 		add_ideas = GOG_guard_charter
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 }
 
@@ -40,7 +40,7 @@ country_event = {
 		}
 		add_political_power = 50
 		ai_chance = {
-			factor = 1
+			base = 1
 			modifier = {
 				factor = 6
 				is_in_faction_with = GOG
@@ -53,7 +53,7 @@ country_event = {
 		GOG = {
 			country_event = { id = gogapolis.4 }
 		}
-		ai_chance = { factor = 5 }
+		ai_chance = { base = 5 }
 	}
 }
 
@@ -94,7 +94,7 @@ country_event = {
 			limit = { country_exists = GOG }
 			GOG = { country_event = { id = gogapolis.7 } }
 		}
-		ai_chance = { factor = 2 }
+		ai_chance = { base = 2 }
 	}
 
 	option = {
@@ -108,7 +108,7 @@ country_event = {
 			country_event = { id = gogapolis.6 }
 		}
 		ai_chance = {
-			factor = 4
+			base = 4
 			modifier = { factor = 2 has_war = yes }
 		}
 	}
@@ -123,7 +123,7 @@ country_event = {
 			add_stability = 0.015
 			country_event = { id = gogapolis.6 }
 		}
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 	}
 }
 

@@ -14,7 +14,7 @@ country_event = {
 			limit = { has_government = democratic }
 			add_political_power = 35
 		}
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 	}
 
 	option = {
@@ -28,7 +28,7 @@ country_event = {
 				traits = { SLA_peoples_marshal }
 			}
 		}
-		ai_chance = { factor = 6 }
+		ai_chance = { base = 6 }
 	}
 }
 
@@ -46,7 +46,7 @@ country_event = {
 			limit = { country_exists = SLA }
 			SLA = { country_event = { id = sla_democracy.4 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -66,7 +66,7 @@ country_event = {
 			add_building_construction = { type = industrial_complex level = 1 instant_build = yes }
 		}
 		SLA = { country_event = { id = sla_democracy.3 } }
-		ai_chance = { factor = 6 }
+		ai_chance = { base = 6 }
 	}
 }
 

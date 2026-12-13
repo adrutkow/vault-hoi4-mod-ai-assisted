@@ -15,7 +15,7 @@ country_event = {
 			limit = { country_exists = SPO }
 			SPO = { country_event = { id = spoodapolia.12 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -33,7 +33,7 @@ country_event = {
 			add_timed_idea = { idea = SPO_joint_ice_charts days = 365 }
 			country_event = { id = spoodapolia.11 }
 		}
-		ai_chance = { factor = 6 }
+		ai_chance = { base = 6 }
 	}
 }
 

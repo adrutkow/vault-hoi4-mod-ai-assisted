@@ -18,7 +18,7 @@ country_event = {
 			limit = { tag = SLA country_exists = BIT }
 			BIT = { country_event = { id = bit_sla_shoreline.3 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -32,7 +32,7 @@ country_event = {
 		SLA = { add_tech_bonus = { name = BIT_SLA_offer_the_shoreline_compact bonus = 0.3 uses = 1 category = industry } }
 		BIT_SLA_sign_shoreline_compact = yes
 		ai_chance = {
-			factor = 5
+			base = 5
 			modifier = { factor = 0.5 has_war = yes }
 		}
 	}
@@ -44,7 +44,7 @@ country_event = {
 		SLA = { add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = SLA } }
 		BIT_SLA_sign_shoreline_compact = yes
 		ai_chance = {
-			factor = 3
+			base = 3
 			modifier = { factor = 2 has_war = yes }
 		}
 	}

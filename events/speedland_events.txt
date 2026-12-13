@@ -9,7 +9,7 @@ country_event = {
 	option = {
 		name = speedland.2.a
 		trigger = { SPE = { SPE_can_offer_warsaw_pact = yes } }
-		ai_chance = { factor = 9 }
+		ai_chance = { base = 9 }
 		SPE = {
 			SPE_sign_warsaw_pact = yes
 			set_country_flag = SPE_warsaw_pact_signed
@@ -20,7 +20,7 @@ country_event = {
 	option = {
 		name = speedland.2.b
 		ai_chance = {
-			factor = 1
+			base = 1
 			modifier = {
 				factor = 0
 				SPE = { SPE_can_offer_warsaw_pact = yes }
@@ -55,7 +55,7 @@ country_event = {
 	option = {
 		name = speedland.5.a
 		trigger = { SPE = { SPE_can_form_polish_union = yes } }
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 		SPE = {
 			SPE_integrate_warsaw = yes
 			set_country_flag = SPE_polish_union_formed
@@ -71,7 +71,7 @@ country_event = {
 	option = {
 		name = speedland.5.b
 		ai_chance = {
-			factor = 1
+			base = 1
 			modifier = {
 				factor = 0
 				SPE = { SPE_can_form_polish_union = yes }
@@ -106,7 +106,7 @@ country_event = {
 	option = {
 		name = speedland.8.a
 		trigger = { SPE = { SPE_can_offer_berlin_pact = yes } }
-		ai_chance = { factor = 9 }
+		ai_chance = { base = 9 }
 		SPE = {
 			SPE_sign_berlin_pact = yes
 			set_country_flag = SPE_berlin_pact_signed
@@ -117,7 +117,7 @@ country_event = {
 	option = {
 		name = speedland.8.b
 		ai_chance = {
-			factor = 1
+			base = 1
 			modifier = {
 				factor = 0
 				SPE = { SPE_can_offer_berlin_pact = yes }
@@ -136,7 +136,7 @@ country_event = {
 	option = {
 		name = speedland.9.a
 		trigger = { SPE = { SPE_can_form_german_union = yes } }
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 		SPE = {
 			SPE_integrate_berlin = yes
 			add_stability = 0.05
@@ -147,7 +147,7 @@ country_event = {
 	option = {
 		name = speedland.9.b
 		ai_chance = {
-			factor = 1
+			base = 1
 			modifier = {
 				factor = 0
 				SPE = { SPE_can_form_german_union = yes }
@@ -221,7 +221,7 @@ country_event = {
 			limit = { country_exists = SAL }
 			SAL = { country_event = { id = antonland.40 } }
 		}
-		ai_chance = { factor = 4 }
+		ai_chance = { base = 4 }
 	}
 
 	option = {
@@ -237,7 +237,7 @@ country_event = {
 				country_event = { id = antonland.41 }
 			}
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 }
 

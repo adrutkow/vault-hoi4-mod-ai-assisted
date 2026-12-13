@@ -15,7 +15,7 @@ country_event = {
 			limit = { country_exists = SPE }
 			SPE = { country_event = { id = border_gauges.4 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -26,7 +26,7 @@ country_event = {
 		}
 		SPE_BIT_sign_gauge_exchange = yes
 		SPE = { country_event = { id = border_gauges.3 } }
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 
@@ -45,7 +45,7 @@ country_event = {
 			limit = { country_exists = BIT }
 			BIT = { country_event = { id = border_gauges.4 } }
 		}
-		ai_chance = { factor = 1 }
+		ai_chance = { base = 1 }
 	}
 
 	option = {
@@ -56,7 +56,7 @@ country_event = {
 		}
 		SPE_BIT_sign_gauge_exchange = yes
 		BIT = { country_event = { id = border_gauges.3 } }
-		ai_chance = { factor = 8 }
+		ai_chance = { base = 8 }
 	}
 }
 

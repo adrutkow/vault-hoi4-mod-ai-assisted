@@ -6,7 +6,10 @@ VAULT_riga_inspection_open = {
 		has_government = fascism
 		has_capitulated = no
 		SPE_can_adopt_independent_flag = yes
-		VAULT_can_work_with = { PARTNER = GLO }
+		NOT = { tag = GLO }
+		NOT = { has_war_with = GLO }
+		NOT = { is_embargoing = GLO }
+		NOT = { is_embargoed_by = GLO }
 		OR = {
 			AND = { owns_state = 85 controls_state = 85 }
 			AND = { owns_state = 807 controls_state = 807 }
@@ -21,7 +24,10 @@ VAULT_northern_pilot_exchange_open = {
 	SLA_lean_lake_open = yes
 	SLA = {
 		has_government = neutrality
-		VAULT_can_work_with = { PARTNER = SPO }
+		NOT = { tag = SPO }
+		NOT = { has_war_with = SPO }
+		NOT = { is_embargoing = SPO }
+		NOT = { is_embargoed_by = SPO }
 	}
 	SPO = { SPO_helsinki_open = yes }
 }
