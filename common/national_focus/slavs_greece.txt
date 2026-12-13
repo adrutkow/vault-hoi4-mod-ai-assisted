@@ -849,7 +849,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SLA_restore_the_crown focus = SLA_parliamentary_crown focus = SLA_workers_assembly }
 		completion_reward = {
 			set_politics = { ruling_party = fascism elections_allowed = no }
-			promote_character = { character = SLA_anastasis_slav_papadopoulos ideology = fascism_ideology }
+			promote_character = SLA_anastasis_slav_papadopoulos
 			add_popularity = { ideology = fascism popularity = 0.25 }
 			add_ideas = SLA_emergency_mandate
 			SLA_ease_recovery_crisis = yes

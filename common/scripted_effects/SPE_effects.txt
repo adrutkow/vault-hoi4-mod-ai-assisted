@@ -107,12 +107,12 @@ SPE_integrate_berlin = {
 }
 
 SPE_request_warsaw_pact = {
-	set_country_flag = { flag = SPE_warsaw_talks_cooldown days = 180 }
+	set_country_flag = { flag = SPE_warsaw_talks_cooldown value = 1 days = 180 }
 	POL = { country_event = { id = speedland.2 } }
 }
 
 SPE_request_berlin_pact = {
-	set_country_flag = { flag = SPE_berlin_talks_cooldown days = 180 }
+	set_country_flag = { flag = SPE_berlin_talks_cooldown value = 1 days = 180 }
 	GER = { country_event = { id = speedland.8 } }
 }
 
