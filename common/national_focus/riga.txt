@@ -22,7 +22,7 @@ focus_tree = {
 	focus = {
 		id = GLO_register_manifests
 		icon = GFX_focus_GLO_port_charter
-		x = 8
+		x = 37
 		y = 0
 		cost = 4
 		search_filters = { FOCUS_FILTER_INDUSTRY }
@@ -41,7 +41,7 @@ focus_tree = {
 	focus = {
 		id = GLO_bonded_warehouses
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 4
+		x = 34
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_register_manifests }
@@ -63,7 +63,7 @@ focus_tree = {
 	focus = {
 		id = GLO_amber_assays
 		icon = GFX_idea_GLO_youssef
-		x = 8
+		x = 37
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_register_manifests }
@@ -83,7 +83,7 @@ focus_tree = {
 	focus = {
 		id = GLO_reorganize_dockyards
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 13
+		x = 41
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_register_manifests }
@@ -105,7 +105,7 @@ focus_tree = {
 	focus = {
 		id = GLO_silk_road_trading
 		icon = GFX_focus_GLO_port_charter
-		x = 4
+		x = 35
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_bonded_warehouses }
@@ -125,7 +125,7 @@ focus_tree = {
 	focus = {
 		id = GLO_sort_foreign_scrap
 		icon = GFX_focus_generic_steel
-		x = 8
+		x = 37
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_amber_assays }
@@ -147,7 +147,7 @@ focus_tree = {
 	focus = {
 		id = GLO_deepwater_quays
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 13
+		x = 41
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_reorganize_dockyards }
@@ -168,7 +168,7 @@ focus_tree = {
 	focus = {
 		id = GLO_winter_warehousing
 		icon = GFX_goal_generic_construct_infrastructure
-		x = 17
+		x = 43
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_reorganize_dockyards }
@@ -187,7 +187,7 @@ focus_tree = {
 	focus = {
 		id = GLO_insured_convoys
 		icon = GFX_goal_generic_navy_cruiser
-		x = 4
+		x = 33
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_silk_road_trading }
@@ -208,7 +208,7 @@ focus_tree = {
 	focus = {
 		id = GLO_machine_tools_for_the_yards
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 8
+		x = 37
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_sort_foreign_scrap }
@@ -230,7 +230,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_amber_exchange
 		icon = GFX_idea_GLO_youssef
-		x = 11
+		x = 39
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_amber_assays }
@@ -250,7 +250,7 @@ focus_tree = {
 	focus = {
 		id = GLO_school_for_river_pilots
 		icon = GFX_goal_generic_navy_cruiser
-		x = 13
+		x = 41
 		y = 3
 		cost = 4
 		prerequisite = { focus = GLO_deepwater_quays }
@@ -268,7 +268,7 @@ focus_tree = {
 	focus = {
 		id = GLO_bunker_oil_tanks
 		icon = GFX_goal_generic_oil_refinery
-		x = 15
+		x = 43
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_deepwater_quays }
@@ -291,7 +291,7 @@ focus_tree = {
 	focus = {
 		id = GLO_research_the_trade_routes
 		icon = GFX_focus_research2
-		x = 5
+		x = 33
 		y = 4
 		cost = 7
 		prerequisite = { focus = GLO_insured_convoys }
@@ -315,7 +315,7 @@ focus_tree = {
 	focus = {
 		id = GLO_amber_bank
 		icon = GFX_idea_GLO_youssef
-		x = 9
+		x = 37
 		y = 4
 		cost = 5
 		prerequisite = { focus = GLO_the_amber_exchange }
@@ -334,7 +334,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_deep_harbor_market
 		icon = GFX_focus_GLO_port_charter
-		x = 13
+		x = 41
 		y = 4
 		cost = 5
 		prerequisite = { focus = GLO_the_amber_exchange }
@@ -356,7 +356,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_amber_film_depot
 		icon = GFX_focus_GLO_port_charter
-		x = 11
+		x = 39
 		y = 4
 		cost = 4
 		prerequisite = { focus = GLO_the_amber_exchange }
@@ -374,7 +374,7 @@ focus_tree = {
 	focus = {
 		id = GLO_trade_without_borders
 		icon = GFX_focus_GLO_port_charter
-		x = 9
+		x = 37
 		y = 5
 		cost = 5
 		prerequisite = { focus = GLO_amber_bank }
@@ -394,7 +394,7 @@ focus_tree = {
 	focus = {
 		id = GLO_book_the_midnight_matinee
 		icon = GFX_focus_SAL_riga_picture_house
-		x = 11
+		x = 39
 		y = 5
 		cost = 4
 		prerequisite = { focus = GLO_the_amber_film_depot }
@@ -411,7 +411,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_shipping_forecasters
 		icon = GFX_focus_GLO_port_charter
-		x = 18
+		x = 45
 		y = 3
 		cost = 4
 		prerequisite = { focus = GLO_winter_warehousing }
@@ -431,7 +431,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_harbor_waveband
 		icon = GFX_focus_GLO_port_charter
-		x = 18
+		x = 45
 		y = 4
 		cost = 4
 		prerequisite = { focus = GLO_the_shipping_forecasters }
@@ -449,7 +449,7 @@ focus_tree = {
 	focus = {
 		id = GLO_storm_maps_in_the_window
 		icon = GFX_goal_generic_radar
-		x = 16
+		x = 43
 		y = 5
 		cost = 4
 		prerequisite = { focus = GLO_the_harbor_waveband }
@@ -466,7 +466,7 @@ focus_tree = {
 	focus = {
 		id = GLO_license_tower_time
 		icon = GFX_focus_GLO_port_charter
-		x = 20
+		x = 45
 		y = 5
 		cost = 4
 		prerequisite = { focus = GLO_the_harbor_waveband }
@@ -483,7 +483,7 @@ focus_tree = {
 	focus = {
 		id = GLO_sea_watch_subscriptions
 		icon = GFX_focus_GLO_port_charter
-		x = 20
+		x = 45
 		y = 6
 		cost = 5
 		prerequisite = { focus = GLO_license_tower_time }
@@ -502,7 +502,7 @@ focus_tree = {
 	focus = {
 		id = GLO_a_home_on_the_gulf
 		icon = GFX_focus_GLO_port_charter
-		x = 1
+		x = 30
 		y = 3
 		cost = 4
 		prerequisite = { focus = GLO_silk_road_trading }
@@ -519,7 +519,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_kuwait_protectorate
 		icon = GFX_focus_GLO_port_charter
-		x = 1
+		x = 30
 		y = 4
 		cost = 5
 		prerequisite = { focus = GLO_a_home_on_the_gulf }
@@ -542,7 +542,7 @@ focus_tree = {
 	focus = {
 		id = GLO_develop_burgan
 		icon = GFX_goal_generic_oil_refinery
-		x = 1
+		x = 30
 		y = 5
 		cost = 5
 		prerequisite = { focus = GLO_the_kuwait_protectorate }
@@ -567,7 +567,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_burgan_tanker_run
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 1
+		x = 30
 		y = 6
 		cost = 5
 		prerequisite = { focus = GLO_develop_burgan }
@@ -591,7 +591,7 @@ focus_tree = {
 	focus = {
 		id = GLO_secure_the_quays
 		icon = GFX_idea_GLO_liz
-		x = 29
+		x = 43
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_MANPOWER }
@@ -606,7 +606,7 @@ focus_tree = {
 	focus = {
 		id = GLO_river_garrison
 		icon = GFX_goal_generic_fortify_city
-		x = 25
+		x = 46
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_secure_the_quays }
@@ -627,7 +627,7 @@ focus_tree = {
 	focus = {
 		id = GLO_riga_marines
 		icon = GFX_idea_GLO_liz
-		x = 29
+		x = 48
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_secure_the_quays }
@@ -653,7 +653,7 @@ focus_tree = {
 	focus = {
 		id = GLO_an_escort_fleet
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 34
+		x = 53
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_secure_the_quays }
@@ -676,7 +676,7 @@ focus_tree = {
 	focus = {
 		id = GLO_forts_of_daugava
 		icon = GFX_goal_generic_fortify_city
-		x = 23
+		x = 46
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_river_garrison }
@@ -699,7 +699,7 @@ focus_tree = {
 	focus = {
 		id = GLO_volunteer_watch
 		icon = GFX_goal_generic_allies_build_infantry
-		x = 26
+		x = 50
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_river_garrison }
@@ -715,7 +715,7 @@ focus_tree = {
 	focus = {
 		id = GLO_convoy_screen_drills
 		icon = GFX_goal_generic_navy_cruiser
-		x = 33
+		x = 54
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_an_escort_fleet }
@@ -731,7 +731,7 @@ focus_tree = {
 	focus = {
 		id = GLO_listening_posts
 		icon = GFX_goal_generic_radar
-		x = 37
+		x = 56
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_an_escort_fleet }
@@ -752,7 +752,7 @@ focus_tree = {
 	focus = {
 		id = GLO_liz_staff_college
 		icon = GFX_idea_GLO_liz
-		x = 28
+		x = 52
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_riga_marines }
@@ -769,7 +769,7 @@ focus_tree = {
 	focus = {
 		id = GLO_war_risk_clauses
 		icon = GFX_focus_GLO_port_charter
-		x = 34
+		x = 54
 		y = 4
 		cost = 5
 		prerequisite = { focus = GLO_convoy_screen_drills }
@@ -785,7 +785,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_river_to_the_sea
 		icon = GFX_goal_generic_major_war
-		x = 30
+		x = 52
 		y = 4
 		cost = 5
 		prerequisite = { focus = GLO_liz_staff_college }
@@ -802,7 +802,7 @@ focus_tree = {
 	focus = {
 		id = GLO_keep_the_tugboats_ready
 		icon = GFX_goal_generic_navy_cruiser
-		x = 34
+		x = 54
 		y = 5
 		cost = 5
 		prerequisite = { focus = GLO_war_risk_clauses }
@@ -824,7 +824,7 @@ focus_tree = {
 	focus = {
 		id = GLO_call_the_harbor_council
 		icon = GFX_idea_GLO_youssef
-		x = 48
+		x = 5
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -838,7 +838,7 @@ focus_tree = {
 	focus = {
 		id = GLO_merchant_charter
 		icon = GFX_idea_GLO_youssef
-		x = 42
+		x = 1
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_call_the_harbor_council }
@@ -856,7 +856,7 @@ focus_tree = {
 	focus = {
 		id = GLO_free_port_assembly
 		icon = GFX_idea_GLO_youssef
-		x = 46
+		x = 4
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_call_the_harbor_council }
@@ -881,7 +881,7 @@ focus_tree = {
 	focus = {
 		id = GLO_red_quays
 		icon = GFX_idea_GLO_liz
-		x = 50
+		x = 7
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_call_the_harbor_council }
@@ -906,7 +906,7 @@ focus_tree = {
 	focus = {
 		id = GLO_iron_harbor
 		icon = GFX_idea_GLO_liz
-		x = 54
+		x = 10
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_call_the_harbor_council }
@@ -924,7 +924,7 @@ focus_tree = {
 	focus = {
 		id = GLO_private_warehousing
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 42
+		x = 1
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_merchant_charter }
@@ -947,7 +947,7 @@ focus_tree = {
 	focus = {
 		id = GLO_a_vote_at_the_exchange
 		icon = GFX_idea_GLO_youssef
-		x = 46
+		x = 4
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_free_port_assembly }
@@ -962,7 +962,7 @@ focus_tree = {
 	focus = {
 		id = GLO_shift_committee
 		icon = GFX_idea_GLO_liz
-		x = 50
+		x = 7
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_red_quays }
@@ -977,7 +977,7 @@ focus_tree = {
 	focus = {
 		id = GLO_nationalize_the_berths
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 54
+		x = 10
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_iron_harbor }
@@ -999,7 +999,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_merchant_court
 		icon = GFX_focus_GLO_port_charter
-		x = 42
+		x = 1
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_private_warehousing }
@@ -1019,7 +1019,7 @@ focus_tree = {
 	focus = {
 		id = GLO_a_constitution_for_the_quays
 		icon = GFX_goal_generic_national_unity
-		x = 46
+		x = 4
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_a_vote_at_the_exchange }
@@ -1041,7 +1041,7 @@ focus_tree = {
 	focus = {
 		id = GLO_labor_pool
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 50
+		x = 7
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_shift_committee }
@@ -1063,7 +1063,7 @@ focus_tree = {
 	focus = {
 		id = GLO_liz_shipbuilding_plan
 		icon = GFX_idea_GLO_liz
-		x = 54
+		x = 10
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_nationalize_the_berths }
@@ -1086,7 +1086,7 @@ focus_tree = {
 	focus = {
 		id = GLO_pay_out_the_dividends
 		icon = GFX_focus_GLO_port_charter
-		x = 48
+		x = 5
 		y = 4
 		cost = 5
 		prerequisite = { focus = GLO_the_merchant_court focus = GLO_a_constitution_for_the_quays focus = GLO_labor_pool focus = GLO_liz_shipbuilding_plan }
@@ -1107,7 +1107,7 @@ focus_tree = {
 	focus = {
 		id = GLO_an_argument_over_the_map
 		icon = GFX_goal_generic_political_pressure
-		x = 67
+		x = 24
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1120,7 +1120,7 @@ focus_tree = {
 	focus = {
 		id = GLO_keep_the_city_free
 		icon = GFX_focus_GLO_port_charter
-		x = 61
+		x = 24
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_an_argument_over_the_map }
@@ -1141,7 +1141,7 @@ focus_tree = {
 	focus = {
 		id = GLO_baltic_maritime_charter
 		icon = GFX_goal_generic_major_alliance
-		x = 71
+		x = 27
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_an_argument_over_the_map }
@@ -1162,7 +1162,7 @@ focus_tree = {
 	focus = {
 		id = GLO_one_harbor_world_market
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 61
+		x = 24
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_keep_the_city_free }
@@ -1186,7 +1186,7 @@ focus_tree = {
 	focus = {
 		id = GLO_model_free_city
 		icon = GFX_focus_GLO_port_charter
-		x = 61
+		x = 24
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_one_harbor_world_market }
@@ -1210,7 +1210,7 @@ focus_tree = {
 	focus = {
 		id = GLO_register_free_city
 		icon = GFX_goal_generic_national_unity
-		x = 61
+		x = 24
 		y = 4
 		cost = 5
 		prerequisite = { focus = GLO_model_free_city }
@@ -1231,7 +1231,7 @@ focus_tree = {
 	focus = {
 		id = GLO_offer_a_daugava_seat
 		icon = GFX_goal_generic_improve_relations
-		x = 65
+		x = 26
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_baltic_maritime_charter }
@@ -1254,7 +1254,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_northern_harbors
 		icon = GFX_goal_generic_improve_relations
-		x = 69
+		x = 28
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_baltic_maritime_charter }
@@ -1277,7 +1277,7 @@ focus_tree = {
 	focus = {
 		id = GLO_a_chair_for_lithuania
 		icon = GFX_goal_generic_improve_relations
-		x = 73
+		x = 30
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_baltic_maritime_charter }
@@ -1300,7 +1300,7 @@ focus_tree = {
 	focus = {
 		id = GLO_frontier_staff
 		icon = GFX_idea_GLO_liz
-		x = 77
+		x = 33
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_baltic_maritime_charter }
@@ -1316,7 +1316,7 @@ focus_tree = {
 	focus = {
 		id = GLO_baltic_constitution
 		icon = GFX_goal_generic_national_unity
-		x = 71
+		x = 27
 		y = 3
 		cost = 7
 		prerequisite = { focus = GLO_baltic_maritime_charter }
@@ -1343,7 +1343,7 @@ focus_tree = {
 	focus = {
 		id = GLO_north_south_network
 		icon = GFX_focus_generic_railroad
-		x = 71
+		x = 27
 		y = 4
 		cost = 5
 		prerequisite = { focus = GLO_baltic_constitution }
@@ -1367,7 +1367,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_foreign_quay
 		icon = GFX_focus_GLO_port_charter
-		x = 89
+		x = 81
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1384,7 +1384,7 @@ focus_tree = {
 	focus = {
 		id = GLO_order_speedland_bearings
 		icon = GFX_focus_GLO_speedland_route
-		x = 80
+		x = 77
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_the_foreign_quay }
@@ -1404,7 +1404,7 @@ focus_tree = {
 	focus = {
 		id = GLO_charter_antonian_timber
 		icon = GFX_focus_generic_ally_antonland
-		x = 83
+		x = 79
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_the_foreign_quay }
@@ -1424,7 +1424,7 @@ focus_tree = {
 	focus = {
 		id = GLO_buy_lean_barrels
 		icon = GFX_focus_GLO_lean_route
-		x = 86
+		x = 81
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_the_foreign_quay }
@@ -1445,7 +1445,7 @@ focus_tree = {
 	focus = {
 		id = GLO_open_the_meowl_counter
 		icon = GFX_focus_DUB_meowl_pops
-		x = 89
+		x = 83
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_the_foreign_quay }
@@ -1465,7 +1465,7 @@ focus_tree = {
 	focus = {
 		id = GLO_sort_the_biter_cargo
 		icon = GFX_idea_BIT_biter
-		x = 92
+		x = 85
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_the_foreign_quay }
@@ -1485,7 +1485,7 @@ focus_tree = {
 	focus = {
 		id = GLO_share_the_ice_charts
 		icon = GFX_goal_generic_navy_cruiser
-		x = 95
+		x = 87
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_the_foreign_quay }
@@ -1505,7 +1505,7 @@ focus_tree = {
 	focus = {
 		id = GLO_gogapolis_pavilion
 		icon = GFX_focus_GLO_gogapolis_route
-		x = 98
+		x = 89
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_the_foreign_quay }
@@ -1525,7 +1525,7 @@ focus_tree = {
 	focus = {
 		id = GLO_baltic_trade_congress
 		icon = GFX_focus_GLO_port_charter
-		x = 86
+		x = 79
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_the_foreign_quay }
@@ -1549,7 +1549,7 @@ focus_tree = {
 	focus = {
 		id = GLO_joint_cargo_insurance
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 91
+		x = 83
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_baltic_trade_congress }
@@ -1568,8 +1568,8 @@ focus_tree = {
 	focus = {
 		id = GLO_a_vault_clearinghouse
 		icon = GFX_focus_GLO_port_charter
-		x = 87
-		y = 5
+		x = 54
+		y = 6
 		cost = 5
 		prerequisite = { focus = GLO_baltic_trade_congress }
 		prerequisite = { focus = GLO_amber_bank }
@@ -1590,7 +1590,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_french_manifest
 		icon = GFX_goal_generic_political_pressure
-		x = 110
+		x = 61
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1612,7 +1612,7 @@ focus_tree = {
 	focus = {
 		id = GLO_settle_the_french_manifest
 		icon = GFX_goal_generic_improve_relations
-		x = 104
+		x = 58
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_the_french_manifest }
@@ -1632,7 +1632,7 @@ focus_tree = {
 	focus = {
 		id = GLO_boycott_french_manifests
 		icon = GFX_goal_generic_political_pressure
-		x = 112
+		x = 61
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_the_french_manifest }
@@ -1662,7 +1662,7 @@ focus_tree = {
 	focus = {
 		id = GLO_back_to_the_french_market
 		icon = GFX_goal_generic_improve_relations
-		x = 104
+		x = 58
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_settle_the_french_manifest }
@@ -1686,7 +1686,7 @@ focus_tree = {
 	focus = {
 		id = GLO_call_the_daugava_congress
 		icon = GFX_goal_generic_major_alliance
-		x = 110
+		x = 64
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_boycott_french_manifests }
@@ -1708,8 +1708,8 @@ focus_tree = {
 	focus = {
 		id = GLO_replace_french_suppliers
 		icon = GFX_focus_GLO_port_charter
-		x = 116
-		y = 3
+		x = 50
+		y = 4
 		cost = 5
 		prerequisite = { focus = GLO_boycott_french_manifests }
 		prerequisite = { focus = GLO_silk_road_trading }
@@ -1728,7 +1728,7 @@ focus_tree = {
 	focus = {
 		id = GLO_found_the_daugava_league
 		icon = GFX_goal_generic_major_alliance
-		x = 106
+		x = 64
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_call_the_daugava_congress }
@@ -1755,7 +1755,7 @@ focus_tree = {
 	focus = {
 		id = GLO_plan_the_french_front
 		icon = GFX_idea_GLO_liz
-		x = 111
+		x = 57
 		y = 4
 		cost = 5
 		prerequisite = { focus = GLO_call_the_daugava_congress }
@@ -1772,8 +1772,8 @@ focus_tree = {
 	focus = {
 		id = GLO_war_cargo_to_the_west
 		icon = GFX_goal_generic_production
-		x = 116
-		y = 4
+		x = 59
+		y = 5
 		cost = 5
 		prerequisite = { focus = GLO_call_the_daugava_congress }
 		prerequisite = { focus = GLO_replace_french_suppliers }
@@ -1792,7 +1792,7 @@ focus_tree = {
 	focus = {
 		id = GLO_the_convoy_staff
 		icon = GFX_goal_generic_navy_cruiser
-		x = 111
+		x = 57
 		y = 5
 		cost = 5
 		prerequisite = { focus = GLO_plan_the_french_front }
@@ -1808,7 +1808,7 @@ focus_tree = {
 	focus = {
 		id = GLO_close_the_french_ledger
 		icon = GFX_focus_GLO_port_charter
-		x = 111
+		x = 57
 		y = 6
 		cost = 5
 		prerequisite = { focus = GLO_plan_the_french_front }
@@ -1830,7 +1830,7 @@ focus_tree = {
 	focus = {
 		id = GLO_equestrian_delegation
 		icon = GFX_focus_GLO_port_charter
-		x = 128
+		x = 101
 		y = 0
 		cost = 5
 		available = { GLO_home_port_open = yes }
@@ -1845,7 +1845,7 @@ focus_tree = {
 	focus = {
 		id = GLO_twilight_navigation_school
 		icon = GFX_focus_GLO_twilight_sparkle
-		x = 122
+		x = 98
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_equestrian_delegation }
@@ -1863,7 +1863,7 @@ focus_tree = {
 	focus = {
 		id = GLO_rarity_silk_salon
 		icon = GFX_focus_GLO_rarity
-		x = 126
+		x = 100
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_equestrian_delegation }
@@ -1886,7 +1886,7 @@ focus_tree = {
 	focus = {
 		id = GLO_applejack_harbor_cooperative
 		icon = GFX_focus_GLO_applejack
-		x = 130
+		x = 102
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_equestrian_delegation }
@@ -1905,7 +1905,7 @@ focus_tree = {
 	focus = {
 		id = GLO_rainbow_weather_patrol
 		icon = GFX_focus_GLO_rainbow_dash
-		x = 134
+		x = 104
 		y = 1
 		cost = 5
 		prerequisite = { focus = GLO_equestrian_delegation }
@@ -1924,7 +1924,7 @@ focus_tree = {
 	focus = {
 		id = GLO_friendship_fair
 		icon = GFX_focus_GLO_port_charter
-		x = 128
+		x = 101
 		y = 2
 		cost = 5
 		prerequisite = { focus = GLO_twilight_navigation_school }
@@ -1946,7 +1946,7 @@ focus_tree = {
 	focus = {
 		id = GLO_cloudsdale_fog_signals
 		icon = GFX_focus_GLO_rainbow_dash
-		x = 122
+		x = 98
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_twilight_navigation_school }
@@ -1967,7 +1967,7 @@ focus_tree = {
 	focus = {
 		id = GLO_silk_and_celluloid
 		icon = GFX_focus_GLO_rarity
-		x = 126
+		x = 100
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_rarity_silk_salon }
@@ -1989,7 +1989,7 @@ focus_tree = {
 	focus = {
 		id = GLO_applejacks_winter_stores
 		icon = GFX_focus_GLO_applejack
-		x = 132
+		x = 103
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_applejack_harbor_cooperative }
@@ -2012,7 +2012,7 @@ focus_tree = {
 	focus = {
 		id = GLO_underwrite_the_quays
 		icon = GFX_focus_GLO_port_charter
-		x = 42
+		x = 1
 		y = 5
 		cost = 5
 		prerequisite = { focus = GLO_the_merchant_court }
@@ -2033,7 +2033,7 @@ focus_tree = {
 	focus = {
 		id = GLO_public_shipping_accounts
 		icon = GFX_goal_generic_national_unity
-		x = 46
+		x = 4
 		y = 5
 		cost = 5
 		prerequisite = { focus = GLO_a_constitution_for_the_quays }
@@ -2053,7 +2053,7 @@ focus_tree = {
 	focus = {
 		id = GLO_shipyard_shop_stewards
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 50
+		x = 7
 		y = 5
 		cost = 5
 		prerequisite = { focus = GLO_labor_pool }
@@ -2073,7 +2073,7 @@ focus_tree = {
 	focus = {
 		id = GLO_nationalize_the_harbor_watch
 		icon = GFX_goal_generic_army_doctrines
-		x = 54
+		x = 10
 		y = 5
 		cost = 5
 		prerequisite = { focus = GLO_liz_shipbuilding_plan }
@@ -2094,7 +2094,7 @@ focus_tree = {
 	focus = {
 		id = GLO_parts_inspection_desk
 		icon = GFX_focus_GLO_speedland_route
-		x = 80
+		x = 77
 		y = 2
 		cost = 4
 		prerequisite = { focus = GLO_the_foreign_quay }
@@ -2115,7 +2115,7 @@ focus_tree = {
 	focus = {
 		id = GLO_batch_the_crane_gears
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 78
+		x = 75
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_parts_inspection_desk }
@@ -2138,7 +2138,7 @@ focus_tree = {
 	focus = {
 		id = GLO_open_the_warranty_book
 		icon = GFX_focus_GLO_port_charter
-		x = 82
+		x = 77
 		y = 3
 		cost = 5
 		prerequisite = { focus = GLO_parts_inspection_desk }
@@ -2159,7 +2159,7 @@ focus_tree = {
 	focus = {
 		id = GLO_open_the_barrel_ledger
 		icon = GFX_focus_GLO_lean_route
-		x = 88
+		x = 81
 		y = 2
 		cost = 4
 		prerequisite = { focus = GLO_the_foreign_quay }
@@ -2175,7 +2175,7 @@ focus_tree = {
 	focus = {
 		id = GLO_bid_on_the_aegean_casks
 		icon = GFX_focus_GLO_lean_route
-		x = 88
+		x = 81
 		y = 3
 		cost = 4
 		prerequisite = { focus = GLO_open_the_barrel_ledger }
@@ -2192,7 +2192,7 @@ focus_tree = {
 	focus = {
 		id = GLO_jollibees_harbor_kitchens
 		icon = GFX_focus_GLO_port_charter
-		x = 6
+		x = 35
 		y = 3
 		cost = 4
 		prerequisite = { focus = GLO_silk_road_trading }
@@ -2210,7 +2210,7 @@ focus_tree = {
 	focus = {
 		id = GLO_subscribe_to_forum_bonds
 		icon = GFX_focus_GLO_gogapolis_route
-		x = 7
+		x = 35
 		y = 5
 		cost = 4
 		prerequisite = { focus = GLO_amber_bank }
@@ -2229,7 +2229,7 @@ focus_tree = {
 	focus = {
 		id = GLO_supply_burgan_pump_spares
 		icon = GFX_focus_GLO_port_charter
-		x = 1
+		x = 30
 		y = 7
 		cost = 4
 		prerequisite = { focus = GLO_the_burgan_tanker_run }
@@ -2248,7 +2248,7 @@ focus_tree = {
 	focus = {
 		id = GLO_stock_the_embargo_warehouses
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 115
+		x = 50
 		y = 5
 		cost = 4
 		prerequisite = { focus = GLO_replace_french_suppliers }

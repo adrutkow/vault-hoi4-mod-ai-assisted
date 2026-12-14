@@ -339,7 +339,7 @@ focus_tree = {
 	focus = {
 		id = GOG_envoys_with_maps
 		icon = GFX_goal_generic_improve_relations
-		x = 19
+		x = 18
 		y = 1
 		cost = 5
 		prerequisite = { focus = GOG_a_city_appears }
@@ -424,7 +424,7 @@ focus_tree = {
 	focus = {
 		id = GOG_allus_at_the_black_sea
 		icon = GFX_goal_generic_improve_relations
-		x = 19
+		x = 18
 		y = 6
 		cost = 5
 		prerequisite = { focus = GOG_a_place_in_the_forum }
@@ -453,7 +453,7 @@ focus_tree = {
 	focus = {
 		id = GOG_the_southern_standard
 		icon = GFX_goal_generic_demand_territory
-		x = 16
+		x = 15
 		y = 6
 		cost = 5
 		prerequisite = { focus = GOG_a_place_in_the_forum }
@@ -485,7 +485,7 @@ focus_tree = {
 	focus = {
 		id = GOG_a_forum_by_the_sea
 		icon = GFX_goal_generic_construct_naval_dockyard
-		x = 19
+		x = 18
 		y = 8
 		cost = 5
 		prerequisite = {
@@ -643,7 +643,7 @@ focus_tree = {
 	focus = {
 		id = GOG_athens_pilot_exchange
 		icon = GFX_focus_GOG_athens_pilot_exchange
-		x = 19
+		x = 18
 		y = 9
 		cost = 4
 		prerequisite = { focus = GOG_a_forum_by_the_sea }
@@ -969,7 +969,7 @@ focus_tree = {
 	focus = {
 		id = GOG_train_the_bridge_watch
 		icon = GFX_goal_generic_army_doctrines
-		x = 28
+		x = 26
 		y = 4
 		cost = 5
 		prerequisite = { focus = GOG_allus_marks_the_winter_mile }

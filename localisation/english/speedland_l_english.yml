@@ -210,6 +210,8 @@
  SPE_spawner_workshops:0 "Spawner Workshops"
  SPE_spawner_workshops_desc:0 "The workshops make industrial materials from the empty shells recovered at the captive nests. There are strict rules about which crates stay on which side of the fence."
  SPE_jump_antoshkin:0 "Antoshkin"
+ SPE_jump_military:0 "Military and Armor"
+ SPE_jump_factory_politics:0 "Factory Politics"
 
  # Industry
  SPE_industry_efforts:0 "The Factory Must Grow"

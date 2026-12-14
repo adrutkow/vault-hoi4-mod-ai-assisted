@@ -39,6 +39,7 @@
  # Northern logistics and coastal trade
  SPO_jump_armistice:0 "Vault War Settlement"
  SPO_jump_winter_routes:0 "Winter Routes"
+ SPO_jump_winter_diet:0 "Winter Diet"
  SPO_read_the_winter_roads:0 "Read the Winter Roads"
  SPO_read_the_winter_roads_desc:0 "The roads across the lakes open and close on a schedule no ministry has written down. Get the first route running between Helsinki and Porvoo, then set aside engines for the bad weeks."
  SPO_keep_the_sawmills_open:0 "Keep the Sawmills Open"

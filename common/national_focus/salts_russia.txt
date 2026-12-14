@@ -98,7 +98,7 @@ focus_tree = {
 	focus = {
 		id = SAL_print_weekly_satire
 		icon = GFX_goal_generic_propaganda
-		x = 10
+		x = 9
 		y = 2
 		cost = 4
 		prerequisite = { focus = a_new_era }
@@ -119,7 +119,7 @@ focus_tree = {
 	focus = {
 		id = SAL_cinema_carpenters
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 16
+		x = 13
 		y = 2
 		cost = 5
 		prerequisite = { focus = a_new_era }
@@ -695,7 +695,7 @@ focus_tree = {
 	focus = {
 		id = SAL_local_machine_patterns
 		icon = GFX_goal_generic_production
-		x = 22
+		x = 26
 		y = 4
 		cost = 5
 		prerequisite = { focus = SAL_apprentice_schools }
@@ -794,7 +794,7 @@ focus_tree = {
 	focus = {
 		id = SAL_connect_the_sound_studios
 		icon = GFX_goal_generic_scientific_exchange
-		x = 22
+		x = 28
 		y = 6
 		cost = 5
 		prerequisite = { focus = SAL_joint_tool_standards }
@@ -814,7 +814,7 @@ focus_tree = {
 	focus = {
 		id = SAL_spare_parts_for_every_train
 		icon = GFX_focus_generic_railroad
-		x = 22
+		x = 28
 		y = 7
 		cost = 5
 		prerequisite = { focus = SAL_connect_the_sound_studios }
@@ -1401,7 +1401,7 @@ focus_tree = {
 	focus = {
 		id = SAL_exchange_reels_with_speedland
 		icon = GFX_focus_SAL_speedland_exchange
-		x = 75
+		x = 78
 		y = 1
 		cost = 4
 		prerequisite = { focus = SAL_send_the_show_abroad }
@@ -1420,7 +1420,7 @@ focus_tree = {
 	focus = {
 		id = SAL_the_tver_stagecoach_pact
 		icon = GFX_focus_DUB_attack_antonland
-		x = 78
+		x = 80
 		y = 1
 		cost = 4
 		prerequisite = { focus = SAL_send_the_show_abroad }
@@ -1441,7 +1441,7 @@ focus_tree = {
 	focus = {
 		id = SAL_athens_matinee
 		icon = GFX_focus_SAL_athens_matinee
-		x = 81
+		x = 82
 		y = 1
 		cost = 4
 		prerequisite = { focus = SAL_send_the_show_abroad }
@@ -1480,7 +1480,7 @@ focus_tree = {
 	focus = {
 		id = SAL_second_rome_premiere
 		icon = GFX_focus_SAL_second_rome
-		x = 87
+		x = 86
 		y = 1
 		cost = 4
 		prerequisite = { focus = SAL_send_the_show_abroad }
@@ -1499,7 +1499,7 @@ focus_tree = {
 	focus = {
 		id = SAL_winter_theatre_exchange
 		icon = GFX_focus_SAL_cultural_delegation
-		x = 90
+		x = 88
 		y = 1
 		cost = 4
 		prerequisite = { focus = SAL_send_the_show_abroad }
@@ -1518,7 +1518,7 @@ focus_tree = {
 	focus = {
 		id = SAL_biter_stagehands
 		icon = GFX_idea_BIT_biter
-		x = 93
+		x = 90
 		y = 1
 		cost = 4
 		prerequisite = { focus = SAL_send_the_show_abroad }
@@ -1609,7 +1609,7 @@ focus_tree = {
 	focus = {
 		id = SAL_the_daugava_film_train
 		icon = GFX_focus_SAL_riga_picture_house
-		x = 82
+		x = 81
 		y = 2
 		cost = 4
 		prerequisite = { focus = SAL_riga_picture_house }
@@ -1626,7 +1626,7 @@ focus_tree = {
 	focus = {
 		id = SAL_riga_front_screenings
 		icon = GFX_focus_SAL_riga_picture_house
-		x = 84
+		x = 85
 		y = 2
 		cost = 4
 		prerequisite = { focus = SAL_riga_picture_house }
@@ -1648,7 +1648,7 @@ focus_tree = {
 	focus = {
 		id = SAL_trans_vault_film_circuit
 		icon = GFX_focus_SAL_cultural_delegation
-		x = 88
+		x = 83
 		y = 2
 		cost = 5
 		prerequisite = { focus = SAL_exchange_reels_with_speedland focus = SAL_the_tver_stagecoach_pact focus = SAL_athens_matinee focus = SAL_riga_picture_house focus = SAL_second_rome_premiere focus = SAL_winter_theatre_exchange focus = SAL_biter_stagehands }
@@ -1669,7 +1669,7 @@ focus_tree = {
 	focus = {
 		id = SAL_all_vault_film_festival
 		icon = GFX_focus_SAL_cultural_delegation
-		x = 88
+		x = 83
 		y = 3
 		cost = 6
 		prerequisite = { focus = SAL_trans_vault_film_circuit }
@@ -1944,7 +1944,7 @@ focus_tree = {
 	focus = {
 		id = SAL_raise_a_development_fund
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 114
+		x = 112
 		y = 1
 		cost = 4
 		prerequisite = { focus = SAL_the_moscow_frontier_congress }
@@ -1961,7 +1961,7 @@ focus_tree = {
 	focus = {
 		id = SAL_the_upper_volga_compact
 		icon = GFX_focus_SAL_cultural_delegation
-		x = 114
+		x = 112
 		y = 2
 		cost = 5
 		prerequisite = { focus = SAL_raise_a_development_fund }
@@ -2350,7 +2350,7 @@ focus_tree = {
 	focus = {
 		id = SAL_open_the_new_provincial_workshops
 		icon = GFX_goal_generic_construct_civ_factory
-		x = 111
+		x = 110
 		y = 3
 		cost = 5
 		prerequisite = { focus = SAL_offer_provincial_charters focus = SAL_delegate_the_rail_armistice focus = SAL_the_upper_volga_compact focus = SAL_claim_the_western_railway }

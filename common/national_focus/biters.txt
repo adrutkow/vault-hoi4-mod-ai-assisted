@@ -315,7 +315,7 @@ focus_tree = {
 	focus = {
 		id = BIT_small_engine_shops
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 16
+		x = 15
 		y = 3
 		cost = 5
 		prerequisite = { focus = BIT_salvage_forges }
@@ -523,7 +523,7 @@ focus_tree = {
 	focus = {
 		id = BIT_swarm_patrols
 		icon = GFX_goal_generic_army_doctrines
-		x = 22
+		x = 25
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_catalogue_the_molts }
@@ -581,7 +581,7 @@ focus_tree = {
 	focus = {
 		id = BIT_swarm_reserve
 		icon = GFX_goal_generic_allies_build_infantry
-		x = 22
+		x = 23
 		y = 2
 		cost = 5
 		prerequisite = { focus = BIT_swarm_patrols }
@@ -635,7 +635,7 @@ focus_tree = {
 	focus = {
 		id = BIT_break_cover
 		icon = GFX_goal_generic_army_doctrines
-		x = 22
+		x = 23
 		y = 3
 		cost = 5
 		prerequisite = { focus = BIT_swarm_reserve }
@@ -807,7 +807,7 @@ focus_tree = {
 	focus = {
 		id = BIT_signal_between_nests
 		icon = GFX_idea_BIT_biter
-		x = 48
+		x = 67
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -823,7 +823,7 @@ focus_tree = {
 	focus = {
 		id = BIT_big_biter_vanguard
 		icon = GFX_idea_BIT_big_biter
-		x = 42
+		x = 61
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_signal_between_nests }
@@ -841,7 +841,7 @@ focus_tree = {
 	focus = {
 		id = BIT_brood_synod
 		icon = GFX_idea_BIT_behemoth_biter
-		x = 47
+		x = 66
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_signal_between_nests }
@@ -867,7 +867,7 @@ focus_tree = {
 	focus = {
 		id = BIT_kfc_revolution
 		icon = GFX_idea_BIT_kfc_biter
-		x = 52
+		x = 71
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_signal_between_nests }
@@ -885,7 +885,7 @@ focus_tree = {
 	focus = {
 		id = BIT_spitter_council
 		icon = GFX_idea_BIT_spitter
-		x = 57
+		x = 76
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_signal_between_nests }
@@ -903,7 +903,7 @@ focus_tree = {
 	focus = {
 		id = BIT_assign_raiding_cohorts
 		icon = GFX_idea_BIT_big_biter
-		x = 42
+		x = 61
 		y = 2
 		cost = 5
 		prerequisite = { focus = BIT_big_biter_vanguard }
@@ -918,7 +918,7 @@ focus_tree = {
 	focus = {
 		id = BIT_watch_over_eggs
 		icon = GFX_idea_BIT_behemoth_biter
-		x = 47
+		x = 66
 		y = 2
 		cost = 5
 		prerequisite = { focus = BIT_brood_synod }
@@ -933,7 +933,7 @@ focus_tree = {
 	focus = {
 		id = BIT_print_the_bucket_manifesto
 		icon = GFX_idea_BIT_kfc_biter
-		x = 52
+		x = 71
 		y = 2
 		cost = 5
 		prerequisite = { focus = BIT_kfc_revolution }
@@ -948,7 +948,7 @@ focus_tree = {
 	focus = {
 		id = BIT_leave_the_gate_open
 		icon = GFX_idea_BIT_gay_spitter
-		x = 57
+		x = 76
 		y = 2
 		cost = 5
 		prerequisite = { focus = BIT_spitter_council }
@@ -963,7 +963,7 @@ focus_tree = {
 	focus = {
 		id = BIT_cohorts_on_call
 		icon = GFX_goal_generic_construct_mil_factory
-		x = 42
+		x = 61
 		y = 3
 		cost = 5
 		prerequisite = { focus = BIT_assign_raiding_cohorts }
@@ -986,7 +986,7 @@ focus_tree = {
 	focus = {
 		id = BIT_rites_of_clean_water
 		icon = GFX_idea_BIT_behemoth_biter
-		x = 47
+		x = 66
 		y = 3
 		cost = 5
 		prerequisite = { focus = BIT_watch_over_eggs }
@@ -1002,7 +1002,7 @@ focus_tree = {
 	focus = {
 		id = BIT_send_bucket_delegation
 		icon = GFX_idea_BIT_kfc_biter
-		x = 52
+		x = 71
 		y = 3
 		cost = 5
 		prerequisite = { focus = BIT_print_the_bucket_manifesto }
@@ -1017,7 +1017,7 @@ focus_tree = {
 	focus = {
 		id = BIT_nest_delegates
 		icon = GFX_goal_generic_national_unity
-		x = 57
+		x = 76
 		y = 3
 		cost = 5
 		prerequisite = { focus = BIT_leave_the_gate_open }
@@ -1032,7 +1032,7 @@ focus_tree = {
 	focus = {
 		id = BIT_common_burrow_law
 		icon = GFX_goal_generic_national_unity
-		x = 47
+		x = 66
 		y = 4
 		cost = 5
 		prerequisite = { focus = BIT_cohorts_on_call focus = BIT_rites_of_clean_water focus = BIT_send_bucket_delegation focus = BIT_nest_delegates }
@@ -1047,7 +1047,7 @@ focus_tree = {
 	focus = {
 		id = BIT_kfc_second_front
 		icon = GFX_idea_BIT_kfc_biter
-		x = 52
+		x = 71
 		y = 4
 		cost = 5
 		prerequisite = { focus = BIT_send_bucket_delegation }
@@ -1069,7 +1069,7 @@ focus_tree = {
 	focus = {
 		id = BIT_nose_to_the_wind
 		icon = GFX_focus_BIT_speedland_cloud
-		x = 68
+		x = 47
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1083,7 +1083,7 @@ focus_tree = {
 	focus = {
 		id = BIT_first_lookouts
 		icon = GFX_goal_generic_fortify_city
-		x = 63
+		x = 44
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_nose_to_the_wind }
@@ -1105,7 +1105,7 @@ focus_tree = {
 	focus = {
 		id = BIT_cloud_chart
 		icon = GFX_focus_BIT_speedland_cloud
-		x = 68
+		x = 47
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_nose_to_the_wind }
@@ -1120,7 +1120,7 @@ focus_tree = {
 	focus = {
 		id = BIT_prepared_ravines
 		icon = GFX_goal_generic_fortify_city
-		x = 73
+		x = 52
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_nose_to_the_wind }
@@ -1142,7 +1142,7 @@ focus_tree = {
 	focus = {
 		id = BIT_follow_the_power_poles
 		icon = GFX_goal_generic_army_doctrines
-		x = 63
+		x = 44
 		y = 2
 		cost = 5
 		prerequisite = { focus = BIT_first_lookouts }
@@ -1157,7 +1157,7 @@ focus_tree = {
 	focus = {
 		id = BIT_ready_the_pollution_war
 		icon = GFX_focus_BIT_speedland_cloud
-		x = 68
+		x = 42
 		y = 2
 		cost = 7
 		prerequisite = { focus = BIT_cloud_chart }
@@ -1181,7 +1181,7 @@ focus_tree = {
 	focus = {
 		id = BIT_wait_under_the_silt
 		icon = GFX_idea_BIT_behemoth_spitter
-		x = 73
+		x = 52
 		y = 2
 		cost = 5
 		prerequisite = { focus = BIT_prepared_ravines }
@@ -1196,7 +1196,7 @@ focus_tree = {
 	focus = {
 		id = BIT_breach_the_turret_line
 		icon = GFX_idea_BIT_big_spitter
-		x = 65
+		x = 44
 		y = 3
 		cost = 3
 		prerequisite = { focus = BIT_ready_the_pollution_war }
@@ -1215,7 +1215,7 @@ focus_tree = {
 	focus = {
 		id = BIT_belt_breakers
 		icon = GFX_focus_BIT_speedland_cloud
-		x = 70
+		x = 47
 		y = 3
 		cost = 5
 		prerequisite = { focus = BIT_ready_the_pollution_war }
@@ -1230,7 +1230,7 @@ focus_tree = {
 	focus = {
 		id = BIT_brood_casualty_posts
 		icon = GFX_idea_BIT_behemoth_spitter
-		x = 75
+		x = 52
 		y = 3
 		cost = 5
 		prerequisite = { focus = BIT_wait_under_the_silt }
@@ -1245,7 +1245,7 @@ focus_tree = {
 	focus = {
 		id = BIT_shut_down_the_coast
 		icon = GFX_focus_BIT_speedland_cloud
-		x = 68
+		x = 44
 		y = 4
 		cost = 5
 		prerequisite = { focus = BIT_ready_the_pollution_war }
@@ -1274,7 +1274,7 @@ focus_tree = {
 	focus = {
 		id = BIT_a_green_coast
 		icon = GFX_idea_BIT_behemoth_biter
-		x = 65
+		x = 44
 		y = 5
 		cost = 5
 		prerequisite = { focus = BIT_shut_down_the_coast }
@@ -1299,7 +1299,7 @@ focus_tree = {
 	focus = {
 		id = BIT_clean_workshops
 		icon = GFX_idea_BIT_spitter
-		x = 71
+		x = 47
 		y = 5
 		cost = 5
 		prerequisite = { focus = BIT_shut_down_the_coast }
@@ -1324,7 +1324,7 @@ focus_tree = {
 	focus = {
 		id = BIT_never_another_cloud
 		icon = GFX_goal_generic_national_unity
-		x = 68
+		x = 47
 		y = 6
 		cost = 5
 		prerequisite = { focus = BIT_a_green_coast focus = BIT_clean_workshops }
@@ -1346,7 +1346,7 @@ focus_tree = {
 	focus = {
 		id = BIT_twin_border_gauges
 		icon = GFX_focus_BIT_speedland_cloud
-		x = 70
+		x = 49
 		y = 2
 		cost = 4
 		prerequisite = { focus = BIT_cloud_chart }
@@ -1371,7 +1371,7 @@ focus_tree = {
 	focus = {
 		id = BIT_chalk_marks_at_the_gate
 		icon = GFX_goal_generic_improve_relations
-		x = 92
+		x = 91
 		y = 0
 		cost = 5
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -1384,7 +1384,7 @@ focus_tree = {
 	focus = {
 		id = BIT_dubstep_medical_parcels
 		icon = GFX_idea_BIT_behemoth_spitter
-		x = 83
+		x = 85
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_chalk_marks_at_the_gate }
@@ -1403,7 +1403,7 @@ focus_tree = {
 	focus = {
 		id = BIT_lean_filters
 		icon = GFX_focus_BIT_lean_trade
-		x = 86
+		x = 87
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_chalk_marks_at_the_gate }
@@ -1423,7 +1423,7 @@ focus_tree = {
 	focus = {
 		id = BIT_quarantine_perimeter_delegation
 		icon = GFX_focus_BIT_lean_trade
-		x = 86
+		x = 87
 		y = 2
 		cost = 4
 		prerequisite = { focus = BIT_lean_filters }
@@ -1462,7 +1462,7 @@ focus_tree = {
 	focus = {
 		id = BIT_snow_in_the_burrows
 		icon = GFX_goal_generic_improve_relations
-		x = 92
+		x = 91
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_chalk_marks_at_the_gate }
@@ -1481,7 +1481,7 @@ focus_tree = {
 	focus = {
 		id = BIT_gogapolis_builder_exchange
 		icon = GFX_focus_generic_ally_leankingdom
-		x = 95
+		x = 93
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_chalk_marks_at_the_gate }
@@ -1500,7 +1500,7 @@ focus_tree = {
 	focus = {
 		id = BIT_antonian_timber
 		icon = GFX_focus_generic_ally_antonland
-		x = 98
+		x = 95
 		y = 1
 		cost = 5
 		prerequisite = { focus = BIT_chalk_marks_at_the_gate }
@@ -1519,7 +1519,7 @@ focus_tree = {
 	focus = {
 		id = BIT_open_the_tide_market
 		icon = GFX_idea_BIT_gay_spitter
-		x = 88
+		x = 89
 		y = 2
 		cost = 5
 		prerequisite = { focus = BIT_dubstep_medical_parcels focus = BIT_lean_filters focus = BIT_riga_shipping focus = BIT_snow_in_the_burrows focus = BIT_gogapolis_builder_exchange focus = BIT_antonian_timber }
@@ -1584,7 +1584,7 @@ focus_tree = {
 	focus = {
 		id = BIT_brood_delegate_congress
 		icon = GFX_goal_generic_improve_relations
-		x = 88
+		x = 89
 		y = 3
 		cost = 5
 		prerequisite = { focus = BIT_open_the_tide_market }
@@ -1601,7 +1601,7 @@ focus_tree = {
 	focus = {
 		id = BIT_burrow_muster_lists
 		icon = GFX_idea_BIT_big_biter
-		x = 42
+		x = 61
 		y = 5
 		cost = 5
 		prerequisite = { focus = BIT_cohorts_on_call }
@@ -1620,7 +1620,7 @@ focus_tree = {
 	focus = {
 		id = BIT_keeper_of_the_hatcheries
 		icon = GFX_idea_BIT_behemoth_biter
-		x = 47
+		x = 66
 		y = 5
 		cost = 5
 		prerequisite = { focus = BIT_rites_of_clean_water }
@@ -1641,7 +1641,7 @@ focus_tree = {
 	focus = {
 		id = BIT_collective_bucket_kitchens
 		icon = GFX_idea_BIT_kfc_biter
-		x = 52
+		x = 71
 		y = 5
 		cost = 5
 		prerequisite = { focus = BIT_send_bucket_delegation }
@@ -1659,7 +1659,7 @@ focus_tree = {
 	focus = {
 		id = BIT_clean_water_ballot
 		icon = GFX_idea_BIT_spitter
-		x = 57
+		x = 76
 		y = 5
 		cost = 5
 		prerequisite = { focus = BIT_nest_delegates }

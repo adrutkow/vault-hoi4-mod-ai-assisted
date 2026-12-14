@@ -17,6 +17,7 @@
 	shortcut = { name = SPO_jump_armistice target = winner_of_the_vault_war }
 	shortcut = { name = SPO_jump_joint_projects target = SPO_put_the_lanterns_on_the_map }
 	shortcut = { name = SPO_jump_winter_routes target = SPO_read_the_winter_roads }
+	shortcut = { name = SPO_jump_winter_diet target = SPO_summon_the_winter_diet }
 
 	# The old Vault War settlement
 
@@ -799,7 +800,7 @@
 	focus = {
 		id = SPO_hang_bells_in_the_pines
 		icon = GFX_goal_generic_army_doctrines
-		x = 10
+		x = 11
 		y = 2
 		cost = 4
 		prerequisite = { focus = SPO_raise_the_lantern_patrols }
@@ -814,7 +815,7 @@
 	focus = {
 		id = SPO_open_the_brood_crossings
 		icon = GFX_goal_generic_improve_relations
-		x = 10
+		x = 11
 		y = 3
 		cost = 4
 		prerequisite = { focus = SPO_hang_bells_in_the_pines }
