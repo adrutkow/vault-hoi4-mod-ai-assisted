@@ -5,7 +5,7 @@ ideas = {
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
-				repair_speed_factor = 0.08
+				production_speed_arms_factory_factor = 0.08
 				production_factory_efficiency_gain_factor = 0.05
 			}
 		}
@@ -285,10 +285,10 @@ ideas = {
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
-				army_defence_factor = 0.05
+				army_defence_factor = 0.07
 				special_forces_cap = 0.05
-				special_forces_attack_factor = 0.05
-				special_forces_out_of_supply_factor = -0.06
+				special_forces_attack_factor = 0.08
+				special_forces_out_of_supply_factor = -0.08
 			}
 		}
 
@@ -297,7 +297,7 @@ ideas = {
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
-				supply_consumption_factor = -0.05
+				supply_consumption_factor = -0.07
 			}
 		}
 
@@ -316,9 +316,9 @@ ideas = {
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = 0.05
+				army_attack_factor = 0.07
 				experience_gain_army_factor = 0.1
-				planning_speed = 0.08
+				planning_speed = 0.12
 			}
 		}
 
@@ -414,7 +414,7 @@ ideas = {
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
-				army_org_factor = 0.04
+				army_org_factor = 0.06
 				planning_speed = 0.1
 				experience_gain_army_factor = 0.06
 			}
@@ -435,7 +435,7 @@ ideas = {
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
-				army_attack_factor = 0.05
+				army_attack_factor = 0.07
 				army_org_factor = 0.04
 				planning_speed = 0.1
 			}

@@ -2294,4 +2294,22 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Midgame industry, fieldwork and exchanges
+
+	focus = {
+		id = GLO_underwrite_the_burrow_freight
+		icon = GFX_focus_VAULT_GLO_convoy
+		x = 47
+		y = 4
+		cost = 4
+		prerequisite = { focus = GLO_the_shipping_forecasters }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = convoy_1 amount = 8 producer = GLO }
+			custom_effect_tooltip = VAULT_mid_burrow_invoice_tt
+			hidden_effect = { VAULT_mid_burrow_invoice_offer = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

@@ -1655,4 +1655,22 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Midgame industry, fieldwork and exchanges
+
+	focus = {
+		id = DUB_challenge_the_lean_guard
+		icon = GFX_focus_VAULT_DUB_cat_infantry
+		x = 31
+		y = 5
+		cost = 4
+		prerequisite = { focus = DUB_tarzaneds_scrim_nights }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			army_experience = 12
+			custom_effect_tooltip = VAULT_mid_mixed_scrim_tt
+			hidden_effect = { VAULT_mid_mixed_scrim_offer = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

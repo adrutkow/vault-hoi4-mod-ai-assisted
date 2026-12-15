@@ -1,0 +1,165 @@
+add_namespace = vault_mid
+country_event = {
+	id = vault_mid.1
+	title = VAULT_mid_mixed_scrim
+	desc = VAULT_mid_mixed_scrim_desc
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SLA }
+
+	option = {
+		name = VAULT_mid_decline
+		if = {
+			limit = { country_exists = DUB }
+			DUB = { country_event = { id = vault_mid.3 } }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = VAULT_mid_mixed_scrim_yes
+		trigger = {
+			VAULT_mid_mixed_scrim_possible = yes
+			NOT = { has_political_power < 15 }
+		}
+		add_political_power = -15
+		army_experience = 18
+		add_timed_idea = { idea = DUB_SLA_mixed_scrim days = 120 }
+		DUB = {
+			army_experience = 18
+			add_timed_idea = { idea = DUB_SLA_mixed_scrim days = 120 }
+			hidden_effect = { country_event = { id = vault_mid.2 } }
+		}
+		ai_chance = { base = 8 }
+	}
+}
+
+country_event = {
+	id = vault_mid.2
+	title = VAULT_mid_mixed_scrim_accepted
+	desc = VAULT_mid_mixed_scrim_accepted_desc
+	is_triggered_only = yes
+	trigger = { tag = DUB }
+	option = { name = VAULT_mid_report_ok }
+}
+
+country_event = {
+	id = vault_mid.3
+	title = VAULT_mid_mixed_scrim_declined
+	desc = VAULT_mid_mixed_scrim_declined_desc
+	is_triggered_only = yes
+	trigger = { tag = DUB }
+	option = { name = VAULT_mid_report_ok }
+}
+
+country_event = {
+	id = vault_mid.4
+	title = VAULT_mid_burrow_invoice
+	desc = VAULT_mid_burrow_invoice_desc
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = BIT }
+
+	option = {
+		name = VAULT_mid_decline
+		if = {
+			limit = { country_exists = GLO }
+			GLO = { country_event = { id = vault_mid.6 } }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = VAULT_mid_burrow_invoice_yes
+		trigger = {
+			VAULT_mid_burrow_invoice_possible = yes
+			has_equipment = { train_equipment > 3 }
+			GLO = { NOT = { check_variable = { GLO_trade_reserves < 18 } } }
+		}
+		send_equipment = { target = GLO type = train_equipment amount = 4 }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 85 producer = BIT }
+		add_timed_idea = { idea = BIT_insured_freight days = 150 }
+		GLO = {
+			subtract_from_variable = { var = GLO_trade_reserves value = 18 }
+			add_timed_idea = { idea = GLO_underwritten_convoys days = 150 }
+			hidden_effect = { country_event = { id = vault_mid.5 } }
+		}
+		ai_chance = { base = 8 }
+	}
+}
+
+country_event = {
+	id = vault_mid.5
+	title = VAULT_mid_burrow_invoice_accepted
+	desc = VAULT_mid_burrow_invoice_accepted_desc
+	is_triggered_only = yes
+	trigger = { tag = GLO }
+	option = { name = VAULT_mid_report_ok }
+}
+
+country_event = {
+	id = vault_mid.6
+	title = VAULT_mid_burrow_invoice_declined
+	desc = VAULT_mid_burrow_invoice_declined_desc
+	is_triggered_only = yes
+	trigger = { tag = GLO }
+	option = { name = VAULT_mid_report_ok }
+}
+
+country_event = {
+	id = vault_mid.7
+	title = VAULT_mid_frozen_housings
+	desc = VAULT_mid_frozen_housings_desc
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SPE }
+
+	option = {
+		name = VAULT_mid_decline
+		if = {
+			limit = { country_exists = SPO }
+			SPO = { country_event = { id = vault_mid.9 } }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = VAULT_mid_frozen_housings_yes
+		trigger = {
+			VAULT_mid_frozen_housings_possible = yes
+			NOT = { has_political_power < 15 }
+			check_variable = { SPE_pollution < 97 }
+		}
+		add_political_power = -15
+		add_to_variable = { var = SPE_pollution value = 4 }
+		clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+		add_timed_idea = { idea = SPE_SPO_tested_housings days = 150 }
+		SPO = {
+			add_timed_idea = { idea = SPE_SPO_tested_housings days = 150 }
+			add_tech_bonus = { name = VAULT_cold_housing_notes bonus = 0.25 uses = 1 category = electronics }
+			hidden_effect = { country_event = { id = vault_mid.8 } }
+		}
+		ai_chance = {
+			base = 8
+			modifier = { factor = 0.2 check_variable = { SPE_pollution > 60 } }
+		}
+	}
+}
+
+country_event = {
+	id = vault_mid.8
+	title = VAULT_mid_frozen_housings_accepted
+	desc = VAULT_mid_frozen_housings_accepted_desc
+	is_triggered_only = yes
+	trigger = { tag = SPO }
+	option = { name = VAULT_mid_report_ok }
+}
+
+country_event = {
+	id = vault_mid.9
+	title = VAULT_mid_frozen_housings_declined
+	desc = VAULT_mid_frozen_housings_declined_desc
+	is_triggered_only = yes
+	trigger = { tag = SPO }
+	option = { name = VAULT_mid_report_ok }
+}

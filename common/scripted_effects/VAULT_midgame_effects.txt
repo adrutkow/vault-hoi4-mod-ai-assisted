@@ -1,0 +1,20 @@
+VAULT_mid_mixed_scrim_offer = {
+	if = {
+		limit = { VAULT_mid_mixed_scrim_possible = yes }
+		SLA = { country_event = { id = vault_mid.1 hours = 1 } }
+	}
+}
+
+VAULT_mid_burrow_invoice_offer = {
+	if = {
+		limit = { VAULT_mid_burrow_invoice_possible = yes }
+		BIT = { country_event = { id = vault_mid.4 hours = 1 } }
+	}
+}
+
+VAULT_mid_frozen_housings_offer = {
+	if = {
+		limit = { VAULT_mid_frozen_housings_possible = yes }
+		SPE = { country_event = { id = vault_mid.7 hours = 1 } }
+	}
+}

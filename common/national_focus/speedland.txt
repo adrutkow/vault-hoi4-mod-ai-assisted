@@ -2539,4 +2539,36 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Midgame industry, fieldwork and exchanges
+
+	focus = {
+		id = SPE_teach_the_minions_to_count
+		icon = GFX_focus_VAULT_SPE_cloning
+		x = 30
+		y = 9
+		cost = 4
+		prerequisite = { focus = SPE_furnish_the_minion_mess }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_manpower = 2000
+			add_ideas = SPE_minion_muster_cards
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_label_the_sentry_spares
+		icon = GFX_focus_VAULT_SPE_robot
+		x = 37
+		y = 10
+		cost = 4
+		prerequisite = { focus = SPE_sentry_spares_by_rail }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPE }
+			add_ideas = SPE_sentry_depot_labels
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

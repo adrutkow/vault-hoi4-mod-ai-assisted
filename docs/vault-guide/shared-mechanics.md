@@ -13,6 +13,31 @@ Each Vault country can finish a short domestic focus and choose between a 150-da
 | The Daugava Book Fair | Antonland — Fill the Village Book Cart · Riga — Open the Cargo Court | Faster research and more stability |
 | Cold-Weather Mess Trial | Lean Kingdom — Serve the First Hot Meal · Spoodapolia — Light the Sawmill Night School | Lower winter attrition and supply consumption |
 
+## Vault Exhibition Circuit
+
+Finish your qualifying focus, then open your exhibit for **20 political power** under **Decisions → Vault Exhibition Circuit**. Opening grants a small domestic reward and lets the listed visitor commission work from your exhibit. Once your own qualifying focus is complete, you can commission one visit to another country’s open exhibit. An order costs **25 political power** and buys equipment or a temporary national spirit. A workshop exchange costs **20** and can grant a research bonus, field training, or Cultural Reach. Both governments receive benefits. War, an embargo, or loss of access to the relevant facilities can block a visit.
+
+| Host | Qualifying focus | Exhibit | Visitor |
+| --- | --- | --- | --- |
+| Speedland | Electronic Circuits | Punch-card machinery | Gogapolis |
+| Gogapolis | The Office of Roads | Allus’ one-day street | Dubstepland |
+| Dubstepland | Wire the Meowlcast | Homik alarms | Spoodapolia |
+| Spoodapolia | Dry the Winter Stockpiles | Night sled trials | Antonland |
+| Antonland | The Archive of Antonland | Painted signs for dark places | Biters |
+| Biters | Recover the Old Shells | Molt-shell cold boxes | Lean Kingdom |
+| Lean Kingdom | The Mule Columns | Hill Guard climbing meet | Riga |
+| Riga | Amber by the Gram | Amber switchboard | Speedland |
+
+## Midgame visits
+
+The three visits below are offered when the sponsor completes its focus and the two countries can host a delegation. The sponsor earns its local focus reward even if the offer is declined or blocked by war, an embargo, or capitulation.
+
+| Sponsor focus | Recipient | Terms |
+| --- | --- | --- |
+| Dubstepland — Challenge the Lean Guard | Lean Kingdom | Lean Kingdom pays 15 political power. Both gain 18 army experience and 120 days of mixed-scrim drills. |
+| Riga — Underwrite the Burrow Freight | Biters | Riga pays 18 Trade Reserves on acceptance. The Biters transfer four trains to Riga and receive support equipment. Both get freight bonuses for 150 days. |
+| Spoodapolia — Trial the Cold-Weather Housings | Speedland | Speedland pays 15 political power and gains 4 Pollution. Both get 150 days of cold-weather bonuses, and Spoodapolia gets an electronics research bonus. |
+
 ## Joint Vault Projects
 
 Finish **your country's** sponsor focus and open **Decisions → Joint Vault Projects**. Either eligible country can send the offer. The other government receives it after one in-game hour and chooses full terms, limited terms, or refusal. Signing charges each side **15 political power** for full terms or **10** for limited terms. Some full terms add requirements such as Riga Trade Reserves. Check the decision tooltip for territorial and diplomatic conditions. If talks fail, a new offer can be made after a **90-day** recess.

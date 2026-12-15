@@ -1,0 +1,735 @@
+VAULT_exhibition_circuit_category = {
+	VAULT_circuit_punch_cards_exhibit = {
+		icon = VAULT_SPE_conveyor
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = SPE
+			has_completed_focus = SPE_electronics
+			NOT = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = {
+			has_capitulated = no
+			SPE_second_shift_facilities_open = yes
+		}
+		complete_effect = {
+			set_country_flag = VAULT_circuit_exhibit_open
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = SPE }
+			add_stability = 0.015
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+
+	VAULT_circuit_punch_cards_order = {
+		icon = VAULT_SPE_conveyor
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			tag = GOG
+			has_completed_focus = GOG_office_of_roads
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = SPE
+			SPE = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_punch_cards_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_punch_cards_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 4 producer = GOG }
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = GOG }
+				SPE = {
+					set_country_flag = VAULT_circuit_filled_order
+					add_political_power = 12
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 20 producer = SPE }
+					hidden_effect = { country_event = { id = vault_circuit.1 } }
+				}
+			}
+			else = { add_political_power = 25 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+
+	VAULT_circuit_punch_cards_study = {
+		icon = VAULT_SPE_conveyor
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = GOG
+			has_completed_focus = GOG_office_of_roads
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = SPE
+			SPE = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_punch_cards_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_punch_cards_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_tech_bonus = { name = VAULT_circuit_gog_press bonus = 0.35 uses = 1 category = industry }
+				SPE = {
+					add_tech_bonus = { name = VAULT_circuit_spe_press bonus = 0.2 uses = 1 category = industry }
+					hidden_effect = { country_event = { id = vault_circuit.1 } }
+				}
+			}
+			else = { add_political_power = 20 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = no }
+		}
+	}
+
+	VAULT_circuit_oneday_street_exhibit = {
+		icon = VAULT_VAULT_post
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = GOG
+			has_completed_focus = GOG_office_of_roads
+			NOT = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = {
+			has_capitulated = no
+		}
+		complete_effect = {
+			set_country_flag = VAULT_circuit_exhibit_open
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 3 producer = GOG }
+			add_stability = 0.015
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+
+	VAULT_circuit_oneday_street_order = {
+		icon = VAULT_VAULT_post
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			tag = DUB
+			has_completed_focus = DUB_wire_the_meowlcast
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = GOG
+			GOG = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_oneday_street_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_oneday_street_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 70 producer = DUB }
+				add_stability = 0.02
+				GOG = {
+					set_country_flag = VAULT_circuit_filled_order
+					add_political_power = 12
+					hidden_effect = { country_event = { id = vault_circuit.2 } }
+				}
+			}
+			else = { add_political_power = 25 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+
+	VAULT_circuit_oneday_street_study = {
+		icon = VAULT_VAULT_post
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = DUB
+			has_completed_focus = DUB_wire_the_meowlcast
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = GOG
+			GOG = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_oneday_street_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_oneday_street_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_timed_idea = { idea = VAULT_circuit_relay_handover days = 120 }
+				GOG = {
+					add_timed_idea = { idea = VAULT_circuit_relay_handover days = 120 }
+					add_political_power = 5
+					hidden_effect = { country_event = { id = vault_circuit.2 } }
+				}
+			}
+			else = { add_political_power = 20 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = no }
+		}
+	}
+
+	VAULT_circuit_alarm_test_exhibit = {
+		icon = VAULT_DUB_radio
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = DUB
+			has_completed_focus = DUB_wire_the_meowlcast
+			NOT = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = {
+			has_capitulated = no
+			DUB_frontier_office_open = yes
+		}
+		complete_effect = {
+			set_country_flag = VAULT_circuit_exhibit_open
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 30 producer = DUB }
+			add_stability = 0.02
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+
+	VAULT_circuit_alarm_test_order = {
+		icon = VAULT_DUB_radio
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			tag = SPO
+			has_completed_focus = SPO_dry_the_winter_stockpiles
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = DUB
+			DUB = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_alarm_test_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_alarm_test_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = SPO }
+				add_timed_idea = { idea = VAULT_circuit_field_horns days = 120 }
+				DUB = {
+					set_country_flag = VAULT_circuit_filled_order
+					add_political_power = 10
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 20 producer = DUB }
+					hidden_effect = { country_event = { id = vault_circuit.3 } }
+				}
+			}
+			else = { add_political_power = 25 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+
+	VAULT_circuit_alarm_test_study = {
+		icon = VAULT_DUB_radio
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = SPO
+			has_completed_focus = SPO_dry_the_winter_stockpiles
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = DUB
+			DUB = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_alarm_test_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_alarm_test_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_tech_bonus = { name = VAULT_circuit_spo_horns bonus = 0.3 uses = 1 category = electronics }
+				DUB = {
+					add_tech_bonus = { name = VAULT_circuit_dub_horns bonus = 0.25 uses = 1 category = electronics }
+					hidden_effect = { country_event = { id = vault_circuit.3 } }
+				}
+			}
+			else = { add_political_power = 20 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = no }
+		}
+	}
+
+	VAULT_circuit_sled_trial_exhibit = {
+		icon = VAULT_SPO_frontier
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = SPO
+			has_completed_focus = SPO_dry_the_winter_stockpiles
+			NOT = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = {
+			has_capitulated = no
+			SPO_helsinki_open = yes
+		}
+		complete_effect = {
+			set_country_flag = VAULT_circuit_exhibit_open
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = SPO }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 2 producer = SPO }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+
+	VAULT_circuit_sled_trial_order = {
+		icon = VAULT_SPO_frontier
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			tag = SAL
+			has_completed_focus = SAL_archive_of_antonland
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = SPO
+			SPO = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_sled_trial_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_sled_trial_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SAL }
+				add_timed_idea = { idea = VAULT_circuit_high_runners days = 120 }
+				SPO = {
+					set_country_flag = VAULT_circuit_filled_order
+					add_political_power = 12
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 15 producer = SPO }
+					hidden_effect = { country_event = { id = vault_circuit.4 } }
+				}
+			}
+			else = { add_political_power = 25 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+
+	VAULT_circuit_sled_trial_study = {
+		icon = VAULT_SPO_frontier
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = SAL
+			has_completed_focus = SAL_archive_of_antonland
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = SPO
+			SPO = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_sled_trial_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_sled_trial_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				hidden_effect = {
+					add_to_variable = { var = SAL_cultural_reach value = 14 }
+					clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+				}
+				custom_effect_tooltip = VAULT_circuit_reach_14_tt
+				add_stability = 0.015
+				SPO = {
+					add_timed_idea = { idea = VAULT_circuit_high_runners days = 120 }
+					add_political_power = 5
+					hidden_effect = { country_event = { id = vault_circuit.4 } }
+				}
+			}
+			else = { add_political_power = 20 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = no }
+		}
+	}
+
+	VAULT_circuit_painted_signs_exhibit = {
+		icon = VAULT_SAL_projector
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = SAL
+			has_completed_focus = SAL_archive_of_antonland
+			NOT = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = {
+			has_capitulated = no
+			SAL_cultural_network_open = yes
+		}
+		complete_effect = {
+			set_country_flag = VAULT_circuit_exhibit_open
+			hidden_effect = {
+				add_to_variable = { var = SAL_cultural_reach value = 8 }
+				clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			}
+			custom_effect_tooltip = VAULT_circuit_reach_8_tt
+			add_stability = 0.015
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+
+	VAULT_circuit_painted_signs_order = {
+		icon = VAULT_SAL_projector
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			tag = BIT
+			has_completed_focus = BIT_shell_reclamation
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = SAL
+			SAL = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_painted_signs_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_painted_signs_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 70 producer = BIT }
+				add_stability = 0.01
+				SAL = {
+					set_country_flag = VAULT_circuit_filled_order
+					add_political_power = 12
+					hidden_effect = { country_event = { id = vault_circuit.5 } }
+				}
+			}
+			else = { add_political_power = 25 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+
+	VAULT_circuit_painted_signs_study = {
+		icon = VAULT_SAL_projector
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = BIT
+			has_completed_focus = BIT_shell_reclamation
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = SAL
+			SAL = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_painted_signs_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_painted_signs_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_timed_idea = { idea = VAULT_circuit_burrow_signs days = 120 }
+				army_experience = 10
+				SAL = {
+					hidden_effect = {
+						add_to_variable = { var = SAL_cultural_reach value = 7 }
+						clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+					}
+					custom_effect_tooltip = VAULT_circuit_reach_7_tt
+					hidden_effect = { country_event = { id = vault_circuit.5 } }
+				}
+			}
+			else = { add_political_power = 20 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = no }
+		}
+	}
+
+	VAULT_circuit_cold_box_exhibit = {
+		icon = VAULT_BIT_salvage
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = BIT
+			has_completed_focus = BIT_shell_reclamation
+			NOT = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = {
+			has_capitulated = no
+			BIT_nests_survive = yes
+		}
+		complete_effect = {
+			set_country_flag = VAULT_circuit_exhibit_open
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 25 producer = BIT }
+			add_stability = 0.015
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+
+	VAULT_circuit_cold_box_order = {
+		icon = VAULT_BIT_salvage
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			tag = SLA
+			has_completed_focus = SLA_mule_columns
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = BIT
+			BIT = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_cold_box_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_cold_box_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SLA }
+				add_timed_idea = { idea = VAULT_circuit_shell_chests days = 120 }
+				BIT = {
+					set_country_flag = VAULT_circuit_filled_order
+					add_political_power = 12
+					add_equipment_to_stockpile = { type = support_equipment_1 amount = 15 producer = BIT }
+					hidden_effect = { country_event = { id = vault_circuit.6 } }
+				}
+			}
+			else = { add_political_power = 25 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+
+	VAULT_circuit_cold_box_study = {
+		icon = VAULT_BIT_salvage
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = SLA
+			has_completed_focus = SLA_mule_columns
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = BIT
+			BIT = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_cold_box_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_cold_box_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_tech_bonus = { name = VAULT_circuit_sla_chests bonus = 0.3 uses = 1 category = industry }
+				BIT = {
+					add_tech_bonus = { name = VAULT_circuit_bit_chests bonus = 0.25 uses = 1 category = industry }
+					hidden_effect = { country_event = { id = vault_circuit.6 } }
+				}
+			}
+			else = { add_political_power = 20 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = no }
+		}
+	}
+
+	VAULT_circuit_climbing_meet_exhibit = {
+		icon = VAULT_SLA_infantry
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = SLA
+			has_completed_focus = SLA_mule_columns
+			NOT = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = {
+			has_capitulated = no
+			SLA_lean_lake_open = yes
+		}
+		complete_effect = {
+			set_country_flag = VAULT_circuit_exhibit_open
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = SLA }
+			army_experience = 10
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+
+	VAULT_circuit_climbing_meet_order = {
+		icon = VAULT_SLA_infantry
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			tag = GLO
+			has_completed_focus = GLO_amber_assays
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = SLA
+			SLA = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_climbing_meet_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_climbing_meet_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = GLO }
+				add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 100 producer = GLO }
+				SLA = {
+					set_country_flag = VAULT_circuit_filled_order
+					add_political_power = 10
+					army_experience = 8
+					hidden_effect = { country_event = { id = vault_circuit.7 } }
+				}
+			}
+			else = { add_political_power = 25 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+
+	VAULT_circuit_climbing_meet_study = {
+		icon = VAULT_SLA_infantry
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = GLO
+			has_completed_focus = GLO_amber_assays
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = SLA
+			SLA = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_climbing_meet_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_climbing_meet_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_timed_idea = { idea = VAULT_circuit_rope_teams days = 120 }
+				army_experience = 8
+				SLA = {
+					add_timed_idea = { idea = VAULT_circuit_rope_teams days = 120 }
+					hidden_effect = { country_event = { id = vault_circuit.7 } }
+				}
+			}
+			else = { add_political_power = 20 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = no }
+		}
+	}
+
+	VAULT_circuit_amber_board_exhibit = {
+		icon = VAULT_GLO_amber
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = GLO
+			has_completed_focus = GLO_amber_assays
+			NOT = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = {
+			has_capitulated = no
+			GLO_home_port_open = yes
+		}
+		complete_effect = {
+			set_country_flag = VAULT_circuit_exhibit_open
+			hidden_effect = {
+				add_to_variable = { var = GLO_trade_reserves value = 10 }
+				clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			}
+			custom_effect_tooltip = VAULT_circuit_reserves_10_tt
+			add_stability = 0.01
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+
+	VAULT_circuit_amber_board_order = {
+		icon = VAULT_GLO_amber
+		cost = 25
+		fire_only_once = yes
+		visible = {
+			tag = SPE
+			has_completed_focus = SPE_electronics
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = GLO
+			GLO = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_amber_board_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_amber_board_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 50 producer = SPE }
+				add_timed_idea = { idea = VAULT_circuit_amber_fittings days = 120 }
+				GLO = {
+					set_country_flag = VAULT_circuit_filled_order
+					add_political_power = 12
+					hidden_effect = {
+						add_to_variable = { var = GLO_trade_reserves value = 5 }
+						clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+					}
+					custom_effect_tooltip = VAULT_circuit_reserves_5_tt
+					hidden_effect = { country_event = { id = vault_circuit.8 } }
+				}
+			}
+			else = { add_political_power = 25 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+
+	VAULT_circuit_amber_board_study = {
+		icon = VAULT_GLO_amber
+		cost = 20
+		fire_only_once = yes
+		visible = {
+			tag = SPE
+			has_completed_focus = SPE_electronics
+			NOT = { has_country_flag = VAULT_circuit_visit_done }
+			country_exists = GLO
+			GLO = { has_country_flag = VAULT_circuit_exhibit_open }
+		}
+		available = { VAULT_circuit_amber_board_can_visit = yes }
+		complete_effect = {
+			if = {
+				limit = { VAULT_circuit_amber_board_can_visit = yes }
+				set_country_flag = VAULT_circuit_visit_done
+				add_tech_bonus = { name = VAULT_circuit_spe_switchboard bonus = 0.3 uses = 1 category = electronics }
+				GLO = {
+					add_tech_bonus = { name = VAULT_circuit_glo_switchboard bonus = 0.25 uses = 1 category = electronics }
+					hidden_effect = { country_event = { id = vault_circuit.8 } }
+				}
+			}
+			else = { add_political_power = 20 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 2 has_war = no }
+		}
+	}
+}

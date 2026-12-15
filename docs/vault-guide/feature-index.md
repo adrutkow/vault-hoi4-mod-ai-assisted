@@ -8,6 +8,7 @@ The expected results below are based on the mod scripts. Use **Pass** for a resu
 | --- | --- | --- | --- |
 | Country selection | **The Vault, 1936** | All eight Vault tags appear in the scrollable list and load their custom focus trees. | To test |
 | Opening programmes and exchanges | [Opening focus table](shared-mechanics.md#opening-programmes-and-exchanges) | Try both domestic choices. Send an exchange offer from each country in separate saves. Verify only one offer if both finish together, and check acceptance, refusal, and a recipient with under 10 political power. | To test |
+| Vault Exhibition Circuit | [Exhibition table](shared-mechanics.md#vault-exhibition-circuit) | Open an exhibit and try each visitor commission in separate saves. Check both countries’ rewards and the host’s report. The chosen commission closes the alternative, and an embargo blocks a visit. | To test |
 | Speedland opening | **The First Shift Budget** and **Automation I** | Try dockside crews and the foundry payroll in separate saves. Each grants its listed reward once. The next weekly tick adds base Pollution. | To test |
 | Minions and robots | **Open the Second Shift Lab** | The minion route unlocks repeatable manpower. The robot route unlocks sentry improvements. Check the branch lockout. | To test |
 | Speedland’s faith | **Reject Unholy Technology** | Faith rises after the religious choice. Eligible decisions deduct Faith and deliver the listed reward. | To test |

@@ -1,0 +1,35 @@
+VAULT_mid_mixed_scrim_possible = {
+	country_exists = DUB
+	country_exists = SLA
+	DUB = {
+		has_capitulated = no
+		NOT = { has_war_with = SLA }
+		NOT = { is_embargoing = SLA }
+		NOT = { is_embargoed_by = SLA }
+	}
+	SLA = { has_capitulated = no }
+}
+
+VAULT_mid_burrow_invoice_possible = {
+	country_exists = GLO
+	country_exists = BIT
+	GLO = {
+		has_capitulated = no
+		NOT = { has_war_with = BIT }
+		NOT = { is_embargoing = BIT }
+		NOT = { is_embargoed_by = BIT }
+	}
+	BIT = { has_capitulated = no }
+}
+
+VAULT_mid_frozen_housings_possible = {
+	country_exists = SPO
+	country_exists = SPE
+	SPO = {
+		has_capitulated = no
+		NOT = { has_war_with = SPE }
+		NOT = { is_embargoing = SPE }
+		NOT = { is_embargoed_by = SPE }
+	}
+	SPE = { has_capitulated = no }
+}

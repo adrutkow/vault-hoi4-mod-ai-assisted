@@ -859,4 +859,22 @@
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Midgame industry, fieldwork and exchanges
+
+	focus = {
+		id = SPO_trial_the_cold_weather_housings
+		icon = GFX_focus_VAULT_SPO_winter_kit
+		x = 25
+		y = 3
+		cost = 4
+		prerequisite = { focus = SPO_standardize_the_winter_kit }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 25 producer = SPO }
+			custom_effect_tooltip = VAULT_mid_frozen_housings_tt
+			hidden_effect = { VAULT_mid_frozen_housings_offer = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

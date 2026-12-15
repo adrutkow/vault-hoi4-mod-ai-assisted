@@ -1,0 +1,93 @@
+ideas = {
+	country = {
+		BIT_shell_door_watch = {
+			picture = VAULT_BIT_carapace
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.035
+				dig_in_speed_factor = 0.08
+			}
+		}
+
+		GOG_located_addresses = {
+			picture = VAULT_GOG_courier
+			removal_cost = -1
+			modifier = {
+				land_reinforce_rate = 0.015
+				supply_consumption_factor = -0.02
+			}
+		}
+
+		SAL_travelling_records = {
+			picture = VAULT_SAL_broadcast
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.04
+				political_power_gain = 0.025
+			}
+		}
+
+		SLA_mule_ambulances = {
+			picture = VAULT_SLA_infantry
+			removal_cost = -1
+			modifier = {
+				casualty_trickleback = 0.04
+				army_morale_factor = 0.025
+			}
+		}
+
+		SPE_minion_muster_cards = {
+			picture = VAULT_SPE_first_shift
+			removal_cost = -1
+			modifier = {
+				training_time_army_factor = -0.04
+				land_reinforce_rate = 0.01
+			}
+		}
+
+		SPE_sentry_depot_labels = {
+			picture = VAULT_SPE_robot
+			removal_cost = -1
+			modifier = {
+				land_reinforce_rate = 0.02
+				army_morale_factor = 0.025
+			}
+		}
+
+		DUB_SLA_mixed_scrim = {
+			picture = VAULT_DUB_cat_infantry
+			removal_cost = -1
+			modifier = {
+				planning_speed = 0.07
+				training_time_army_factor = -0.04
+			}
+		}
+
+		BIT_insured_freight = {
+			picture = VAULT_BIT_tunnels
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.04
+				attrition = -0.03
+			}
+		}
+
+		GLO_underwritten_convoys = {
+			picture = VAULT_GLO_convoy
+			removal_cost = -1
+			modifier = {
+				convoy_escort_efficiency = 0.055
+				naval_supply_consumption_factor = -0.03
+			}
+		}
+
+		SPE_SPO_tested_housings = {
+			picture = VAULT_SPO_winter_road
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.08
+				attrition = -0.025
+			}
+		}
+	}
+}

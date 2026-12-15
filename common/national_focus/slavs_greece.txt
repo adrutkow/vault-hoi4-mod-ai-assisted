@@ -680,7 +680,8 @@ focus_tree = {
 				add_extra_state_shared_building_slots = 1
 				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
 			}
-			add_tech_bonus = { name = SLA_guard_rifles bonus = 0.5 uses = 1 category = infantry_weapons }
+			add_tech_bonus = { name = SLA_guard_rifles bonus = 0.65 uses = 1 category = infantry_weapons }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 36 producer = SLA }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -2392,5 +2393,22 @@ focus_tree = {
 			hidden_effect = { SLA_SPO_cold_mess_trial_offer = yes }
 		}
 		ai_will_do = { factor = 3 }
+	}
+
+	# Midgame industry, fieldwork and exchanges
+
+	focus = {
+		id = SLA_stock_the_mule_ambulances
+		icon = GFX_focus_VAULT_SLA_infantry
+		x = 5
+		y = 6
+		cost = 4
+		prerequisite = { focus = SLA_run_the_field_surgeons_course }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 55 producer = SLA }
+			add_ideas = SLA_mule_ambulances
+		}
+		ai_will_do = { factor = 4 }
 	}
 }

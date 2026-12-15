@@ -1187,4 +1187,21 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Midgame industry, fieldwork and exchanges
+
+	focus = {
+		id = GOG_open_the_dead_letter_office
+		icon = GFX_focus_VAULT_GOG_courier
+		x = 20
+		y = 4
+		cost = 4
+		prerequisite = { focus = GOG_number_the_post_roads }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = GOG_located_addresses
+			add_stability = 0.02
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

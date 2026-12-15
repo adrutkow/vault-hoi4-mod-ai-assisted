@@ -1803,4 +1803,21 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Midgame industry, fieldwork and exchanges
+
+	focus = {
+		id = BIT_hang_the_shell_doors
+		icon = GFX_focus_VAULT_BIT_carapace
+		x = 14
+		y = 6
+		cost = 4
+		prerequisite = { focus = BIT_cast_the_nest_hinges }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_ideas = BIT_shell_door_watch
+			army_experience = 12
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

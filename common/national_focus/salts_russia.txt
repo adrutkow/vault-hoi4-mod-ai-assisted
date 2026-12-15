@@ -2400,4 +2400,22 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Midgame industry, fieldwork and exchanges
+
+	focus = {
+		id = SAL_record_the_travelling_orchestra
+		icon = GFX_focus_VAULT_SAL_songbook
+		x = 1
+		y = 7
+		cost = 4
+		prerequisite = { focus = SAL_collect_the_company_songs }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		completion_reward = {
+			add_to_variable = { var = SAL_cultural_reach value = 12 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			add_ideas = SAL_travelling_records
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

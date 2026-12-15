@@ -1,0 +1,129 @@
+add_namespace = vault_circuit
+
+country_event = {
+	id = vault_circuit.1
+	title = vault_circuit.1.t
+	desc = {
+		trigger = { has_country_flag = VAULT_circuit_filled_order }
+		text = vault_circuit.1.order
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = VAULT_circuit_filled_order } }
+		text = vault_circuit.1.study
+	}
+	is_triggered_only = yes
+	trigger = { tag = SPE }
+	option = { name = VAULT_circuit_report_ok }
+}
+
+country_event = {
+	id = vault_circuit.2
+	title = vault_circuit.2.t
+	desc = {
+		trigger = { has_country_flag = VAULT_circuit_filled_order }
+		text = vault_circuit.2.order
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = VAULT_circuit_filled_order } }
+		text = vault_circuit.2.study
+	}
+	is_triggered_only = yes
+	trigger = { tag = GOG }
+	option = { name = VAULT_circuit_report_ok }
+}
+
+country_event = {
+	id = vault_circuit.3
+	title = vault_circuit.3.t
+	desc = {
+		trigger = { has_country_flag = VAULT_circuit_filled_order }
+		text = vault_circuit.3.order
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = VAULT_circuit_filled_order } }
+		text = vault_circuit.3.study
+	}
+	is_triggered_only = yes
+	trigger = { tag = DUB }
+	option = { name = VAULT_circuit_report_ok }
+}
+
+country_event = {
+	id = vault_circuit.4
+	title = vault_circuit.4.t
+	desc = {
+		trigger = { has_country_flag = VAULT_circuit_filled_order }
+		text = vault_circuit.4.order
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = VAULT_circuit_filled_order } }
+		text = vault_circuit.4.study
+	}
+	is_triggered_only = yes
+	trigger = { tag = SPO }
+	option = { name = VAULT_circuit_report_ok }
+}
+
+country_event = {
+	id = vault_circuit.5
+	title = vault_circuit.5.t
+	desc = {
+		trigger = { has_country_flag = VAULT_circuit_filled_order }
+		text = vault_circuit.5.order
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = VAULT_circuit_filled_order } }
+		text = vault_circuit.5.study
+	}
+	is_triggered_only = yes
+	trigger = { tag = SAL }
+	option = { name = VAULT_circuit_report_ok }
+}
+
+country_event = {
+	id = vault_circuit.6
+	title = vault_circuit.6.t
+	desc = {
+		trigger = { has_country_flag = VAULT_circuit_filled_order }
+		text = vault_circuit.6.order
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = VAULT_circuit_filled_order } }
+		text = vault_circuit.6.study
+	}
+	is_triggered_only = yes
+	trigger = { tag = BIT }
+	option = { name = VAULT_circuit_report_ok }
+}
+
+country_event = {
+	id = vault_circuit.7
+	title = vault_circuit.7.t
+	desc = {
+		trigger = { has_country_flag = VAULT_circuit_filled_order }
+		text = vault_circuit.7.order
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = VAULT_circuit_filled_order } }
+		text = vault_circuit.7.study
+	}
+	is_triggered_only = yes
+	trigger = { tag = SLA }
+	option = { name = VAULT_circuit_report_ok }
+}
+
+country_event = {
+	id = vault_circuit.8
+	title = vault_circuit.8.t
+	desc = {
+		trigger = { has_country_flag = VAULT_circuit_filled_order }
+		text = vault_circuit.8.order
+	}
+	desc = {
+		trigger = { NOT = { has_country_flag = VAULT_circuit_filled_order } }
+		text = vault_circuit.8.study
+	}
+	is_triggered_only = yes
+	trigger = { tag = GLO }
+	option = { name = VAULT_circuit_report_ok }
+}

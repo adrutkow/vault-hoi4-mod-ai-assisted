@@ -1,0 +1,65 @@
+ideas = {
+	country = {
+		VAULT_circuit_relay_handover = {
+			picture = VAULT_GOG_courier
+			removal_cost = -1
+			modifier = {
+				land_reinforce_rate = 0.015
+				supply_consumption_factor = -0.025
+			}
+		}
+
+		VAULT_circuit_field_horns = {
+			picture = VAULT_SPO_winter_road
+			removal_cost = -1
+			modifier = {
+				land_reinforce_rate = 0.015
+				winter_attrition_factor = -0.05
+			}
+		}
+
+		VAULT_circuit_high_runners = {
+			picture = VAULT_SPO_timber
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.10
+				attrition = -0.025
+			}
+		}
+
+		VAULT_circuit_burrow_signs = {
+			picture = VAULT_BIT_tunnels
+			removal_cost = -1
+			modifier = {
+				dig_in_speed_factor = 0.12
+				land_reinforce_rate = 0.015
+			}
+		}
+
+		VAULT_circuit_shell_chests = {
+			picture = VAULT_BIT_carapace
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.035
+				attrition = -0.025
+			}
+		}
+
+		VAULT_circuit_rope_teams = {
+			picture = VAULT_SLA_infantry
+			removal_cost = -1
+			modifier = {
+				special_forces_attack_factor = 0.04
+				special_forces_out_of_supply_factor = -0.05
+			}
+		}
+
+		VAULT_circuit_amber_fittings = {
+			picture = VAULT_SPE_circuits
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.04
+			}
+		}
+	}
+}

@@ -1,0 +1,134 @@
+# Evaluated in the visiting country. Both countries must be able to take part.
+VAULT_circuit_punch_cards_can_visit = {
+	tag = GOG
+	has_completed_focus = GOG_office_of_roads
+	has_capitulated = no
+	NOT = { has_country_flag = VAULT_circuit_visit_done }
+	country_exists = SPE
+	NOT = { has_war_with = SPE }
+	NOT = { is_embargoing = SPE }
+	NOT = { is_embargoed_by = SPE }
+	SPE = {
+		has_country_flag = VAULT_circuit_exhibit_open
+		has_capitulated = no
+		SPE_second_shift_facilities_open = yes
+	}
+}
+
+VAULT_circuit_oneday_street_can_visit = {
+	tag = DUB
+	has_completed_focus = DUB_wire_the_meowlcast
+	has_capitulated = no
+	DUB_frontier_office_open = yes
+	NOT = { has_country_flag = VAULT_circuit_visit_done }
+	country_exists = GOG
+	NOT = { has_war_with = GOG }
+	NOT = { is_embargoing = GOG }
+	NOT = { is_embargoed_by = GOG }
+	GOG = {
+		has_country_flag = VAULT_circuit_exhibit_open
+		has_capitulated = no
+	}
+}
+
+VAULT_circuit_alarm_test_can_visit = {
+	tag = SPO
+	has_completed_focus = SPO_dry_the_winter_stockpiles
+	has_capitulated = no
+	SPO_helsinki_open = yes
+	NOT = { has_country_flag = VAULT_circuit_visit_done }
+	country_exists = DUB
+	NOT = { has_war_with = DUB }
+	NOT = { is_embargoing = DUB }
+	NOT = { is_embargoed_by = DUB }
+	DUB = {
+		has_country_flag = VAULT_circuit_exhibit_open
+		has_capitulated = no
+		DUB_frontier_office_open = yes
+	}
+}
+
+VAULT_circuit_sled_trial_can_visit = {
+	tag = SAL
+	has_completed_focus = SAL_archive_of_antonland
+	has_capitulated = no
+	SAL_cultural_network_open = yes
+	NOT = { has_country_flag = VAULT_circuit_visit_done }
+	country_exists = SPO
+	NOT = { has_war_with = SPO }
+	NOT = { is_embargoing = SPO }
+	NOT = { is_embargoed_by = SPO }
+	SPO = {
+		has_country_flag = VAULT_circuit_exhibit_open
+		has_capitulated = no
+		SPO_helsinki_open = yes
+	}
+}
+
+VAULT_circuit_painted_signs_can_visit = {
+	tag = BIT
+	has_completed_focus = BIT_shell_reclamation
+	has_capitulated = no
+	BIT_nests_survive = yes
+	NOT = { has_country_flag = VAULT_circuit_visit_done }
+	country_exists = SAL
+	NOT = { has_war_with = SAL }
+	NOT = { is_embargoing = SAL }
+	NOT = { is_embargoed_by = SAL }
+	SAL = {
+		has_country_flag = VAULT_circuit_exhibit_open
+		has_capitulated = no
+		SAL_cultural_network_open = yes
+	}
+}
+
+VAULT_circuit_cold_box_can_visit = {
+	tag = SLA
+	has_completed_focus = SLA_mule_columns
+	has_capitulated = no
+	SLA_lean_lake_open = yes
+	NOT = { has_country_flag = VAULT_circuit_visit_done }
+	country_exists = BIT
+	NOT = { has_war_with = BIT }
+	NOT = { is_embargoing = BIT }
+	NOT = { is_embargoed_by = BIT }
+	BIT = {
+		has_country_flag = VAULT_circuit_exhibit_open
+		has_capitulated = no
+		BIT_nests_survive = yes
+	}
+}
+
+VAULT_circuit_climbing_meet_can_visit = {
+	tag = GLO
+	has_completed_focus = GLO_amber_assays
+	has_capitulated = no
+	GLO_home_port_open = yes
+	NOT = { has_country_flag = VAULT_circuit_visit_done }
+	country_exists = SLA
+	NOT = { has_war_with = SLA }
+	NOT = { is_embargoing = SLA }
+	NOT = { is_embargoed_by = SLA }
+	SLA = {
+		has_country_flag = VAULT_circuit_exhibit_open
+		has_capitulated = no
+		SLA_lean_lake_open = yes
+	}
+}
+
+VAULT_circuit_amber_board_can_visit = {
+	tag = SPE
+	has_completed_focus = SPE_electronics
+	has_capitulated = no
+	SPE_second_shift_facilities_open = yes
+	NOT = { has_country_flag = VAULT_circuit_visit_done }
+	country_exists = GLO
+	NOT = { has_war_with = GLO }
+	NOT = { is_embargoing = GLO }
+	NOT = { is_embargoed_by = GLO }
+	GLO = {
+		has_country_flag = VAULT_circuit_exhibit_open
+		has_capitulated = no
+		GLO_home_port_open = yes
+	}
+}
