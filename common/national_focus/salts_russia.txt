@@ -20,7 +20,7 @@ focus_tree = {
 
 	focus = {
 		id = loss_and_defeat
-		icon = GFX_focus_VAULT_SAL_broken_stage
+		icon = GFX_focus_AFG_retire_the_uncles
 		x = 8
 		y = 0
 		cost = 4
@@ -36,7 +36,7 @@ focus_tree = {
 
 	focus = {
 		id = a_new_era
-		icon = GFX_focus_VAULT_SAL_theatre
+		icon = GFX_focus_PER_war_plan_darius
 		x = 8
 		y = 1
 		cost = 4
@@ -177,7 +177,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_renaissance
-		icon = GFX_focus_VAULT_SAL_theatre
+		icon = GFX_focus_CHL_protect_the_easter_island
 		x = 8
 		y = 3
 		cost = 5
@@ -252,7 +252,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_cinema_industry_boom
-		icon = GFX_focus_VAULT_SAL_film_camera
+		icon = GFX_focus_generic_horse_studs
 		x = 8
 		y = 4
 		cost = 5
@@ -321,7 +321,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_new_wave_style
-		icon = GFX_focus_VAULT_SAL_theatre
+		icon = GFX_focus_mex_privatisation
 		x = 8
 		y = 5
 		cost = 5
@@ -381,7 +381,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_memes
-		icon = GFX_focus_VAULT_SAL_satire
+		icon = GFX_focus_smiling_buddha
 		x = 8
 		y = 6
 		cost = 4
@@ -402,7 +402,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_golden_era
-		icon = GFX_focus_VAULT_SAL_festival
+		icon = GFX_focus_CHL_strengthen_the_central_bank
 		x = 8
 		y = 7
 		cost = 6
@@ -576,7 +576,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_age
-		icon = GFX_focus_VAULT_SAL_workshop
+		icon = GFX_focus_PRC_rural_region_development
 		x = 26
 		y = 2
 		cost = 5
@@ -1076,7 +1076,7 @@ focus_tree = {
 
 	focus = {
 		id = crown_the_new_king
-		icon = GFX_focus_VAULT_SAL_crown
+		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
 		x = 59
 		y = 1
 		cost = 6
@@ -1098,7 +1098,7 @@ focus_tree = {
 
 	focus = {
 		id = Rise_of_the_Antonians
-		icon = GFX_focus_VAULT_SAL_charter
+		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
 		x = 64
 		y = 1
 		cost = 6
@@ -1120,7 +1120,7 @@ focus_tree = {
 
 	focus = {
 		id = start_the_kfc_revolution
-		icon = GFX_focus_VAULT_SAL_bucket
+		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
 		x = 69
 		y = 1
 		cost = 6
@@ -1203,7 +1203,7 @@ focus_tree = {
 
 	focus = {
 		id = six_seven_tasty_crousty
-		icon = GFX_focus_VAULT_SAL_bucket
+		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
 		x = 69
 		y = 2
 		cost = 5
@@ -1326,7 +1326,7 @@ focus_tree = {
 
 	focus = {
 		id = the_great_kfc_wars
-		icon = GFX_focus_VAULT_SAL_bucket
+		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
 		x = 69
 		y = 4
 		cost = 6
@@ -1717,7 +1717,7 @@ focus_tree = {
 
 	focus = {
 		id = kill_dubstep_land
-		icon = GFX_focus_VAULT_SAL_infantry
+		icon = GFX_focus_AFG_anti_malaria
 		x = 98
 		y = 1
 		cost = 6
@@ -1748,7 +1748,7 @@ focus_tree = {
 
 	focus = {
 		id = kill_Speedland_reclaim_kfc
-		icon = GFX_focus_VAULT_SAL_bucket
+		icon = GFX_SOV_a_global_class_struggle_ccp_2d_sov_compatibility
 		x = 101
 		y = 1
 		cost = 6

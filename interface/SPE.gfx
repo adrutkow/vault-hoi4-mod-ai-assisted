@@ -122,7 +122,7 @@ spriteTypes = {
 	# Vault Trade Circuit
 	spriteType = {
 		name = GFX_focus_generic_ally_leankingdom
-		texturefile = "gfx/interface/focus_invite_gogapolis.dds"
+		texturefile = "gfx/interface/focus_invite_leankingdom.dds"
 	}
 
 	# Ally Antonland

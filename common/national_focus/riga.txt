@@ -21,7 +21,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_register_manifests
-		icon = GFX_focus_VAULT_GLO_ledger
+		icon = GFX_focus_GLO_port_charter
 		x = 37
 		y = 0
 		cost = 4
@@ -62,7 +62,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_amber_assays
-		icon = GFX_focus_VAULT_GLO_amber
+		icon = GFX_idea_GLO_youssef
 		x = 37
 		y = 1
 		cost = 5
@@ -104,7 +104,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_silk_road_trading
-		icon = GFX_focus_VAULT_GLO_compass
+		icon = GFX_focus_GLO_port_charter
 		x = 35
 		y = 2
 		cost = 5
@@ -229,7 +229,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_the_amber_exchange
-		icon = GFX_focus_VAULT_GLO_vault
+		icon = GFX_idea_GLO_youssef
 		x = 39
 		y = 3
 		cost = 5
@@ -314,7 +314,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_amber_bank
-		icon = GFX_focus_VAULT_GLO_vault
+		icon = GFX_idea_GLO_youssef
 		x = 37
 		y = 4
 		cost = 5
@@ -333,7 +333,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_the_deep_harbor_market
-		icon = GFX_focus_VAULT_VAULT_trade
+		icon = GFX_focus_GLO_port_charter
 		x = 41
 		y = 4
 		cost = 5
@@ -373,7 +373,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_trade_without_borders
-		icon = GFX_focus_VAULT_GLO_compass
+		icon = GFX_focus_GLO_port_charter
 		x = 37
 		y = 5
 		cost = 5
@@ -590,7 +590,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_secure_the_quays
-		icon = GFX_focus_VAULT_GLO_fort
+		icon = GFX_idea_GLO_liz
 		x = 43
 		y = 0
 		cost = 5
@@ -626,7 +626,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_riga_marines
-		icon = GFX_focus_VAULT_GLO_convoy
+		icon = GFX_idea_GLO_liz
 		x = 48
 		y = 1
 		cost = 5
@@ -768,7 +768,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_war_risk_clauses
-		icon = GFX_focus_VAULT_GLO_convoy
+		icon = GFX_focus_GLO_port_charter
 		x = 54
 		y = 4
 		cost = 5
@@ -823,7 +823,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_call_the_harbor_council
-		icon = GFX_focus_VAULT_GLO_ballot
+		icon = GFX_idea_GLO_youssef
 		x = 5
 		y = 0
 		cost = 5
@@ -837,7 +837,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_merchant_charter
-		icon = GFX_focus_VAULT_GLO_pact
+		icon = GFX_idea_GLO_youssef
 		x = 1
 		y = 1
 		cost = 5
@@ -855,7 +855,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_free_port_assembly
-		icon = GFX_focus_VAULT_GLO_ballot
+		icon = GFX_idea_GLO_youssef
 		x = 4
 		y = 1
 		cost = 5
@@ -880,7 +880,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_red_quays
-		icon = GFX_focus_VAULT_GLO_ballot
+		icon = GFX_idea_GLO_liz
 		x = 7
 		y = 1
 		cost = 5
@@ -905,7 +905,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_iron_harbor
-		icon = GFX_focus_VAULT_GLO_fort
+		icon = GFX_idea_GLO_liz
 		x = 10
 		y = 1
 		cost = 5
@@ -946,7 +946,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_a_vote_at_the_exchange
-		icon = GFX_focus_VAULT_GLO_ballot
+		icon = GFX_idea_GLO_youssef
 		x = 4
 		y = 2
 		cost = 5
@@ -961,7 +961,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_shift_committee
-		icon = GFX_focus_VAULT_GLO_ballot
+		icon = GFX_idea_GLO_liz
 		x = 7
 		y = 2
 		cost = 5
@@ -998,7 +998,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_the_merchant_court
-		icon = GFX_focus_VAULT_GLO_ledger
+		icon = GFX_focus_GLO_port_charter
 		x = 1
 		y = 3
 		cost = 5
@@ -1085,7 +1085,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_pay_out_the_dividends
-		icon = GFX_focus_VAULT_GLO_vault
+		icon = GFX_focus_GLO_port_charter
 		x = 5
 		y = 4
 		cost = 5
@@ -1119,7 +1119,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_keep_the_city_free
-		icon = GFX_focus_VAULT_GLO_ballot
+		icon = GFX_focus_GLO_port_charter
 		x = 24
 		y = 1
 		cost = 5
@@ -1185,7 +1185,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_model_free_city
-		icon = GFX_focus_VAULT_GLO_ballot
+		icon = GFX_focus_GLO_port_charter
 		x = 24
 		y = 3
 		cost = 5
@@ -1299,7 +1299,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_frontier_staff
-		icon = GFX_focus_VAULT_GLO_fort
+		icon = GFX_idea_GLO_liz
 		x = 33
 		y = 2
 		cost = 5
@@ -1366,7 +1366,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_the_foreign_quay
-		icon = GFX_focus_VAULT_GLO_crane
+		icon = GFX_focus_GLO_port_charter
 		x = 81
 		y = 0
 		cost = 5
@@ -1383,7 +1383,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_order_speedland_bearings
-		icon = GFX_focus_VAULT_GLO_freight
+		icon = GFX_focus_GLO_speedland_route
 		x = 77
 		y = 1
 		cost = 5
@@ -1403,7 +1403,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_charter_antonian_timber
-		icon = GFX_focus_VAULT_GLO_freight
+		icon = GFX_focus_generic_ally_antonland
 		x = 79
 		y = 1
 		cost = 5
@@ -1423,7 +1423,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_buy_lean_barrels
-		icon = GFX_focus_VAULT_SLA_bottling
+		icon = GFX_focus_GLO_lean_route
 		x = 81
 		y = 1
 		cost = 5
@@ -1464,7 +1464,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_sort_the_biter_cargo
-		icon = GFX_focus_VAULT_GLO_freight
+		icon = GFX_idea_BIT_biter
 		x = 85
 		y = 1
 		cost = 5
@@ -1524,7 +1524,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_baltic_trade_congress
-		icon = GFX_focus_VAULT_GLO_pact
+		icon = GFX_focus_GLO_port_charter
 		x = 79
 		y = 2
 		cost = 5
@@ -1567,7 +1567,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_a_vault_clearinghouse
-		icon = GFX_focus_VAULT_GLO_vault
+		icon = GFX_focus_GLO_port_charter
 		x = 54
 		y = 6
 		cost = 5
@@ -1707,7 +1707,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_replace_french_suppliers
-		icon = GFX_focus_VAULT_GLO_freight
+		icon = GFX_focus_GLO_port_charter
 		x = 50
 		y = 4
 		cost = 5
@@ -1754,7 +1754,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_plan_the_french_front
-		icon = GFX_focus_VAULT_GLO_fort
+		icon = GFX_idea_GLO_liz
 		x = 57
 		y = 4
 		cost = 5
@@ -1807,7 +1807,7 @@ focus_tree = {
 
 	focus = {
 		id = GLO_close_the_french_ledger
-		icon = GFX_focus_VAULT_GLO_embargo
+		icon = GFX_focus_GLO_port_charter
 		x = 57
 		y = 6
 		cost = 5

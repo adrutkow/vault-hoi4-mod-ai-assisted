@@ -23,7 +23,7 @@
 
 	focus = {
 		id = winner_of_the_vault_war
-		icon = GFX_focus_VAULT_SPO_port_fort
+		icon = GFX_focus_EST_national_pride_in_finland
 		x = 3
 		y = 0
 		cost = 6
@@ -37,7 +37,7 @@
 
 	focus = {
 		id = take_land
-		icon = GFX_focus_VAULT_SPO_frontier
+		icon = GFX_focus_generic_military_dictatorship
 		x = -1
 		y = 1
 		cost = 4
@@ -54,7 +54,7 @@
 
 	focus = {
 		id = take_reperations
-		icon = GFX_focus_VAULT_SPO_winter_treaty
+		icon = GFX_focus_generic_military_dictatorship
 		x = 1
 		y = 1
 		cost = 4
@@ -70,7 +70,7 @@
 
 	focus = {
 		id = take_land_light
-		icon = GFX_focus_VAULT_SPO_frontier
+		icon = GFX_focus_generic_military_dictatorship
 		x = -5
 		y = 1
 		cost = 4
@@ -91,7 +91,7 @@
 
 	focus = {
 		id = take_land_mid
-		icon = GFX_focus_VAULT_SPO_frontier
+		icon = GFX_focus_generic_military_dictatorship
 		x = -3
 		y = 1
 		cost = 4
@@ -117,7 +117,7 @@
 
 	focus = {
 		id = take_land_harsh
-		icon = GFX_focus_VAULT_SPO_frontier
+		icon = GFX_focus_generic_military_dictatorship
 		x = -1
 		y = 1
 		cost = 4
@@ -149,7 +149,7 @@
 
 	focus = {
 		id = take_reperations_light
-		icon = GFX_focus_VAULT_SPO_winter_treaty
+		icon = GFX_focus_generic_military_dictatorship
 		x = 5
 		y = 1
 		cost = 4
@@ -165,7 +165,7 @@
 
 	focus = {
 		id = take_reperations_mid
-		icon = GFX_focus_VAULT_SPO_winter_treaty
+		icon = GFX_focus_generic_military_dictatorship
 		x = 3
 		y = 1
 		cost = 4
@@ -181,7 +181,7 @@
 
 	focus = {
 		id = take_reperations_harsh
-		icon = GFX_focus_VAULT_SPO_winter_treaty
+		icon = GFX_focus_generic_military_dictatorship
 		x = 1
 		y = 1
 		cost = 4
@@ -197,7 +197,7 @@
 
 	focus = {
 		id = peace_in_vault
-		icon = GFX_focus_VAULT_SPO_winter_treaty
+		icon = GFX_focus_generic_military_dictatorship
 		x = -2
 		y = 1
 		cost = 6
@@ -213,7 +213,7 @@
 
 	focus = {
 		id = structure
-		icon = GFX_focus_VAULT_SPO_sawmill
+		icon = GFX_goal_generic_production
 		x = -2
 		y = 1
 		cost = 6
@@ -237,7 +237,7 @@
 
 	focus = {
 		id = factorio
-		icon = GFX_focus_VAULT_SPO_sawmill
+		icon = GFX_goal_generic_construct_civ_factory
 		x = 0
 		y = 1
 		cost = 6
@@ -257,7 +257,7 @@
 
 	focus = {
 		id = wealth_of_suomi
-		icon = GFX_focus_VAULT_SPO_timber
+		icon = GFX_focus_generic_land_reclamation
 		x = -2
 		y = 1
 		cost = 4
@@ -279,7 +279,7 @@
 
 	focus = {
 		id = academia
-		icon = GFX_focus_VAULT_SPO_laboratory
+		icon = GFX_focus_research
 		x = 0
 		y = 1
 		cost = 6

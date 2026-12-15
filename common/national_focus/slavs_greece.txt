@@ -20,7 +20,7 @@ focus_tree = {
 
 	focus = {
 		id = time_to_rebuild
-		icon = GFX_focus_VAULT_SLA_foundry
+		icon = GFX_goal_generic_construct_infrastructure
 		x = 19
 		y = 0
 		cost = 4
@@ -34,7 +34,7 @@ focus_tree = {
 
 	focus = {
 		id = build_roads
-		icon = GFX_focus_VAULT_SLA_railway
+		icon = GFX_goal_generic_construct_infrastructure
 		x = 13
 		y = 1
 		cost = 4
@@ -53,7 +53,7 @@ focus_tree = {
 
 	focus = {
 		id = build_rails
-		icon = GFX_focus_VAULT_SLA_railway
+		icon = GFX_focus_generic_railroad
 		x = 13
 		y = 2
 		cost = 5
@@ -76,7 +76,7 @@ focus_tree = {
 
 	focus = {
 		id = upgrade_rails
-		icon = GFX_focus_VAULT_SLA_railway
+		icon = GFX_focus_POL_warsaw_main_station
 		x = 13
 		y = 3
 		cost = 5
@@ -99,7 +99,7 @@ focus_tree = {
 
 	focus = {
 		id = build_an_economy
-		icon = GFX_focus_VAULT_SLA_foundry
+		icon = GFX_focus_generic_industry_1
 		x = 19
 		y = 1
 		cost = 4
@@ -119,7 +119,7 @@ focus_tree = {
 
 	focus = {
 		id = clear_space_for_factories
-		icon = GFX_focus_VAULT_SLA_foundry
+		icon = GFX_goal_generic_construction2
 		x = 15
 		y = 2
 		cost = 5
@@ -138,7 +138,7 @@ focus_tree = {
 
 	focus = {
 		id = war_reconstruction_effort
-		icon = GFX_focus_VAULT_SLA_foundry
+		icon = GFX_goal_generic_construction
 		x = 19
 		y = 2
 		cost = 4
@@ -152,7 +152,7 @@ focus_tree = {
 
 	focus = {
 		id = uno
-		icon = GFX_focus_VAULT_SLA_foundry
+		icon = GFX_goal_generic_construction2
 		x = 17
 		y = 3
 		cost = 5
@@ -172,7 +172,7 @@ focus_tree = {
 
 	focus = {
 		id = dos
-		icon = GFX_focus_VAULT_SLA_foundry
+		icon = GFX_goal_generic_construction2
 		x = 19
 		y = 3
 		cost = 5
@@ -192,7 +192,7 @@ focus_tree = {
 
 	focus = {
 		id = build_an_economy_2
-		icon = GFX_focus_VAULT_SLA_foundry
+		icon = GFX_focus_generic_industry_2
 		x = 17
 		y = 4
 		cost = 5
@@ -208,7 +208,7 @@ focus_tree = {
 
 	focus = {
 		id = increase_ouzo_production
-		icon = GFX_focus_VAULT_SLA_bottling
+		icon = GFX_focus_AFG_afghan_bank
 		x = 21
 		y = 1
 		cost = 5
@@ -374,7 +374,7 @@ focus_tree = {
 
 	focus = {
 		id = build_schools
-		icon = GFX_focus_VAULT_SLA_schoolbook
+		icon = GFX_focus_hol_the_foundations_of_defense
 		x = 35
 		y = 1
 		cost = 4
@@ -391,7 +391,7 @@ focus_tree = {
 
 	focus = {
 		id = greek_computers
-		icon = GFX_focus_VAULT_SLA_schoolbook
+		icon = GFX_goal_generic_radar
 		x = 27
 		y = 2
 		cost = 5
@@ -408,7 +408,7 @@ focus_tree = {
 
 	focus = {
 		id = greek_history_classes
-		icon = GFX_focus_VAULT_SLA_schoolbook
+		icon = GFX_focus_GRE_resurrecting_the_megali_idea
 		x = 27
 		y = 3
 		cost = 5
@@ -421,7 +421,7 @@ focus_tree = {
 
 	focus = {
 		id = nationalist_education
-		icon = GFX_focus_VAULT_SLA_schoolbook
+		icon = GFX_focus_research2
 		x = 25
 		y = 4
 		cost = 5
@@ -435,7 +435,7 @@ focus_tree = {
 
 	focus = {
 		id = realistic_education
-		icon = GFX_focus_VAULT_SLA_schoolbook
+		icon = GFX_focus_research2
 		x = 27
 		y = 4
 		cost = 5
@@ -449,7 +449,7 @@ focus_tree = {
 
 	focus = {
 		id = fix_the_school_crisis
-		icon = GFX_focus_VAULT_SLA_schoolbook
+		icon = GFX_focus_research2
 		x = 26
 		y = 5
 		cost = 5
@@ -464,7 +464,7 @@ focus_tree = {
 
 	focus = {
 		id = fix
-		icon = GFX_focus_VAULT_SLA_pact
+		icon = GFX_goal_generic_construction
 		x = 23
 		y = 3
 		cost = 5
@@ -479,7 +479,7 @@ focus_tree = {
 
 	focus = {
 		id = mafia
-		icon = GFX_focus_VAULT_SLA_infantry
+		icon = GFX_goal_generic_construction
 		x = 29
 		y = 3
 		cost = 5
@@ -496,7 +496,7 @@ focus_tree = {
 
 	focus = {
 		id = buy_rights_to_dragonball
-		icon = GFX_focus_VAULT_SLA_animation
+		icon = GFX_focus_chi_collaboration_with_the_japanese
 		x = 23
 		y = 4
 		cost = 5
@@ -510,7 +510,7 @@ focus_tree = {
 
 	focus = {
 		id = steal_akira_toriyama
-		icon = GFX_focus_VAULT_SLA_animation
+		icon = GFX_focus_jap_showa_restoration
 		x = 29
 		y = 4
 		cost = 5
@@ -574,7 +574,7 @@ focus_tree = {
 
 	focus = {
 		id = build_an_army
-		icon = GFX_focus_VAULT_SLA_infantry
+		icon = GFX_goal_generic_construct_mil_factory
 		x = 5
 		y = 0
 		cost = 5
@@ -595,7 +595,7 @@ focus_tree = {
 
 	focus = {
 		id = resource
-		icon = GFX_focus_VAULT_SLA_foundry
+		icon = GFX_focus_generic_steel
 		x = 3
 		y = 1
 		cost = 5
@@ -613,7 +613,7 @@ focus_tree = {
 
 	focus = {
 		id = Greek_guard
-		icon = GFX_focus_VAULT_SLA_infantry
+		icon = GFX_focus_GRE_reviving_the_spartan_warrior_spirit
 		x = 5
 		y = 1
 		cost = 5
@@ -828,7 +828,7 @@ focus_tree = {
 
 	focus = {
 		id = greece_will_rise_again
-		icon = GFX_focus_VAULT_SLA_pact
+		icon = GFX_focus_AFG_afghan_bank
 		x = 57
 		y = 0
 		cost = 5
@@ -1016,7 +1016,7 @@ focus_tree = {
 
 	focus = {
 		id = SLA_antonland_works
-		icon = GFX_focus_VAULT_SLA_pact
+		icon = GFX_focus_generic_ally_antonland
 		x = 41
 		y = 1
 		cost = 5
@@ -1127,7 +1127,7 @@ focus_tree = {
 
 	focus = {
 		id = vault_pact
-		icon = GFX_focus_VAULT_SLA_pact
+		icon = GFX_focus_invite_romania
 		x = 45
 		y = 3
 		cost = 5
@@ -1150,7 +1150,7 @@ focus_tree = {
 
 	focus = {
 		id = second_vault_war
-		icon = GFX_focus_VAULT_SLA_infantry
+		icon = GFX_focus_generic_attack_romania
 		x = 49
 		y = 3
 		cost = 5
@@ -1166,7 +1166,7 @@ focus_tree = {
 
 	focus = {
 		id = invite_rus_to_vault_pact
-		icon = GFX_focus_VAULT_SLA_pact
+		icon = GFX_focus_chi_mission_to_the_soviet_union
 		x = 39
 		y = 4
 		cost = 5
@@ -1192,7 +1192,7 @@ focus_tree = {
 
 	focus = {
 		id = invite_fin_to_vault_pact
-		icon = GFX_focus_VAULT_SLA_pact
+		icon = GFX_focus_EST_national_pride_in_finland
 		x = 41
 		y = 4
 		cost = 5
@@ -1511,7 +1511,7 @@ focus_tree = {
 
 	focus = {
 		id = bring_albania_into_the_fold
-		icon = GFX_focus_VAULT_SLA_pact
+		icon = GFX_focus_ITA_albanian_fascist_militia
 		x = 67
 		y = 1
 		cost = 7
@@ -1541,7 +1541,7 @@ focus_tree = {
 
 	focus = {
 		id = alb_intergrate
-		icon = GFX_focus_VAULT_SLA_ballot
+		icon = GFX_focus_generic_befriend_albania
 		x = 67
 		y = 2
 		cost = 7
@@ -1563,7 +1563,7 @@ focus_tree = {
 
 	focus = {
 		id = bring_macedonia_into_the_fold
-		icon = GFX_focus_VAULT_SLA_pact
+		icon = GFX_focus_GRE_following_in_the_footsteps_of_giants
 		x = 69
 		y = 1
 		cost = 7
@@ -1593,7 +1593,7 @@ focus_tree = {
 
 	focus = {
 		id = mac_intergrate
-		icon = GFX_focus_VAULT_SLA_ballot
+		icon = GFX_focus_GRE_an_orthodox_state
 		x = 69
 		y = 2
 		cost = 7
@@ -1615,7 +1615,7 @@ focus_tree = {
 
 	focus = {
 		id = greece_reclaim_its_glory
-		icon = GFX_focus_VAULT_SLA_shield
+		icon = GFX_focus_generic_attack_bulgaria
 		x = 71
 		y = 1
 		cost = 7
@@ -1645,7 +1645,7 @@ focus_tree = {
 
 	focus = {
 		id = bul_intergrate
-		icon = GFX_focus_VAULT_SLA_ballot
+		icon = GFX_focus_generic_befriend_bulgaria
 		x = 71
 		y = 2
 		cost = 7
@@ -1667,7 +1667,7 @@ focus_tree = {
 
 	focus = {
 		id = the_inevitable
-		icon = GFX_focus_VAULT_SLA_shield
+		icon = GFX_focus_generic_attack_turkey
 		x = 74
 		y = 1
 		cost = 7
@@ -1697,7 +1697,7 @@ focus_tree = {
 
 	focus = {
 		id = tur_intergrate
-		icon = GFX_focus_VAULT_SLA_ballot
+		icon = GFX_focus_generic_befriend_turkey
 		x = 74
 		y = 2
 		cost = 7
@@ -1719,7 +1719,7 @@ focus_tree = {
 
 	focus = {
 		id = ask_for_cyprus
-		icon = GFX_focus_VAULT_SLA_pact
+		icon = GFX_focus_generic_befriend_cyprus
 		x = 78
 		y = 1
 		cost = 5
@@ -1741,7 +1741,7 @@ focus_tree = {
 
 	focus = {
 		id = ask_for_rodos
-		icon = GFX_focus_VAULT_SLA_pact
+		icon = GFX_focus_ITA_italian_irredentism
 		x = 80
 		y = 1
 		cost = 5
@@ -1763,7 +1763,7 @@ focus_tree = {
 
 	focus = {
 		id = rebuild_the_colossus
-		icon = GFX_focus_VAULT_SLA_foundry
+		icon = GFX_focus_generic_africa_infrastructure
 		x = 80
 		y = 2
 		cost = 5
@@ -1785,7 +1785,7 @@ focus_tree = {
 
 	focus = {
 		id = balkan_supremacy
-		icon = GFX_focus_VAULT_SLA_shield
+		icon = GFX_focus_GRE_resurrecting_the_megali_idea
 		x = 69
 		y = 3
 		cost = 7
@@ -1806,7 +1806,7 @@ focus_tree = {
 
 	focus = {
 		id = upgrade_thesaloniki
-		icon = GFX_focus_VAULT_SLA_foundry
+		icon = GFX_focus_GRE_resurrecting_the_megali_idea
 		x = 78
 		y = 2
 		cost = 5
@@ -1832,7 +1832,7 @@ focus_tree = {
 
 	focus = {
 		id = move_to_constantinople
-		icon = GFX_focus_VAULT_SLA_shield
+		icon = GFX_focus_GRE_resurrecting_the_megali_idea
 		x = 74
 		y = 4
 		cost = 5
@@ -1855,7 +1855,7 @@ focus_tree = {
 
 	focus = {
 		id = revive_byz
-		icon = GFX_focus_VAULT_SLA_shield
+		icon = GFX_focus_GRE_reviving_the_double_headed_eagle
 		x = 74
 		y = 5
 		cost = 5
@@ -1874,7 +1874,7 @@ focus_tree = {
 
 	focus = {
 		id = finish_what_alexander_started
-		icon = GFX_focus_VAULT_SLA_infantry
+		icon = GFX_focus_GRE_a_land_of_mountains
 		x = 69
 		y = 5
 		cost = 5

@@ -28,7 +28,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_industry_efforts
-		icon = GFX_focus_VAULT_SPE_conveyor
+		icon = GFX_focus_generic_industry_investment
 		x = 41
 		y = 0
 		cost = 3
@@ -100,7 +100,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_fit_the_return_belts
-		icon = GFX_focus_VAULT_SPE_conveyor
+		icon = GFX_focus_module_1
 		x = 41
 		y = 2
 		cost = 4
@@ -289,7 +289,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_war_efforts
-		icon = GFX_focus_VAULT_SPE_munitions
+		icon = GFX_focus_SWI_issue_war_bonds
 		x = 37
 		y = 0
 		cost = 3
@@ -539,7 +539,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_ally_lean_kingdom
-		icon = GFX_focus_VAULT_SPE_baltic_treaty
+		icon = GFX_focus_generic_ally_leankingdom
 		x = 48
 		y = 0
 		cost = 4
@@ -557,7 +557,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_ally_antonland
-		icon = GFX_focus_VAULT_SPE_baltic_treaty
+		icon = GFX_focus_generic_ally_antonland
 		x = 48
 		y = 1
 		cost = 5
@@ -595,7 +595,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_antonian_arrivals
-		icon = GFX_focus_VAULT_SPE_clasped_gloves
+		icon = GFX_focus_generic_ally_antonland
 		x = 48
 		y = 2
 		cost = 5
@@ -714,7 +714,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_ally_poland
-		icon = GFX_focus_VAULT_SPE_warsaw_pact
+		icon = GFX_focus_generic_ally_antonland
 		x = 52
 		y = 1
 		cost = 4
@@ -1063,7 +1063,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_reject_unholy_technology
-		icon = GFX_focus_VAULT_SPE_crystal
+		icon = GFX_focus_SPE_bakuganbot
 		mutually_exclusive = { focus = SPE_investigate_bakuganbot }
 
 		x = 22
@@ -1082,7 +1082,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_establish_holy_orders
-		icon = GFX_focus_VAULT_SPE_crystal
+		icon = GFX_focus_SPE_bakuganbot
 		x = 20
 		y = 1
 		cost = 5
@@ -1100,7 +1100,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_make_religion_mandatory
-		icon = GFX_focus_VAULT_SPE_crystal
+		icon = GFX_focus_SPE_bakuganbot
 		x = 22
 		y = 3
 		cost = 5
@@ -1137,7 +1137,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_seek_jesus
-		icon = GFX_focus_VAULT_SPE_christian_cross
+		icon = GFX_focus_SPE_bakuganbot
 		mutually_exclusive = { focus = SPE_follow_allah }
 		x = 22
 		y = 1
@@ -1171,7 +1171,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_mass_produce_praying_mats
-		icon = GFX_focus_VAULT_SPE_prayer_rug
+		icon = GFX_focus_SPE_bakuganbot
 		x = 24
 		y = 3
 		cost = 5
@@ -1205,7 +1205,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_bakuganbot_repair_ai_module
-		icon = GFX_focus_VAULT_SPE_circuits
+		icon = GFX_focus_module_3
 		x = 6
 		y = 2
 		cost = 5
@@ -1225,7 +1225,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_bakuganbot_repair_automation_module
-		icon = GFX_focus_VAULT_SPE_conveyor
+		icon = GFX_focus_module_2
 		x = 8
 		y = 2
 		cost = 5
@@ -1245,7 +1245,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_bakuganbot_repair_weapons_module
-		icon = GFX_focus_VAULT_SPE_turret
+		icon = GFX_focus_module_1
 		x = 4
 		y = 2
 		cost = 5
@@ -1265,7 +1265,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_bakuganbot_finish_repairs
-		icon = GFX_focus_VAULT_SPE_crystal
+		icon = GFX_goal_generic_production
 		x = 6
 		y = 3
 		cost = 5
@@ -1287,7 +1287,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_salvage_bakuganbot_parts
-		icon = GFX_focus_VAULT_SPE_crystal
+		icon = GFX_goal_generic_construction2
 		x = 12
 		y = 1
 		cost = 5
@@ -1306,7 +1306,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_bakuganbot_extract_steel
-		icon = GFX_focus_VAULT_SPE_conveyor
+		icon = GFX_focus_generic_steel
 		x = 12
 		y = 2
 		cost = 5
@@ -1326,7 +1326,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_bakuganbot_extract_aluminum
-		icon = GFX_focus_VAULT_SPE_conveyor
+		icon = GFX_focus_generic_aluminum
 		x = 10
 		y = 2
 		cost = 5
@@ -1346,7 +1346,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_bakuganbot_extract_chromium
-		icon = GFX_focus_VAULT_SPE_conveyor
+		icon = GFX_focus_generic_chromium
 		x = 14
 		y = 2
 		cost = 5
@@ -1366,7 +1366,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_bakuganbot_finish_salvage
-		icon = GFX_focus_VAULT_SPE_crystal
+		icon = GFX_goal_generic_production
 		x = 12
 		y = 3
 		cost = 5
@@ -1390,7 +1390,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_parish_network
-		icon = GFX_focus_VAULT_SPE_church_bell
+		icon = GFX_focus_SPE_bakuganbot
 		x = 22
 		y = 2
 		cost = 5
@@ -1455,7 +1455,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_biter_perimeter
-		icon = GFX_focus_VAULT_SPE_perimeter
+		icon = GFX_focus_gun_turrets
 		x = 29
 		y = 3
 		cost = 5
@@ -1584,7 +1584,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_logistic_bots
-		icon = GFX_focus_VAULT_SPE_robot
+		icon = GFX_focus_SPE_bots
 		x = 39
 		y = 8
 		cost = 5
@@ -2015,7 +2015,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_standardize_sentry_frames
-		icon = GFX_focus_VAULT_SPE_clockwork_leg
+		icon = GFX_focus_module_3
 		x = 37
 		y = 6
 		cost = 5
@@ -2358,7 +2358,7 @@ focus_tree = {
 
 	focus = {
 		id = SPE_seal_the_factory_racks
-		icon = GFX_focus_VAULT_SPE_conveyor
+		icon = GFX_focus_module_1
 		x = 43
 		y = 5
 		cost = 5
