@@ -1770,4 +1770,37 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Domestic programme and bilateral exchange
+
+	focus = {
+		id = BIT_recover_the_brood_bell
+		icon = GFX_focus_VAULT_BIT_nest_signals
+		x = 16
+		y = 2
+		cost = 4
+		prerequisite = { focus = BIT_shell_reclamation }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = VAULT_opening_local_choice_tt
+			hidden_effect = { country_event = { id = vault_opening.2 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = BIT_offer_the_cellar_survey
+		icon = GFX_focus_VAULT_GOG_bridge
+		x = 18
+		y = 3
+		cost = 4
+		prerequisite = { focus = BIT_recover_the_brood_bell }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 10
+			custom_effect_tooltip = BIT_offer_the_cellar_survey_tt
+			hidden_effect = { BIT_GOG_cellar_survey_offer = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

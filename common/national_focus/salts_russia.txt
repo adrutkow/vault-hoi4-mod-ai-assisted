@@ -2367,4 +2367,37 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# Domestic programme and bilateral exchange
+
+	focus = {
+		id = SAL_fill_the_village_book_cart
+		icon = GFX_focus_VAULT_SAL_scholarship
+		x = 11
+		y = 2
+		cost = 4
+		prerequisite = { focus = a_new_era }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = VAULT_opening_local_choice_tt
+			hidden_effect = { country_event = { id = vault_opening.5 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SAL_send_books_to_the_daugava
+		icon = GFX_focus_VAULT_SAL_scholarship
+		x = 11
+		y = 3
+		cost = 4
+		prerequisite = { focus = SAL_fill_the_village_book_cart }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 10
+			custom_effect_tooltip = SAL_send_books_to_the_daugava_tt
+			hidden_effect = { SAL_GLO_book_fair_offer = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

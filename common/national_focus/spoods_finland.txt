@@ -826,4 +826,37 @@
 		}
 		ai_will_do = { factor = 3 }
 	}
+
+	# Domestic programme and bilateral exchange
+
+	focus = {
+		id = SPO_light_the_sawmill_night_school
+		icon = GFX_focus_VAULT_SPO_sawmill
+		x = 22
+		y = 1
+		cost = 4
+		prerequisite = { focus = SPO_read_the_winter_roads }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = VAULT_opening_local_choice_tt
+			hidden_effect = { country_event = { id = vault_opening.8 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SPO_host_the_cold_mess_trial
+		icon = GFX_focus_VAULT_SPO_rations
+		x = 22
+		y = 2
+		cost = 4
+		prerequisite = { focus = SPO_light_the_sawmill_night_school }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 10
+			custom_effect_tooltip = SPO_host_the_cold_mess_trial_tt
+			hidden_effect = { SLA_SPO_cold_mess_trial_offer = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

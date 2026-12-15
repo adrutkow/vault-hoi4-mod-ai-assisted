@@ -2360,4 +2360,37 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# Domestic programme and bilateral exchange
+
+	focus = {
+		id = SLA_serve_the_first_hot_meal
+		icon = GFX_focus_VAULT_SLA_canteen
+		x = 16
+		y = 1
+		cost = 4
+		prerequisite = { focus = time_to_rebuild }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = VAULT_opening_local_choice_tt
+			hidden_effect = { country_event = { id = vault_opening.7 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SLA_send_cooks_to_the_snow
+		icon = GFX_focus_VAULT_SPO_rations
+		x = 17
+		y = 2
+		cost = 4
+		prerequisite = { focus = SLA_serve_the_first_hot_meal }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 10
+			custom_effect_tooltip = SLA_send_cooks_to_the_snow_tt
+			hidden_effect = { SLA_SPO_cold_mess_trial_offer = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

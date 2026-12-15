@@ -2261,4 +2261,37 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# Domestic programme and bilateral exchange
+
+	focus = {
+		id = GLO_open_the_cargo_court
+		icon = GFX_focus_VAULT_GLO_ledger
+		x = 39
+		y = 1
+		cost = 4
+		prerequisite = { focus = GLO_register_manifests }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = VAULT_opening_local_choice_tt
+			hidden_effect = { country_event = { id = vault_opening.6 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GLO_set_aside_the_book_berth
+		icon = GFX_focus_VAULT_SAL_scholarship
+		x = 39
+		y = 2
+		cost = 4
+		prerequisite = { focus = GLO_open_the_cargo_court }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 10
+			custom_effect_tooltip = GLO_set_aside_the_book_berth_tt
+			hidden_effect = { SAL_GLO_book_fair_offer = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

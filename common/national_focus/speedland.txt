@@ -2506,4 +2506,37 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# Domestic programme and bilateral exchange
+
+	focus = {
+		id = SPE_first_five_minutes
+		icon = GFX_focus_VAULT_SPE_first_shift
+		x = 38
+		y = 1
+		cost = 4
+		prerequisite = { focus = SPE_industry_efforts }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = VAULT_opening_local_choice_tt
+			hidden_effect = { country_event = { id = vault_opening.1 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = SPE_invite_the_speaker_fitters
+		icon = GFX_focus_VAULT_DUB_turntable
+		x = 37
+		y = 2
+		cost = 4
+		prerequisite = { focus = SPE_first_five_minutes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 10
+			custom_effect_tooltip = SPE_invite_the_speaker_fitters_tt
+			hidden_effect = { SPE_DUB_listening_trial_offer = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

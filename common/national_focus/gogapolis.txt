@@ -1154,4 +1154,37 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# Domestic programme and bilateral exchange
+
+	focus = {
+		id = GOG_open_the_bread_courts
+		icon = GFX_focus_VAULT_GOG_granary
+		x = 10
+		y = 1
+		cost = 4
+		prerequisite = { focus = GOG_a_city_appears }
+		search_filters = { FOCUS_FILTER_INDUSTRY FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			custom_effect_tooltip = VAULT_opening_local_choice_tt
+			hidden_effect = { country_event = { id = vault_opening.4 } }
+		}
+		ai_will_do = { factor = 5 }
+	}
+
+	focus = {
+		id = GOG_ask_for_tunnel_surveyors
+		icon = GFX_focus_VAULT_GOG_bridge
+		x = 10
+		y = 2
+		cost = 4
+		prerequisite = { focus = GOG_open_the_bread_courts }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		completion_reward = {
+			add_political_power = 10
+			custom_effect_tooltip = GOG_ask_for_tunnel_surveyors_tt
+			hidden_effect = { BIT_GOG_cellar_survey_offer = yes }
+		}
+		ai_will_do = { factor = 3 }
+	}
 }

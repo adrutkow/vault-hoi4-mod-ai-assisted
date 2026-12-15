@@ -2,6 +2,17 @@
 
 [Field Guide](README.md) · [Playtest index](feature-index.md)
 
+## Opening programmes and exchanges
+
+Each Vault country can finish a short domestic focus and choose between a 150-day national spirit with a small bonus or an immediate payout. The follow-up focus grants 10 political power and can send an offer to the other government. Either country can initiate talks. If the recipient accepts, each pays 10 political power and gets a 150-day spirit. A refusal costs neither country anything. The other country's focus can open talks again after a refusal if it is still unfinished. War or an embargo between the two countries prevents an agreement.
+
+| Exchange | Opening focuses | Shared benefit |
+| --- | --- | --- |
+| Workshop Listening Trial | Speedland — The First Five Minutes · Dubstepland — Count the Night Shift | Faster production efficiency growth and repairs |
+| The Granary Cellar Survey | Biters — Recover the Brood Bell · Gogapolis — Open the Bread Courts | Lower supply consumption and faster infrastructure construction |
+| The Daugava Book Fair | Antonland — Fill the Village Book Cart · Riga — Open the Cargo Court | Faster research and more stability |
+| Cold-Weather Mess Trial | Lean Kingdom — Serve the First Hot Meal · Spoodapolia — Light the Sawmill Night School | Lower winter attrition and supply consumption |
+
 ## Joint Vault Projects
 
 Finish **your country's** sponsor focus and open **Decisions → Joint Vault Projects**. Either eligible country can send the offer. The other government receives it after one in-game hour and chooses full terms, limited terms, or refusal. Signing charges each side **15 political power** for full terms or **10** for limited terms. Some full terms add requirements such as Riga Trade Reserves. Check the decision tooltip for territorial and diplomatic conditions. If talks fail, a new offer can be made after a **90-day** recess.

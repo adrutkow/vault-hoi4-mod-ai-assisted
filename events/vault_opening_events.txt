@@ -1,0 +1,521 @@
+add_namespace = vault_opening
+
+country_event = {
+	id = vault_opening.1
+	title = vault_opening.1.t
+	desc = vault_opening.1.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SPE }
+
+	option = {
+		name = vault_opening.1.a
+		add_timed_idea = { idea = SPE_first_five_minutes_spirit days = 150 }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 25 producer = SPE }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = vault_opening.1.b
+		add_manpower = 2500
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 120 producer = SPE }
+		ai_chance = {
+			base = 4
+			modifier = { factor = 2 has_manpower < 10000 }
+		}
+	}
+}
+
+country_event = {
+	id = vault_opening.2
+	title = vault_opening.2.t
+	desc = vault_opening.2.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = BIT }
+
+	option = {
+		name = vault_opening.2.a
+		add_timed_idea = { idea = BIT_recover_the_brood_bell_spirit days = 150 }
+		add_stability = 0.015
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = vault_opening.2.b
+		add_manpower = 2300
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 100 producer = BIT }
+		ai_chance = {
+			base = 4
+			modifier = { factor = 2 has_manpower < 10000 }
+		}
+	}
+}
+
+country_event = {
+	id = vault_opening.3
+	title = vault_opening.3.t
+	desc = vault_opening.3.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = DUB }
+
+	option = {
+		name = vault_opening.3.a
+		add_timed_idea = { idea = DUB_count_the_night_shift_spirit days = 150 }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 25 producer = DUB }
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = vault_opening.3.b
+		add_manpower = 3500
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 110 producer = DUB }
+		ai_chance = {
+			base = 4
+			modifier = { factor = 2 has_manpower < 10000 }
+		}
+	}
+}
+
+country_event = {
+	id = vault_opening.4
+	title = vault_opening.4.t
+	desc = vault_opening.4.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = GOG }
+
+	option = {
+		name = vault_opening.4.a
+		add_timed_idea = { idea = GOG_open_the_bread_courts_spirit days = 150 }
+		add_stability = 0.02
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = vault_opening.4.b
+		add_manpower = 1800
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 140 producer = GOG }
+		ai_chance = {
+			base = 4
+			modifier = { factor = 2 has_manpower < 10000 }
+		}
+	}
+}
+
+country_event = {
+	id = vault_opening.5
+	title = vault_opening.5.t
+	desc = vault_opening.5.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = vault_opening.5.a
+		add_timed_idea = { idea = SAL_fill_the_village_book_cart_spirit days = 150 }
+		hidden_effect = {
+			add_to_variable = { var = SAL_cultural_reach value = 8 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+		}
+		custom_effect_tooltip = VAULT_opening_reach_tt
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = vault_opening.5.b
+		add_political_power = 15
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SAL }
+		ai_chance = {
+			base = 4
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+}
+
+country_event = {
+	id = vault_opening.6
+	title = vault_opening.6.t
+	desc = vault_opening.6.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = GLO }
+
+	option = {
+		name = vault_opening.6.a
+		add_timed_idea = { idea = GLO_open_the_cargo_court_spirit days = 150 }
+		hidden_effect = {
+			add_to_variable = { var = GLO_trade_reserves value = 12 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+		}
+		custom_effect_tooltip = VAULT_opening_reserves_tt
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = vault_opening.6.b
+		add_political_power = 15
+		add_equipment_to_stockpile = { type = convoy_equipment_1 amount = 10 producer = GLO }
+		ai_chance = {
+			base = 4
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+}
+
+country_event = {
+	id = vault_opening.7
+	title = vault_opening.7.t
+	desc = vault_opening.7.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SLA }
+
+	option = {
+		name = vault_opening.7.a
+		add_timed_idea = { idea = SLA_serve_the_first_hot_meal_spirit days = 150 }
+		add_stability = 0.015
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = vault_opening.7.b
+		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 190 producer = SLA }
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = SLA }
+		ai_chance = {
+			base = 4
+			modifier = { factor = 2 has_war = yes }
+		}
+	}
+}
+
+country_event = {
+	id = vault_opening.8
+	title = vault_opening.8.t
+	desc = vault_opening.8.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SPO }
+
+	option = {
+		name = vault_opening.8.a
+		add_timed_idea = { idea = SPO_light_the_sawmill_night_school_spirit days = 150 }
+		add_political_power = 10
+		ai_chance = { base = 5 }
+	}
+
+	option = {
+		name = vault_opening.8.b
+		add_manpower = 1800
+		add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = SPO }
+		ai_chance = {
+			base = 4
+			modifier = { factor = 2 has_manpower < 10000 }
+		}
+	}
+}
+
+country_event = {
+	id = vault_opening.21
+	title = vault_opening.21.t
+	desc = vault_opening.21.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { OR = { tag = SPE tag = DUB } }
+
+	option = {
+		name = vault_opening.21.b
+		clr_global_flag = SPE_DUB_listening_trial_pending
+		if = {
+			limit = { tag = DUB country_exists = SPE }
+			SPE = { country_event = { id = vault_opening.23 } }
+		}
+		else_if = {
+			limit = { tag = SPE country_exists = DUB }
+			DUB = { country_event = { id = vault_opening.23 } }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = vault_opening.21.a
+		trigger = {
+			SPE_DUB_listening_trial_ready = yes
+			has_global_flag = SPE_DUB_listening_trial_pending
+			SPE = { NOT = { has_political_power < 10 } }
+			DUB = { NOT = { has_political_power < 10 } }
+		}
+		clr_global_flag = SPE_DUB_listening_trial_pending
+		set_global_flag = SPE_DUB_listening_trial_signed
+		SPE = {
+			add_political_power = -10
+			add_timed_idea = { idea = SPE_DUB_listening_trial days = 150 }
+		}
+		DUB = {
+			add_political_power = -10
+			add_timed_idea = { idea = SPE_DUB_listening_trial days = 150 }
+		}
+		if = {
+			limit = { tag = DUB country_exists = SPE }
+			SPE = { country_event = { id = vault_opening.22 } }
+		}
+		else_if = {
+			limit = { tag = SPE country_exists = DUB }
+			DUB = { country_event = { id = vault_opening.22 } }
+		}
+		ai_chance = { base = 8 }
+	}
+}
+
+country_event = {
+	id = vault_opening.22
+	title = vault_opening.22.t
+	desc = vault_opening.22.d
+	is_triggered_only = yes
+	trigger = { OR = { tag = SPE tag = DUB } }
+
+	option = {
+		name = vault_opening.22.a
+	}
+}
+
+country_event = {
+	id = vault_opening.23
+	title = vault_opening.23.t
+	desc = vault_opening.23.d
+	is_triggered_only = yes
+	trigger = { OR = { tag = SPE tag = DUB } }
+
+	option = {
+		name = vault_opening.23.a
+	}
+}
+
+country_event = {
+	id = vault_opening.24
+	title = vault_opening.24.t
+	desc = vault_opening.24.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { OR = { tag = BIT tag = GOG } }
+
+	option = {
+		name = vault_opening.24.b
+		clr_global_flag = BIT_GOG_cellar_survey_pending
+		if = {
+			limit = { tag = GOG country_exists = BIT }
+			BIT = { country_event = { id = vault_opening.26 } }
+		}
+		else_if = {
+			limit = { tag = BIT country_exists = GOG }
+			GOG = { country_event = { id = vault_opening.26 } }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = vault_opening.24.a
+		trigger = {
+			BIT_GOG_cellar_survey_ready = yes
+			has_global_flag = BIT_GOG_cellar_survey_pending
+			BIT = { NOT = { has_political_power < 10 } }
+			GOG = { NOT = { has_political_power < 10 } }
+		}
+		clr_global_flag = BIT_GOG_cellar_survey_pending
+		set_global_flag = BIT_GOG_cellar_survey_signed
+		BIT = {
+			add_political_power = -10
+			add_timed_idea = { idea = BIT_GOG_cellar_survey days = 150 }
+		}
+		GOG = {
+			add_political_power = -10
+			add_timed_idea = { idea = BIT_GOG_cellar_survey days = 150 }
+		}
+		if = {
+			limit = { tag = GOG country_exists = BIT }
+			BIT = { country_event = { id = vault_opening.25 } }
+		}
+		else_if = {
+			limit = { tag = BIT country_exists = GOG }
+			GOG = { country_event = { id = vault_opening.25 } }
+		}
+		ai_chance = { base = 8 }
+	}
+}
+
+country_event = {
+	id = vault_opening.25
+	title = vault_opening.25.t
+	desc = vault_opening.25.d
+	is_triggered_only = yes
+	trigger = { OR = { tag = BIT tag = GOG } }
+
+	option = {
+		name = vault_opening.25.a
+	}
+}
+
+country_event = {
+	id = vault_opening.26
+	title = vault_opening.26.t
+	desc = vault_opening.26.d
+	is_triggered_only = yes
+	trigger = { OR = { tag = BIT tag = GOG } }
+
+	option = {
+		name = vault_opening.26.a
+	}
+}
+
+country_event = {
+	id = vault_opening.27
+	title = vault_opening.27.t
+	desc = vault_opening.27.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { OR = { tag = SAL tag = GLO } }
+
+	option = {
+		name = vault_opening.27.b
+		clr_global_flag = SAL_GLO_book_fair_pending
+		if = {
+			limit = { tag = GLO country_exists = SAL }
+			SAL = { country_event = { id = vault_opening.29 } }
+		}
+		else_if = {
+			limit = { tag = SAL country_exists = GLO }
+			GLO = { country_event = { id = vault_opening.29 } }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = vault_opening.27.a
+		trigger = {
+			SAL_GLO_book_fair_ready = yes
+			has_global_flag = SAL_GLO_book_fair_pending
+			SAL = { NOT = { has_political_power < 10 } }
+			GLO = { NOT = { has_political_power < 10 } }
+		}
+		clr_global_flag = SAL_GLO_book_fair_pending
+		set_global_flag = SAL_GLO_book_fair_signed
+		SAL = {
+			add_political_power = -10
+			add_timed_idea = { idea = SAL_GLO_book_fair days = 150 }
+		}
+		GLO = {
+			add_political_power = -10
+			add_timed_idea = { idea = SAL_GLO_book_fair days = 150 }
+		}
+		if = {
+			limit = { tag = GLO country_exists = SAL }
+			SAL = { country_event = { id = vault_opening.28 } }
+		}
+		else_if = {
+			limit = { tag = SAL country_exists = GLO }
+			GLO = { country_event = { id = vault_opening.28 } }
+		}
+		ai_chance = { base = 8 }
+	}
+}
+
+country_event = {
+	id = vault_opening.28
+	title = vault_opening.28.t
+	desc = vault_opening.28.d
+	is_triggered_only = yes
+	trigger = { OR = { tag = SAL tag = GLO } }
+
+	option = {
+		name = vault_opening.28.a
+	}
+}
+
+country_event = {
+	id = vault_opening.29
+	title = vault_opening.29.t
+	desc = vault_opening.29.d
+	is_triggered_only = yes
+	trigger = { OR = { tag = SAL tag = GLO } }
+
+	option = {
+		name = vault_opening.29.a
+	}
+}
+
+country_event = {
+	id = vault_opening.30
+	title = vault_opening.30.t
+	desc = vault_opening.30.d
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { OR = { tag = SLA tag = SPO } }
+
+	option = {
+		name = vault_opening.30.b
+		clr_global_flag = SLA_SPO_cold_mess_trial_pending
+		if = {
+			limit = { tag = SPO country_exists = SLA }
+			SLA = { country_event = { id = vault_opening.32 } }
+		}
+		else_if = {
+			limit = { tag = SLA country_exists = SPO }
+			SPO = { country_event = { id = vault_opening.32 } }
+		}
+		ai_chance = { base = 2 }
+	}
+
+	option = {
+		name = vault_opening.30.a
+		trigger = {
+			SLA_SPO_cold_mess_trial_ready = yes
+			has_global_flag = SLA_SPO_cold_mess_trial_pending
+			SLA = { NOT = { has_political_power < 10 } }
+			SPO = { NOT = { has_political_power < 10 } }
+		}
+		clr_global_flag = SLA_SPO_cold_mess_trial_pending
+		set_global_flag = SLA_SPO_cold_mess_trial_signed
+		SLA = {
+			add_political_power = -10
+			add_timed_idea = { idea = SLA_SPO_cold_mess_trial days = 150 }
+		}
+		SPO = {
+			add_political_power = -10
+			add_timed_idea = { idea = SLA_SPO_cold_mess_trial days = 150 }
+		}
+		if = {
+			limit = { tag = SPO country_exists = SLA }
+			SLA = { country_event = { id = vault_opening.31 } }
+		}
+		else_if = {
+			limit = { tag = SLA country_exists = SPO }
+			SPO = { country_event = { id = vault_opening.31 } }
+		}
+		ai_chance = { base = 8 }
+	}
+}
+
+country_event = {
+	id = vault_opening.31
+	title = vault_opening.31.t
+	desc = vault_opening.31.d
+	is_triggered_only = yes
+	trigger = { OR = { tag = SLA tag = SPO } }
+
+	option = {
+		name = vault_opening.31.a
+	}
+}
+
+country_event = {
+	id = vault_opening.32
+	title = vault_opening.32.t
+	desc = vault_opening.32.d
+	is_triggered_only = yes
+	trigger = { OR = { tag = SLA tag = SPO } }
+
+	option = {
+		name = vault_opening.32.a
+	}
+}

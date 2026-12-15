@@ -1,0 +1,51 @@
+SPE_DUB_listening_trial_ready = {
+	country_exists = SPE
+	country_exists = DUB
+	NOT = { has_global_flag = SPE_DUB_listening_trial_signed }
+	SPE = {
+		has_capitulated = no
+		NOT = { has_war_with = DUB }
+		NOT = { is_embargoing = DUB }
+		NOT = { is_embargoed_by = DUB }
+	}
+	DUB = { has_capitulated = no }
+}
+
+BIT_GOG_cellar_survey_ready = {
+	country_exists = BIT
+	country_exists = GOG
+	NOT = { has_global_flag = BIT_GOG_cellar_survey_signed }
+	BIT = {
+		has_capitulated = no
+		NOT = { has_war_with = GOG }
+		NOT = { is_embargoing = GOG }
+		NOT = { is_embargoed_by = GOG }
+	}
+	GOG = { has_capitulated = no }
+}
+
+SAL_GLO_book_fair_ready = {
+	country_exists = SAL
+	country_exists = GLO
+	NOT = { has_global_flag = SAL_GLO_book_fair_signed }
+	SAL = {
+		has_capitulated = no
+		NOT = { has_war_with = GLO }
+		NOT = { is_embargoing = GLO }
+		NOT = { is_embargoed_by = GLO }
+	}
+	GLO = { has_capitulated = no }
+}
+
+SLA_SPO_cold_mess_trial_ready = {
+	country_exists = SLA
+	country_exists = SPO
+	NOT = { has_global_flag = SLA_SPO_cold_mess_trial_signed }
+	SLA = {
+		has_capitulated = no
+		NOT = { has_war_with = SPO }
+		NOT = { is_embargoing = SPO }
+		NOT = { is_embargoed_by = SPO }
+	}
+	SPO = { has_capitulated = no }
+}
