@@ -3,6 +3,10 @@ on_actions = {
 		effect = {
 			if = {
 				limit = { tag = GLO }
+				if = {
+					limit = { NOT = { has_character = GLO_holow_knight } }
+					recruit_character = GLO_holow_knight
+				}
 				GLO_update_trade_ledger = yes
 				if = {
 					limit = {

@@ -82,6 +82,24 @@ characters = {
 		}
 	}
 
+	GLO_holow_knight = {
+		name = GLO_holow_knight
+		portraits = {
+			army = {
+				large = GFX_GLO_holow_knight
+				small = GFX_idea_GLO_holow_knight
+			}
+		}
+		corps_commander = {
+			traits = { infantry_officer trait_cautious }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 4
+			planning_skill = 3
+			logistics_skill = 2
+		}
+	}
+
 	GLO_elza_dzintara = {
 		name = GLO_elza_dzintara
 		portraits = {

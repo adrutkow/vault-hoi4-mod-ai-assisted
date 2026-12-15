@@ -41,6 +41,7 @@ set_popularities = {
 
 recruit_character = GLO_youssef
 recruit_character = GLO_liz
+recruit_character = GLO_holow_knight
 recruit_character = GLO_elza_dzintara
 recruit_character = GLO_maris_veja
 VAULT_register_starting_staff = yes
