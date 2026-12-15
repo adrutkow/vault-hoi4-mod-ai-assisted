@@ -453,11 +453,14 @@ country_event = {
 	option = {
 		name = dubstepland.1.a
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { DUB_commit_obelisk_wish = yes }
-		add_ideas = DUB_wish_endless_works
-		add_offsite_building = { type = industrial_complex level = 12 }
-		add_offsite_building = { type = arms_factory level = 12 }
-		add_offsite_building = { type = dockyard level = 6 }
+		if = {
+			limit = { DUB_can_choose_obelisk_wish = yes }
+			hidden_effect = { DUB_commit_obelisk_wish = yes }
+			add_ideas = DUB_wish_endless_works
+			add_offsite_building = { type = industrial_complex level = 12 }
+			add_offsite_building = { type = arms_factory level = 12 }
+			add_offsite_building = { type = dockyard level = 6 }
+		}
 		custom_effect_tooltip = DUB_wish_endless_works_tt
 		ai_chance = {
 			base = 5
@@ -468,19 +471,22 @@ country_event = {
 	option = {
 		name = dubstepland.1.c
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { DUB_commit_obelisk_wish = yes }
-		add_ideas = DUB_wish_impossible_signal
-		add_research_slot = 3
-		add_political_power = 300
-		add_tech_bonus = {
-			name = DUB_wish_impossible_signal
-			bonus = 1.5
-			ahead_reduction = 3
-			uses = 6
-			category = electronics
-			category = industry
-			category = infantry_weapons
-			category = armor
+		if = {
+			limit = { DUB_can_choose_obelisk_wish = yes }
+			hidden_effect = { DUB_commit_obelisk_wish = yes }
+			add_ideas = DUB_wish_impossible_signal
+			add_research_slot = 3
+			add_political_power = 300
+			add_tech_bonus = {
+				name = DUB_wish_impossible_signal
+				bonus = 1.5
+				ahead_reduction = 3
+				uses = 6
+				category = electronics
+				category = industry
+				category = infantry_weapons
+				category = armor
+			}
 		}
 		custom_effect_tooltip = DUB_wish_impossible_signal_tt
 		ai_chance = { base = 3 }
@@ -506,14 +512,17 @@ country_event = {
 	option = {
 		name = dubstepland.1.b
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { DUB_commit_obelisk_wish = yes }
-		add_ideas = DUB_wish_nine_lives
-		add_manpower = 150000
-		set_technology = { gw_artillery = 1 }
-		add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12000 producer = DUB }
-		add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = DUB }
-		add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1000 producer = DUB }
-		army_experience = 75
+		if = {
+			limit = { DUB_can_choose_obelisk_wish = yes }
+			hidden_effect = { DUB_commit_obelisk_wish = yes }
+			add_ideas = DUB_wish_nine_lives
+			add_manpower = 150000
+			set_technology = { gw_artillery = 1 }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 12000 producer = DUB }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 1500 producer = DUB }
+			add_equipment_to_stockpile = { type = artillery_equipment_1 amount = 1000 producer = DUB }
+			army_experience = 75
+		}
 		custom_effect_tooltip = DUB_wish_nine_lives_tt
 		ai_chance = {
 			base = 3
@@ -525,15 +534,18 @@ country_event = {
 	option = {
 		name = dubstepland.1.pops
 		trigger = { DUB_can_choose_obelisk_wish = yes }
-		hidden_effect = { DUB_commit_obelisk_wish = yes }
 		if = {
-			limit = { has_idea = DUB_meowl_pop_trade }
-			swap_ideas = { remove_idea = DUB_meowl_pop_trade add_idea = DUB_wish_super_meowl_pops }
-		}
-		else = { add_ideas = DUB_wish_super_meowl_pops }
-		if = {
-			limit = { has_completed_focus = DUB_meowl_pops }
-			add_political_power = 80
+			limit = { DUB_can_choose_obelisk_wish = yes }
+			hidden_effect = { DUB_commit_obelisk_wish = yes }
+			if = {
+				limit = { has_idea = DUB_meowl_pop_trade }
+				swap_ideas = { remove_idea = DUB_meowl_pop_trade add_idea = DUB_wish_super_meowl_pops }
+			}
+			else = { add_ideas = DUB_wish_super_meowl_pops }
+			if = {
+				limit = { has_completed_focus = DUB_meowl_pops }
+				add_political_power = 80
+			}
 		}
 		custom_effect_tooltip = DUB_super_meowl_pops_tt
 		ai_chance = { base = 3 }
@@ -641,8 +653,11 @@ country_event = {
 			DUB_obelisk_can_take_soviet_land = yes
 		}
 		hidden_effect = {
-			DUB_commit_obelisk_wish = yes
-			DUB_obelisk_take_soviet_land = yes
+			if = {
+				limit = { DUB_can_choose_obelisk_wish = yes DUB_obelisk_can_take_soviet_land = yes }
+				DUB_commit_obelisk_wish = yes
+				DUB_obelisk_take_soviet_land = yes
+			}
 		}
 		custom_effect_tooltip = DUB_obelisk_soviet_land_tt
 		ai_chance = { base = 0 }

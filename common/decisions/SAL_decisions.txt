@@ -173,6 +173,110 @@ SAL_culture_category = {
 			modifier = { factor = 0 check_variable = { SAL_cultural_reach < 45 } }
 		}
 	}
+
+	SAL_sell_touring_subscriptions = {
+		icon = generic_political_discourse
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 120
+		visible = { has_completed_focus = a_new_era }
+		available = {
+			SAL_cultural_network_open = yes
+			has_war = no
+			custom_trigger_tooltip = {
+				tooltip = SAL_reach_15_tt
+				NOT = { check_variable = { SAL_cultural_reach < 15 } }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = SAL_cultural_reach value = 15 }
+			add_political_power = 25
+		}
+		ai_will_do = {
+			factor = 2
+			modifier = { factor = 0 check_variable = { SAL_cultural_reach < 50 } }
+		}
+	}
+
+	SAL_fund_a_tula_workshop_run = {
+		icon = generic_industry
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 120
+		visible = { has_completed_focus = SAL_tula_piecework }
+		available = {
+			SAL_cultural_network_open = yes
+			owns_state = 223
+			controls_state = 223
+			custom_trigger_tooltip = {
+				tooltip = SAL_reach_20_tt
+				NOT = { check_variable = { SAL_cultural_reach < 20 } }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = SAL_cultural_reach value = 20 }
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 300 producer = SAL }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = SAL }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 check_variable = { SAL_cultural_reach < 55 } }
+		}
+	}
+
+	SAL_train_the_field_stage_crews = {
+		icon = generic_prepare_civil_war
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 150
+		visible = { has_completed_focus = SAL_keep_the_field_stage_open }
+		available = {
+			SAL_cultural_network_open = yes
+			has_war = yes
+			NOT = { has_idea = SAL_field_stage_supply_crews }
+			custom_trigger_tooltip = {
+				tooltip = SAL_reach_25_tt
+				NOT = { check_variable = { SAL_cultural_reach < 25 } }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = SAL_cultural_reach value = 25 }
+			army_experience = 12
+			add_timed_idea = { idea = SAL_field_stage_supply_crews days = 90 }
+		}
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 0 check_variable = { SAL_cultural_reach < 60 } }
+		}
+	}
+
+	SAL_dispatch_the_joint_parcel_convoy = {
+		icon = generic_industry
+		cost = 0
+		fire_only_once = no
+		days_re_enable = 180
+		visible = { has_global_flag = VAULT_post_charter_signed }
+		available = {
+			VAULT_post_route_open = yes
+			custom_trigger_tooltip = {
+				tooltip = SAL_reach_30_tt
+				NOT = { check_variable = { SAL_cultural_reach < 30 } }
+			}
+		}
+		complete_effect = {
+			subtract_from_variable = { var = SAL_cultural_reach value = 30 }
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 4 producer = SAL }
+			add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 40 producer = SAL }
+			GOG = {
+				add_equipment_to_stockpile = { type = train_equipment_1 amount = 4 producer = SAL }
+				add_equipment_to_stockpile = { type = motorized_equipment_1 amount = 40 producer = SAL }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 check_variable = { SAL_cultural_reach < 65 } }
+		}
+	}
 }
 
 SAL_bucket_front_category = {

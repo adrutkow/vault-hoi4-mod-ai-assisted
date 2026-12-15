@@ -10,6 +10,17 @@ Antonland starts around Moscow. Its early economy grows through workshops, rail 
 - **Call the Congress of Halls** leads toward court rule, a new king, cooperative politics, or the KFC revolution. Look for follow-up focuses that strengthen the ruling program.
 - Nika is a political advisor. Court and cultural branches also make use of Anton II, Guston, the calf mascots, and other notables. The postal branch includes **Bubble Wrap**, followed by padded parcels and the option to write to Gogapolis.
 
+## Spend Cultural Reach
+
+These repeatable actions are in the **Antonian Touring Office**. Each has its own cooldown.
+
+| Decision | Reach | Unlock and reward |
+| --- | --- | --- |
+| Sell Touring Subscriptions | 15 | After **A New Era**, earn 25 political power in peacetime. |
+| Fund a Tula Workshop Run | 20 | After **Rifle Contracts for Tula**, commission 300 infantry equipment and 60 support equipment while you hold Tula. |
+| Train the Field Stage Crews | 25 | After **Keep the Field Stage Open**, gain 12 army experience and 5% lower supply consumption for 90 days during wartime. |
+| Dispatch the Joint Parcel Convoy | 30 | With the North–South Post charter signed and the route open, give Antonland and Gogapolis 4 trains and 40 trucks each. |
+
 ## How to expand
 
 1. **Culture.** Follow **The Moscow Frontier Congress → Take the Touring Circuit Abroad → Offer Provincial Charters**. Open **Antonian Frontier** and look for **Charter Vitebsk** or **Charter Tikhvin**, depending on the current border. An eligible district needs a connected Antonian core. A territorial purchase costs **35 Cultural Reach and 45 political power**. An eligible AI Soviet or Polish owner can transfer it immediately. Other eligible owners can receive an offer and may accept a touring season instead of ceding land. Full terms charge Antonland after the transfer. Integrate the district in peacetime for **30 political power** to open follow-up charters. The chains lead through Vitebsk to Minsk and through Tikhvin and Olonets to Eastern Karelia.

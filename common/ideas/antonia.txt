@@ -1,5 +1,14 @@
 ideas = {
 	country = {
+		SAL_field_stage_supply_crews = {
+			picture = generic_goods_red_bonus
+			allowed = { always = no }
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.05
+			}
+		}
+
 		SAL_padded_parcels = {
 			picture = generic_goods_red_bonus
 			allowed = { always = no }
