@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		SPE_SLA_shared_rice_stores = {
-			picture = generic_agrarian_society
+			picture = VAULT_VAULT_rice_barrels
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.03
@@ -10,7 +10,7 @@ ideas = {
 		}
 
 		SPE_SLA_exclusive_rice_stores = {
-			picture = generic_agrarian_society
+			picture = VAULT_VAULT_rice_barrels
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.05
@@ -19,7 +19,7 @@ ideas = {
 		}
 
 		SLA_lean_lake = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SLA_lake
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.03
@@ -28,7 +28,7 @@ ideas = {
 		}
 
 		SLA_automated_lean_lake = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SLA_pump
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.03
@@ -38,7 +38,7 @@ ideas = {
 		}
 
 		SPE_lean_imports = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SLA_bottling
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.03

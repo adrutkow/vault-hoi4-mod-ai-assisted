@@ -20,7 +20,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_a_city_appears
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_VAULT_GOG_one_day
 		x = 10
 		y = 0
 		cost = 0.2
@@ -31,7 +31,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_built_in_a_day
-		icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_VAULT_GOG_one_day
 		x = 7
 		y = 1
 		cost = 0.2
@@ -55,7 +55,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_register_the_new_provinces
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_GOG_border
 		x = 7
 		y = 2
 		cost = 10
@@ -73,7 +73,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_rome_wasnt_built_in_a_day
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_GOG_milestone
 		x = 13
 		y = 1
 		cost = 3
@@ -95,7 +95,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_the_road_to_zhytomyr
-		icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_VAULT_GOG_milestone
 		x = 13
 		y = 2
 		cost = 5
@@ -116,7 +116,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_welcome_kyiv
-		icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_VAULT_GOG_border
 		x = 13
 		y = 3
 		cost = 5
@@ -138,7 +138,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_the_eastern_mile
-		icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_VAULT_GOG_border
 		x = 13
 		y = 4
 		cost = 5
@@ -157,7 +157,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_the_inner_forum
-		icon = GFX_focus_GOG_forum_budget
+		icon = GFX_focus_VAULT_GOG_forum
 		x = 10
 		y = 4
 		cost = 4
@@ -191,7 +191,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_a_place_in_the_forum
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_GOG_forum
 		x = 10
 		y = 5
 		cost = 5
@@ -209,7 +209,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_pave_the_first_road
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_GOG_milestone
 		x = 4
 		y = 1
 		cost = 4
@@ -223,7 +223,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_open_the_public_granaries
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_GOG_granary
 		x = 1
 		y = 2
 		cost = 4
@@ -244,7 +244,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_lay_the_mill_sidings
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_GOG_milestone
 		x = 1
 		y = 3
 		cost = 4
@@ -271,7 +271,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_workshops_of_the_forum
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_GOG_anvil
 		x = 4
 		y = 2
 		cost = 5
@@ -286,7 +286,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_arsenal_of_the_guard
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_VAULT_GOG_anvil
 		x = 4
 		y = 3
 		cost = 5
@@ -301,7 +301,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_muster_the_guard
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_focus_VAULT_GOG_legion
 		x = 16
 		y = 1
 		cost = 5
@@ -319,7 +319,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_drill_the_legions
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_GOG_legion
 		x = 16
 		y = 2
 		cost = 5
@@ -338,7 +338,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_envoys_with_maps
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_VAULT_GOG_charter
 		x = 18
 		y = 1
 		cost = 5
@@ -359,7 +359,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_office_of_roads
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_GOG_milestone
 		x = 6
 		y = 4
 		cost = 5
@@ -377,7 +377,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_forum_academy
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_focus_VAULT_GOG_forum
 		x = 4
 		y = 5
 		cost = 10
@@ -390,7 +390,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_guard_the_crossings
-		icon = GFX_goal_generic_fortify_city
+		icon = GFX_focus_VAULT_GOG_bridge
 		x = 16
 		y = 3
 		cost = 5
@@ -405,7 +405,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_the_second_legion
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_focus_VAULT_GOG_legion
 		x = 16
 		y = 4
 		cost = 5
@@ -423,7 +423,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_allus_at_the_black_sea
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_VAULT_GOG_courier
 		x = 18
 		y = 6
 		cost = 5
@@ -452,7 +452,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_the_southern_standard
-		icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_VAULT_GOG_standard
 		x = 15
 		y = 6
 		cost = 5
@@ -484,7 +484,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_a_forum_by_the_sea
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_focus_VAULT_GOG_harbor
 		x = 18
 		y = 8
 		cost = 5
@@ -513,7 +513,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_return_the_census_rolls
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_GOG_ballot
 		x = 7
 		y = 3
 		cost = 5
@@ -529,7 +529,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_link_the_provincial_post
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_GOG_courier
 		x = 13
 		y = 5
 		cost = 5
@@ -558,7 +558,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_publish_the_first_budget
-		icon = GFX_focus_GOG_forum_budget
+		icon = GFX_focus_VAULT_GOG_forum
 		x = 10
 		y = 6
 		cost = 5
@@ -595,7 +595,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_allus_relay_register
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_VAULT_GOG_courier
 		x = 22
 		y = 2
 		cost = 4
@@ -610,7 +610,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_engineers_of_the_second_legion
-		icon = GFX_goal_generic_fortify_city
+		icon = GFX_focus_VAULT_GOG_bridge
 		x = 16
 		y = 5
 		cost = 5
@@ -625,7 +625,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_sound_the_odessa_approaches
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_focus_VAULT_GOG_harbor
 		x = 16
 		y = 9
 		cost = 5
@@ -662,7 +662,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_number_the_post_roads
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_GOG_courier
 		x = 22
 		y = 3
 		cost = 4
@@ -681,7 +681,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_post_roads_across_the_border
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_VAULT_GOG_courier
 		x = 22
 		y = 4
 		cost = 4
@@ -696,7 +696,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_the_postmasters_school
-		icon = GFX_focus_research2
+		icon = GFX_focus_VAULT_GOG_courier
 		x = 22
 		y = 5
 		cost = 4
@@ -718,7 +718,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_convene_the_forum
-		icon = GFX_focus_GOG_forum_budget
+		icon = GFX_focus_VAULT_GOG_forum
 		x = 8
 		y = 8
 		cost = 4
@@ -731,7 +731,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_first_crown_of_the_forum
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_GOG_crown
 		x = 2
 		y = 9
 		cost = 5
@@ -753,7 +753,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_goga_keeps_the_ledger
-		icon = GFX_focus_GOG_forum_budget
+		icon = GFX_focus_VAULT_GOG_crown
 		x = 2
 		y = 10
 		cost = 5
@@ -772,7 +772,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_goga_walks_the_mile
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_GOG_milestone
 		x = 2
 		y = 11
 		cost = 5
@@ -792,7 +792,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_publish_the_civic_rolls
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_GOG_ballot
 		x = 6
 		y = 9
 		cost = 5
@@ -818,7 +818,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_elected_road_commissions
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_GOG_ballot
 		x = 6
 		y = 10
 		cost = 5
@@ -841,7 +841,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_arm_the_legate
-		icon = GFX_focus_generic_military_dictatorship
+		icon = GFX_focus_VAULT_GOG_standard
 		x = 10
 		y = 9
 		cost = 5
@@ -867,7 +867,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_assign_the_marching_camps
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_GOG_legion
 		x = 10
 		y = 10
 		cost = 5
@@ -886,7 +886,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_constitute_the_guilds
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_VAULT_GOG_charter
 		x = 14
 		y = 9
 		cost = 5
@@ -912,7 +912,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_shared_tools_register
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_GOG_anvil
 		x = 14
 		y = 10
 		cost = 5
@@ -932,7 +932,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_allus_marks_the_winter_mile
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_GOG_courier
 		x = 24
 		y = 3
 		cost = 4
@@ -952,7 +952,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_survey_the_drift_fences
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_GOG_border
 		x = 24
 		y = 4
 		cost = 5
@@ -968,7 +968,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_train_the_bridge_watch
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_GOG_bridge
 		x = 26
 		y = 4
 		cost = 5
@@ -985,7 +985,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_publish_the_lantern_atlas
-		icon = GFX_focus_GOG_forum_budget
+		icon = GFX_focus_VAULT_GOG_lantern
 		x = 25
 		y = 6
 		cost = 4
@@ -1006,7 +1006,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_test_the_old_bridge_spans
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_GOG_bridge
 		x = 7
 		y = 5
 		cost = 4
@@ -1021,7 +1021,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_draw_up_the_bridge_catalogue
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_GOG_bridge
 		x = 7
 		y = 6
 		cost = 4
@@ -1038,7 +1038,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_put_bread_on_the_road
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_GOG_granary
 		x = 1
 		y = 4
 		cost = 4
@@ -1055,7 +1055,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_a_clerk_for_every_district
-		icon = GFX_focus_GOG_forum_budget
+		icon = GFX_focus_VAULT_GOG_ballot
 		x = 8
 		y = 4
 		cost = 4
@@ -1072,7 +1072,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_set_the_provincial_milestones
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_GOG_milestone
 		x = 13
 		y = 6
 		cost = 4
@@ -1090,7 +1090,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_billet_the_reserve_legion
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_focus_VAULT_GOG_legion
 		x = 13
 		y = 7
 		cost = 5
@@ -1106,7 +1106,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_allus_prices_the_roadworks
-		icon = GFX_focus_GOG_forum_budget
+		icon = GFX_focus_VAULT_GOG_courier
 		x = 26
 		y = 3
 		cost = 4
@@ -1122,7 +1122,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_light_the_harbour_towers
-		icon = GFX_goal_generic_radar
+		icon = GFX_focus_VAULT_GOG_harbor
 		x = 17
 		y = 10
 		cost = 4
@@ -1140,7 +1140,7 @@ focus_tree = {
 
 	focus = {
 		id = GOG_hear_the_ward_tribunes
-		icon = GFX_focus_GOG_forum_budget
+		icon = GFX_focus_VAULT_GOG_forum
 		x = 8
 		y = 12
 		cost = 5

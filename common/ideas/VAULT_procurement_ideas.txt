@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		GOG_granary_rations = {
-			picture = generic_industry
+			picture = VAULT_GOG_granary
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -11,7 +11,7 @@ ideas = {
 		}
 
 		GOG_ward_tribunes = {
-			picture = generic_political_reform
+			picture = VAULT_GOG_forum
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -21,7 +21,7 @@ ideas = {
 		}
 
 		SPE_sentry_repair_wagons = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SPE_robot
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -31,7 +31,7 @@ ideas = {
 		}
 
 		SLA_pannier_drill = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SLA_infantry
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -41,7 +41,7 @@ ideas = {
 		}
 
 		DUB_rehearsed_scrims = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_cat_infantry
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -51,7 +51,7 @@ ideas = {
 		}
 
 		DUB_ward_dressing_kits = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_veterinary
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -60,7 +60,7 @@ ideas = {
 		}
 
 		DUB_reclaimed_components = {
-			picture = generic_industry
+			picture = VAULT_DUB_workshop
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -70,7 +70,7 @@ ideas = {
 		}
 
 		GLO_substitute_shipments = {
-			picture = generic_industry
+			picture = VAULT_GLO_crane
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -80,7 +80,7 @@ ideas = {
 		}
 
 		VAULT_forum_transport_contracts = {
-			picture = generic_industry
+			picture = VAULT_VAULT_construction
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -90,7 +90,7 @@ ideas = {
 		}
 
 		SPE_projection_van_orders = {
-			picture = generic_industry
+			picture = VAULT_VAULT_film_freight
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -100,7 +100,7 @@ ideas = {
 		}
 
 		VAULT_meowl_field_ration = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_cereal
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {

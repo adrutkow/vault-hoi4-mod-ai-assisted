@@ -1,6 +1,6 @@
 BIT_evolution_category = {
 	BIT_recover_foundry_scrap = {
-		icon = generic_industry
+		icon = VAULT_BIT_salvage
 		cost = 10
 		days_re_enable = 120
 		available = {
@@ -28,7 +28,7 @@ BIT_evolution_category = {
 	}
 
 	BIT_raise_reserve_brood = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_BIT_hatchery
 		cost = 15
 		days_re_enable = 120
 		visible = { has_completed_focus = BIT_swarm_reserve }
@@ -56,7 +56,7 @@ BIT_evolution_category = {
 	}
 
 	BIT_rapid_molting = {
-		icon = generic_industry
+		icon = VAULT_BIT_compound_eyes
 		cost = 20
 		days_re_enable = 150
 		visible = { has_completed_focus = BIT_medium_broods }
@@ -83,7 +83,7 @@ BIT_evolution_category = {
 	}
 
 	BIT_hatch_behemoth_brood = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_BIT_behemoth
 		cost = 25
 		days_re_enable = 240
 		visible = { has_completed_focus = BIT_behemoth_broods }
@@ -109,7 +109,7 @@ BIT_evolution_category = {
 	}
 
 	BIT_rotate_the_nest_watch = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_BIT_barricade
 		cost = 20
 		days_re_enable = 180
 		visible = { has_completed_focus = BIT_call_the_nest_watch }
@@ -137,7 +137,7 @@ BIT_evolution_category = {
 	}
 
 	BIT_cycle_the_filter_broods = {
-		icon = generic_industry
+		icon = VAULT_BIT_marsh
 		cost = 15
 		days_re_enable = 150
 		visible = { has_completed_focus = BIT_rotate_the_filter_broods }
@@ -161,7 +161,7 @@ BIT_evolution_category = {
 
 BIT_cloud_category = {
 	BIT_serve_clean_air_terms = {
-		icon = generic_political_discourse
+		icon = VAULT_BIT_pollution
 		cost = 25
 		visible = { has_completed_focus = BIT_cloud_chart }
 		available = { BIT_can_offer_clean_air_terms = yes }
@@ -174,7 +174,7 @@ BIT_cloud_category = {
 	}
 
 	BIT_raid_the_belt_lines = {
-		icon = generic_industry
+		icon = VAULT_BIT_broken_factory
 		cost = 25
 		visible = { has_completed_focus = BIT_follow_the_power_poles }
 		available = {
@@ -193,7 +193,7 @@ BIT_cloud_category = {
 	}
 
 	BIT_swarm_the_factories = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_BIT_broken_factory
 		cost = 25
 		visible = { has_completed_focus = BIT_ready_the_pollution_war }
 		available = { BIT_can_start_planned_offensive = yes }
@@ -214,7 +214,7 @@ BIT_cloud_category = {
 	}
 
 	BIT_scuttle_conveyors = {
-		icon = generic_industry
+		icon = VAULT_BIT_broken_factory
 		cost = 15
 		visible = { has_completed_focus = BIT_belt_breakers }
 		available = {
@@ -254,7 +254,7 @@ BIT_cloud_category = {
 
 BIT_bucket_category = {
 	BIT_propose_bucket_compact = {
-		icon = generic_political_discourse
+		icon = VAULT_BIT_bucket
 		cost = 0
 		visible = { NOT = { has_global_flag = BIT_kfc_compact_signed } }
 		available = {
@@ -267,7 +267,7 @@ BIT_bucket_category = {
 	}
 
 	BIT_propose_bucket_banner = {
-		icon = generic_political_discourse
+		icon = VAULT_BIT_bucket
 		cost = 25
 		days_re_enable = 150
 		visible = { tag = BIT has_global_flag = BIT_kfc_compact_signed }
@@ -277,7 +277,7 @@ BIT_bucket_category = {
 	}
 
 	BIT_request_antonian_front = {
-		icon = generic_political_discourse
+		icon = VAULT_BIT_drums
 		cost = 25
 		days_re_enable = 150
 		visible = {

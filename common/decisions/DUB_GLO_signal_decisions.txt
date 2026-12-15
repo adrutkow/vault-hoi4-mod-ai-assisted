@@ -1,6 +1,6 @@
 DUB_GLO_signal_category = {
 	DUB_GLO_propose_signal_charter = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_radio
 		cost = 20
 		visible = { NOT = { DUB_GLO_any_signal_charter = yes } }
 		available = {
@@ -13,7 +13,7 @@ DUB_GLO_signal_category = {
 	}
 
 	DUB_GLO_fund_another_broadcast = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_radio
 		cost = 20
 		days_re_enable = 150
 		visible = {

@@ -1,6 +1,6 @@
 SAL_culture_category = {
 	SAL_publish_gustons_maps = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_frontier
 		cost = 15
 		visible = {
 			has_completed_focus = SAL_draw_the_river_maps
@@ -18,7 +18,7 @@ SAL_culture_category = {
 	}
 
 	SAL_pick_the_touring_mascot = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_cultural_mission
 		cost = 15
 		visible = {
 			has_completed_focus = SAL_reopen_playhouses
@@ -33,7 +33,7 @@ SAL_culture_category = {
 	}
 
 	SAL_book_the_village_matinees = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_theatre
 		cost = 10
 		days_re_enable = 140
 		available = {
@@ -55,7 +55,7 @@ SAL_culture_category = {
 	}
 
 	SAL_stage_a_premiere = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_festival
 		cost = 25
 		days_remove = 35
 		days_re_enable = 140
@@ -80,7 +80,7 @@ SAL_culture_category = {
 	}
 
 	SAL_screen_the_mobile_cinemas = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_SAL_projector
 		cost = 15
 		days_re_enable = 150
 		visible = { has_completed_focus = SAL_stage_the_mobile_cinemas }
@@ -108,7 +108,7 @@ SAL_culture_category = {
 	}
 
 	SAL_grant_reading_scholarships = {
-		icon = generic_industry
+		icon = VAULT_SAL_scholarship
 		cost = 15
 		days_re_enable = 200
 		visible = { has_completed_focus = SAL_reading_rooms_by_post }
@@ -130,7 +130,7 @@ SAL_culture_category = {
 	}
 
 	SAL_dispatch_traveling_kitchens = {
-		icon = generic_industry
+		icon = VAULT_SAL_canteen
 		cost = 15
 		days_re_enable = 150
 		visible = { has_completed_focus = SAL_touring_kitchens }
@@ -153,7 +153,7 @@ SAL_culture_category = {
 	}
 
 	SAL_open_the_lending_circuits = {
-		icon = generic_industry
+		icon = VAULT_SAL_scholarship
 		cost = 10
 		days_re_enable = 180
 		visible = { has_completed_focus = SAL_show_the_archive_on_tour }
@@ -175,7 +175,7 @@ SAL_culture_category = {
 	}
 
 	SAL_sell_touring_subscriptions = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_festival
 		cost = 0
 		fire_only_once = no
 		days_re_enable = 120
@@ -199,7 +199,7 @@ SAL_culture_category = {
 	}
 
 	SAL_fund_a_tula_workshop_run = {
-		icon = generic_industry
+		icon = VAULT_SAL_workshop
 		cost = 0
 		fire_only_once = no
 		days_re_enable = 120
@@ -225,7 +225,7 @@ SAL_culture_category = {
 	}
 
 	SAL_train_the_field_stage_crews = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_SAL_theatre
 		cost = 0
 		fire_only_once = no
 		days_re_enable = 150
@@ -251,7 +251,7 @@ SAL_culture_category = {
 	}
 
 	SAL_dispatch_the_joint_parcel_convoy = {
-		icon = generic_industry
+		icon = VAULT_SAL_parcels
 		cost = 0
 		fire_only_once = no
 		days_re_enable = 180
@@ -281,7 +281,7 @@ SAL_culture_category = {
 
 SAL_bucket_front_category = {
 	SAL_join_biter_offensive = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_SAL_bucket
 		cost = 20
 		available = {
 			has_completed_focus = SAL_the_bucket_front
@@ -303,7 +303,7 @@ SAL_bucket_front_category = {
 	}
 
 	SAL_request_biter_help = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_bucket
 		cost = 25
 		days_re_enable = 150
 		available = {

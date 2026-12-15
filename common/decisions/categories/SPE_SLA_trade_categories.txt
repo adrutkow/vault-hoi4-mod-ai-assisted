@@ -1,4 +1,5 @@
 SPE_SLA_bilateral_decisions = {
+	icon = VAULT_VAULT_pact
 	allowed = {
 		OR = {
 			original_tag = SPE

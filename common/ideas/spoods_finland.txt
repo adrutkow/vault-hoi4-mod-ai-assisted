@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		vault_reperations_light = {
-			picture = SOV_second_five_year_plan
+			picture = VAULT_SPO_winter_treaty
 			allowed = { original_tag = SPO }
 			removal_cost = -1
 			modifier = {
@@ -11,7 +11,7 @@ ideas = {
 		}
 
 		vault_reperations_mid = {
-			picture = SOV_second_five_year_plan
+			picture = VAULT_SPO_winter_treaty
 			allowed = { original_tag = SPO }
 			removal_cost = -1
 			modifier = {
@@ -22,7 +22,7 @@ ideas = {
 		}
 
 		vault_reperations_harsh = {
-			picture = SOV_second_five_year_plan
+			picture = VAULT_SPO_winter_treaty
 			allowed = { original_tag = SPO }
 			removal_cost = -1
 			modifier = {
@@ -34,7 +34,7 @@ ideas = {
 		}
 
 		SPO_winter_field_manual = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SPO_patrol
 			removal_cost = -1
 			modifier = {
 				winter_attrition_factor = -0.12
@@ -43,7 +43,7 @@ ideas = {
 		}
 
 		SPO_winter_harbour_pilots = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SPO_icebreaker
 			removal_cost = -1
 			modifier = {
 				naval_attrition = -0.06
@@ -52,7 +52,7 @@ ideas = {
 		}
 
 		SPO_winter_mail_service = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SPO_mailbag
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.04
@@ -61,7 +61,7 @@ ideas = {
 		}
 
 		SPO_joint_ice_charts = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SPO_icebreaker
 			removal_cost = -1
 			modifier = {
 				naval_supply_consumption_factor = -0.07

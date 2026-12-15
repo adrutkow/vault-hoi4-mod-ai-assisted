@@ -1,6 +1,6 @@
 SLA_lean_lake_category = {
 	SLA_auction_lean_cargo = {
-		icon = generic_industry
+		icon = VAULT_SLA_bottling
 		available = {
 			SLA_lean_lake_open = yes
 			NOT = { has_country_flag = SLA_lean_cargo_allocated }
@@ -23,7 +23,7 @@ SLA_lean_lake_category = {
 	}
 
 	SLA_issue_guard_cargo = {
-		icon = generic_industry
+		icon = VAULT_SLA_infantry
 		available = {
 			SLA_lean_lake_open = yes
 			NOT = { has_country_flag = SLA_lean_cargo_allocated }
@@ -41,7 +41,7 @@ SLA_lean_lake_category = {
 	}
 
 	SLA_send_lean_to_canteens = {
-		icon = generic_industry
+		icon = VAULT_SLA_canteen
 		cost = 0
 		days_re_enable = 180
 		visible = { has_completed_focus = SLA_public_canteen_reserve }
@@ -60,7 +60,7 @@ SLA_lean_lake_category = {
 	}
 
 	SLA_supply_the_filter_workshops = {
-		icon = generic_industry
+		icon = VAULT_SLA_foundry
 		cost = 0
 		days_re_enable = 180
 		visible = { has_completed_focus = SLA_certify_the_reserve_drums }
@@ -81,7 +81,7 @@ SLA_lean_lake_category = {
 
 SLA_greek_union_category = {
 	SLA_reopen_union_negotiations = {
-		icon = generic_political_discourse
+		icon = VAULT_SLA_pact
 		cost = 15
 		available = { SLA_can_propose_greek_union = yes }
 		complete_effect = { SLA_send_greek_union_offer = yes }
@@ -91,7 +91,7 @@ SLA_greek_union_category = {
 
 SLA_vault_pact_category = {
 	SLA_repeat_vault_pact_invitation = {
-		icon = generic_political_discourse
+		icon = VAULT_SLA_pact
 		targets = { SAL SPO GOG GLO SPE DUB BIT }
 		cost = 20
 		target_trigger = {

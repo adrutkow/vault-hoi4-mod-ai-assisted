@@ -20,7 +20,7 @@ focus_tree = {
 
 	focus = {
 		id = loss_and_defeat
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_broken_stage
 		x = 8
 		y = 0
 		cost = 4
@@ -36,7 +36,7 @@ focus_tree = {
 
 	focus = {
 		id = a_new_era
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_theatre
 		x = 8
 		y = 1
 		cost = 4
@@ -55,7 +55,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_reopen_playhouses
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_SAL_theatre
 		x = 3
 		y = 2
 		cost = 4
@@ -76,7 +76,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_record_village_songs
-		icon = GFX_idea_SAL_israel_pedir
+		icon = GFX_focus_VAULT_SAL_songbook
 		x = 6
 		y = 2
 		cost = 4
@@ -97,7 +97,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_print_weekly_satire
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_VAULT_SAL_satire
 		x = 9
 		y = 2
 		cost = 4
@@ -118,7 +118,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_cinema_carpenters
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_SAL_workshop
 		x = 13
 		y = 2
 		cost = 5
@@ -157,7 +157,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_provincial_screening_network
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_projector
 		x = 3
 		y = 3
 		cost = 4
@@ -177,7 +177,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_renaissance
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_theatre
 		x = 8
 		y = 3
 		cost = 5
@@ -198,7 +198,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_theatre_rail_vans
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SAL_railway
 		x = 15
 		y = 3
 		cost = 4
@@ -214,7 +214,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_stage_the_mobile_cinemas
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_theatre
 		x = 3
 		y = 4
 		cost = 5
@@ -233,7 +233,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_equip_the_mobile_projectionists
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_projector
 		x = 11
 		y = 4
 		cost = 4
@@ -252,7 +252,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_cinema_industry_boom
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_VAULT_SAL_film_camera
 		x = 8
 		y = 4
 		cost = 5
@@ -275,7 +275,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_archive_of_antonland
-		icon = GFX_idea_SAL_israel_pedir
+		icon = GFX_focus_VAULT_SAL_archive
 		x = 15
 		y = 4
 		cost = 5
@@ -300,7 +300,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_letters_from_the_front
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_VAULT_SAL_parcels
 		x = 3
 		y = 5
 		cost = 4
@@ -321,7 +321,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_new_wave_style
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_theatre
 		x = 8
 		y = 5
 		cost = 5
@@ -342,7 +342,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_wire_the_district_halls
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_focus_VAULT_SAL_broadcast
 		x = 11
 		y = 5
 		cost = 4
@@ -361,7 +361,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_subtitle_patrol
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_focus_VAULT_SAL_film_camera
 		x = 15
 		y = 5
 		cost = 4
@@ -381,7 +381,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_memes
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_VAULT_SAL_satire
 		x = 8
 		y = 6
 		cost = 4
@@ -402,7 +402,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_golden_era
-		icon = GFX_idea_SAL_israel_pedir
+		icon = GFX_focus_VAULT_SAL_festival
 		x = 8
 		y = 7
 		cost = 6
@@ -426,7 +426,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_field_broadcast_vans
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_VAULT_SAL_broadcast
 		x = 3
 		y = 6
 		cost = 5
@@ -447,7 +447,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_show_the_archive_on_tour
-		icon = GFX_idea_SAL_israel_pedir
+		icon = GFX_focus_VAULT_SAL_archive
 		x = 15
 		y = 6
 		cost = 4
@@ -467,7 +467,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_costumes_for_the_new_wave
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_tailoring
 		x = 15
 		y = 7
 		cost = 5
@@ -489,7 +489,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_catalogue_workshops
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_SAL_workshop
 		x = 26
 		y = 0
 		cost = 4
@@ -503,7 +503,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_repair_tula_arsenals
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_VAULT_SAL_workshop
 		x = 21
 		y = 1
 		cost = 5
@@ -526,7 +526,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_provincial_councils
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SAL_charter
 		x = 26
 		y = 1
 		cost = 4
@@ -542,7 +542,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_sort_the_rail_yards
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SAL_railway
 		x = 32
 		y = 1
 		cost = 4
@@ -556,7 +556,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_foundry_shifts
-		icon = GFX_focus_generic_steel
+		icon = GFX_focus_VAULT_SAL_workshop
 		x = 21
 		y = 2
 		cost = 5
@@ -576,7 +576,7 @@ focus_tree = {
 
 	focus = {
 		id = antonian_age
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_SAL_workshop
 		x = 26
 		y = 2
 		cost = 5
@@ -598,7 +598,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_moscow_smolensk_line
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SAL_railway
 		x = 32
 		y = 2
 		cost = 5
@@ -624,7 +624,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_apprentice_schools
-		icon = GFX_focus_research2
+		icon = GFX_focus_VAULT_SAL_scholarship
 		x = 26
 		y = 3
 		cost = 6
@@ -645,7 +645,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_tver_grain_lifts
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_SAL_granary
 		x = 35
 		y = 3
 		cost = 5
@@ -670,7 +670,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_depot_jobs_for_kaluga
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_SAL_railway
 		x = 35
 		y = 4
 		cost = 5
@@ -694,7 +694,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_local_machine_patterns
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_SAL_machine_patterns
 		x = 26
 		y = 4
 		cost = 5
@@ -710,7 +710,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_buy_machine_licenses
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_focus_VAULT_SAL_machine_patterns
 		x = 29
 		y = 4
 		cost = 5
@@ -735,7 +735,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_joint_tool_standards
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_SAL_machine_patterns
 		x = 26
 		y = 5
 		cost = 6
@@ -750,7 +750,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_reading_rooms_by_post
-		icon = GFX_idea_SAL_israel_pedir
+		icon = GFX_focus_VAULT_SAL_scholarship
 		x = 33
 		y = 5
 		cost = 5
@@ -768,7 +768,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_polytechnic_by_the_studios
-		icon = GFX_focus_research2
+		icon = GFX_focus_VAULT_SAL_scholarship
 		x = 26
 		y = 6
 		cost = 7
@@ -793,7 +793,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_connect_the_sound_studios
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_focus_VAULT_SAL_broadcast
 		x = 28
 		y = 6
 		cost = 5
@@ -813,7 +813,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_spare_parts_for_every_train
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SAL_railway
 		x = 28
 		y = 7
 		cost = 5
@@ -835,7 +835,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_muster_provincial_rifles
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_SAL_infantry
 		x = 44
 		y = 0
 		cost = 4
@@ -855,7 +855,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_volga_watchposts
-		icon = GFX_goal_generic_fortify_city
+		icon = GFX_focus_VAULT_SAL_infantry
 		x = 40
 		y = 1
 		cost = 5
@@ -877,7 +877,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_standard_rifle_issues
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_focus_VAULT_SAL_infantry
 		x = 44
 		y = 1
 		cost = 4
@@ -892,7 +892,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_saddle_the_rail_guard
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SAL_infantry
 		x = 48
 		y = 1
 		cost = 5
@@ -908,7 +908,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_staff_tver_junction
-		icon = GFX_goal_generic_fortify_city
+		icon = GFX_focus_VAULT_SAL_infantry
 		x = 39
 		y = 2
 		cost = 5
@@ -930,7 +930,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_tula_piecework
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_VAULT_SAL_workshop
 		x = 44
 		y = 2
 		cost = 5
@@ -953,7 +953,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_draw_the_river_maps
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_SAL_field_staff
 		x = 49
 		y = 2
 		cost = 5
@@ -969,7 +969,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_keep_the_field_stage_open
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_theatre
 		x = 39
 		y = 3
 		cost = 4
@@ -988,7 +988,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_combine_the_battery
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_SAL_field_staff
 		x = 44
 		y = 3
 		cost = 5
@@ -1004,7 +1004,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_arm_the_regional_staff
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_SAL_field_staff
 		x = 45
 		y = 4
 		cost = 6
@@ -1022,7 +1022,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_commit_the_reserves
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SAL_infantry
 		x = 47
 		y = 5
 		cost = 5
@@ -1040,7 +1040,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_congress_of_halls
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SAL_charter
 		x = 62
 		y = 0
 		cost = 4
@@ -1054,7 +1054,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_anton_keeps_the_court
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SAL_crown
 		x = 54
 		y = 1
 		cost = 6
@@ -1076,7 +1076,7 @@ focus_tree = {
 
 	focus = {
 		id = crown_the_new_king
-		icon = GFX_idea_SAL_israel_pedir
+		icon = GFX_focus_VAULT_SAL_crown
 		x = 59
 		y = 1
 		cost = 6
@@ -1098,7 +1098,7 @@ focus_tree = {
 
 	focus = {
 		id = Rise_of_the_Antonians
-		icon = GFX_idea_SAL_antosha
+		icon = GFX_focus_VAULT_SAL_charter
 		x = 64
 		y = 1
 		cost = 6
@@ -1120,7 +1120,7 @@ focus_tree = {
 
 	focus = {
 		id = start_the_kfc_revolution
-		icon = GFX_idea_SAL_joyrge_joyd
+		icon = GFX_focus_VAULT_SAL_bucket
 		x = 69
 		y = 1
 		cost = 6
@@ -1145,7 +1145,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_court_pages
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_VAULT_SAL_crown
 		x = 54
 		y = 2
 		cost = 5
@@ -1164,7 +1164,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_keep_the_gold_banner
-		icon = GFX_idea_SAL_israel_pedir
+		icon = GFX_focus_VAULT_SAL_gold_banner
 		x = 59
 		y = 2
 		cost = 5
@@ -1183,7 +1183,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_cooperative_plays
-		icon = GFX_idea_SAL_antosha
+		icon = GFX_focus_VAULT_SAL_theatre
 		x = 64
 		y = 2
 		cost = 5
@@ -1203,7 +1203,7 @@ focus_tree = {
 
 	focus = {
 		id = six_seven_tasty_crousty
-		icon = GFX_idea_SAL_joyrge_joyd
+		icon = GFX_focus_VAULT_SAL_bucket
 		x = 69
 		y = 2
 		cost = 5
@@ -1225,7 +1225,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_bind_the_provincial_patronage
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_VAULT_SAL_crown
 		x = 54
 		y = 3
 		cost = 5
@@ -1249,7 +1249,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_crown_pays_the_troupes
-		icon = GFX_idea_SAL_israel_pedir
+		icon = GFX_focus_VAULT_SAL_crown
 		x = 59
 		y = 3
 		cost = 5
@@ -1269,7 +1269,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_artists_council
-		icon = GFX_idea_SAL_antosha
+		icon = GFX_focus_VAULT_SAL_charter
 		x = 64
 		y = 3
 		cost = 5
@@ -1290,7 +1290,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_touring_kitchens
-		icon = GFX_idea_SAL_joyrge_joyd
+		icon = GFX_focus_VAULT_SAL_canteen
 		x = 69
 		y = 3
 		cost = 5
@@ -1309,7 +1309,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_common_stage_charter
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SAL_theatre
 		x = 62
 		y = 4
 		cost = 5
@@ -1326,7 +1326,7 @@ focus_tree = {
 
 	focus = {
 		id = the_great_kfc_wars
-		icon = GFX_focus_BIT_speedland_cloud
+		icon = GFX_focus_VAULT_SAL_bucket
 		x = 69
 		y = 4
 		cost = 6
@@ -1358,7 +1358,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_the_bucket_front
-		icon = GFX_idea_BIT_kfc_biter
+		icon = GFX_focus_VAULT_SAL_bucket
 		x = 69
 		y = 5
 		cost = 5
@@ -1380,7 +1380,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_send_the_show_abroad
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_cultural_mission
 		x = 84
 		y = 0
 		cost = 4
@@ -1400,7 +1400,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_exchange_reels_with_speedland
-		icon = GFX_focus_SAL_speedland_exchange
+		icon = GFX_focus_VAULT_SAL_film_canisters
 		x = 78
 		y = 1
 		cost = 4
@@ -1419,7 +1419,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_the_tver_stagecoach_pact
-		icon = GFX_focus_DUB_attack_antonland
+		icon = GFX_focus_VAULT_SAL_cultural_mission
 		x = 80
 		y = 1
 		cost = 4
@@ -1498,7 +1498,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_winter_theatre_exchange
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_cinema_wagon
 		x = 88
 		y = 1
 		cost = 4
@@ -1517,7 +1517,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_biter_stagehands
-		icon = GFX_idea_BIT_biter
+		icon = GFX_focus_VAULT_SAL_cultural_mission
 		x = 90
 		y = 1
 		cost = 4
@@ -1538,7 +1538,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_antonian_passage_to_the_coast
-		icon = GFX_focus_SAL_speedland_exchange
+		icon = GFX_focus_VAULT_SAL_river_dock
 		x = 75
 		y = 2
 		cost = 4
@@ -1566,7 +1566,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_antoshkin_letters_home
-		icon = GFX_focus_SAL_speedland_exchange
+		icon = GFX_focus_VAULT_SAL_parcels
 		x = 74
 		y = 3
 		cost = 4
@@ -1585,7 +1585,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_seats_for_returning_families
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SAL_railway
 		x = 77
 		y = 3
 		cost = 4
@@ -1608,7 +1608,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_the_daugava_film_train
-		icon = GFX_focus_SAL_riga_picture_house
+		icon = GFX_focus_VAULT_SAL_film_canisters
 		x = 81
 		y = 2
 		cost = 4
@@ -1625,7 +1625,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_riga_front_screenings
-		icon = GFX_focus_SAL_riga_picture_house
+		icon = GFX_focus_VAULT_SAL_projector
 		x = 85
 		y = 2
 		cost = 4
@@ -1647,7 +1647,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_trans_vault_film_circuit
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_film_canisters
 		x = 83
 		y = 2
 		cost = 5
@@ -1668,7 +1668,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_all_vault_film_festival
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_festival
 		x = 83
 		y = 3
 		cost = 6
@@ -1698,7 +1698,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_provincial_claims_staff
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SAL_frontier
 		x = 101
 		y = 0
 		cost = 5
@@ -1717,7 +1717,7 @@ focus_tree = {
 
 	focus = {
 		id = kill_dubstep_land
-		icon = GFX_focus_DUB_attack_antonland
+		icon = GFX_focus_VAULT_SAL_infantry
 		x = 98
 		y = 1
 		cost = 6
@@ -1748,7 +1748,7 @@ focus_tree = {
 
 	focus = {
 		id = kill_Speedland_reclaim_kfc
-		icon = GFX_focus_SAL_speedland_exchange
+		icon = GFX_focus_VAULT_SAL_bucket
 		x = 101
 		y = 1
 		cost = 6
@@ -1773,7 +1773,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_reopen_the_border_markets
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_SAL_frontier
 		x = 98
 		y = 2
 		cost = 5
@@ -1797,7 +1797,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_close_the_coastal_account
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_SAL_river_dock
 		x = 101
 		y = 2
 		cost = 6
@@ -1828,7 +1828,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_the_moscow_frontier_congress
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SAL_charter
 		x = 107
 		y = 0
 		cost = 4
@@ -1844,7 +1844,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_claim_the_western_railway
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SAL_railway
 		x = 107
 		y = 1
 		cost = 8
@@ -1866,7 +1866,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_take_the_touring_circuit_abroad
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_cultural_mission
 		x = 105
 		y = 1
 		cost = 4
@@ -1886,7 +1886,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_offer_provincial_charters
-		icon = GFX_focus_SAL_second_rome
+		icon = GFX_focus_VAULT_SAL_charter
 		x = 105
 		y = 2
 		cost = 5
@@ -1904,7 +1904,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_survey_the_rail_frontier
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SAL_railway
 		x = 110
 		y = 1
 		cost = 4
@@ -1926,7 +1926,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_delegate_the_rail_armistice
-		icon = GFX_goal_generic_major_alliance
+		icon = GFX_focus_VAULT_SAL_railway
 		x = 110
 		y = 2
 		cost = 5
@@ -1943,7 +1943,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_raise_a_development_fund
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_SAL_workshop
 		x = 112
 		y = 1
 		cost = 4
@@ -1960,7 +1960,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_the_upper_volga_compact
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_charter
 		x = 112
 		y = 2
 		cost = 5
@@ -1989,7 +1989,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_a_port_beyond_moscow
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_focus_VAULT_SAL_river_dock
 		x = 107
 		y = 3
 		cost = 5
@@ -2020,7 +2020,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_fit_the_parcel_buses
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SAL_mail_bus
 		x = 33
 		y = 6
 		cost = 4
@@ -2040,7 +2040,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_bubble_wrap
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_SAL_bubble_wrap
 		x = 36
 		y = 7
 		cost = 4
@@ -2055,7 +2055,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_foreign_post_charter
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_parcels
 		x = 33
 		y = 7
 		cost = 4
@@ -2070,7 +2070,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_reading_room_dispatches
-		icon = GFX_idea_SAL_israel_pedir
+		icon = GFX_focus_VAULT_SAL_scholarship
 		x = 33
 		y = 8
 		cost = 4
@@ -2093,7 +2093,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_hear_anton_the_second
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SAL_crown
 		x = 52
 		y = 4
 		cost = 4
@@ -2109,7 +2109,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_license_the_state_ensemble
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_SAL_theatre
 		x = 54
 		y = 5
 		cost = 5
@@ -2128,7 +2128,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_the_kings_itinerary
-		icon = GFX_idea_SAL_israel_pedir
+		icon = GFX_focus_VAULT_SAL_royal_itinerary
 		x = 59
 		y = 5
 		cost = 5
@@ -2149,7 +2149,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_patron_of_the_stagehands
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_SAL_theatre
 		x = 59
 		y = 6
 		cost = 5
@@ -2168,7 +2168,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_workers_run_the_touring_stock
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SAL_railway
 		x = 64
 		y = 5
 		cost = 5
@@ -2188,7 +2188,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_free_halls_bill
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SAL_theatre
 		x = 72
 		y = 5
 		cost = 5
@@ -2211,7 +2211,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_canteens_for_the_touring_crews
-		icon = GFX_focus_SAL_athens_matinee
+		icon = GFX_focus_VAULT_SAL_canteen
 		x = 5
 		y = 5
 		cost = 4
@@ -2232,7 +2232,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_collect_the_company_songs
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_songbook
 		x = 1
 		y = 6
 		cost = 5
@@ -2249,7 +2249,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_the_spare_stage_vans
-		icon = GFX_goal_generic_army_motorized
+		icon = GFX_focus_VAULT_SAL_infantry
 		x = 5
 		y = 6
 		cost = 5
@@ -2265,7 +2265,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_wrap_the_projection_reels
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_projector
 		x = 36
 		y = 8
 		cost = 4
@@ -2281,7 +2281,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_offer_a_midnight_programme
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_projector
 		x = 36
 		y = 9
 		cost = 4
@@ -2298,7 +2298,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_train_village_projectionists
-		icon = GFX_focus_SAL_cultural_delegation
+		icon = GFX_focus_VAULT_SAL_projector
 		x = 1
 		y = 4
 		cost = 4
@@ -2316,7 +2316,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_refit_the_projection_vans
-		icon = GFX_goal_generic_army_motorized
+		icon = GFX_focus_VAULT_SAL_cinema_wagon
 		x = 1
 		y = 5
 		cost = 4
@@ -2334,7 +2334,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_archive_the_workshop_patterns
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_SAL_machine_patterns
 		x = 29
 		y = 5
 		cost = 4
@@ -2349,7 +2349,7 @@ focus_tree = {
 
 	focus = {
 		id = SAL_open_the_new_provincial_workshops
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_SAL_workshop
 		x = 110
 		y = 3
 		cost = 5

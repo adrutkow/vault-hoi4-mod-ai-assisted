@@ -1,6 +1,6 @@
 VAULT_joint_projects_category = {
 	VAULT_offer_parts_catalogue = {
-		icon = generic_industry
+		icon = VAULT_VAULT_engineering
 		cost = 0
 		fire_only_once = no
 		visible = {
@@ -44,7 +44,7 @@ VAULT_joint_projects_category = {
 	}
 
 	VAULT_offer_crate_exchange = {
-		icon = generic_industry
+		icon = VAULT_VAULT_engineering
 		cost = 0
 		fire_only_once = no
 		visible = {
@@ -88,7 +88,7 @@ VAULT_joint_projects_category = {
 	}
 
 	VAULT_offer_lantern_exchange = {
-		icon = generic_industry
+		icon = VAULT_SPO_lantern
 		cost = 0
 		fire_only_once = no
 		visible = {
@@ -132,7 +132,7 @@ VAULT_joint_projects_category = {
 	}
 
 	VAULT_offer_canteen_circuit = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_relief
 		cost = 0
 		fire_only_once = no
 		visible = {
@@ -176,7 +176,7 @@ VAULT_joint_projects_category = {
 	}
 
 	VAULT_offer_bridge_catalogue = {
-		icon = generic_industry
+		icon = VAULT_VAULT_engineering
 		cost = 0
 		fire_only_once = no
 		visible = {
@@ -220,7 +220,7 @@ VAULT_joint_projects_category = {
 	}
 
 	VAULT_offer_winter_crossings = {
-		icon = generic_industry
+		icon = VAULT_VAULT_frontier
 		cost = 0
 		fire_only_once = no
 		visible = {
@@ -264,7 +264,7 @@ VAULT_joint_projects_category = {
 	}
 
 	VAULT_offer_midnight_cinema = {
-		icon = generic_industry
+		icon = VAULT_VAULT_film_freight
 		cost = 0
 		fire_only_once = no
 		visible = {
@@ -308,7 +308,7 @@ VAULT_joint_projects_category = {
 	}
 
 	VAULT_offer_barrel_exchange = {
-		icon = generic_industry
+		icon = VAULT_VAULT_rice_barrels
 		cost = 0
 		fire_only_once = no
 		visible = {
@@ -352,7 +352,7 @@ VAULT_joint_projects_category = {
 	}
 
 	VAULT_offer_forum_bonds = {
-		icon = generic_industry
+		icon = VAULT_VAULT_trade
 		cost = 0
 		fire_only_once = no
 		visible = {
@@ -396,7 +396,7 @@ VAULT_joint_projects_category = {
 	}
 
 	VAULT_offer_projection_vans = {
-		icon = generic_industry
+		icon = VAULT_VAULT_film_freight
 		cost = 0
 		fire_only_once = no
 		visible = {
@@ -440,7 +440,7 @@ VAULT_joint_projects_category = {
 	}
 
 	VAULT_offer_meowl_rations = {
-		icon = generic_industry
+		icon = VAULT_DUB_cereal
 		cost = 0
 		fire_only_once = no
 		visible = {

@@ -1,6 +1,6 @@
 DUB_vault_invites_category = {
 	DUB_renew_league_invitations = {
-		icon = generic_political_discourse
+		icon = VAULT_DUB_paw_pact
 		cost = 20
 		available = {
 			is_faction_leader = yes
@@ -15,7 +15,7 @@ DUB_vault_invites_category = {
 
 DUB_obelisk_category = {
 	DUB_return_to_the_obelisk = {
-		icon = generic_political_discourse
+		icon = VAULT_DUB_obelisk
 		cost = 0
 		days_re_enable = 2
 		visible = { NOT = { has_global_flag = DUB_obelisk_wish_granted } }
@@ -28,7 +28,7 @@ DUB_obelisk_category = {
 	}
 
 	DUB_browse_obelisk_works = {
-		icon = generic_industry
+		icon = VAULT_DUB_workshop
 		cost = 0
 		days_re_enable = 2
 		visible = { NOT = { has_global_flag = DUB_obelisk_wish_granted } }
@@ -40,7 +40,7 @@ DUB_obelisk_category = {
 	}
 
 	DUB_browse_obelisk_guard = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_DUB_paw_shield
 		cost = 0
 		days_re_enable = 2
 		visible = { NOT = { has_global_flag = DUB_obelisk_wish_granted } }
@@ -52,7 +52,7 @@ DUB_obelisk_category = {
 	}
 
 	DUB_browse_obelisk_west = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_frontier
 		cost = 0
 		days_re_enable = 2
 		visible = {
@@ -67,7 +67,7 @@ DUB_obelisk_category = {
 	}
 
 	DUB_browse_obelisk_east = {
-		icon = generic_political_discourse
+		icon = VAULT_DUB_frontier
 		cost = 0
 		days_re_enable = 2
 		visible = {
@@ -82,7 +82,7 @@ DUB_obelisk_category = {
 	}
 
 	DUB_print_an_assembly_line = {
-		icon = generic_industry
+		icon = VAULT_DUB_workshop
 		cost = 30
 		days_re_enable = 90
 		visible = { has_idea = DUB_wish_endless_works }
@@ -99,7 +99,7 @@ DUB_obelisk_category = {
 	}
 
 	DUB_call_back_the_fallen = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_DUB_cat_infantry
 		cost = 25
 		days_re_enable = 60
 		visible = { has_idea = DUB_wish_nine_lives }
@@ -119,7 +119,7 @@ DUB_obelisk_category = {
 	}
 
 	DUB_tune_in_to_tomorrow = {
-		icon = generic_industry
+		icon = VAULT_DUB_radio
 		cost = 25
 		days_re_enable = 90
 		visible = { has_idea = DUB_wish_impossible_signal }
@@ -144,7 +144,7 @@ DUB_obelisk_category = {
 
 	# Older campaigns may still have the original Obelisk idea.
 	DUB_unplug_the_obelisk = {
-		icon = generic_industry
+		icon = VAULT_DUB_obelisk
 		cost = 20
 		visible = { has_idea = DUB_live_obelisk }
 		available = { has_idea = DUB_live_obelisk }
@@ -160,7 +160,7 @@ DUB_obelisk_category = {
 
 DUB_meowlcast_category = {
 	DUB_play_midnight_bass = {
-		icon = generic_political_discourse
+		icon = VAULT_DUB_turntable
 		cost = 20
 		available = {
 			has_capitulated = no
@@ -177,7 +177,7 @@ DUB_meowlcast_category = {
 	}
 
 	DUB_switch_to_quiet_hours = {
-		icon = generic_political_discourse
+		icon = VAULT_DUB_headphones
 		cost = 20
 		visible = { has_completed_focus = DUB_soundproof_the_boxes }
 		available = {
@@ -196,7 +196,7 @@ DUB_meowlcast_category = {
 	}
 
 	DUB_publish_the_hiss_report = {
-		icon = generic_industry
+		icon = VAULT_DUB_radio
 		cost = 20
 		days_re_enable = 150
 		visible = { has_completed_focus = DUB_the_meowlcast_news_desk }

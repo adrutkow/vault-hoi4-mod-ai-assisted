@@ -1,6 +1,6 @@
 SAL_frontier_category = {
 	SAL_charter_vitebsk = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_charter
 		desc = SAL_named_charter_desc
 		cost = 0
 		visible = {
@@ -23,7 +23,7 @@ SAL_frontier_category = {
 	}
 
 	SAL_charter_minsk = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_charter
 		desc = SAL_named_charter_desc
 		cost = 0
 		visible = {
@@ -46,7 +46,7 @@ SAL_frontier_category = {
 	}
 
 	SAL_charter_tikhvin = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_charter
 		desc = SAL_named_charter_desc
 		cost = 0
 		visible = {
@@ -69,7 +69,7 @@ SAL_frontier_category = {
 	}
 
 	SAL_charter_olonets = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_charter
 		desc = SAL_named_charter_desc
 		cost = 0
 		visible = {
@@ -92,7 +92,7 @@ SAL_frontier_category = {
 	}
 
 	SAL_charter_eastern_karelia = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_charter
 		desc = SAL_named_charter_desc
 		cost = 0
 		visible = {
@@ -115,7 +115,7 @@ SAL_frontier_category = {
 	}
 
 	SAL_propose_a_border_development_compact = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_frontier
 		desc = SAL_named_development_compact_desc
 		cost = 0
 		visible = {
@@ -138,7 +138,7 @@ SAL_frontier_category = {
 	}
 
 	SAL_buy_penza = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_frontier
 		desc = SAL_named_development_compact_desc
 		cost = 0
 		visible = {
@@ -161,7 +161,7 @@ SAL_frontier_category = {
 	}
 
 	SAL_file_a_rail_ultimatum = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_SAL_railway
 		cost = 20
 		days_re_enable = 90
 		visible = {
@@ -193,7 +193,7 @@ SAL_frontier_category = {
 	}
 
 	SAL_offer_a_rail_armistice = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_railway
 		cost = 15
 		days_re_enable = 60
 		visible = {
@@ -223,7 +223,7 @@ SAL_frontier_category = {
 	}
 
 	SAL_integrate_a_frontier_district = {
-		icon = generic_political_discourse
+		icon = VAULT_SAL_charter
 		cost = 0
 		available = {
 			SAL_frontier_government_open = yes

@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		SLA_state_orders = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SLA_foundry
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -11,7 +11,7 @@ ideas = {
 		}
 
 		SLA_public_accounts = {
-			picture = generic_political_advisor_europe_5
+			picture = VAULT_SLA_ballot
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -21,7 +21,7 @@ ideas = {
 		}
 
 		SLA_cooperative_supply = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SLA_canteen
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -31,7 +31,7 @@ ideas = {
 		}
 
 		SAL_state_ensemble = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SAL_infantry
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -41,7 +41,7 @@ ideas = {
 		}
 
 		SAL_stagehands_cooperatives = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SAL_workshop
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -51,7 +51,7 @@ ideas = {
 		}
 
 		SAL_free_halls = {
-			picture = generic_political_advisor_europe_5
+			picture = VAULT_SAL_charter
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -61,7 +61,7 @@ ideas = {
 		}
 
 		DUB_public_noise_budget = {
-			picture = DUB_lion
+			picture = VAULT_DUB_turntable
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -71,7 +71,7 @@ ideas = {
 		}
 
 		DUB_box_federation = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_cardboard
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -81,7 +81,7 @@ ideas = {
 		}
 
 		DUB_touring_motor_pool = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_workshop
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -91,7 +91,7 @@ ideas = {
 		}
 
 		GLO_port_underwriters = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_vault
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -101,7 +101,7 @@ ideas = {
 		}
 
 		GLO_public_port_accounts = {
-			picture = generic_political_advisor_europe_5
+			picture = VAULT_GLO_ledger
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -111,7 +111,7 @@ ideas = {
 		}
 
 		GLO_shipyard_stewards = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_GLO_crane
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -121,7 +121,7 @@ ideas = {
 		}
 
 		GLO_harbor_watch_command = {
-			picture = GLO_liz
+			picture = VAULT_GLO_fort
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -131,7 +131,7 @@ ideas = {
 		}
 
 		BIT_brood_reserve_rosters = {
-			picture = BIT_big_biter
+			picture = VAULT_BIT_hatchery
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -141,7 +141,7 @@ ideas = {
 		}
 
 		BIT_bucket_commissaries = {
-			picture = BIT_kfc_biter
+			picture = VAULT_BIT_bucket
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -151,7 +151,7 @@ ideas = {
 		}
 
 		BIT_elected_water_boards = {
-			picture = BIT_spitter
+			picture = VAULT_BIT_marsh
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -161,7 +161,7 @@ ideas = {
 		}
 
 		GOG_ward_commissions = {
-			picture = generic_political_advisor_europe_5
+			picture = VAULT_GOG_ballot
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -171,7 +171,7 @@ ideas = {
 		}
 
 		GOG_legate_camps = {
-			picture = generic_infantry_bonus
+			picture = VAULT_GOG_legion
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -181,7 +181,7 @@ ideas = {
 		}
 
 		GOG_guild_tool_register = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_GOG_charter
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -191,7 +191,7 @@ ideas = {
 		}
 
 		SPO_directorate_muster = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SPO_ballot
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -201,7 +201,7 @@ ideas = {
 		}
 
 		SPO_lake_ferry_boards = {
-			picture = generic_political_advisor_europe_5
+			picture = VAULT_SPO_icebreaker
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -211,7 +211,7 @@ ideas = {
 		}
 
 		SPO_timber_tools_pool = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SPO_timber
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -221,7 +221,7 @@ ideas = {
 		}
 
 		SPE_municipal_automation = {
-			picture = SPE_eintevan_torio
+			picture = VAULT_SPE_conveyor
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -231,7 +231,7 @@ ideas = {
 		}
 
 		SPE_parts_bin = {
-			picture = SPE_musta_hardgas
+			picture = VAULT_SPE_conveyor
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -241,7 +241,7 @@ ideas = {
 		}
 
 		SPE_shift_mobilization = {
-			picture = SPE_krzyk_brzeszczykiewicz
+			picture = VAULT_SPE_conveyor
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {

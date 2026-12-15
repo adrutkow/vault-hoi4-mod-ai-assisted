@@ -1,6 +1,6 @@
 GLO_trade_reserves_category = {
 	GLO_book_quayside_coal = {
-		icon = generic_industry
+		icon = VAULT_GLO_crane
 		cost = 0
 		available = {
 			GLO_home_port_open = yes
@@ -25,7 +25,7 @@ GLO_trade_reserves_category = {
 	}
 
 	GLO_book_silk_road_metals = {
-		icon = generic_industry
+		icon = VAULT_GLO_compass
 		cost = 0
 		visible = { has_completed_focus = GLO_silk_road_trading }
 		available = {
@@ -48,7 +48,7 @@ GLO_trade_reserves_category = {
 	}
 
 	GLO_book_the_spice_route = {
-		icon = generic_industry
+		icon = VAULT_GLO_compass
 		cost = 0
 		visible = { has_completed_focus = GLO_the_deep_harbor_market }
 		available = {
@@ -71,7 +71,7 @@ GLO_trade_reserves_category = {
 	}
 
 	GLO_order_oil_casks = {
-		icon = generic_industry
+		icon = VAULT_GLO_gulf_oil
 		cost = 0
 		visible = { has_completed_focus = GLO_bunker_oil_tanks }
 		available = {
@@ -92,7 +92,7 @@ GLO_trade_reserves_category = {
 	}
 
 	GLO_auction_amber_cargo = {
-		icon = generic_industry
+		icon = VAULT_GLO_amber
 		cost = 0
 		days_re_enable = 120
 		visible = { has_completed_focus = GLO_the_amber_exchange }
@@ -114,7 +114,7 @@ GLO_trade_reserves_category = {
 	}
 
 	GLO_open_merchant_relief = {
-		icon = generic_industry
+		icon = VAULT_GLO_ledger
 		cost = 0
 		days_re_enable = 180
 		visible = { has_completed_focus = GLO_amber_bank }
@@ -136,7 +136,7 @@ GLO_trade_reserves_category = {
 	}
 
 	GLO_buy_rifles_for_the_guards = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_GLO_fort
 		cost = 0
 		days_re_enable = 150
 		visible = { has_completed_focus = GLO_volunteer_watch }
@@ -160,7 +160,7 @@ GLO_trade_reserves_category = {
 	}
 
 	GLO_refit_the_escort_berths = {
-		icon = generic_industry
+		icon = VAULT_GLO_convoy
 		cost = 0
 		days_re_enable = 180
 		visible = { has_completed_focus = GLO_keep_the_tugboats_ready }
@@ -183,7 +183,7 @@ GLO_trade_reserves_category = {
 	}
 
 	GLO_open_the_orchard_stores = {
-		icon = generic_industry
+		icon = VAULT_GLO_freight
 		cost = 0
 		days_re_enable = 180
 		visible = { has_completed_focus = GLO_applejacks_winter_stores }
@@ -206,7 +206,7 @@ GLO_trade_reserves_category = {
 	}
 
 	GLO_chart_the_storm_window = {
-		icon = generic_industry
+		icon = VAULT_GLO_wireless
 		cost = 0
 		days_re_enable = 150
 		visible = { has_completed_focus = GLO_storm_maps_in_the_window }
@@ -231,7 +231,7 @@ GLO_trade_reserves_category = {
 
 GLO_baltic_charter_category = {
 	GLO_renew_baltic_accession = {
-		icon = generic_political_discourse
+		icon = VAULT_GLO_pact
 		targets = { LAT EST LIT }
 		cost = 25
 		target_trigger = { FROM = { has_country_flag = GLO_baltic_offer_seen } }
@@ -251,7 +251,7 @@ GLO_baltic_charter_category = {
 	}
 
 	GLO_press_a_baltic_claim = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_GLO_fort
 		targets = { LAT EST LIT }
 		cost = 40
 		days_re_enable = 180
@@ -286,7 +286,7 @@ GLO_baltic_charter_category = {
 
 GLO_daugava_pact_category = {
 	GLO_ask_to_sign_the_daugava_pledge = {
-		icon = generic_political_discourse
+		icon = VAULT_GLO_pact
 		targets = { SPE SAL SLA DUB BIT SPO GOG }
 		cost = 15
 		target_trigger = {
@@ -314,7 +314,7 @@ GLO_daugava_pact_category = {
 	}
 
 	GLO_invite_a_league_member = {
-		icon = generic_political_discourse
+		icon = VAULT_GLO_pact
 		targets = { SPE SAL SLA DUB BIT SPO GOG }
 		cost = 25
 		visible = { has_country_flag = GLO_daugava_league_founded }
@@ -337,7 +337,7 @@ GLO_daugava_pact_category = {
 	}
 
 	GLO_launch_the_french_campaign = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_GLO_fort
 		cost = 50
 		visible = { has_completed_focus = GLO_plan_the_french_front }
 		available = {
@@ -374,7 +374,7 @@ GLO_daugava_pact_category = {
 	}
 
 	GLO_join_a_vault_french_front = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_GLO_pact
 		targets = { SPE SAL SLA DUB BIT SPO GOG }
 		cost = 25
 		visible = { has_completed_focus = GLO_plan_the_french_front }
@@ -413,7 +413,7 @@ GLO_daugava_pact_category = {
 	}
 
 	GLO_call_a_partner_to_the_french_front = {
-		icon = generic_political_discourse
+		icon = VAULT_GLO_pact
 		targets = { SPE SAL SLA DUB BIT SPO GOG }
 		cost = 15
 		visible = { has_war_with = FRA }
@@ -436,7 +436,7 @@ GLO_daugava_pact_category = {
 	}
 
 	GLO_finance_a_vault_french_front = {
-		icon = generic_industry
+		icon = VAULT_GLO_vault
 		targets = { SPE SAL SLA DUB BIT SPO GOG }
 		cost = 0
 		visible = { has_completed_focus = GLO_war_cargo_to_the_west }

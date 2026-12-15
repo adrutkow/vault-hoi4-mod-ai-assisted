@@ -1,6 +1,6 @@
 GLO_SAL_film_freight_category = {
 	GLO_SAL_offer_film_freight = {
-		icon = generic_industry
+		icon = VAULT_VAULT_film_freight
 		cost = 10
 		available = {
 			custom_trigger_tooltip = {

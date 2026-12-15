@@ -1,5 +1,5 @@
 BIT_SLA_shoreline_category = {
-	icon = GFX_decision_category_generic_industry
+	icon = VAULT_VAULT_shoreline
 	allowed = { OR = { original_tag = BIT original_tag = SLA } }
 	visible = {
 		country_exists = BIT

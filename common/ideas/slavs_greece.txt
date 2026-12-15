@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		SLA_repair_catalogue = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -11,7 +11,7 @@ ideas = {
 		}
 
 		ouzo = {
-			picture = generic_industry
+			picture = VAULT_SLA_bottling
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -21,7 +21,7 @@ ideas = {
 		}
 
 		vault_reperations_sla = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_canteen
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -30,7 +30,7 @@ ideas = {
 		}
 
 		time_of_great_catastrophe = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -40,7 +40,7 @@ ideas = {
 		}
 
 		time_of_great_catastrophe_2 = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -50,7 +50,7 @@ ideas = {
 		}
 
 		time_of_great_catastrophe_3 = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -59,7 +59,7 @@ ideas = {
 		}
 
 		victorious_spirit_1 = {
-			picture = generic_political_support
+			picture = VAULT_SLA_ballot
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -69,7 +69,7 @@ ideas = {
 		}
 
 		SLA_the_federal_mandate = {
-			picture = generic_political_support
+			picture = VAULT_SLA_ballot
 			allowed = { original_tag = SLA }
 			cancel = {
 				OR = {
@@ -86,7 +86,7 @@ ideas = {
 		}
 
 		dragon_ball = {
-			picture = generic_political_support
+			picture = VAULT_SLA_ballot
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -95,7 +95,7 @@ ideas = {
 		}
 
 		blown_up_schools = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_schoolbook
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -104,7 +104,7 @@ ideas = {
 		}
 
 		lack_of_schools = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_schoolbook
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -113,7 +113,7 @@ ideas = {
 		}
 
 		underpaid_schools = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_schoolbook
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -122,7 +122,7 @@ ideas = {
 		}
 
 		greek_history_schools = {
-			picture = idea_research
+			picture = VAULT_SLA_schoolbook
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -131,7 +131,7 @@ ideas = {
 		}
 
 		destroyed_military = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_infantry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -141,7 +141,7 @@ ideas = {
 		}
 
 		first_vault_war_1 = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -151,7 +151,7 @@ ideas = {
 		}
 
 		first_vault_war_2 = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -161,7 +161,7 @@ ideas = {
 		}
 
 		first_vault_war_3 = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -170,7 +170,7 @@ ideas = {
 		}
 
 		orthodox_education = {
-			picture = generic_political_support
+			picture = VAULT_SLA_schoolbook
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -180,7 +180,7 @@ ideas = {
 		}
 
 		atheist_education = {
-			picture = idea_research
+			picture = VAULT_SLA_schoolbook
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -189,7 +189,7 @@ ideas = {
 		}
 
 		mafia_problems = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -198,7 +198,7 @@ ideas = {
 		}
 
 		mafia_problems_2 = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -207,7 +207,7 @@ ideas = {
 		}
 
 		mafia_problems_3 = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -216,7 +216,7 @@ ideas = {
 		}
 
 		corruption_1 = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -226,7 +226,7 @@ ideas = {
 		}
 
 		new_colossus_of_rhodes = {
-			picture = generic_industry
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -236,7 +236,7 @@ ideas = {
 		}
 
 		SLA_reliable_freight = {
-			picture = generic_industry
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -245,7 +245,7 @@ ideas = {
 		}
 
 		SLA_reopened_works = {
-			picture = generic_industry
+			picture = VAULT_SLA_foundry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -254,7 +254,7 @@ ideas = {
 		}
 
 		SLA_automated_bottlers = {
-			picture = generic_industry
+			picture = VAULT_SLA_bottling
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -263,7 +263,7 @@ ideas = {
 		}
 
 		SLA_animation_studio = {
-			picture = generic_political_support
+			picture = VAULT_SLA_animation
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -272,7 +272,7 @@ ideas = {
 		}
 
 		SLA_cartoon_coproduction = {
-			picture = generic_political_support
+			picture = VAULT_SLA_foundry
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.03
@@ -281,7 +281,7 @@ ideas = {
 		}
 
 		SLA_mountain_guard = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SLA_infantry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -293,7 +293,7 @@ ideas = {
 		}
 
 		SLA_mule_supply = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SLA_infantry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -302,7 +302,7 @@ ideas = {
 		}
 
 		SLA_aegean_escorts = {
-			picture = generic_naval_manufacturer_1
+			picture = VAULT_SLA_merchant_ship
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -312,7 +312,7 @@ ideas = {
 		}
 
 		SLA_staff_college_spirit = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SLA_infantry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -323,7 +323,7 @@ ideas = {
 		}
 
 		SLA_emergency_mandate = {
-			picture = generic_political_support
+			picture = VAULT_SLA_ballot
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -333,7 +333,7 @@ ideas = {
 		}
 
 		SLA_crown_council = {
-			picture = generic_political_support
+			picture = VAULT_SLA_crown
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -343,7 +343,7 @@ ideas = {
 		}
 
 		SLA_parliamentary_budget = {
-			picture = generic_political_support
+			picture = VAULT_SLA_ballot
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -353,7 +353,7 @@ ideas = {
 		}
 
 		SLA_cooperative_charter = {
-			picture = generic_political_support
+			picture = VAULT_SLA_pact
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -363,7 +363,7 @@ ideas = {
 		}
 
 		SLA_municipal_charters = {
-			picture = generic_industry
+			picture = VAULT_SLA_pact
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -372,7 +372,7 @@ ideas = {
 		}
 
 		SLA_rice_ration_book = {
-			picture = generic_industry
+			picture = VAULT_SLA_rice
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -382,7 +382,7 @@ ideas = {
 		}
 
 		SLA_riga_freight_spirit = {
-			picture = generic_industry
+			picture = VAULT_SLA_foundry
 			removal_cost = -1
 			modifier = {
 				production_lack_of_resource_penalty_factor = -0.055
@@ -391,7 +391,7 @@ ideas = {
 		}
 
 		SLA_winter_barrels = {
-			picture = generic_industry
+			picture = VAULT_SLA_bottling
 			removal_cost = -1
 			modifier = {
 				winter_attrition_factor = -0.07
@@ -400,7 +400,7 @@ ideas = {
 		}
 
 		SLA_armed_neutrality = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SLA_infantry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -410,7 +410,7 @@ ideas = {
 		}
 
 		SLA_joint_staff = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SLA_infantry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -421,7 +421,7 @@ ideas = {
 		}
 
 		SLA_byzantine_chanceries = {
-			picture = generic_political_support
+			picture = VAULT_SLA_ballot
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -431,7 +431,7 @@ ideas = {
 		}
 
 		SLA_alexanders_staff = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SLA_infantry
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
@@ -442,7 +442,7 @@ ideas = {
 		}
 
 		SLA_guard_cargo = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SLA_infantry
 			removal_cost = -1
 			modifier = {
 				army_morale_factor = 0.05
@@ -451,7 +451,7 @@ ideas = {
 		}
 
 		SLA_public_lean_canteens = {
-			picture = generic_agrarian_society
+			picture = VAULT_SLA_canteen
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.025
@@ -460,7 +460,7 @@ ideas = {
 		}
 
 		SLA_saturday_matinees = {
-			picture = generic_political_reform
+			picture = VAULT_SLA_animation
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.04
@@ -469,7 +469,7 @@ ideas = {
 		}
 
 		SLA_lantern_convoys = {
-			picture = generic_naval_manufacturer_1
+			picture = VAULT_SLA_lighthouse
 			removal_cost = -1
 			modifier = {
 				convoy_escort_efficiency = 0.05

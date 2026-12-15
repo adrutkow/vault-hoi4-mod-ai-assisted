@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		DUB_winter_canteens = {
-			picture = generic_agrarian_society
+			picture = VAULT_DUB_cereal
 			removal_cost = -1
 			modifier = {
 				winter_attrition_factor = -0.08
@@ -9,7 +9,7 @@ ideas = {
 		}
 
 		DUB_meowl_pop_trade = {
-			picture = generic_agrarian_society
+			picture = VAULT_DUB_cereal
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.03
@@ -17,7 +17,7 @@ ideas = {
 		}
 
 		DUB_wish_super_meowl_pops = {
-			picture = generic_agrarian_society
+			picture = VAULT_DUB_cereal
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.15
@@ -25,7 +25,7 @@ ideas = {
 		}
 
 		DUB_meowl_medical_1 = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_veterinary
 			removal_cost = -1
 			modifier = {
 				army_morale_factor = 0.03
@@ -33,7 +33,7 @@ ideas = {
 		}
 
 		DUB_meowl_medical_2 = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_veterinary
 			removal_cost = -1
 			modifier = {
 				army_morale_factor = 0.05
@@ -42,7 +42,7 @@ ideas = {
 		}
 
 		DUB_meowl_medical_3 = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_veterinary
 			removal_cost = -1
 			modifier = {
 				army_morale_factor = 0.07
@@ -51,7 +51,7 @@ ideas = {
 		}
 
 		DUB_registered_homiki = {
-			picture = generic_manpower_bonus
+			picture = VAULT_DUB_stacked_homiki
 			removal_cost = -1
 			modifier = {
 				conscription = 0.008
@@ -59,7 +59,7 @@ ideas = {
 		}
 
 		DUB_boxside_reserves = {
-			picture = generic_manpower_bonus
+			picture = VAULT_DUB_paw_shield
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -69,7 +69,7 @@ ideas = {
 		}
 
 		DUB_hamster_grid = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_workshop
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_factory = 0.04
@@ -77,7 +77,7 @@ ideas = {
 		}
 
 		DUB_electric_wheels = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_workshop
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_factory = 0.07
@@ -86,7 +86,7 @@ ideas = {
 		}
 
 		DUB_night_inventory = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_workshop
 			removal_cost = -1
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.06
@@ -94,7 +94,7 @@ ideas = {
 		}
 
 		DUB_depot_exchange = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_workshop
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.04
@@ -102,7 +102,7 @@ ideas = {
 		}
 
 		DUB_northern_freight = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_workshop
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.04
@@ -110,7 +110,7 @@ ideas = {
 		}
 
 		DUB_stacked_reserves = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_paw_shield
 			removal_cost = -1
 			modifier = {
 				land_reinforce_rate = 0.02
@@ -118,7 +118,7 @@ ideas = {
 		}
 
 		DUB_depot_concerts = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_turntable
 			removal_cost = -1
 			modifier = {
 				army_morale_factor = 0.04
@@ -126,7 +126,7 @@ ideas = {
 		}
 
 		DUB_snow_paws_idea = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_snow
 			removal_cost = -1
 			modifier = {
 				winter_attrition_factor = -0.08
@@ -135,7 +135,7 @@ ideas = {
 		}
 
 		DUB_home_guard_defenses = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_paw_shield
 			removal_cost = -1
 			modifier = {
 				army_core_defence_factor = 0.05
@@ -143,7 +143,7 @@ ideas = {
 		}
 
 		DUB_guard_maneuvers = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_paw_shield
 			removal_cost = -1
 			modifier = {
 				army_org_factor = 0.04
@@ -152,7 +152,7 @@ ideas = {
 		}
 
 		DUB_workshop_council = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_workshop
 			removal_cost = -1
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.06
@@ -161,7 +161,7 @@ ideas = {
 		}
 
 		DUB_marching_basslines = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_turntable
 			removal_cost = -1
 			modifier = {
 				mobilization_speed = 0.08
@@ -170,7 +170,7 @@ ideas = {
 		}
 
 		DUB_royal_petitions = {
-			picture = generic_political_reform
+			picture = VAULT_DUB_cat_crown
 			removal_cost = -1
 			modifier = {
 				political_power_factor = 0.08
@@ -178,7 +178,7 @@ ideas = {
 		}
 
 		DUB_live_obelisk = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_obelisk
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_factory = 0.08
@@ -187,7 +187,7 @@ ideas = {
 		}
 
 		DUB_sealed_obelisk = {
-			picture = generic_political_reform
+			picture = VAULT_DUB_obelisk
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.04
@@ -195,7 +195,7 @@ ideas = {
 		}
 
 		DUB_wish_endless_works = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_workshop
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_factory = 0.50
@@ -213,7 +213,7 @@ ideas = {
 		}
 
 		DUB_wish_nine_lives = {
-			picture = generic_manpower_bonus
+			picture = VAULT_DUB_veterinary
 			removal_cost = -1
 			modifier = {
 				conscription = 0.05
@@ -225,7 +225,7 @@ ideas = {
 		}
 
 		DUB_wish_impossible_signal = {
-			picture = generic_political_reform
+			picture = VAULT_DUB_radio
 			removal_cost = -1
 			modifier = {
 				research_speed_factor = 0.40
@@ -235,7 +235,7 @@ ideas = {
 		}
 
 		DUB_lean_barrels = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SLA_bottling
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.04
@@ -244,7 +244,7 @@ ideas = {
 		}
 
 		DUB_meowl_shipments = {
-			picture = generic_agrarian_society
+			picture = VAULT_DUB_cat_fleet
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.03
@@ -252,7 +252,7 @@ ideas = {
 		}
 
 		DUB_snow_exchange = {
-			picture = generic_agrarian_society
+			picture = VAULT_DUB_snow
 			removal_cost = -1
 			modifier = {
 				winter_attrition_factor = -0.08
@@ -260,7 +260,7 @@ ideas = {
 		}
 
 		DUB_riga_rotation = {
-			picture = generic_naval_manufacturer_1
+			picture = VAULT_DUB_cat_fleet
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_dockyard = 0.06
@@ -268,7 +268,7 @@ ideas = {
 		}
 
 		DUB_scrapyard_rations = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_cereal
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.04
@@ -276,7 +276,7 @@ ideas = {
 		}
 
 		DUB_vault_fair_trade = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_paw_pact
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.03
@@ -284,7 +284,7 @@ ideas = {
 		}
 
 		DUB_midnight_broadcasts = {
-			picture = DUB_freaky_rite
+			picture = VAULT_DUB_radio
 			removal_cost = -1
 			modifier = {
 				army_morale_factor = 0.065
@@ -294,7 +294,7 @@ ideas = {
 		}
 
 		DUB_protected_quiet_hours = {
-			picture = DUB_freaky_rite
+			picture = VAULT_DUB_turntable
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.04
@@ -303,7 +303,7 @@ ideas = {
 		}
 
 		DUB_clinic_network = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_veterinary
 			removal_cost = -1
 			modifier = {
 				experience_loss_factor = -0.08
@@ -311,7 +311,7 @@ ideas = {
 		}
 
 		DUB_joint_pilotage = {
-			picture = generic_naval_manufacturer_1
+			picture = VAULT_DUB_cat_fleet
 			removal_cost = -1
 			modifier = {
 				convoy_escort_efficiency = 0.09

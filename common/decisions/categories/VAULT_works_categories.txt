@@ -1,5 +1,5 @@
 VAULT_works_category = {
-	icon = generic_industry
+	icon = VAULT_VAULT_construction
 	visible_when_empty = yes
 	allowed = { VAULT_relief_member = yes }
 	visible = { VAULT_relief_member = yes }

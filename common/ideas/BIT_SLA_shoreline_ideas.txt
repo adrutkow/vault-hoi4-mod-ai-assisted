@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		BIT_marsh_tenders = {
-			picture = BIT_behemoth_biter
+			picture = VAULT_VAULT_shoreline
 			removal_cost = -1
 			modifier = {
 				industry_repair_factor = 0.12
@@ -10,7 +10,7 @@ ideas = {
 		}
 
 		SLA_sediment_traps = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_VAULT_shoreline
 			removal_cost = -1
 			modifier = {
 				industry_repair_factor = 0.07
@@ -19,7 +19,7 @@ ideas = {
 		}
 
 		BIT_SLA_survey_teams = {
-			picture = BIT_biter
+			picture = VAULT_VAULT_shoreline
 			removal_cost = -1
 			modifier = {
 				research_speed_factor = 0.025
@@ -28,7 +28,7 @@ ideas = {
 		}
 
 		BIT_SLA_screened_provisions = {
-			picture = generic_agrarian_society
+			picture = VAULT_VAULT_shoreline
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.035

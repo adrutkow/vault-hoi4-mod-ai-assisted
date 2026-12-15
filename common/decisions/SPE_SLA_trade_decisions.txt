@@ -1,6 +1,6 @@
 SPE_SLA_bilateral_decisions = {
 	SPE_SLA_offer_rice_sharing = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_rice_barrels
 		cost = 0
 		visible = { SPE_SLA_rice_dispute_open = yes }
 		available = { SPE_SLA_rice_negotiations_open = yes }
@@ -18,7 +18,7 @@ SPE_SLA_bilateral_decisions = {
 	}
 
 	SPE_SLA_buy_out_rice_claim = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_rice_barrels
 		cost = 0
 		visible = { SPE_SLA_rice_dispute_open = yes }
 		available = {
@@ -42,7 +42,7 @@ SPE_SLA_bilateral_decisions = {
 	}
 
 	SPE_SLA_escalate_rice_dispute = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_rice_barrels
 		cost = 35
 		days_re_enable = 180
 		visible = { SPE_SLA_rice_dispute_open = yes }
@@ -95,7 +95,7 @@ SPE_SLA_bilateral_decisions = {
 	}
 
 	SPE_SLA_propose_lean_machinery = {
-		icon = generic_industry
+		icon = VAULT_SLA_pump
 		cost = 0
 		visible = { NOT = { has_global_flag = SPE_SLA_lean_deal_signed } }
 		available = {

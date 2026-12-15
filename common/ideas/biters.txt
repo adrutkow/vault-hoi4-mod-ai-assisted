@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		BIT_scattered_broods = {
-			picture = BIT_biter
+			picture = VAULT_BIT_hatchery
 			removal_cost = -1
 			modifier = {
 				stability_factor = -0.06
@@ -10,7 +10,7 @@ ideas = {
 		}
 
 		BIT_signal_muster = {
-			picture = BIT_biter
+			picture = VAULT_BIT_nest_signals
 			removal_cost = -1
 			modifier = {
 				army_org_factor = 0.025
@@ -18,7 +18,7 @@ ideas = {
 		}
 
 		BIT_well_water = {
-			picture = BIT_behemoth_biter
+			picture = VAULT_BIT_marsh
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.03
@@ -26,7 +26,7 @@ ideas = {
 		}
 
 		BIT_forge_teams = {
-			picture = BIT_spitter
+			picture = VAULT_BIT_salvage
 			removal_cost = -1
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.06
@@ -34,7 +34,7 @@ ideas = {
 		}
 
 		BIT_covered_lanes = {
-			picture = BIT_behemoth_spitter
+			picture = VAULT_BIT_tunnels
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.045
@@ -42,7 +42,7 @@ ideas = {
 		}
 
 		BIT_hatchery_clinics = {
-			picture = BIT_behemoth_biter
+			picture = VAULT_BIT_hatchery
 			removal_cost = -1
 			modifier = {
 				conscription_factor = 0.08
@@ -50,7 +50,7 @@ ideas = {
 		}
 
 		BIT_hatchery_shift_rolls = {
-			picture = BIT_behemoth_biter
+			picture = VAULT_BIT_hatchery
 			removal_cost = -1
 			modifier = {
 				conscription = 0.003
@@ -58,7 +58,7 @@ ideas = {
 		}
 
 		BIT_swarm_drills = {
-			picture = BIT_biter
+			picture = VAULT_BIT_carapace
 			removal_cost = -1
 			modifier = {
 				planning_speed = 0.08
@@ -67,7 +67,7 @@ ideas = {
 		}
 
 		BIT_medium_carapaces = {
-			picture = BIT_big_biter
+			picture = VAULT_BIT_carapace
 			removal_cost = -1
 			modifier = {
 				army_morale_factor = 0.035
@@ -75,7 +75,7 @@ ideas = {
 		}
 
 		BIT_layered_carapaces = {
-			picture = BIT_behemoth_biter
+			picture = VAULT_BIT_carapace
 			removal_cost = -1
 			modifier = {
 				army_defence_factor = 0.06
@@ -84,7 +84,7 @@ ideas = {
 		}
 
 		BIT_acid_broods = {
-			picture = BIT_big_spitter
+			picture = VAULT_BIT_acid
 			removal_cost = -1
 			modifier = {
 				army_artillery_attack_factor = 0.08
@@ -93,7 +93,7 @@ ideas = {
 		}
 
 		BIT_behemoth_doctrine = {
-			picture = BIT_behemoth_biter
+			picture = VAULT_BIT_behemoth
 			removal_cost = -1
 			modifier = {
 				army_org_factor = 0.04
@@ -102,7 +102,7 @@ ideas = {
 		}
 
 		BIT_rapid_molt = {
-			picture = BIT_big_biter
+			picture = VAULT_BIT_compound_eyes
 			removal_cost = -1
 			modifier = {
 				army_speed_factor = 0.07
@@ -111,7 +111,7 @@ ideas = {
 		}
 
 		BIT_vanguard_orders = {
-			picture = BIT_big_biter
+			picture = VAULT_BIT_behemoth
 			removal_cost = -1
 			modifier = {
 				army_attack_factor = 0.035
@@ -120,7 +120,7 @@ ideas = {
 		}
 
 		BIT_synod_rites = {
-			picture = BIT_behemoth_biter
+			picture = VAULT_BIT_burrow_law
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.045
@@ -129,7 +129,7 @@ ideas = {
 		}
 
 		BIT_bucket_muster = {
-			picture = BIT_kfc_biter
+			picture = VAULT_BIT_bucket
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.035
@@ -147,7 +147,7 @@ ideas = {
 		}
 
 		BIT_bucket_supply_compact = {
-			picture = BIT_kfc_biter
+			picture = VAULT_BIT_bucket
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.04
@@ -156,7 +156,7 @@ ideas = {
 		}
 
 		BIT_opening_swarm = {
-			picture = BIT_big_biter
+			picture = VAULT_BIT_drums
 			removal_cost = -1
 			modifier = {
 				army_morale_factor = 0.07
@@ -165,7 +165,7 @@ ideas = {
 		}
 
 		BIT_turret_breach = {
-			picture = BIT_big_spitter
+			picture = VAULT_BIT_barricade
 			removal_cost = -1
 			modifier = {
 				breakthrough_factor = 0.08
@@ -174,7 +174,7 @@ ideas = {
 		}
 
 		BIT_forward_clinics = {
-			picture = BIT_behemoth_spitter
+			picture = VAULT_BIT_olive_claw
 			removal_cost = -1
 			modifier = {
 				experience_loss_factor = -0.08
@@ -183,7 +183,7 @@ ideas = {
 		}
 
 		BIT_coastal_hatcheries = {
-			picture = BIT_behemoth_biter
+			picture = VAULT_BIT_hatchery
 			removal_cost = -1
 			modifier = {
 				conscription_factor = 0.08
@@ -192,7 +192,7 @@ ideas = {
 		}
 
 		BIT_coastal_repair_works = {
-			picture = BIT_spitter
+			picture = VAULT_BIT_salvage
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_factory = 0.04
@@ -201,7 +201,7 @@ ideas = {
 		}
 
 		BIT_meowl_first_aid = {
-			picture = BIT_behemoth_spitter
+			picture = VAULT_BIT_olive_claw
 			removal_cost = -1
 			modifier = {
 				experience_loss_factor = -0.08
@@ -210,7 +210,7 @@ ideas = {
 		}
 
 		BIT_lake_filter_baskets = {
-			picture = BIT_behemoth_biter
+			picture = VAULT_BIT_marsh
 			removal_cost = -1
 			modifier = {
 				research_speed_factor = 0.03
@@ -219,7 +219,7 @@ ideas = {
 		}
 
 		BIT_riga_shipping_spirit = {
-			picture = BIT_gay_spitter
+			picture = VAULT_BIT_olive_claw
 			removal_cost = -1
 			modifier = {
 				naval_supply_consumption_factor = -0.045
@@ -228,7 +228,7 @@ ideas = {
 		}
 
 		BIT_winter_stores = {
-			picture = BIT_behemoth_spitter
+			picture = VAULT_SPO_rations
 			removal_cost = -1
 			modifier = {
 				winter_attrition_factor = -0.08
@@ -237,7 +237,7 @@ ideas = {
 		}
 
 		BIT_antonian_timber_works = {
-			picture = BIT_spitter
+			picture = VAULT_SPO_timber
 			removal_cost = -1
 			modifier = {
 				production_speed_buildings_factor = 0.06
@@ -245,7 +245,7 @@ ideas = {
 		}
 
 		BIT_tide_market = {
-			picture = BIT_gay_spitter
+			picture = VAULT_BIT_olive_claw
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.04
@@ -254,7 +254,7 @@ ideas = {
 		}
 
 		BIT_nest_watch_rotation = {
-			picture = BIT_behemoth_biter
+			picture = VAULT_BIT_barricade
 			removal_cost = -1
 			modifier = {
 				army_core_defence_factor = 0.08
@@ -263,7 +263,7 @@ ideas = {
 		}
 
 		BIT_overlapping_shells = {
-			picture = BIT_behemoth_biter
+			picture = VAULT_BIT_carapace
 			removal_cost = -1
 			modifier = {
 				max_dig_in = 1
@@ -272,7 +272,7 @@ ideas = {
 		}
 
 		BIT_spitter_observer_codes = {
-			picture = BIT_big_spitter
+			picture = VAULT_BIT_nest_signals
 			removal_cost = -1
 			modifier = {
 				planning_speed = 0.08

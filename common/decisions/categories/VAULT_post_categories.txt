@@ -1,5 +1,5 @@
 VAULT_post_category = {
-	icon = generic_political_discourse
+	icon = VAULT_VAULT_post
 	allowed = { OR = { original_tag = SAL original_tag = GOG } }
 	visible = {
 		OR = {

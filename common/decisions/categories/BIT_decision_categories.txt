@@ -1,16 +1,19 @@
 BIT_evolution_category = {
+	icon = VAULT_BIT_hatchery
 	visible_when_empty = yes
 	allowed = { original_tag = BIT }
 	visible = { tag = BIT }
 }
 
 BIT_cloud_category = {
+	icon = VAULT_BIT_pollution
 	visible_when_empty = yes
 	allowed = { original_tag = BIT }
 	visible = { tag = BIT country_exists = SPE }
 }
 
 BIT_bucket_category = {
+	icon = VAULT_BIT_bucket
 	allowed = {
 		OR = { original_tag = BIT original_tag = SAL }
 	}

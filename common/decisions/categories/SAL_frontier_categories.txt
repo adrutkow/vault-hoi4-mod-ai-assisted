@@ -1,5 +1,5 @@
 SAL_frontier_category = {
-	icon = GFX_decision_category_generic_industry
+	icon = VAULT_SAL_frontier
 	allowed = { original_tag = SAL }
 	visible = {
 		tag = SAL

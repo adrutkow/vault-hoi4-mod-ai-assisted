@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		VAULT_civilian_relief = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_VAULT_relief
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.035
@@ -10,7 +10,7 @@ ideas = {
 		}
 
 		VAULT_field_relief = {
-			picture = generic_infantry_bonus
+			picture = VAULT_VAULT_relief
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.075
@@ -19,7 +19,7 @@ ideas = {
 		}
 
 		VAULT_relief_provider = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_VAULT_relief
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.035

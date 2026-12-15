@@ -1,10 +1,12 @@
 SAL_culture_category = {
+	icon = VAULT_SAL_theatre
 	visible_when_empty = yes
 	allowed = { original_tag = SAL }
 	visible = { tag = SAL }
 }
 
 SAL_bucket_front_category = {
+	icon = VAULT_SAL_bucket
 	allowed = { original_tag = SAL }
 	visible = {
 		tag = SAL

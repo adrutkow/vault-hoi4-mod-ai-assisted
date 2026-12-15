@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		VAULT_post_parcel_schedule = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_VAULT_post
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.04
@@ -10,7 +10,7 @@ ideas = {
 		}
 
 		SAL_lending_library_catalogue = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_scholarship
 			removal_cost = -1
 			modifier = {
 				research_speed_factor = 0.025
@@ -19,7 +19,7 @@ ideas = {
 		}
 
 		GOG_postmasters_school_staff = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_GOG_courier
 			removal_cost = -1
 			modifier = {
 				production_speed_infrastructure_factor = 0.06

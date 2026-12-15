@@ -1,5 +1,5 @@
 VAULT_joint_projects_category = {
-	icon = generic_industry
+	icon = VAULT_VAULT_pact
 	allowed = { VAULT_relief_member = yes }
 	visible = { VAULT_relief_member = yes }
 }

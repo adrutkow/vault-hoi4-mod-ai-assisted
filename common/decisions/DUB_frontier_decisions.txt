@@ -1,6 +1,6 @@
 DUB_northern_frontier_category = {
 	DUB_call_up_the_touring_guard = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_DUB_paw_shield
 		cost = 25
 		days_re_enable = 90
 		available = {
@@ -18,7 +18,7 @@ DUB_northern_frontier_category = {
 	}
 
 	DUB_propose_the_tver_charter = {
-		icon = generic_political_discourse
+		icon = VAULT_DUB_paw_pact
 		cost = 0
 		days_re_enable = 120
 		visible = {
@@ -36,7 +36,7 @@ DUB_northern_frontier_category = {
 	}
 
 	DUB_press_a_northern_claim = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_DUB_frontier
 		cost = 35
 		visible = { has_completed_focus = DUB_prepare_for_war }
 		available = {
@@ -82,7 +82,7 @@ DUB_northern_frontier_category = {
 	}
 
 	DUB_integrate_a_northern_district = {
-		icon = generic_political_discourse
+		icon = VAULT_DUB_frontier
 		cost = 25
 		visible = { has_completed_focus = DUB_prepare_for_war }
 		available = {

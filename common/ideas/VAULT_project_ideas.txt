@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		VAULT_reusable_bridge_kits = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_VAULT_engineering
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -11,7 +11,7 @@ ideas = {
 		}
 
 		VAULT_marked_winter_crossings = {
-			picture = generic_infantry_bonus
+			picture = VAULT_VAULT_frontier
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -21,7 +21,7 @@ ideas = {
 		}
 
 		VAULT_midnight_screenings = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_VAULT_film_freight
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -30,7 +30,7 @@ ideas = {
 		}
 
 		VAULT_bonded_barrel_shipping = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_VAULT_rice_barrels
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -40,7 +40,7 @@ ideas = {
 		}
 
 		SPE_sealed_racks = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SPE_conveyor
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -50,7 +50,7 @@ ideas = {
 		}
 
 		SPE_mobile_workshop_jigs = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SPE_conveyor
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -59,7 +59,7 @@ ideas = {
 		}
 
 		GLO_warranty_pool = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_vault
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -69,7 +69,7 @@ ideas = {
 		}
 
 		BIT_clean_scrap_castings = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_BIT_salvage
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -79,7 +79,7 @@ ideas = {
 		}
 
 		BIT_marked_scrap_paths = {
-			picture = BIT_big_spitter
+			picture = VAULT_BIT_salvage
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -89,7 +89,7 @@ ideas = {
 		}
 
 		DUB_foundry_baffles = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_turntable
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -99,7 +99,7 @@ ideas = {
 		}
 
 		DUB_flatbed_recovery_teams = {
-			picture = generic_infantry_bonus
+			picture = VAULT_DUB_cardboard
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -109,7 +109,7 @@ ideas = {
 		}
 
 		GOG_milepost_engineers = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_GOG_milestone
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -119,7 +119,7 @@ ideas = {
 		}
 
 		GOG_bridge_watch = {
-			picture = generic_infantry_bonus
+			picture = VAULT_GOG_bridge
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -129,7 +129,7 @@ ideas = {
 		}
 
 		SPO_thaw_route_depots = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SPO_winter_road
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -139,7 +139,7 @@ ideas = {
 		}
 
 		SPO_night_guides = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SPO_patrol
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -149,7 +149,7 @@ ideas = {
 		}
 
 		SLA_communal_tables = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SLA_foundry
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -159,7 +159,7 @@ ideas = {
 		}
 
 		SLA_roadside_mess_crews = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SLA_railway
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -169,7 +169,7 @@ ideas = {
 		}
 
 		SAL_company_songbooks = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SAL_workshop
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -179,7 +179,7 @@ ideas = {
 		}
 
 		SAL_stage_wagon_pool = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SAL_workshop
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -189,7 +189,7 @@ ideas = {
 		}
 
 		SPE_certified_parts_run = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SPE_conveyor
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -199,7 +199,7 @@ ideas = {
 		}
 
 		GLO_frame_contracts = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_GLO_ledger
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -209,7 +209,7 @@ ideas = {
 		}
 
 		BIT_sorted_salvage = {
-			picture = BIT_big_spitter
+			picture = VAULT_BIT_salvage
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -219,7 +219,7 @@ ideas = {
 		}
 
 		DUB_crate_receipts = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_DUB_workshop
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -229,7 +229,7 @@ ideas = {
 		}
 
 		VAULT_joint_route_escorts = {
-			picture = generic_infantry_bonus
+			picture = VAULT_VAULT_defense
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -239,7 +239,7 @@ ideas = {
 		}
 
 		VAULT_lantern_field_course = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SPO_lantern
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -249,7 +249,7 @@ ideas = {
 		}
 
 		VAULT_touring_kitchens = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_VAULT_relief
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -259,7 +259,7 @@ ideas = {
 		}
 
 		VAULT_field_stage_crews = {
-			picture = generic_infantry_bonus
+			picture = VAULT_VAULT_film_freight
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {

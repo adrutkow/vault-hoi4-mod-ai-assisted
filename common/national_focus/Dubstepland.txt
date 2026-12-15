@@ -19,7 +19,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_qol_improvements
-		icon = GFX_goal_generic_construction2
+		icon = GFX_focus_VAULT_DUB_workshop
 		x = 6
 		y = 0
 		cost = 4
@@ -46,7 +46,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_register_the_boxside_reserves
-		icon = GFX_focus_DUB_stacked_homiki
+		icon = GFX_focus_VAULT_DUB_paw_shield
 		x = 0
 		y = 2
 		cost = 4
@@ -142,7 +142,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_purr_census
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_focus_VAULT_DUB_stacked_homiki
 		x = 5
 		y = 4
 		cost = 5
@@ -183,7 +183,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_meatballcraft
-		icon = GFX_focus_DUB_play_me
+		icon = GFX_focus_VAULT_DUB_cereal
 		x = 3
 		y = 2
 		cost = 5
@@ -197,7 +197,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_wire_the_meowlcast
-		icon = GFX_focus_DUB_play_me
+		icon = GFX_focus_VAULT_DUB_radio
 		x = 3
 		y = 3
 		cost = 4
@@ -212,7 +212,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_soundproof_the_boxes
-		icon = GFX_focus_DUB_branling
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 3
 		y = 5
 		cost = 4
@@ -228,7 +228,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_nine_lives_clinics
-		icon = GFX_focus_DUB_meowl_kits_3
+		icon = GFX_focus_VAULT_DUB_veterinary
 		x = 10
 		y = 5
 		cost = 5
@@ -245,7 +245,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_crystal_sets_from_offcuts
-		icon = GFX_focus_DUB_play_me
+		icon = GFX_focus_VAULT_DUB_radio
 		x = 1
 		y = 4
 		cost = 4
@@ -262,7 +262,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_the_meowlcast_news_desk
-		icon = GFX_focus_DUB_branling
+		icon = GFX_focus_VAULT_DUB_radio
 		x = 1
 		y = 5
 		cost = 4
@@ -279,7 +279,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_chairs_at_the_transmitter
-		icon = GFX_focus_DUB_play_me
+		icon = GFX_focus_VAULT_DUB_radio
 		x = 5
 		y = 5
 		cost = 4
@@ -296,7 +296,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_torzhok_listener_clubs
-		icon = GFX_focus_DUB_branling
+		icon = GFX_focus_VAULT_DUB_radio
 		x = 5
 		y = 6
 		cost = 5
@@ -313,7 +313,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_hand_cranked_relay_sets
-		icon = GFX_focus_DUB_play_me
+		icon = GFX_focus_VAULT_DUB_radio
 		x = 7
 		y = 4
 		cost = 4
@@ -333,7 +333,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_industry_efforts
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_DUB_workshop
 		x = 20
 		y = 0
 		cost = 4
@@ -362,7 +362,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_cardboard_recovery
-		icon = GFX_goal_generic_construction2
+		icon = GFX_focus_VAULT_DUB_cardboard
 		x = 16
 		y = 1
 		cost = 4
@@ -379,7 +379,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_nenets_pumpjacks
-		icon = GFX_goal_generic_oil_refinery
+		icon = GFX_focus_VAULT_DUB_workshop
 		x = 25
 		y = 1
 		cost = 5
@@ -398,7 +398,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_speaker_workshops
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 23
 		y = 2
 		cost = 5
@@ -412,7 +412,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_five_nights_at_the_warehouse
-		icon = GFX_focus_DUB_fnaf
+		icon = GFX_focus_VAULT_DUB_cardboard
 		x = 21
 		y = 2
 		cost = 5
@@ -426,7 +426,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_torzhok_works_road
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_DUB_workshop
 		x = 16
 		y = 3
 		cost = 5
@@ -448,7 +448,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_catproof_the_port
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_focus_VAULT_DUB_cat_fleet
 		x = 25
 		y = 2
 		cost = 5
@@ -469,7 +469,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_military_stores
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_VAULT_DUB_paw_shield
 		x = 21
 		y = 3
 		cost = 5
@@ -501,7 +501,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_acoustics_academy
-		icon = GFX_goal_generic_scientific_exchange
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 18
 		y = 4
 		cost = 10
@@ -515,7 +515,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_northern_schedule
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_DUB_workshop
 		x = 21
 		y = 5
 		cost = 7
@@ -532,7 +532,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_prepare_for_war
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_focus_VAULT_DUB_cat_infantry
 		x = 35
 		y = 0
 		cost = 4
@@ -561,7 +561,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_letters_to_the_front
-		icon = GFX_goal_generic_defence
+		icon = GFX_focus_VAULT_DUB_cat_infantry
 		x = 30
 		y = 1
 		cost = 5
@@ -605,7 +605,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_snow_paws
-		icon = GFX_focus_DUB_tastier_snow
+		icon = GFX_focus_VAULT_DUB_snow
 		x = 32
 		y = 3
 		cost = 5
@@ -650,7 +650,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_letterbox_forts
-		icon = GFX_goal_generic_fortify_city
+		icon = GFX_focus_VAULT_DUB_paw_shield
 		x = 30
 		y = 3
 		cost = 5
@@ -671,7 +671,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_scrap_motor_pool
-		icon = GFX_goal_generic_army_motorized
+		icon = GFX_focus_VAULT_DUB_workshop
 		x = 37
 		y = 3
 		cost = 5
@@ -685,7 +685,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_convoy_watch
-		icon = GFX_goal_generic_navy_cruiser
+		icon = GFX_focus_VAULT_DUB_cat_fleet
 		x = 35
 		y = 4
 		cost = 5
@@ -700,7 +700,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_guard_exercises
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_DUB_paw_shield
 		x = 33
 		y = 5
 		cost = 7
@@ -715,7 +715,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_turntable_hydrophones
-		icon = GFX_goal_generic_radar
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 42
 		y = 5
 		cost = 5
@@ -738,7 +738,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_political_efforts
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_VAULT_DUB_headphones
 		x = 45
 		y = 0
 		cost = 5
@@ -764,7 +764,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_test_the_stereo
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 45
 		y = 1
 		cost = 5
@@ -778,7 +778,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_crown_meal
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_DUB_cereal
 		x = 41
 		y = 2
 		cost = 5
@@ -803,7 +803,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_stack_the_council
-		icon = GFX_focus_DUB_stacked_homiki
+		icon = GFX_focus_VAULT_DUB_headphones
 		x = 45
 		y = 2
 		cost = 5
@@ -820,7 +820,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_bass_directorate
-		icon = GFX_goal_generic_propaganda
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 49
 		y = 2
 		cost = 5
@@ -844,7 +844,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_cardboard_palace
-		icon = GFX_goal_generic_construction2
+		icon = GFX_focus_VAULT_DUB_cat_crown
 		x = 41
 		y = 3
 		cost = 5
@@ -861,7 +861,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_council_nap_breaks
-		icon = GFX_focus_DUB_hamster_wheels
+		icon = GFX_focus_VAULT_DUB_stacked_homiki
 		x = 45
 		y = 3
 		cost = 5
@@ -875,7 +875,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_mandatory_soundcheck
-		icon = GFX_goal_generic_major_war
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 49
 		y = 3
 		cost = 5
@@ -889,7 +889,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_royal_audience
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_VAULT_DUB_cat_crown
 		x = 41
 		y = 4
 		cost = 5
@@ -903,7 +903,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_a_box_for_every_homik
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_DUB_cardboard
 		x = 45
 		y = 4
 		cost = 5
@@ -920,7 +920,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_ten_thousand_decibels
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 49
 		y = 4
 		cost = 5
@@ -938,7 +938,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_obelisk
-		icon = GFX_focus_DUB_obelisk
+		icon = GFX_focus_VAULT_DUB_obelisk
 		x = 40
 		y = 5
 		cost = 7
@@ -956,7 +956,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_foreign_desk
-		icon = GFX_goal_generic_major_alliance
+		icon = GFX_focus_VAULT_DUB_paw_pact
 		x = 65
 		y = 0
 		cost = 5
@@ -987,7 +987,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_antonland_passage
-		icon = GFX_focus_generic_ally_antonland
+		icon = GFX_focus_VAULT_DUB_paw_pact
 		x = 59
 		y = 1
 		cost = 5
@@ -1006,7 +1006,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_spoodapolian_snow_truce
-		icon = GFX_focus_DUB_tastier_snow
+		icon = GFX_focus_VAULT_DUB_snow
 		x = 63
 		y = 1
 		cost = 5
@@ -1024,7 +1024,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_lean_barrel_regatta
-		icon = GFX_focus_DUB_meowl_pops
+		icon = GFX_focus_VAULT_DUB_cat_fleet
 		x = 66
 		y = 1
 		cost = 5
@@ -1044,7 +1044,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_riga_quays
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_focus_VAULT_DUB_cat_fleet
 		x = 69
 		y = 1
 		cost = 5
@@ -1063,7 +1063,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_homik_in_the_forum
-		icon = GFX_focus_generic_ally_leankingdom
+		icon = GFX_focus_VAULT_DUB_stacked_homiki
 		x = 72
 		y = 1
 		cost = 5
@@ -1081,7 +1081,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_scrap_for_the_biters
-		icon = GFX_focus_DUB_meowl_kits
+		icon = GFX_focus_VAULT_DUB_workshop
 		x = 74
 		y = 1
 		cost = 5
@@ -1099,7 +1099,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_electrify_the_wheels
-		icon = GFX_focus_DUB_hamster_wheels
+		icon = GFX_focus_VAULT_DUB_workshop
 		x = 55
 		y = 3
 		cost = 5
@@ -1117,7 +1117,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_torzhok_freight_schedule
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_DUB_workshop
 		x = 57
 		y = 2
 		cost = 5
@@ -1166,7 +1166,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_hold_the_junction
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_DUB_paw_shield
 		x = 51
 		y = 4
 		cost = 5
@@ -1187,7 +1187,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_exchange_snow_recipes
-		icon = GFX_focus_DUB_tastier_snow
+		icon = GFX_focus_VAULT_DUB_snow
 		x = 63
 		y = 3
 		cost = 5
@@ -1208,7 +1208,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_race_the_winter_convoys
-		icon = GFX_focus_DUB_tastier_snow
+		icon = GFX_focus_VAULT_DUB_cat_fleet
 		x = 66
 		y = 3
 		cost = 4
@@ -1226,7 +1226,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_riga_repair_rotation
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_focus_VAULT_DUB_cat_fleet
 		x = 69
 		y = 3
 		cost = 5
@@ -1246,7 +1246,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_forum_in_a_box
-		icon = GFX_focus_generic_ally_leankingdom
+		icon = GFX_focus_VAULT_DUB_paw_pact
 		x = 72
 		y = 3
 		cost = 5
@@ -1266,7 +1266,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_vault_trade_fair
-		icon = GFX_goal_generic_major_alliance
+		icon = GFX_focus_VAULT_DUB_paw_pact
 		x = 67
 		y = 4
 		cost = 7
@@ -1295,7 +1295,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_nine_lives_league
-		icon = GFX_goal_generic_major_alliance
+		icon = GFX_focus_VAULT_DUB_paw_pact
 		x = 67
 		y = 5
 		cost = 7
@@ -1319,7 +1319,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_open_the_ballot_boxes
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_DUB_cardboard
 		x = 53
 		y = 2
 		cost = 5
@@ -1342,7 +1342,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_publish_the_noise_budget
-		icon = GFX_focus_DUB_qol_improvements
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 53
 		y = 4
 		cost = 5
@@ -1360,7 +1360,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_letters_on_the_winter_run
-		icon = GFX_goal_generic_navy_cruiser
+		icon = GFX_focus_VAULT_SPO_mailbag
 		x = 64
 		y = 4
 		cost = 4
@@ -1382,7 +1382,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_small_venue_grants
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_DUB_workshop
 		x = 53
 		y = 6
 		cost = 5
@@ -1405,7 +1405,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_meal_hears_the_workshops
-		icon = GFX_idea_DUB_meal
+		icon = GFX_focus_VAULT_DUB_cat_crown
 		x = 41
 		y = 6
 		cost = 5
@@ -1424,7 +1424,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_meal_reviews_the_guard
-		icon = GFX_focus_DUB_elite_homiki
+		icon = GFX_focus_VAULT_DUB_cat_crown
 		x = 41
 		y = 7
 		cost = 5
@@ -1444,7 +1444,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_federate_the_boxes
-		icon = GFX_focus_DUB_stacked_homiki
+		icon = GFX_focus_VAULT_DUB_cardboard
 		x = 45
 		y = 6
 		cost = 5
@@ -1462,7 +1462,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_commandeer_the_sound_trucks
-		icon = GFX_focus_DUB_heavy_armored_homiki
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 49
 		y = 6
 		cost = 5
@@ -1483,7 +1483,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_number_the_crates
-		icon = GFX_focus_DUB_meowl_kits_2
+		icon = GFX_focus_VAULT_DUB_cardboard
 		x = 75
 		y = 2
 		cost = 4
@@ -1499,7 +1499,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_soundproof_the_foundries
-		icon = GFX_focus_DUB_toilets
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 75
 		y = 3
 		cost = 5
@@ -1515,7 +1515,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_bass_on_a_flatbed
-		icon = GFX_focus_DUB_heavy_armored_homiki
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 78
 		y = 3
 		cost = 5
@@ -1531,7 +1531,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_keep_the_radio_mics
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_DUB_radio
 		x = 1
 		y = 6
 		cost = 4
@@ -1546,7 +1546,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_book_the_midnight_cinema
-		icon = GFX_focus_generic_ally_antonland
+		icon = GFX_focus_VAULT_VAULT_film_freight
 		x = 1
 		y = 7
 		cost = 4
@@ -1563,7 +1563,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_tarzaneds_scrim_nights
-		icon = GFX_focus_DUB_elite_homiki
+		icon = GFX_focus_VAULT_DUB_headphones
 		x = 31
 		y = 4
 		cost = 4
@@ -1578,7 +1578,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_stock_the_nine_lives_wards
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_focus_VAULT_DUB_veterinary
 		x = 10
 		y = 6
 		cost = 4
@@ -1593,7 +1593,7 @@ focus_tree = {
 
 	focus = {
 		id = DUB_reuse_the_speaker_cabinets
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_DUB_turntable
 		x = 19
 		y = 3
 		cost = 4

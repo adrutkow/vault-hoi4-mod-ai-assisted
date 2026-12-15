@@ -1,5 +1,5 @@
 DUB_GLO_signal_category = {
-	icon = GFX_decision_category_generic_industry
+	icon = VAULT_VAULT_radio
 	allowed = {
 		OR = { original_tag = DUB original_tag = GLO }
 	}

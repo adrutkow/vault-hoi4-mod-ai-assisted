@@ -1,6 +1,6 @@
 SPE_biter_frontier_category = {
 	SPE_order_the_nest_offensive = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_SPE_perimeter
 		cost = 35
 		visible = { country_exists = BIT NOT = { has_war_with = BIT } }
 		available = {
@@ -22,7 +22,7 @@ SPE_biter_frontier_category = {
 
 SPE_pollution_decisions_category = {
 	SPE_clean_the_fumes = {
-		icon = generic_industry
+		icon = VAULT_SPE_hose
 		cost = 25
 		days_re_enable = 120
 		available = { check_variable = { SPE_pollution > 24 } }
@@ -42,7 +42,7 @@ SPE_pollution_decisions_category = {
 	}
 
 	SPE_run_low_emission_shifts = {
-		icon = generic_industry
+		icon = VAULT_SPE_pollution
 		cost = 25
 		days_re_enable = 150
 		visible = { has_completed_focus = SPE_reclaim_factory_heat }
@@ -61,7 +61,7 @@ SPE_pollution_decisions_category = {
 	}
 
 	SPE_authorize_redline_run = {
-		icon = generic_industry
+		icon = VAULT_SPE_conveyor
 		cost = 20
 		days_re_enable = 180
 		visible = { has_completed_focus = SPE_redline_the_beacons }
@@ -83,7 +83,7 @@ SPE_pollution_decisions_category = {
 
 SPE_faith_decisions_category = {
 	SPE_recruit_holy_militia = {
-		icon = infiltrate_state
+		icon = VAULT_SPE_crystal
 		cost = 25
 		days_re_enable = 120
 		visible = { has_completed_focus = SPE_establish_holy_orders }
@@ -111,7 +111,7 @@ SPE_faith_decisions_category = {
 	}
 
 	SPE_parish_relief = {
-		icon = generic_political_discourse
+		icon = VAULT_SPE_church_bell
 		days_re_enable = 180
 		available = {
 			custom_trigger_tooltip = {
@@ -128,7 +128,7 @@ SPE_faith_decisions_category = {
 	}
 
 	SPE_clean_air_vigil = {
-		icon = generic_industry
+		icon = VAULT_SPE_filters
 		days_re_enable = 120
 		visible = { has_completed_focus = SPE_make_religion_mandatory }
 		available = {
@@ -157,7 +157,7 @@ SPE_faith_decisions_category = {
 
 SPE_baltic_diplomacy_category = {
 	SPE_reopen_warsaw_talks = {
-		icon = generic_political_discourse
+		icon = VAULT_SPE_warsaw_pact
 		cost = 25
 		visible = {
 			has_completed_focus = SPE_ally_poland
@@ -172,7 +172,7 @@ SPE_baltic_diplomacy_category = {
 	}
 
 	SPE_reopen_berlin_talks = {
-		icon = generic_political_discourse
+		icon = VAULT_SPE_berlin_pact
 		cost = 25
 		visible = {
 			has_completed_focus = SPE_ally_germany
@@ -189,7 +189,7 @@ SPE_baltic_diplomacy_category = {
 
 SPE_clone_batches_category = {
 	SPE_raise_another_lemon_shift = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_SPE_cloning
 		cost = 20
 		days_remove = 21
 		days_re_enable = 90
@@ -222,7 +222,7 @@ SPE_clone_batches_category = {
 
 SPE_first_shift_category = {
 	SPE_contract_the_dockside_crews = {
-		icon = generic_industry
+		icon = VAULT_SPE_first_shift
 		cost = 20
 		available = { SPE_can_fund_the_first_shift = yes }
 		complete_effect = {
@@ -248,7 +248,7 @@ SPE_first_shift_category = {
 	}
 
 	SPE_sign_the_foundry_payroll = {
-		icon = generic_prepare_civil_war
+		icon = VAULT_SPE_conveyor
 		cost = 20
 		available = { SPE_can_fund_the_first_shift = yes }
 		complete_effect = {

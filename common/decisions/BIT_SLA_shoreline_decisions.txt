@@ -1,6 +1,6 @@
 BIT_SLA_shoreline_category = {
 	BIT_SLA_offer_the_shoreline_compact = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_shoreline
 		cost = 15
 		visible = { NOT = { has_global_flag = BIT_SLA_shoreline_signed } }
 		available = { BIT_SLA_shoreline_can_offer = yes }

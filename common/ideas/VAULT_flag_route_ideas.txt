@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		SPE_requisitioned_freight_yards = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SPE_first_shift
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -12,7 +12,7 @@ ideas = {
 		}
 
 		SLA_coastal_reserve_rolls = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SLA_canteen
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -22,7 +22,7 @@ ideas = {
 		}
 
 		VAULT_baltic_inspection_staff = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_VAULT_trade
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -32,7 +32,7 @@ ideas = {
 		}
 
 		VAULT_northern_pilot_staff = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_VAULT_trade
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {

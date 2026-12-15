@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		GOG_overnight_administration = {
-			picture = generic_political_reform
+			picture = VAULT_GOG_one_day
 			removal_cost = -1
 			modifier = {
 				stability_factor = -0.10
@@ -10,7 +10,7 @@ ideas = {
 		}
 
 		GOG_overnight_legions = {
-			picture = generic_political_reform
+			picture = VAULT_GOG_legion
 			removal_cost = -1
 			modifier = {
 				mobilization_speed = 0.10
@@ -19,7 +19,7 @@ ideas = {
 		}
 
 		GOG_provincial_road_crews = {
-			picture = generic_political_reform
+			picture = VAULT_GOG_milestone
 			removal_cost = -1
 			modifier = {
 				production_speed_buildings_factor = 0.05
@@ -28,7 +28,7 @@ ideas = {
 		}
 
 		GOG_public_works_charter = {
-			picture = generic_political_reform
+			picture = VAULT_GOG_charter
 			removal_cost = -1
 			modifier = {
 				production_speed_industrial_complex_factor = 0.10
@@ -36,7 +36,7 @@ ideas = {
 		}
 
 		GOG_guard_charter = {
-			picture = generic_political_reform
+			picture = VAULT_GOG_legion
 			removal_cost = -1
 			modifier = {
 				army_core_defence_factor = 0.05
@@ -44,7 +44,7 @@ ideas = {
 		}
 
 		GOG_certified_dispatches = {
-			picture = generic_political_reform
+			picture = VAULT_GOG_courier
 			removal_cost = -1
 			modifier = {
 				production_speed_rail_way_factor = 0.045
@@ -53,7 +53,7 @@ ideas = {
 		}
 
 		GOG_common_escort_tables = {
-			picture = generic_political_reform
+			picture = VAULT_GOG_harbor
 			removal_cost = -1
 			modifier = {
 				convoy_escort_efficiency = 0.1

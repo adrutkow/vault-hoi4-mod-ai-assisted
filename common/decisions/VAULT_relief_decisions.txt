@@ -1,6 +1,6 @@
 VAULT_relief_category = {
 	VAULT_request_relief_mission = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_relief
 		targets = { SPE BIT DUB SLA GLO SAL SPO GOG }
 		cost = 15
 		fire_only_once = no
@@ -37,7 +37,7 @@ VAULT_relief_category = {
 	}
 
 	VAULT_offer_relief_mission = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_relief
 		targets = { SPE BIT DUB SLA GLO SAL SPO GOG }
 		cost = 0
 		fire_only_once = no

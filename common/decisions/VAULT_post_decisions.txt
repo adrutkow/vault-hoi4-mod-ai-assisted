@@ -1,6 +1,6 @@
 VAULT_post_category = {
 	VAULT_post_propose_charter = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_post
 		cost = 0
 		fire_only_once = no
 		visible = { NOT = { has_global_flag = VAULT_post_charter_signed } }

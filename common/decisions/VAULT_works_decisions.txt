@@ -1,6 +1,6 @@
 VAULT_works_category = {
 	VAULT_works_join = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_pact
 		cost = 20
 		fire_only_once = no
 		visible = { NOT = { has_country_flag = VAULT_works_member } }
@@ -17,7 +17,7 @@ VAULT_works_category = {
 	}
 
 	VAULT_works_assign_rail = {
-		icon = generic_industry
+		icon = VAULT_VAULT_construction
 		cost = 0
 		fire_only_once = no
 		visible = { has_country_flag = VAULT_works_member }
@@ -41,7 +41,7 @@ VAULT_works_category = {
 	}
 
 	VAULT_works_assign_workshop = {
-		icon = generic_industry
+		icon = VAULT_VAULT_engineering
 		cost = 0
 		fire_only_once = no
 		visible = { has_country_flag = VAULT_works_member }
@@ -65,7 +65,7 @@ VAULT_works_category = {
 	}
 
 	VAULT_works_assign_civic = {
-		icon = generic_industry
+		icon = VAULT_VAULT_construction
 		cost = 0
 		fire_only_once = no
 		visible = { has_country_flag = VAULT_works_member }
@@ -89,7 +89,7 @@ VAULT_works_category = {
 	}
 
 	VAULT_works_commission = {
-		icon = generic_industry
+		icon = VAULT_VAULT_construction
 		cost = 0
 		fire_only_once = no
 		visible = { has_country_flag = VAULT_works_member }
@@ -104,7 +104,7 @@ VAULT_works_category = {
 	}
 
 	VAULT_works_draw_on_joint_stores = {
-		icon = generic_industry
+		icon = VAULT_VAULT_procurement
 		cost = 15
 		fire_only_once = no
 		visible = { VAULT_works_has_unclaimed_stores = yes }
@@ -141,7 +141,7 @@ VAULT_works_category = {
 	}
 
 	VAULT_works_withdraw = {
-		icon = generic_political_discourse
+		icon = VAULT_VAULT_pact
 		cost = 0
 		fire_only_once = no
 		visible = { has_country_flag = VAULT_works_member }

@@ -23,7 +23,7 @@
 
 	focus = {
 		id = winner_of_the_vault_war
-		icon = GFX_focus_EST_national_pride_in_finland
+		icon = GFX_focus_VAULT_SPO_port_fort
 		x = 3
 		y = 0
 		cost = 6
@@ -37,7 +37,7 @@
 
 	focus = {
 		id = take_land
-		icon = GFX_focus_generic_military_dictatorship
+		icon = GFX_focus_VAULT_SPO_frontier
 		x = -1
 		y = 1
 		cost = 4
@@ -54,7 +54,7 @@
 
 	focus = {
 		id = take_reperations
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_VAULT_SPO_winter_treaty
 		x = 1
 		y = 1
 		cost = 4
@@ -70,7 +70,7 @@
 
 	focus = {
 		id = take_land_light
-		icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_VAULT_SPO_frontier
 		x = -5
 		y = 1
 		cost = 4
@@ -91,7 +91,7 @@
 
 	focus = {
 		id = take_land_mid
-		icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_VAULT_SPO_frontier
 		x = -3
 		y = 1
 		cost = 4
@@ -117,7 +117,7 @@
 
 	focus = {
 		id = take_land_harsh
-		icon = GFX_goal_generic_demand_territory
+		icon = GFX_focus_VAULT_SPO_frontier
 		x = -1
 		y = 1
 		cost = 4
@@ -149,7 +149,7 @@
 
 	focus = {
 		id = take_reperations_light
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_SPO_winter_treaty
 		x = 5
 		y = 1
 		cost = 4
@@ -165,7 +165,7 @@
 
 	focus = {
 		id = take_reperations_mid
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_SPO_winter_treaty
 		x = 3
 		y = 1
 		cost = 4
@@ -181,7 +181,7 @@
 
 	focus = {
 		id = take_reperations_harsh
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_SPO_winter_treaty
 		x = 1
 		y = 1
 		cost = 4
@@ -197,7 +197,7 @@
 
 	focus = {
 		id = peace_in_vault
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SPO_winter_treaty
 		x = -2
 		y = 1
 		cost = 6
@@ -213,7 +213,7 @@
 
 	focus = {
 		id = structure
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_SPO_sawmill
 		x = -2
 		y = 1
 		cost = 6
@@ -237,7 +237,7 @@
 
 	focus = {
 		id = factorio
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_SPO_sawmill
 		x = 0
 		y = 1
 		cost = 6
@@ -257,7 +257,7 @@
 
 	focus = {
 		id = wealth_of_suomi
-		icon = GFX_focus_generic_land_reclamation
+		icon = GFX_focus_VAULT_SPO_timber
 		x = -2
 		y = 1
 		cost = 4
@@ -279,7 +279,7 @@
 
 	focus = {
 		id = academia
-		icon = GFX_focus_research
+		icon = GFX_focus_VAULT_SPO_laboratory
 		x = 0
 		y = 1
 		cost = 6
@@ -298,7 +298,7 @@
 
 	focus = {
 		id = SPO_read_the_winter_roads
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SPO_winter_road
 		x = 16
 		y = 0
 		cost = 4
@@ -319,7 +319,7 @@
 
 	focus = {
 		id = SPO_keep_the_sawmills_open
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_SPO_sawmill
 		x = 16
 		y = 1
 		cost = 4
@@ -341,7 +341,7 @@
 
 	focus = {
 		id = SPO_dry_the_winter_stockpiles
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_SPO_winter_kit
 		x = 16
 		y = 2
 		cost = 4
@@ -359,7 +359,7 @@
 
 	focus = {
 		id = SPO_raise_the_lantern_patrols
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_focus_VAULT_SPO_lantern
 		x = 13
 		y = 1
 		cost = 4
@@ -380,7 +380,7 @@
 
 	focus = {
 		id = SPO_manoeuvres_on_the_lakes
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_SPO_patrol
 		x = 13
 		y = 2
 		cost = 5
@@ -394,7 +394,7 @@
 
 	focus = {
 		id = SPO_open_the_harbour_yards
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_focus_VAULT_SPO_icebreaker
 		x = 19
 		y = 1
 		cost = 4
@@ -413,7 +413,7 @@
 
 	focus = {
 		id = SPO_light_the_winter_channel
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_SPO_lantern
 		x = 19
 		y = 2
 		cost = 5
@@ -430,7 +430,7 @@
 
 	focus = {
 		id = SPO_offer_riga_the_ice_charts
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_VAULT_SPO_icebreaker
 		x = 22
 		y = 3
 		cost = 4
@@ -445,7 +445,7 @@
 
 	focus = {
 		id = SPO_keep_the_winter_mail
-		icon = GFX_goal_generic_production
+		icon = GFX_focus_VAULT_SPO_mailbag
 		x = 16
 		y = 4
 		cost = 5
@@ -463,7 +463,7 @@
 
 	focus = {
 		id = SPO_the_veterans_workshops
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_VAULT_SPO_sawmill
 		x = 4
 		y = 5
 		cost = 5
@@ -484,7 +484,7 @@
 
 	focus = {
 		id = SPO_propose_the_cold_start_trial
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SPO_laboratory
 		x = 16
 		y = 3
 		cost = 4
@@ -503,7 +503,7 @@
 
 	focus = {
 		id = SPO_summon_the_winter_diet
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SPO_ballot
 		x = 31
 		y = 0
 		cost = 4
@@ -516,7 +516,7 @@
 
 	focus = {
 		id = SPO_the_winter_directorate
-		icon = GFX_focus_generic_military_dictatorship
+		icon = GFX_focus_VAULT_SPO_ballot
 		x = 25
 		y = 1
 		cost = 5
@@ -538,7 +538,7 @@
 
 	focus = {
 		id = SPO_standardize_the_winter_kit
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_SPO_winter_kit
 		x = 25
 		y = 2
 		cost = 5
@@ -557,7 +557,7 @@
 
 	focus = {
 		id = SPO_the_lakeside_ballot
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SPO_ballot
 		x = 29
 		y = 1
 		cost = 5
@@ -587,7 +587,7 @@
 
 	focus = {
 		id = SPO_elected_ferry_boards
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_focus_VAULT_SPO_ballot
 		x = 29
 		y = 2
 		cost = 5
@@ -610,7 +610,7 @@
 
 	focus = {
 		id = SPO_crown_of_the_lakes
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_SPO_crown
 		x = 33
 		y = 1
 		cost = 5
@@ -632,7 +632,7 @@
 
 	focus = {
 		id = SPO_the_kings_lantern_ride
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SPO_lantern
 		x = 33
 		y = 2
 		cost = 5
@@ -651,7 +651,7 @@
 
 	focus = {
 		id = SPO_the_royal_winter_stores
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_SPO_rations
 		x = 33
 		y = 3
 		cost = 5
@@ -671,7 +671,7 @@
 
 	focus = {
 		id = SPO_the_timber_councils
-		icon = GFX_goal_generic_political_pressure
+		icon = GFX_focus_VAULT_SPO_ballot
 		x = 37
 		y = 1
 		cost = 5
@@ -701,7 +701,7 @@
 
 	focus = {
 		id = SPO_the_cooperative_sawmills
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_SPO_ballot
 		x = 37
 		y = 2
 		cost = 5
@@ -721,7 +721,7 @@
 
 	focus = {
 		id = SPO_put_the_lanterns_on_the_map
-		icon = GFX_focus_generic_railroad
+		icon = GFX_focus_VAULT_SPO_lantern
 		x = 16
 		y = 5
 		cost = 4
@@ -741,7 +741,7 @@
 
 	focus = {
 		id = SPO_keep_a_thaw_route
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_SPO_winter_road
 		x = 14
 		y = 6
 		cost = 5
@@ -761,7 +761,7 @@
 
 	focus = {
 		id = SPO_patrol_the_white_nights
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_SPO_lantern
 		x = 18
 		y = 6
 		cost = 5
@@ -778,7 +778,7 @@
 
 	focus = {
 		id = SPO_publish_the_lantern_pilot_book
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_focus_VAULT_SPO_icebreaker
 		x = 16
 		y = 7
 		cost = 4
@@ -799,7 +799,7 @@
 
 	focus = {
 		id = SPO_hang_bells_in_the_pines
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_SPO_lantern
 		x = 11
 		y = 2
 		cost = 4
@@ -814,7 +814,7 @@
 
 	focus = {
 		id = SPO_open_the_brood_crossings
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_VAULT_SPO_winter_road
 		x = 11
 		y = 3
 		cost = 4

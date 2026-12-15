@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		GLO_free_port_tradition = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_crane
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.06
@@ -10,7 +10,7 @@ ideas = {
 		}
 
 		GLO_icebound_warehouses = {
-			picture = generic_naval_manufacturer_1
+			picture = VAULT_GLO_crane
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_dockyard = 0.06
@@ -19,7 +19,7 @@ ideas = {
 		}
 
 		GLO_amber_bourse = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_vault
 			removal_cost = -1
 			modifier = {
 				production_speed_industrial_complex_factor = 0.05
@@ -28,7 +28,7 @@ ideas = {
 		}
 
 		GLO_daugava_credit = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_vault
 			removal_cost = -1
 			modifier = {
 				production_speed_industrial_complex_factor = 0.07
@@ -37,7 +37,7 @@ ideas = {
 		}
 
 		GLO_deep_harbor_contracts = {
-			picture = generic_naval_manufacturer_1
+			picture = VAULT_VAULT_trade
 			removal_cost = -1
 			modifier = {
 				production_lack_of_resource_penalty_factor = -0.09
@@ -46,7 +46,7 @@ ideas = {
 		}
 
 		GLO_seaborne_trade = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_compass
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_dockyard = 0.045
@@ -55,7 +55,7 @@ ideas = {
 		}
 
 		GLO_harbor_reserves = {
-			picture = GLO_liz
+			picture = VAULT_GLO_vault
 			removal_cost = -1
 			modifier = {
 				conscription_factor = 0.09
@@ -64,7 +64,7 @@ ideas = {
 		}
 
 		GLO_marine_drills = {
-			picture = GLO_liz
+			picture = VAULT_GLO_convoy
 			removal_cost = -1
 			modifier = {
 				naval_invasion_planning_bonus_speed = 0.10
@@ -73,7 +73,7 @@ ideas = {
 		}
 
 		GLO_escorted_convoys = {
-			picture = generic_naval_manufacturer_1
+			picture = VAULT_GLO_convoy
 			removal_cost = -1
 			modifier = {
 				convoy_escort_efficiency = 0.09
@@ -82,7 +82,7 @@ ideas = {
 		}
 
 		GLO_staff_college_spirit = {
-			picture = GLO_liz
+			picture = VAULT_GLO_fort
 			removal_cost = -1
 			modifier = {
 				planning_speed = 0.07
@@ -91,7 +91,7 @@ ideas = {
 		}
 
 		GLO_war_risk_insurance = {
-			picture = generic_naval_manufacturer_1
+			picture = VAULT_GLO_vault
 			removal_cost = -1
 			modifier = {
 				naval_supply_consumption_factor = -0.045
@@ -100,7 +100,7 @@ ideas = {
 		}
 
 		GLO_merchant_cabinet = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_ledger
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.045
@@ -109,7 +109,7 @@ ideas = {
 		}
 
 		GLO_elected_assembly = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_ballot
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.045
@@ -118,7 +118,7 @@ ideas = {
 		}
 
 		GLO_dockworkers_commons = {
-			picture = GLO_liz
+			picture = VAULT_GLO_ballot
 			removal_cost = -1
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.06
@@ -127,7 +127,7 @@ ideas = {
 		}
 
 		GLO_iron_harbor_command = {
-			picture = GLO_liz
+			picture = VAULT_GLO_fort
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_dockyard = 0.09
@@ -136,7 +136,7 @@ ideas = {
 		}
 
 		GLO_model_free_city_spirit = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_ballot
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.07
@@ -146,7 +146,7 @@ ideas = {
 		}
 
 		GLO_baltic_union_administration = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_ballot
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.045
@@ -155,7 +155,7 @@ ideas = {
 		}
 
 		GLO_speedland_bearings = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_freight
 			removal_cost = -1
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.07
@@ -163,7 +163,7 @@ ideas = {
 		}
 
 		GLO_lean_lake_charter = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_pact
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.035
@@ -172,7 +172,7 @@ ideas = {
 		}
 
 		GLO_winter_ice_service = {
-			picture = generic_naval_manufacturer_1
+			picture = VAULT_GLO_convoy
 			removal_cost = -1
 			modifier = {
 				winter_attrition_factor = -0.07
@@ -181,7 +181,7 @@ ideas = {
 		}
 
 		GLO_regulated_scrap_exchange = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_freight
 			removal_cost = -1
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.05
@@ -190,7 +190,7 @@ ideas = {
 		}
 
 		GLO_merchant_relief = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_ledger
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.065
@@ -199,7 +199,7 @@ ideas = {
 		}
 
 		GLO_joint_cargo_policy = {
-			picture = generic_naval_manufacturer_1
+			picture = VAULT_GLO_freight
 			removal_cost = -1
 			modifier = {
 				convoy_escort_efficiency = 0.06
@@ -208,7 +208,7 @@ ideas = {
 		}
 
 		GLO_french_settlement_spirit = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_embargo
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_dockyard = 0.045
@@ -217,7 +217,7 @@ ideas = {
 		}
 
 		GLO_replacement_suppliers = {
-			picture = GLO_youssef
+			picture = VAULT_GLO_freight
 			removal_cost = -1
 			modifier = {
 				production_lack_of_resource_penalty_factor = -0.06
@@ -226,7 +226,7 @@ ideas = {
 		}
 
 		GLO_coalition_convoy_staff = {
-			picture = GLO_liz
+			picture = VAULT_GLO_convoy
 			removal_cost = -1
 			modifier = {
 				convoy_escort_efficiency = 0.1
@@ -235,7 +235,7 @@ ideas = {
 		}
 
 		GLO_western_operations = {
-			picture = GLO_liz
+			picture = VAULT_GLO_fort
 			removal_cost = -1
 			modifier = {
 				convoy_escort_efficiency = 0.05
@@ -244,7 +244,7 @@ ideas = {
 		}
 
 		GLO_friendship_house = {
-			picture = GLO_twilight_sparkle
+			picture = VAULT_GLO_unicorn
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.025
@@ -253,7 +253,7 @@ ideas = {
 		}
 
 		GLO_friendship_exhibits = {
-			picture = GLO_rarity
+			picture = VAULT_GLO_unicorn
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.015
@@ -262,7 +262,7 @@ ideas = {
 		}
 
 		GLO_emergency_dry_docks = {
-			picture = generic_naval_manufacturer_1
+			picture = VAULT_GLO_crane
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_dockyard = 0.09
@@ -280,7 +280,7 @@ ideas = {
 		}
 
 		GLO_antonian_costume_deliveries = {
-			picture = GLO_rarity
+			picture = VAULT_SAL_tailoring
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.05

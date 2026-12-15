@@ -18,7 +18,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_count_the_nests
-		icon = GFX_idea_BIT_biter
+		icon = GFX_focus_VAULT_BIT_compound_eyes
 		x = 8
 		y = 0
 		cost = 4
@@ -32,7 +32,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_ovens_of_allenstein
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_BIT_tunnels
 		x = 3
 		y = 1
 		cost = 4
@@ -54,7 +54,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_ring_of_tunnels
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_BIT_tunnels
 		x = 8
 		y = 1
 		cost = 5
@@ -85,7 +85,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_shell_reclamation
-		icon = GFX_focus_generic_steel
+		icon = GFX_focus_VAULT_BIT_carapace
 		x = 13
 		y = 1
 		cost = 4
@@ -105,7 +105,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_keep_the_spare_press
-		icon = GFX_focus_generic_steel
+		icon = GFX_focus_VAULT_BIT_salvage
 		x = 10
 		y = 2
 		cost = 4
@@ -124,7 +124,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_silt_filters
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_BIT_marsh
 		x = 0
 		y = 2
 		cost = 5
@@ -138,7 +138,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_chart_the_nursery_marshes
-		icon = GFX_idea_BIT_biter
+		icon = GFX_focus_VAULT_BIT_marsh
 		x = 0
 		y = 3
 		cost = 4
@@ -156,7 +156,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_rotate_the_filter_broods
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_marsh
 		x = 0
 		y = 4
 		cost = 4
@@ -172,7 +172,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_ring_the_hatchery_bell
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_hatchery
 		x = 0
 		y = 5
 		cost = 4
@@ -199,7 +199,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_covered_supply_lanes
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_BIT_tunnels
 		x = 5
 		y = 2
 		cost = 5
@@ -214,7 +214,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_new_brood_chambers
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_BIT_hatchery
 		x = 8
 		y = 2
 		cost = 5
@@ -237,7 +237,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_salvage_forges
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_VAULT_BIT_salvage
 		x = 13
 		y = 2
 		cost = 5
@@ -260,7 +260,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_emergency_burrows
-		icon = GFX_goal_generic_fortify_city
+		icon = GFX_focus_VAULT_BIT_tunnels
 		x = 5
 		y = 3
 		cost = 5
@@ -284,7 +284,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_hatchery_medicine
-		icon = GFX_idea_BIT_biter
+		icon = GFX_focus_VAULT_BIT_hatchery
 		x = 8
 		y = 3
 		cost = 5
@@ -300,7 +300,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_trade_the_old_tools
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_VAULT_BIT_salvage
 		x = 13
 		y = 3
 		cost = 5
@@ -314,7 +314,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_small_engine_shops
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_VAULT_BIT_salvage
 		x = 15
 		y = 3
 		cost = 5
@@ -337,7 +337,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_harbor_below_the_berm
-		icon = GFX_goal_generic_construct_naval_dockyard
+		icon = GFX_focus_VAULT_BIT_marsh
 		x = 3
 		y = 4
 		cost = 5
@@ -360,7 +360,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_the_second_hive
-		icon = GFX_focus_research2
+		icon = GFX_focus_VAULT_BIT_tunnels
 		x = 8
 		y = 4
 		cost = 7
@@ -379,7 +379,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_consolidate_nest_yards
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_BIT_hatchery
 		x = 13
 		y = 4
 		cost = 5
@@ -403,7 +403,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_seed_banks
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_BIT_marsh
 		x = 8
 		y = 5
 		cost = 5
@@ -421,7 +421,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_map_the_flood_tunnels
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_BIT_marsh
 		x = 5
 		y = 4
 		cost = 4
@@ -449,7 +449,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_call_the_nest_watch
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_barricade
 		x = 5
 		y = 5
 		cost = 5
@@ -471,7 +471,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_shelter_surface_kitchens
-		icon = GFX_goal_generic_construct_civ_factory
+		icon = GFX_focus_VAULT_BIT_bucket
 		x = 8
 		y = 6
 		cost = 5
@@ -508,7 +508,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_catalogue_the_molts
-		icon = GFX_idea_BIT_biter
+		icon = GFX_focus_VAULT_BIT_compound_eyes
 		x = 28
 		y = 0
 		cost = 4
@@ -522,7 +522,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_swarm_patrols
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_BIT_barricade
 		x = 25
 		y = 1
 		cost = 5
@@ -537,7 +537,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_molt_laboratories
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_compound_eyes
 		x = 28
 		y = 1
 		cost = 5
@@ -552,7 +552,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_spitter_batteries
-		icon = GFX_idea_BIT_big_spitter
+		icon = GFX_focus_VAULT_BIT_acid
 		x = 34
 		y = 1
 		cost = 5
@@ -580,7 +580,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_swarm_reserve
-		icon = GFX_goal_generic_allies_build_infantry
+		icon = GFX_focus_VAULT_BIT_drums
 		x = 23
 		y = 2
 		cost = 5
@@ -595,7 +595,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_medium_broods
-		icon = GFX_idea_BIT_big_biter
+		icon = GFX_focus_VAULT_BIT_hatchery
 		x = 28
 		y = 2
 		cost = 5
@@ -619,7 +619,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_spitter_observers
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_BIT_acid
 		x = 34
 		y = 2
 		cost = 5
@@ -634,7 +634,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_break_cover
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_BIT_carapace
 		x = 23
 		y = 3
 		cost = 5
@@ -649,7 +649,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_armored_carapaces
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_carapace
 		x = 25
 		y = 3
 		cost = 5
@@ -664,7 +664,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_acid_glands
-		icon = GFX_idea_BIT_big_spitter
+		icon = GFX_focus_VAULT_BIT_acid
 		x = 31
 		y = 3
 		cost = 5
@@ -679,7 +679,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_burrow_artillery
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_VAULT_BIT_tunnels
 		x = 36
 		y = 3
 		cost = 5
@@ -694,7 +694,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_behemoth_broods
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_behemoth
 		x = 28
 		y = 4
 		cost = 7
@@ -736,7 +736,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_heavy_spitters
-		icon = GFX_idea_BIT_behemoth_spitter
+		icon = GFX_focus_VAULT_BIT_acid
 		x = 36
 		y = 4
 		cost = 5
@@ -751,7 +751,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_endless_watch
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_BIT_behemoth
 		x = 28
 		y = 5
 		cost = 5
@@ -770,7 +770,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_shell_wall_drills
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_barricade
 		x = 24
 		y = 4
 		cost = 5
@@ -787,7 +787,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_spitter_spotter_codes
-		icon = GFX_idea_BIT_big_spitter
+		icon = GFX_focus_VAULT_BIT_nest_signals
 		x = 32
 		y = 4
 		cost = 5
@@ -806,7 +806,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_signal_between_nests
-		icon = GFX_idea_BIT_biter
+		icon = GFX_focus_VAULT_BIT_nest_signals
 		x = 67
 		y = 0
 		cost = 5
@@ -840,7 +840,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_brood_synod
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_burrow_law
 		x = 66
 		y = 1
 		cost = 5
@@ -866,7 +866,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_kfc_revolution
-		icon = GFX_idea_BIT_kfc_biter
+		icon = GFX_focus_VAULT_BIT_bucket
 		x = 71
 		y = 1
 		cost = 5
@@ -902,7 +902,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_assign_raiding_cohorts
-		icon = GFX_idea_BIT_big_biter
+		icon = GFX_focus_VAULT_BIT_drums
 		x = 61
 		y = 2
 		cost = 5
@@ -917,7 +917,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_watch_over_eggs
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_hatchery
 		x = 66
 		y = 2
 		cost = 5
@@ -932,7 +932,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_print_the_bucket_manifesto
-		icon = GFX_idea_BIT_kfc_biter
+		icon = GFX_focus_VAULT_BIT_bucket
 		x = 71
 		y = 2
 		cost = 5
@@ -962,7 +962,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_cohorts_on_call
-		icon = GFX_goal_generic_construct_mil_factory
+		icon = GFX_focus_VAULT_BIT_drums
 		x = 61
 		y = 3
 		cost = 5
@@ -985,7 +985,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_rites_of_clean_water
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_marsh
 		x = 66
 		y = 3
 		cost = 5
@@ -1001,7 +1001,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_send_bucket_delegation
-		icon = GFX_idea_BIT_kfc_biter
+		icon = GFX_focus_VAULT_BIT_bucket
 		x = 71
 		y = 3
 		cost = 5
@@ -1016,7 +1016,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_nest_delegates
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_BIT_olive_claw
 		x = 76
 		y = 3
 		cost = 5
@@ -1031,7 +1031,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_common_burrow_law
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_BIT_burrow_law
 		x = 66
 		y = 4
 		cost = 5
@@ -1046,7 +1046,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_kfc_second_front
-		icon = GFX_idea_BIT_kfc_biter
+		icon = GFX_focus_VAULT_BIT_bucket
 		x = 71
 		y = 4
 		cost = 5
@@ -1068,7 +1068,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_nose_to_the_wind
-		icon = GFX_focus_BIT_speedland_cloud
+		icon = GFX_focus_VAULT_BIT_pollution
 		x = 47
 		y = 0
 		cost = 5
@@ -1082,7 +1082,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_first_lookouts
-		icon = GFX_goal_generic_fortify_city
+		icon = GFX_focus_VAULT_BIT_nest_signals
 		x = 44
 		y = 1
 		cost = 5
@@ -1104,7 +1104,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_cloud_chart
-		icon = GFX_focus_BIT_speedland_cloud
+		icon = GFX_focus_VAULT_BIT_pollution
 		x = 47
 		y = 1
 		cost = 5
@@ -1119,7 +1119,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_prepared_ravines
-		icon = GFX_goal_generic_fortify_city
+		icon = GFX_focus_VAULT_BIT_barricade
 		x = 52
 		y = 1
 		cost = 5
@@ -1141,7 +1141,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_follow_the_power_poles
-		icon = GFX_goal_generic_army_doctrines
+		icon = GFX_focus_VAULT_BIT_nest_signals
 		x = 44
 		y = 2
 		cost = 5
@@ -1156,7 +1156,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_ready_the_pollution_war
-		icon = GFX_focus_BIT_speedland_cloud
+		icon = GFX_focus_VAULT_BIT_pollution
 		x = 42
 		y = 2
 		cost = 7
@@ -1180,7 +1180,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_wait_under_the_silt
-		icon = GFX_idea_BIT_behemoth_spitter
+		icon = GFX_focus_VAULT_BIT_marsh
 		x = 52
 		y = 2
 		cost = 5
@@ -1195,7 +1195,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_breach_the_turret_line
-		icon = GFX_idea_BIT_big_spitter
+		icon = GFX_focus_VAULT_BIT_barricade
 		x = 44
 		y = 3
 		cost = 3
@@ -1214,7 +1214,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_belt_breakers
-		icon = GFX_focus_BIT_speedland_cloud
+		icon = GFX_focus_VAULT_BIT_broken_factory
 		x = 47
 		y = 3
 		cost = 5
@@ -1229,7 +1229,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_brood_casualty_posts
-		icon = GFX_idea_BIT_behemoth_spitter
+		icon = GFX_focus_VAULT_BIT_hatchery
 		x = 52
 		y = 3
 		cost = 5
@@ -1244,7 +1244,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_shut_down_the_coast
-		icon = GFX_focus_BIT_speedland_cloud
+		icon = GFX_focus_VAULT_BIT_broken_factory
 		x = 44
 		y = 4
 		cost = 5
@@ -1273,7 +1273,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_a_green_coast
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_olive_claw
 		x = 44
 		y = 5
 		cost = 5
@@ -1298,7 +1298,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_clean_workshops
-		icon = GFX_idea_BIT_spitter
+		icon = GFX_focus_VAULT_BIT_salvage
 		x = 47
 		y = 5
 		cost = 5
@@ -1323,7 +1323,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_never_another_cloud
-		icon = GFX_goal_generic_national_unity
+		icon = GFX_focus_VAULT_BIT_pollution
 		x = 47
 		y = 6
 		cost = 5
@@ -1345,7 +1345,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_twin_border_gauges
-		icon = GFX_focus_BIT_speedland_cloud
+		icon = GFX_focus_VAULT_BIT_marsh
 		x = 49
 		y = 2
 		cost = 4
@@ -1370,7 +1370,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_chalk_marks_at_the_gate
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_VAULT_BIT_nest_signals
 		x = 91
 		y = 0
 		cost = 5
@@ -1383,7 +1383,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_dubstep_medical_parcels
-		icon = GFX_idea_BIT_behemoth_spitter
+		icon = GFX_focus_VAULT_BIT_olive_claw
 		x = 85
 		y = 1
 		cost = 5
@@ -1402,7 +1402,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_lean_filters
-		icon = GFX_focus_BIT_lean_trade
+		icon = GFX_focus_VAULT_BIT_marsh
 		x = 87
 		y = 1
 		cost = 5
@@ -1422,7 +1422,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_quarantine_perimeter_delegation
-		icon = GFX_focus_BIT_lean_trade
+		icon = GFX_focus_VAULT_BIT_barricade
 		x = 87
 		y = 2
 		cost = 4
@@ -1439,7 +1439,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_riga_shipping
-		icon = GFX_focus_BIT_riga_trade
+		icon = GFX_focus_VAULT_GLO_convoy
 		x = 89
 		y = 1
 		cost = 5
@@ -1461,7 +1461,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_snow_in_the_burrows
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_VAULT_BIT_tunnels
 		x = 91
 		y = 1
 		cost = 5
@@ -1480,7 +1480,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_gogapolis_builder_exchange
-		icon = GFX_focus_generic_ally_leankingdom
+		icon = GFX_focus_VAULT_BIT_olive_claw
 		x = 93
 		y = 1
 		cost = 5
@@ -1499,7 +1499,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_antonian_timber
-		icon = GFX_focus_generic_ally_antonland
+		icon = GFX_focus_VAULT_SPO_timber
 		x = 95
 		y = 1
 		cost = 5
@@ -1518,7 +1518,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_open_the_tide_market
-		icon = GFX_idea_BIT_gay_spitter
+		icon = GFX_focus_VAULT_BIT_olive_claw
 		x = 89
 		y = 2
 		cost = 5
@@ -1540,7 +1540,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_welcome_the_shipwrights
-		icon = GFX_focus_BIT_riga_trade
+		icon = GFX_focus_VAULT_GLO_convoy
 		x = 91
 		y = 2
 		cost = 5
@@ -1566,7 +1566,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_manifest_for_spares
-		icon = GFX_focus_BIT_riga_trade
+		icon = GFX_focus_VAULT_BIT_olive_claw
 		x = 91
 		y = 3
 		cost = 4
@@ -1583,7 +1583,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_brood_delegate_congress
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_VAULT_BIT_burrow_law
 		x = 89
 		y = 3
 		cost = 5
@@ -1600,7 +1600,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_burrow_muster_lists
-		icon = GFX_idea_BIT_big_biter
+		icon = GFX_focus_VAULT_BIT_tunnels
 		x = 61
 		y = 5
 		cost = 5
@@ -1619,7 +1619,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_keeper_of_the_hatcheries
-		icon = GFX_idea_BIT_behemoth_biter
+		icon = GFX_focus_VAULT_BIT_hatchery
 		x = 66
 		y = 5
 		cost = 5
@@ -1640,7 +1640,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_collective_bucket_kitchens
-		icon = GFX_idea_BIT_kfc_biter
+		icon = GFX_focus_VAULT_BIT_bucket
 		x = 71
 		y = 5
 		cost = 5
@@ -1658,7 +1658,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_clean_water_ballot
-		icon = GFX_idea_BIT_spitter
+		icon = GFX_focus_VAULT_BIT_marsh
 		x = 76
 		y = 5
 		cost = 5
@@ -1679,7 +1679,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_sort_scrap_by_scent
-		icon = GFX_idea_BIT_big_spitter
+		icon = GFX_focus_VAULT_BIT_compound_eyes
 		x = 16
 		y = 4
 		cost = 4
@@ -1700,7 +1700,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_cast_the_nest_hinges
-		icon = GFX_focus_generic_steel
+		icon = GFX_focus_VAULT_BIT_salvage
 		x = 14
 		y = 5
 		cost = 5
@@ -1721,7 +1721,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_guard_the_scrap_paths
-		icon = GFX_idea_BIT_behemoth_spitter
+		icon = GFX_focus_VAULT_BIT_barricade
 		x = 18
 		y = 5
 		cost = 5
@@ -1742,7 +1742,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_warm_the_sleeping_burrows
-		icon = GFX_goal_generic_construct_infrastructure
+		icon = GFX_focus_VAULT_BIT_tunnels
 		x = 94
 		y = 2
 		cost = 4
@@ -1758,7 +1758,7 @@ focus_tree = {
 
 	focus = {
 		id = BIT_mark_the_hibernation_paths
-		icon = GFX_goal_generic_improve_relations
+		icon = GFX_focus_VAULT_BIT_nest_signals
 		x = 94
 		y = 3
 		cost = 4

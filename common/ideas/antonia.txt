@@ -1,7 +1,7 @@
 ideas = {
 	country = {
 		SAL_field_stage_supply_crews = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SAL_theatre
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -10,7 +10,7 @@ ideas = {
 		}
 
 		SAL_padded_parcels = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SAL_parcels
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -19,7 +19,7 @@ ideas = {
 		}
 
 		SAL_frontier_touring_season = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SAL_cultural_mission
 			allowed = { always = no }
 			removal_cost = -1
 			modifier = {
@@ -39,7 +39,7 @@ ideas = {
 		}
 
 		SAL_workshop_gaps = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SAL_workshop
 			removal_cost = -1
 			modifier = {
 				research_speed_factor = -0.14
@@ -48,7 +48,7 @@ ideas = {
 		}
 
 		SAL_apprentice_workshops = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SAL_workshop
 			removal_cost = -1
 			modifier = {
 				research_speed_factor = -0.06
@@ -57,7 +57,7 @@ ideas = {
 		}
 
 		SAL_standardized_workshops = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SAL_workshop
 			removal_cost = -1
 			modifier = {
 				production_factory_start_efficiency_factor = 0.045
@@ -65,7 +65,7 @@ ideas = {
 		}
 
 		SAL_provincial_levies = {
-			picture = generic_goods_red_bonus
+			picture = VAULT_SAL_infantry
 			removal_cost = -1
 			modifier = {
 				army_org_factor = -0.05
@@ -74,7 +74,7 @@ ideas = {
 		}
 
 		SAL_common_muster = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SAL_infantry
 			removal_cost = -1
 			modifier = {
 				army_org_factor = 0.035
@@ -83,7 +83,7 @@ ideas = {
 		}
 
 		new_age_1 = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_theatre
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.02
@@ -91,7 +91,7 @@ ideas = {
 		}
 
 		new_age_2 = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_projector
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.035
@@ -100,7 +100,7 @@ ideas = {
 		}
 
 		new_age_3 = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_film_camera
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.045
@@ -110,7 +110,7 @@ ideas = {
 		}
 
 		new_age_4 = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_broadcast
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.055
@@ -120,7 +120,7 @@ ideas = {
 		}
 
 		new_age_5 = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_festival
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.065
@@ -130,7 +130,7 @@ ideas = {
 		}
 
 		SAL_village_repertories = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_theatre
 			removal_cost = -1
 			modifier = {
 				army_morale_factor = 0.05
@@ -139,7 +139,7 @@ ideas = {
 		}
 
 		SAL_weekly_satire = {
-			picture = SAL_antosha
+			picture = VAULT_SAL_satire
 			removal_cost = -1
 			modifier = {
 				political_power_gain = 0.055
@@ -148,7 +148,7 @@ ideas = {
 		}
 
 		SAL_mobile_cinema_program = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_projector
 			removal_cost = -1
 			modifier = {
 				army_morale_factor = 0.075
@@ -157,7 +157,7 @@ ideas = {
 		}
 
 		SAL_golden_era_endowment = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_festival
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.04
@@ -166,7 +166,7 @@ ideas = {
 		}
 
 		SAL_local_parts_contracts = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SAL_workshop
 			removal_cost = -1
 			modifier = {
 				production_speed_arms_factory_factor = 0.075
@@ -175,7 +175,7 @@ ideas = {
 		}
 
 		SAL_imported_machine_patterns = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SAL_machine_patterns
 			removal_cost = -1
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.07
@@ -184,7 +184,7 @@ ideas = {
 		}
 
 		SAL_reading_room_scholarships = {
-			picture = idea_research
+			picture = VAULT_SAL_scholarship
 			removal_cost = -1
 			modifier = {
 				research_speed_factor = 0.045
@@ -192,7 +192,7 @@ ideas = {
 		}
 
 		SAL_frontier_rail_guard = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SAL_infantry
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.045
@@ -201,7 +201,7 @@ ideas = {
 		}
 
 		SAL_regional_field_staff = {
-			picture = generic_infantry_bonus
+			picture = VAULT_SAL_field_staff
 			removal_cost = -1
 			modifier = {
 				planning_speed = 0.07
@@ -210,7 +210,7 @@ ideas = {
 		}
 
 		SAL_court_patronage = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_theatre
 			removal_cost = -1
 			modifier = {
 				war_support_factor = 0.055
@@ -219,7 +219,7 @@ ideas = {
 		}
 
 		SAL_provincial_charter = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_charter
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.04
@@ -228,7 +228,7 @@ ideas = {
 		}
 
 		SAL_artists_cooperatives = {
-			picture = SAL_antosha
+			picture = VAULT_SAL_charter
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.045
@@ -237,7 +237,7 @@ ideas = {
 		}
 
 		SAL_kitchen_committees = {
-			picture = SAL_joyrge_joyd
+			picture = VAULT_SAL_canteen
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.045
@@ -246,7 +246,7 @@ ideas = {
 		}
 
 		SAL_kitchen_relief = {
-			picture = SAL_joyrge_joyd
+			picture = VAULT_SAL_canteen
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.04
@@ -255,7 +255,7 @@ ideas = {
 		}
 
 		SAL_speedland_reel_exchange = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_film_canisters
 			removal_cost = -1
 			modifier = {
 				stability_factor = 0.025
@@ -264,7 +264,7 @@ ideas = {
 		}
 
 		SAL_northern_tour = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_cinema_wagon
 			removal_cost = -1
 			modifier = {
 				winter_attrition_factor = -0.07
@@ -273,7 +273,7 @@ ideas = {
 		}
 
 		SAL_riga_picture_programme = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_projector
 			removal_cost = -1
 			modifier = {
 				industrial_capacity_dockyard = 0.04
@@ -282,7 +282,7 @@ ideas = {
 		}
 
 		SAL_daugava_field_screenings = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_film_canisters
 			removal_cost = -1
 			modifier = {
 				army_morale_factor = 0.04
@@ -291,7 +291,7 @@ ideas = {
 		}
 
 		SAL_all_vault_film_distributors = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_film_canisters
 			removal_cost = -1
 			modifier = {
 				consumer_goods_factor = -0.035
@@ -300,7 +300,7 @@ ideas = {
 		}
 
 		SAL_festival_guest_programme = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_festival
 			removal_cost = -1
 			modifier = {
 				political_power_gain = 0.035
@@ -309,7 +309,7 @@ ideas = {
 		}
 
 		SAL_bucket_front_stores = {
-			picture = SAL_joyrge_joyd
+			picture = VAULT_SAL_bucket
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.07
@@ -318,7 +318,7 @@ ideas = {
 		}
 
 		SAL_athens_catering = {
-			picture = SAL_joyrge_joyd
+			picture = VAULT_SAL_canteen
 			removal_cost = -1
 			modifier = {
 				supply_consumption_factor = -0.035
@@ -327,7 +327,7 @@ ideas = {
 		}
 
 		SAL_lending_libraries = {
-			picture = SAL_israel_pedir
+			picture = VAULT_SAL_scholarship
 			removal_cost = -1
 			modifier = {
 				production_factory_efficiency_gain_factor = 0.06
@@ -336,7 +336,7 @@ ideas = {
 		}
 
 		SAL_district_costume_orders = {
-			picture = SAL_antosha
+			picture = VAULT_SAL_tailoring
 			removal_cost = -1
 			modifier = {
 				production_speed_industrial_complex_factor = 0.055
@@ -345,7 +345,7 @@ ideas = {
 		}
 
 		SAL_portable_repair_kits = {
-			picture = generic_industrial_concern_1
+			picture = VAULT_SAL_workshop
 			removal_cost = -1
 			modifier = {
 				repair_speed_factor = 0.08
