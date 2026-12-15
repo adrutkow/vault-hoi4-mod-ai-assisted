@@ -1,0 +1,609 @@
+SPE_assembly_board_organization = {
+	icon = GFX_idea_VAULT_SPE_conveyor
+	allowed = { original_tag = SPE }
+	equipment_type = { infantry_equipment }
+	research_categories = { infantry_weapons }
+	initial_trait = {
+		name = SPE_assembly_board_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = SPE_assembly_board_organization_quality
+		name = SPE_assembly_board_organization_quality
+		icon = GFX_idea_VAULT_SPE_conveyor
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { SPE_assembly_board_organization_output }
+		equipment_bonus = { reliability = 0.06 }
+	}
+
+	trait = {
+		token = SPE_assembly_board_organization_output
+		name = SPE_assembly_board_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { SPE_assembly_board_organization_quality }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+
+	trait = {
+		token = SPE_assembly_board_organization_finish
+		name = SPE_assembly_board_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { SPE_assembly_board_organization_quality SPE_assembly_board_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+SPE_sentry_foundry_organization = {
+	icon = GFX_idea_VAULT_SPE_power_armor
+	allowed = { original_tag = SPE }
+	equipment_type = { SPE_clockwork_sentry_equipment SPE_power_armor_equipment }
+	initial_trait = {
+		name = SPE_sentry_foundry_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = SPE_sentry_foundry_organization_quality
+		name = SPE_sentry_foundry_organization_quality
+		icon = GFX_idea_VAULT_SPE_power_armor
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { SPE_sentry_foundry_organization_output }
+		equipment_bonus = { breakthrough = 0.05 }
+	}
+
+	trait = {
+		token = SPE_sentry_foundry_organization_output
+		name = SPE_sentry_foundry_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { SPE_sentry_foundry_organization_quality }
+		production_bonus = { production_capacity_factor = 0.07 }
+	}
+
+	trait = {
+		token = SPE_sentry_foundry_organization_finish
+		name = SPE_sentry_foundry_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { SPE_sentry_foundry_organization_quality SPE_sentry_foundry_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+BIT_shellworks_organization = {
+	icon = GFX_idea_VAULT_BIT_carapace
+	allowed = { original_tag = BIT }
+	equipment_type = { infantry_equipment }
+	research_categories = { infantry_weapons }
+	initial_trait = {
+		name = BIT_shellworks_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = BIT_shellworks_organization_quality
+		name = BIT_shellworks_organization_quality
+		icon = GFX_idea_VAULT_BIT_carapace
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { BIT_shellworks_organization_output }
+		equipment_bonus = { defense = 0.07 }
+	}
+
+	trait = {
+		token = BIT_shellworks_organization_output
+		name = BIT_shellworks_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { BIT_shellworks_organization_quality }
+		production_bonus = { production_capacity_factor = 0.06 }
+	}
+
+	trait = {
+		token = BIT_shellworks_organization_finish
+		name = BIT_shellworks_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { BIT_shellworks_organization_quality BIT_shellworks_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+BIT_acid_works_organization = {
+	icon = GFX_idea_VAULT_BIT_acid
+	allowed = { original_tag = BIT }
+	equipment_type = { artillery_equipment anti_tank_equipment anti_air_equipment rocket_artillery_equipment }
+	research_categories = { mio_cat_all_artillery_equipment }
+	initial_trait = {
+		name = BIT_acid_works_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = BIT_acid_works_organization_quality
+		name = BIT_acid_works_organization_quality
+		icon = GFX_idea_VAULT_BIT_acid
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { BIT_acid_works_organization_output }
+		equipment_bonus = { soft_attack = 0.06 }
+	}
+
+	trait = {
+		token = BIT_acid_works_organization_output
+		name = BIT_acid_works_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { BIT_acid_works_organization_quality }
+		production_bonus = { production_capacity_factor = 0.06 }
+	}
+
+	trait = {
+		token = BIT_acid_works_organization_finish
+		name = BIT_acid_works_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { BIT_acid_works_organization_quality BIT_acid_works_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+DUB_homik_arsenal_organization = {
+	icon = GFX_idea_VAULT_DUB_cat_infantry
+	allowed = { original_tag = DUB }
+	equipment_type = { infantry_equipment }
+	research_categories = { infantry_weapons }
+	initial_trait = {
+		name = DUB_homik_arsenal_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = DUB_homik_arsenal_organization_quality
+		name = DUB_homik_arsenal_organization_quality
+		icon = GFX_idea_VAULT_DUB_cat_infantry
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { DUB_homik_arsenal_organization_output }
+		equipment_bonus = { soft_attack = 0.05 }
+	}
+
+	trait = {
+		token = DUB_homik_arsenal_organization_output
+		name = DUB_homik_arsenal_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { DUB_homik_arsenal_organization_quality }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+
+	trait = {
+		token = DUB_homik_arsenal_organization_finish
+		name = DUB_homik_arsenal_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { DUB_homik_arsenal_organization_quality DUB_homik_arsenal_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+DUB_bass_motor_cooperative_organization = {
+	icon = GFX_idea_VAULT_DUB_workshop
+	allowed = { original_tag = DUB }
+	equipment_type = { motorized_equipment }
+	research_categories = { mio_cat_tech_all_motorized_mechanized }
+	initial_trait = {
+		name = DUB_bass_motor_cooperative_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = DUB_bass_motor_cooperative_organization_quality
+		name = DUB_bass_motor_cooperative_organization_quality
+		icon = GFX_idea_VAULT_DUB_workshop
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { DUB_bass_motor_cooperative_organization_output }
+		equipment_bonus = { maximum_speed = 0.06 }
+	}
+
+	trait = {
+		token = DUB_bass_motor_cooperative_organization_output
+		name = DUB_bass_motor_cooperative_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { DUB_bass_motor_cooperative_organization_quality }
+		production_bonus = { production_capacity_factor = 0.07 }
+	}
+
+	trait = {
+		token = DUB_bass_motor_cooperative_organization_finish
+		name = DUB_bass_motor_cooperative_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { DUB_bass_motor_cooperative_organization_quality DUB_bass_motor_cooperative_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+GOG_forum_arsenal_organization = {
+	icon = GFX_idea_VAULT_GOG_legion
+	allowed = { original_tag = GOG }
+	equipment_type = { infantry_equipment }
+	research_categories = { infantry_weapons }
+	initial_trait = {
+		name = GOG_forum_arsenal_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = GOG_forum_arsenal_organization_quality
+		name = GOG_forum_arsenal_organization_quality
+		icon = GFX_idea_VAULT_GOG_legion
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { GOG_forum_arsenal_organization_output }
+		equipment_bonus = { defense = 0.06 }
+	}
+
+	trait = {
+		token = GOG_forum_arsenal_organization_output
+		name = GOG_forum_arsenal_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { GOG_forum_arsenal_organization_quality }
+		production_bonus = { production_capacity_factor = 0.06 }
+	}
+
+	trait = {
+		token = GOG_forum_arsenal_organization_finish
+		name = GOG_forum_arsenal_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { GOG_forum_arsenal_organization_quality GOG_forum_arsenal_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+GOG_milestone_works_organization = {
+	icon = GFX_idea_VAULT_GOG_milestone
+	allowed = { original_tag = GOG }
+	equipment_type = { train_equipment }
+	research_categories = { train_tech }
+	initial_trait = {
+		name = GOG_milestone_works_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = GOG_milestone_works_organization_quality
+		name = GOG_milestone_works_organization_quality
+		icon = GFX_idea_VAULT_GOG_milestone
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { GOG_milestone_works_organization_output }
+		equipment_bonus = {
+			armor_value = 0.06
+			build_cost_ic = -0.05
+		}
+	}
+
+	trait = {
+		token = GOG_milestone_works_organization_output
+		name = GOG_milestone_works_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { GOG_milestone_works_organization_quality }
+		production_bonus = { production_capacity_factor = 0.07 }
+	}
+
+	trait = {
+		token = GOG_milestone_works_organization_finish
+		name = GOG_milestone_works_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { GOG_milestone_works_organization_quality GOG_milestone_works_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+GLO_daugava_armory_organization = {
+	icon = GFX_idea_VAULT_GLO_fort
+	allowed = { original_tag = GLO }
+	equipment_type = { infantry_equipment }
+	research_categories = { infantry_weapons }
+	initial_trait = {
+		name = GLO_daugava_armory_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = GLO_daugava_armory_organization_quality
+		name = GLO_daugava_armory_organization_quality
+		icon = GFX_idea_VAULT_GLO_fort
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { GLO_daugava_armory_organization_output }
+		equipment_bonus = { reliability = 0.07 }
+	}
+
+	trait = {
+		token = GLO_daugava_armory_organization_output
+		name = GLO_daugava_armory_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { GLO_daugava_armory_organization_quality }
+		production_bonus = { production_capacity_factor = 0.06 }
+	}
+
+	trait = {
+		token = GLO_daugava_armory_organization_finish
+		name = GLO_daugava_armory_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { GLO_daugava_armory_organization_quality GLO_daugava_armory_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+GLO_amber_shipyards_organization = {
+	icon = GFX_idea_VAULT_GLO_convoy
+	allowed = { original_tag = GLO }
+	equipment_type = { screen_ship }
+	research_categories = { mio_cat_tech_all_screen_ship_and_modules }
+	initial_trait = {
+		name = GLO_amber_shipyards_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = GLO_amber_shipyards_organization_quality
+		name = GLO_amber_shipyards_organization_quality
+		icon = GFX_idea_VAULT_GLO_convoy
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { GLO_amber_shipyards_organization_output }
+		equipment_bonus = { sub_detection = 0.08 }
+	}
+
+	trait = {
+		token = GLO_amber_shipyards_organization_output
+		name = GLO_amber_shipyards_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { GLO_amber_shipyards_organization_quality }
+		production_bonus = { production_capacity_factor = 0.06 }
+	}
+
+	trait = {
+		token = GLO_amber_shipyards_organization_finish
+		name = GLO_amber_shipyards_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { GLO_amber_shipyards_organization_quality GLO_amber_shipyards_organization_output }
+		production_bonus = { production_cost_factor = -0.02 }
+	}
+}
+
+SAL_tula_cooperative_organization = {
+	icon = GFX_idea_VAULT_SAL_infantry
+	allowed = { original_tag = SAL }
+	equipment_type = { infantry_equipment }
+	research_categories = { infantry_weapons }
+	initial_trait = {
+		name = SAL_tula_cooperative_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = SAL_tula_cooperative_organization_quality
+		name = SAL_tula_cooperative_organization_quality
+		icon = GFX_idea_VAULT_SAL_infantry
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { SAL_tula_cooperative_organization_output }
+		equipment_bonus = { reliability = 0.05 }
+	}
+
+	trait = {
+		token = SAL_tula_cooperative_organization_output
+		name = SAL_tula_cooperative_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { SAL_tula_cooperative_organization_quality }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+
+	trait = {
+		token = SAL_tula_cooperative_organization_finish
+		name = SAL_tula_cooperative_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { SAL_tula_cooperative_organization_quality SAL_tula_cooperative_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+SAL_stage_wagon_works_organization = {
+	icon = GFX_idea_VAULT_SAL_cinema_wagon
+	allowed = { original_tag = SAL }
+	equipment_type = { motorized_equipment }
+	research_categories = { mio_cat_tech_all_motorized_mechanized }
+	initial_trait = {
+		name = SAL_stage_wagon_works_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = SAL_stage_wagon_works_organization_quality
+		name = SAL_stage_wagon_works_organization_quality
+		icon = GFX_idea_VAULT_SAL_cinema_wagon
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { SAL_stage_wagon_works_organization_output }
+		equipment_bonus = { reliability = 0.06 }
+	}
+
+	trait = {
+		token = SAL_stage_wagon_works_organization_output
+		name = SAL_stage_wagon_works_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { SAL_stage_wagon_works_organization_quality }
+		production_bonus = { production_capacity_factor = 0.07 }
+	}
+
+	trait = {
+		token = SAL_stage_wagon_works_organization_finish
+		name = SAL_stage_wagon_works_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { SAL_stage_wagon_works_organization_quality SAL_stage_wagon_works_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+SLA_guard_foundry_organization = {
+	icon = GFX_idea_VAULT_SLA_infantry
+	allowed = { original_tag = SLA }
+	equipment_type = { infantry_equipment }
+	research_categories = { infantry_weapons }
+	initial_trait = {
+		name = SLA_guard_foundry_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = SLA_guard_foundry_organization_quality
+		name = SLA_guard_foundry_organization_quality
+		icon = GFX_idea_VAULT_SLA_infantry
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { SLA_guard_foundry_organization_output }
+		equipment_bonus = { soft_attack = 0.06 }
+	}
+
+	trait = {
+		token = SLA_guard_foundry_organization_output
+		name = SLA_guard_foundry_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { SLA_guard_foundry_organization_quality }
+		production_bonus = { production_capacity_factor = 0.06 }
+	}
+
+	trait = {
+		token = SLA_guard_foundry_organization_finish
+		name = SLA_guard_foundry_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { SLA_guard_foundry_organization_quality SLA_guard_foundry_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+SLA_thessaly_battery_works_organization = {
+	icon = GFX_idea_VAULT_SLA_foundry
+	allowed = { original_tag = SLA }
+	equipment_type = { artillery_equipment anti_tank_equipment anti_air_equipment rocket_artillery_equipment }
+	research_categories = { mio_cat_all_artillery_equipment }
+	initial_trait = {
+		name = SLA_thessaly_battery_works_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = SLA_thessaly_battery_works_organization_quality
+		name = SLA_thessaly_battery_works_organization_quality
+		icon = GFX_idea_VAULT_SLA_foundry
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { SLA_thessaly_battery_works_organization_output }
+		equipment_bonus = { soft_attack = 0.07 }
+	}
+
+	trait = {
+		token = SLA_thessaly_battery_works_organization_output
+		name = SLA_thessaly_battery_works_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { SLA_thessaly_battery_works_organization_quality }
+		production_bonus = { production_capacity_factor = 0.06 }
+	}
+
+	trait = {
+		token = SLA_thessaly_battery_works_organization_finish
+		name = SLA_thessaly_battery_works_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { SLA_thessaly_battery_works_organization_quality SLA_thessaly_battery_works_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+SPO_lantern_arsenal_organization = {
+	icon = GFX_idea_VAULT_SPO_patrol
+	allowed = { original_tag = SPO }
+	equipment_type = { infantry_equipment }
+	research_categories = { infantry_weapons }
+	initial_trait = {
+		name = SPO_lantern_arsenal_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = SPO_lantern_arsenal_organization_quality
+		name = SPO_lantern_arsenal_organization_quality
+		icon = GFX_idea_VAULT_SPO_patrol
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { SPO_lantern_arsenal_organization_output }
+		equipment_bonus = { reliability = 0.07 }
+	}
+
+	trait = {
+		token = SPO_lantern_arsenal_organization_output
+		name = SPO_lantern_arsenal_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { SPO_lantern_arsenal_organization_quality }
+		production_bonus = { production_capacity_factor = 0.05 }
+	}
+
+	trait = {
+		token = SPO_lantern_arsenal_organization_finish
+		name = SPO_lantern_arsenal_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { SPO_lantern_arsenal_organization_quality SPO_lantern_arsenal_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
+
+SPO_winter_kit_works_organization = {
+	icon = GFX_idea_VAULT_SPO_rations
+	allowed = { original_tag = SPO }
+	equipment_type = { support_equipment }
+	research_categories = { support_tech }
+	initial_trait = {
+		name = SPO_winter_kit_works_organization_initial
+		production_bonus = { production_cost_factor = -0.03 }
+	}
+
+	trait = {
+		token = SPO_winter_kit_works_organization_quality
+		name = SPO_winter_kit_works_organization_quality
+		icon = GFX_idea_VAULT_SPO_rations
+		position = { x = 0 y = 0 }
+		mutually_exclusive = { SPO_winter_kit_works_organization_output }
+		equipment_bonus = { reliability = 0.05 }
+	}
+
+	trait = {
+		token = SPO_winter_kit_works_organization_output
+		name = SPO_winter_kit_works_organization_output
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 2 y = 0 }
+		mutually_exclusive = { SPO_winter_kit_works_organization_quality }
+		production_bonus = { production_capacity_factor = 0.08 }
+	}
+
+	trait = {
+		token = SPO_winter_kit_works_organization_finish
+		name = SPO_winter_kit_works_organization_finish
+		icon = GFX_generic_mio_trait_icon_efficiency_gain
+		position = { x = 1 y = 1 }
+		any_parent = { SPO_winter_kit_works_organization_quality SPO_winter_kit_works_organization_output }
+		production_bonus = { production_efficiency_gain_factor = 0.05 }
+	}
+}
