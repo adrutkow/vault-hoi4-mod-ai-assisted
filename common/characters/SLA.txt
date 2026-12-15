@@ -41,6 +41,9 @@ characters = {
 			logistics_skill = 2
 		}
 		country_leader = {
+			ideology = despotism
+		}
+		country_leader = {
 			ideology = fascism_ideology
 			traits = { SLA_reconstruction_marshal }
 		}

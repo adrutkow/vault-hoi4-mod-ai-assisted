@@ -9,7 +9,7 @@ focus_tree = {
 	}
 	default = no
 	initial_show_position = { focus = GOG_a_city_appears }
-	continuous_focus_position = { x = 70 y = 1220 }
+	continuous_focus_position = { x = 70 y = 2000 }
 	shortcut = { name = GOG_jump_founding target = GOG_a_city_appears }
 	shortcut = { name = GOG_jump_industry target = GOG_pave_the_first_road }
 	shortcut = { name = GOG_jump_guard target = GOG_muster_the_guard }

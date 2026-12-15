@@ -49,7 +49,7 @@ add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 producer =
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = SLA }
 
 set_politics = {
-	ruling_party = fascism
+	ruling_party = neutrality
 	last_election = "1936.1.1"
 	election_frequency = 48
 	elections_allowed = no
@@ -57,9 +57,9 @@ set_politics = {
 
 set_popularities = {
 	democratic = 20
-	fascism = 50
+	fascism = 20
 	communism = 10
-	neutrality = 20
+	neutrality = 50
 }
 
 recruit_character = SLA_anastasis_slav_papadopoulos

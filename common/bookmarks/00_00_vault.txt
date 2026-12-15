@@ -77,7 +77,7 @@ bookmarks = {
 		SLA = {
 			minor = yes
 			history = VAULT_1936_SLA_DESC
-			ideology = fascism
+			ideology = neutrality
 		}
 
 		SAL = {
