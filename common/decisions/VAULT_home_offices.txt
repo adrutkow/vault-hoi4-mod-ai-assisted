@@ -1,0 +1,100 @@
+# The same couriers carry either the muster rolls or the building permits.
+GOG_dispatch_office = {
+	GOG_deliver_the_muster_rolls = {
+		icon = VAULT_VAULT_post
+		cost = 20
+		fire_only_once = no
+		available = {
+			VAULT_post_southern_depot_open = yes
+			NOT = { has_country_flag = GOG_riders_away }
+			has_manpower < 20000
+		}
+		complete_effect = {
+			set_country_flag = { flag = GOG_riders_away value = 1 days = 120 }
+			add_manpower = 2200
+			if = {
+				limit = { has_completed_focus = GOG_built_in_a_day }
+				add_manpower = 800
+			}
+			if = {
+				limit = { has_completed_focus = GOG_the_midnight_relay }
+				army_experience = 5
+			}
+		}
+		ai_will_do = { factor = 4 modifier = { factor = 0 has_manpower > 9000 } }
+	}
+
+	GOG_stamp_the_building_permits = {
+		icon = VAULT_VAULT_construction
+		cost = 20
+		fire_only_once = no
+		available = {
+			VAULT_post_southern_depot_open = yes
+			NOT = { has_country_flag = GOG_riders_away }
+		}
+		complete_effect = {
+			set_country_flag = { flag = GOG_riders_away value = 1 days = 120 }
+			if = {
+				limit = { has_completed_focus = GOG_rome_wasnt_built_in_a_day }
+				add_timed_idea = { idea = GOG_express_permits days = 120 }
+			}
+			else = { add_timed_idea = { idea = GOG_express_permits days = 90 } }
+			if = {
+				limit = { has_completed_focus = GOG_the_midnight_relay }
+				add_equipment_to_stockpile = { type = support_equipment_1 amount = 30 producer = GOG }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 0 has_manpower < 9000 }
+		}
+	}
+}
+
+# A civilian and a military job compete for the same small pool of guides.
+SPO_lantern_service = {
+	SPO_call_the_lake_reserves = {
+		icon = VAULT_SPO_lantern
+		cost = 20
+		fire_only_once = no
+		available = {
+			SPO_helsinki_open = yes
+			NOT = { has_country_flag = SPO_guides_away }
+			has_manpower < 15000
+		}
+		complete_effect = {
+			set_country_flag = { flag = SPO_guides_away value = 1 days = 150 }
+			add_manpower = 3000
+			if = {
+				limit = { has_completed_focus = SPO_the_ski_instructors }
+				add_manpower = 1200
+				army_experience = 5
+			}
+		}
+		ai_will_do = { factor = 4 modifier = { factor = 0 has_manpower > 8000 } }
+	}
+
+	SPO_guide_the_timber_convoy = {
+		icon = VAULT_SPO_frontier
+		cost = 20
+		fire_only_once = no
+		available = {
+			SPO_helsinki_open = yes
+			NOT = { has_country_flag = SPO_guides_away }
+		}
+		complete_effect = {
+			set_country_flag = { flag = SPO_guides_away value = 1 days = 150 }
+			add_timed_idea = { idea = SPO_floating_sawmills days = 120 }
+			if = {
+				limit = { has_completed_focus = SPO_secure_the_log_booms }
+				add_equipment_to_stockpile = { type = convoy_1 amount = 5 producer = SPO }
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+			modifier = { factor = 0 has_manpower < 8000 }
+		}
+	}
+}

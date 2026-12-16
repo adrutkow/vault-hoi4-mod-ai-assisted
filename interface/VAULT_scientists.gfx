@@ -1,0 +1,66 @@
+spriteTypes = {
+	spriteType = {
+		name = GFX_portrait_SPE_zofia_korba
+		texturefile = "gfx/leaders/SPE/portrait_SPE_zofia_korba.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SPE_zofia_korba
+		texturefile = "gfx/interface/SPE/idea_SPE_zofia_korba.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_BIT_amber_listener
+		texturefile = "gfx/leaders/BIT/portrait_BIT_amber_listener.dds"
+	}
+	spriteType = {
+		name = GFX_idea_BIT_amber_listener
+		texturefile = "gfx/interface/BIT/idea_BIT_amber_listener.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_DUB_professor_hertz
+		texturefile = "gfx/leaders/DUB/portrait_DUB_professor_hertz.dds"
+	}
+	spriteType = {
+		name = GFX_idea_DUB_professor_hertz
+		texturefile = "gfx/interface/DUB/idea_DUB_professor_hertz.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_GLO_artis_berzins
+		texturefile = "gfx/leaders/GLO/portrait_GLO_artis_berzins.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GLO_artis_berzins
+		texturefile = "gfx/interface/GLO/idea_GLO_artis_berzins.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_GOG_sabina_marcia
+		texturefile = "gfx/leaders/GOG/portrait_GOG_sabina_marcia.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GOG_sabina_marcia
+		texturefile = "gfx/interface/GOG/idea_GOG_sabina_marcia.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SAL_boris_svetlov
+		texturefile = "gfx/leaders/SAL/portrait_SAL_boris_svetlov.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_boris_svetlov
+		texturefile = "gfx/interface/SAL/idea_SAL_boris_svetlov.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_eleni_violeta
+		texturefile = "gfx/leaders/SLA/portrait_SLA_eleni_violeta.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_eleni_violeta
+		texturefile = "gfx/interface/SLA/idea_SLA_eleni_violeta.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SPO_oskari_lumi
+		texturefile = "gfx/leaders/SPO/portrait_SPO_oskari_lumi.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SPO_oskari_lumi
+		texturefile = "gfx/interface/SPO/idea_SPO_oskari_lumi.dds"
+	}
+}

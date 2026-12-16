@@ -1,6 +1,9 @@
 characters = {
 	GOG_goga = {
 		name = GOG_goga
+		portraits = {
+			civilian = { large = GFX_portrait_GOG_goga small = GFX_idea_GOG_goga }
+		}
 		country_leader = {
 			ideology = oligarchism
 			traits = { GOG_founder_in_a_day }
@@ -9,14 +12,17 @@ characters = {
 
 	GOG_allus_earus = {
 		name = GOG_allus_earus
-		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_2 } }
+		portraits = {
+			civilian = { large = GFX_portrait_GOG_allus_earus small = GFX_idea_GOG_allus_earus }
+			army = { large = GFX_portrait_GOG_allus_earus small = GFX_idea_GOG_allus_earus }
+		}
 
 		advisor = {
 			slot = political_advisor
 			idea_token = GOG_allus_earus
 			cost = 100
 			allowed = { original_tag = GOG }
-			available = { has_completed_focus = GOG_envoys_with_maps }
+			available = { ROOT = { has_completed_focus = GOG_envoys_with_maps } }
 			traits = { GOG_chief_messenger }
 			ai_will_do = { factor = 1 }
 		}
@@ -33,14 +39,18 @@ characters = {
 
 	GOG_livia_quintana = {
 		name = GOG_livia_quintana
-		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		gender = female
+		portraits = {
+			civilian = { large = GFX_portrait_GOG_livia_quintana small = GFX_idea_GOG_livia_quintana }
+			army = { large = GFX_portrait_GOG_livia_quintana small = GFX_idea_GOG_livia_quintana }
+		}
 
 		advisor = {
 			slot = political_advisor
 			idea_token = GOG_livia_quintana
 			cost = 100
 			allowed = { original_tag = GOG }
-			available = { has_completed_focus = GOG_office_of_roads }
+			available = { ROOT = { has_completed_focus = GOG_office_of_roads } }
 			traits = { GOG_surveyor_of_the_forum }
 			ai_will_do = { factor = 1 }
 		}
@@ -66,7 +76,10 @@ characters = {
 
 	GOG_marcus_vallo = {
 		name = GOG_marcus_vallo
-		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_3 } }
+		portraits = {
+			civilian = { large = GFX_portrait_GOG_marcus_vallo small = GFX_idea_GOG_marcus_vallo }
+			army = { large = GFX_portrait_GOG_marcus_vallo small = GFX_idea_GOG_marcus_vallo }
+		}
 
 		corps_commander = {
 			traits = { infantry_officer }
@@ -83,7 +96,7 @@ characters = {
 			idea_token = GOG_marcus_vallo
 			cost = 100
 			allowed = { original_tag = GOG }
-			available = { has_completed_focus = GOG_drill_the_legions }
+			available = { ROOT = { has_completed_focus = GOG_drill_the_legions } }
 			traits = { army_chief_defensive_1 }
 			ai_will_do = { factor = 1 }
 		}
@@ -109,7 +122,7 @@ characters = {
 			idea_token = GOG_tertia_nerva
 			cost = 90
 			allowed = { original_tag = GOG }
-			available = { has_completed_focus = GOG_open_the_public_granaries }
+			available = { ROOT = { has_completed_focus = GOG_open_the_public_granaries } }
 			traits = { GOG_keeper_of_the_granaries }
 			ai_will_do = { factor = 1 }
 		}
@@ -127,8 +140,10 @@ characters = {
 			cost = 100
 			allowed = { original_tag = GOG }
 			available = {
-				has_completed_focus = GOG_sound_the_odessa_approaches
-				GOG_has_odessa_port = yes
+				ROOT = {
+					has_completed_focus = GOG_sound_the_odessa_approaches
+					GOG_has_odessa_port = yes
+				}
 			}
 			traits = { GOG_harbormaster_of_odessa }
 			ai_will_do = { factor = 1 }

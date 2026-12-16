@@ -83,6 +83,7 @@ SPE_is_polish_union = {
 SPE_can_adopt_independent_flag = {
 	NOT = { SPE_is_polish_union = yes }
 	NOT = { has_cosmetic_tag = SPE_imperial }
+	NOT = { has_country_flag = SPE_berlin_union_formed }
 }
 
 # The exchange can follow a cleanup truce or a voluntary return to clear air.

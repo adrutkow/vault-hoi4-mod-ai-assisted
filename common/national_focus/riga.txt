@@ -16,6 +16,7 @@ focus_tree = {
 	shortcut = { name = GLO_jump_vault target = GLO_the_foreign_quay }
 	shortcut = { name = GLO_jump_france target = GLO_the_french_manifest }
 	shortcut = { name = GLO_jump_equestria target = GLO_equestrian_delegation }
+	shortcut = { name = VAULT_jump_proclamation target = GLO_proclaim_silk_league }
 
 	# Trade, industry and resources
 
@@ -868,7 +869,7 @@ focus_tree = {
 				character = GLO_youssef
 				promote_leader = yes
 				country_leader = {
-					ideology = centrism
+					ideology = liberalism
 					traits = { GLO_elected_speaker }
 				}
 			}
@@ -893,7 +894,7 @@ focus_tree = {
 				character = GLO_liz
 				promote_leader = yes
 				country_leader = {
-					ideology = socialism
+					ideology = marxism
 					traits = { GLO_dockworkers_steward }
 				}
 			}
@@ -2309,6 +2310,97 @@ focus_tree = {
 			add_equipment_to_stockpile = { type = convoy_1 amount = 8 producer = GLO }
 			custom_effect_tooltip = VAULT_mid_burrow_invoice_tt
 			hidden_effect = { VAULT_mid_burrow_invoice_offer = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# Proclamation, research endowment and visiting delegation.
+
+	focus = {
+		id = GLO_proclaim_silk_league
+		icon = GFX_focus_VAULT_GLO_amber
+		x = 34
+		y = 6
+		cost = 7
+		prerequisite = { focus = GLO_research_the_trade_routes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			has_capitulated = no
+			owns_state = 808
+			controls_state = 808
+			OR = {
+				has_completed_focus = GLO_model_free_city
+				has_completed_focus = GLO_frontier_staff
+				has_completed_focus = GLO_baltic_constitution
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GLO_silk_league_charter
+			add_country_leader_trait = GLO_silk_league_founder
+			custom_effect_tooltip = VAULT_form_colours_tt
+			country_event = { id = vault_proclamation.4 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = GLO_endow_silk_league
+		icon = GFX_focus_VAULT_GLO_compass
+		x = 33
+		y = 7
+		cost = 8
+		prerequisite = { focus = GLO_proclaim_silk_league }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			has_capitulated = no
+			owns_state = 808
+			controls_state = 808
+			OR = { date > 1937.12.31 num_of_factories > 24 }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = GLO_artis_berzins_cabinet_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_character = GLO_artis_berzins } }
+					recruit_character = GLO_artis_berzins
+				}
+			}
+			if = {
+				limit = { amount_research_slots < 4 }
+				add_research_slot = 1
+			}
+			else = {
+				add_tech_bonus = { name = GLO_endow_silk_league bonus = 0.5 uses = 2 category = industry category = electronics }
+			}
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = GLO_welcome_SPO
+		icon = GFX_focus_VAULT_GLO_convoy
+		x = 35
+		y = 7
+		cost = 4
+		prerequisite = { focus = GLO_proclaim_silk_league }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_capitulated = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = VAULT_guest_reserves_tt
+			add_to_variable = { var = GLO_trade_reserves value = 10 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			if = {
+				limit = { GLO_SPO_guest_season_open = yes }
+				custom_effect_tooltip = GLO_SPO_guest_season_tt
+				hidden_effect = { SPO = { country_event = { id = vault_proclamation.14 hours = 1 } } }
+			}
+			else = { custom_effect_tooltip = VAULT_guest_closed_tt }
 		}
 		ai_will_do = { factor = 4 }
 	}

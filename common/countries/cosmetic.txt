@@ -52,3 +52,44 @@ SPE_ultra_nationalist = {
 	color = rgb { 111 101 49 }
 	color_ui = rgb { 111 101 49 }
 }
+
+# National proclamations. Underlying country tags stay in place.
+SPE_megafactory = {
+	color = rgb { 240 177 30 }
+	color_ui = rgb { 240 177 30 }
+}
+
+BIT_high_hive = {
+	color = rgb { 150 40 34 }
+	color_ui = rgb { 150 40 34 }
+}
+
+DUB_nine_lives = {
+	color = rgb { 19 110 79 }
+	color_ui = rgb { 19 110 79 }
+}
+
+GLO_silk_league = {
+	color = rgb { 23 133 169 }
+	color_ui = rgb { 23 133 169 }
+}
+
+GOG_eternal_city = {
+	color = rgb { 245 104 24 }
+	color_ui = rgb { 245 104 24 }
+}
+
+SAL_commonwealth = {
+	color = rgb { 21 106 147 }
+	color_ui = rgb { 21 106 147 }
+}
+
+SLA_grand_kingdom = {
+	color = rgb { 124 49 160 }
+	color_ui = rgb { 124 49 160 }
+}
+
+SPO_lake_union = {
+	color = rgb { 68 168 126 }
+	color_ui = rgb { 68 168 126 }
+}

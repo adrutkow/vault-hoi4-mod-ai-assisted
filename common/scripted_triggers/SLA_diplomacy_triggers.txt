@@ -96,3 +96,12 @@ SLA_can_offer_aegean_bonds = {
 	}
 	GLO = { GLO_home_port_open = yes }
 }
+
+# A later change of flag does not dissolve the union or its federal mandate.
+SLA_united_kingdom_established = {
+	OR = {
+		has_cosmetic_tag = SLA_greater_greece
+		has_completed_focus = SLA_one_hellenic_state
+		has_completed_focus = balkan_supremacy
+	}
+}

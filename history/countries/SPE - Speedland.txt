@@ -1,6 +1,7 @@
 ﻿capital = 85
 oob = "SPE_1936"
 set_research_slots = 2
+army_experience = 5
 set_stability = 0.62
 set_war_support = 0.35
 add_political_power = 45
@@ -15,8 +16,9 @@ set_technology = {
 	basic_machine_tools = 1
 	construction1 = 1
 }
+VAULT_coastal_escort_technology = yes
 
-add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 520 producer = SPE }
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 640 producer = SPE }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 producer = SPE }
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 12 producer = SPE }
 add_fuel = 3500
@@ -32,6 +34,7 @@ recruit_character = SPE_eintevan_torio
 recruit_character = SPE_dietz_nutoriosus
 recruit_character = SPE_remag_torio
 VAULT_register_starting_staff = yes
+recruit_character = SPE_zofia_korba
 
 set_convoys = 32
 

@@ -30,7 +30,7 @@ characters = {
 			slot = political_advisor
 			idea_token = GLO_youssef
 			allowed = { original_tag = GLO }
-			available = { has_completed_focus = GLO_call_the_harbor_council }
+			available = { ROOT = { has_completed_focus = GLO_call_the_harbor_council } }
 			traits = { GLO_merchant_mediator }
 		}
 	}
@@ -59,7 +59,7 @@ characters = {
 			ledger = army
 			idea_token = GLO_liz
 			allowed = { original_tag = GLO }
-			available = { has_completed_focus = GLO_liz_staff_college }
+			available = { ROOT = { has_completed_focus = GLO_liz_staff_college } }
 			traits = { army_chief_offensive_2 }
 		}
 		advisor = {
@@ -110,7 +110,7 @@ characters = {
 			slot = political_advisor
 			idea_token = GLO_elza_dzintara
 			allowed = { original_tag = GLO }
-			available = { has_completed_focus = GLO_amber_assays }
+			available = { ROOT = { has_completed_focus = GLO_amber_assays } }
 			traits = { GLO_amber_appraiser_trait }
 		}
 		advisor = {
@@ -135,7 +135,7 @@ characters = {
 			slot = political_advisor
 			idea_token = GLO_maris_veja
 			allowed = { original_tag = GLO }
-			available = { has_completed_focus = GLO_convoy_screen_drills }
+			available = { ROOT = { has_completed_focus = GLO_convoy_screen_drills } }
 			traits = { GLO_convoy_master_trait }
 		}
 		advisor = {
@@ -185,7 +185,7 @@ characters = {
 			slot = political_advisor
 			idea_token = GLO_twilight_sparkle
 			allowed = { original_tag = GLO }
-			available = { has_completed_focus = GLO_twilight_navigation_school }
+			available = { ROOT = { has_completed_focus = GLO_twilight_navigation_school } }
 			traits = { GLO_starlight_navigation }
 		}
 	}
@@ -201,7 +201,7 @@ characters = {
 			slot = political_advisor
 			idea_token = GLO_rarity
 			allowed = { original_tag = GLO }
-			available = { has_completed_focus = GLO_rarity_silk_salon }
+			available = { ROOT = { has_completed_focus = GLO_rarity_silk_salon } }
 			traits = { GLO_carousel_broker }
 		}
 	}
@@ -217,7 +217,7 @@ characters = {
 			slot = political_advisor
 			idea_token = GLO_applejack
 			allowed = { original_tag = GLO }
-			available = { has_completed_focus = GLO_applejack_harbor_cooperative }
+			available = { ROOT = { has_completed_focus = GLO_applejack_harbor_cooperative } }
 			traits = { GLO_orchard_quartermaster }
 		}
 	}
@@ -234,7 +234,7 @@ characters = {
 			ledger = air
 			idea_token = GLO_rainbow_dash
 			allowed = { original_tag = GLO }
-			available = { has_completed_focus = GLO_rainbow_weather_patrol }
+			available = { ROOT = { has_completed_focus = GLO_rainbow_weather_patrol } }
 			traits = { GLO_weather_patrol_chief }
 		}
 	}

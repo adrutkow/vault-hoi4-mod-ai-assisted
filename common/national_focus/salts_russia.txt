@@ -15,6 +15,7 @@ focus_tree = {
 	shortcut = { name = SAL_jump_vault target = SAL_send_the_show_abroad }
 	shortcut = { name = SAL_jump_border target = SAL_provincial_claims_staff }
 	shortcut = { name = SAL_jump_frontier_routes target = SAL_the_moscow_frontier_congress }
+	shortcut = { name = VAULT_jump_proclamation target = SAL_proclaim_commonwealth }
 
 	# The halls, screenings, and cinema
 
@@ -2415,6 +2416,98 @@ focus_tree = {
 			add_to_variable = { var = SAL_cultural_reach value = 12 }
 			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
 			add_ideas = SAL_travelling_records
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# Proclamation, research endowment and visiting delegation.
+
+	focus = {
+		id = SAL_proclaim_commonwealth
+		icon = GFX_focus_VAULT_SAL_festival
+		x = 25
+		y = 7
+		cost = 7
+		prerequisite = { focus = SAL_polytechnic_by_the_studios }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			has_capitulated = no
+			owns_state = 219
+			controls_state = 219
+			has_completed_focus = SAL_common_stage_charter
+			OR = {
+				has_completed_focus = SAL_show_the_archive_on_tour
+				has_completed_focus = SAL_provincial_screening_network
+				has_completed_focus = SAL_the_upper_volga_compact
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SAL_commonwealth_charter
+			add_country_leader_trait = SAL_commonwealth_founder
+			custom_effect_tooltip = VAULT_form_colours_tt
+			country_event = { id = vault_proclamation.6 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = SAL_endow_commonwealth
+		icon = GFX_focus_VAULT_SAL_film_camera
+		x = 24
+		y = 8
+		cost = 8
+		prerequisite = { focus = SAL_proclaim_commonwealth }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			has_capitulated = no
+			owns_state = 219
+			controls_state = 219
+			OR = { date > 1937.12.31 num_of_factories > 24 }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SAL_boris_svetlov_cabinet_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_character = SAL_boris_svetlov } }
+					recruit_character = SAL_boris_svetlov
+				}
+			}
+			if = {
+				limit = { amount_research_slots < 4 }
+				add_research_slot = 1
+			}
+			else = {
+				add_tech_bonus = { name = SAL_endow_commonwealth bonus = 0.5 uses = 2 category = industry category = electronics }
+			}
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = SAL_welcome_SPE
+		icon = GFX_focus_VAULT_SAL_cultural_mission
+		x = 26
+		y = 8
+		cost = 4
+		prerequisite = { focus = SAL_proclaim_commonwealth }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_capitulated = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = VAULT_guest_reach_tt
+			add_to_variable = { var = SAL_cultural_reach value = 10 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			if = {
+				limit = { SAL_SPE_guest_season_open = yes }
+				custom_effect_tooltip = SAL_SPE_guest_season_tt
+				hidden_effect = { SPE = { country_event = { id = vault_proclamation.16 hours = 1 } } }
+			}
+			else = { custom_effect_tooltip = VAULT_guest_closed_tt }
 		}
 		ai_will_do = { factor = 4 }
 	}

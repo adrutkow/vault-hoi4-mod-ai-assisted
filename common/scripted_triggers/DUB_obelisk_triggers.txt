@@ -1,3 +1,7 @@
+DUB_obelisk_unbound = {
+	has_game_rule = { rule = VAULT_obelisk_power option = VAULT_UNBOUND }
+}
+
 DUB_can_choose_obelisk_wish = {
 	tag = DUB
 	DUB_frontier_office_open = yes
@@ -19,16 +23,19 @@ DUB_obelisk_has_eastern_wishes = {
 }
 
 DUB_obelisk_can_annex_france = {
+	DUB_obelisk_unbound = yes
 	country_exists = FRA
 	FRA = { any_owned_state = { always = yes } }
 }
 
 DUB_obelisk_can_annex_belgium = {
+	DUB_obelisk_unbound = yes
 	country_exists = BEL
 	BEL = { any_owned_state = { always = yes } }
 }
 
 DUB_obelisk_can_annex_germany = {
+	DUB_obelisk_unbound = yes
 	country_exists = GER
 	GER = { any_owned_state = { always = yes } }
 }
@@ -42,6 +49,7 @@ DUB_obelisk_can_take_soviet_state = {
 }
 
 DUB_obelisk_can_take_soviet_land = {
+	DUB_obelisk_unbound = yes
 	country_exists = SOV
 	SOV = { any_owned_state = { DUB_obelisk_can_take_soviet_state = yes } }
 }

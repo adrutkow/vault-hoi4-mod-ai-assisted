@@ -6,24 +6,27 @@ characters = {
 		}
 		country_leader = {
 			ideology = fascism_ideology
+			traits = { SPO_winter_director }
 		}
 		country_leader = {
 			ideology = despotism
+			traits = { SPO_lake_warden }
 		}
 	}
 
 	SPO_aino_sarkka = {
 		name = SPO_aino_sarkka
+		gender = female
 		portraits = {
-			civilian = { small = GFX_idea_generic_political_advisor_europe_5 }
-			army = { small = GFX_idea_generic_political_advisor_europe_5 }
+			civilian = { large = GFX_portrait_SPO_aino_sarkka small = GFX_idea_SPO_aino_sarkka }
+			army = { large = GFX_portrait_SPO_aino_sarkka small = GFX_idea_SPO_aino_sarkka }
 		}
 		advisor = {
 			cost = 100
 			slot = political_advisor
 			idea_token = SPO_aino_sarkka
 			allowed = { original_tag = SPO }
-			available = { has_completed_focus = SPO_raise_the_lantern_patrols }
+			available = { ROOT = { has_completed_focus = SPO_raise_the_lantern_patrols } }
 			traits = { SPO_lantern_quartermaster }
 			ai_will_do = { factor = 1 }
 		}
@@ -47,7 +50,18 @@ characters = {
 
 	SPO_sanna_kallio = {
 		name = "Sanna Kallio"
-		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		gender = female
+		portraits = {
+			army = { large = GFX_portrait_SPO_sanna_kallio small = GFX_idea_SPO_sanna_kallio }
+		}
+		corps_commander = {
+			traits = { winter_specialist }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 2
+		}
 		advisor = {
 			slot = theorist
 			idea_token = SPO_sanna_kallio_theorist

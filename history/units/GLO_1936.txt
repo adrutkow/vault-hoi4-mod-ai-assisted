@@ -31,6 +31,10 @@ instant_effect = {
 		requested_factories = 1
 	}
 	add_equipment_production = {
+		equipment = { type = support_equipment_1 creator = "GLO" }
+		requested_factories = 1
+	}
+	add_equipment_production = {
 		equipment = { type = convoy_1 creator = "GLO" }
 		requested_factories = 1
 	}

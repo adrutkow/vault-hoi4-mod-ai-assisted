@@ -1,6 +1,7 @@
 ﻿capital = 111
 oob = "SPO_1936"
 set_research_slots = 2
+army_experience = 5
 set_stability = 0.64
 set_war_support = 0.35
 add_ideas = civilian_economy
@@ -11,7 +12,7 @@ set_technology = {
 	infantry_weapons = 1
 	infantry_weapons1 = 1
 	tech_recon = 1
-	tech_support = 1		
+	tech_support = 1
 	tech_engineers = 1
 	motorised_infantry = 1
 	gw_artillery = 1
@@ -19,77 +20,37 @@ set_technology = {
 	basic_train = 1
 	basic_machine_tools = 1
 	support_weapons = 1
-	aa_lmg = 1
-			aa_cannon_1 = 1
-			engines_1 = 1
-			engines_2 = 1
-			early_bombs = 1
-			aircraft_construction = 1
-			iw_small_airframe = 1
-			basic_small_airframe = 1
-			iw_medium_airframe = 1
-			basic_medium_airframe = 1
-			iw_large_airframe = 1
-		gwtank_chassis = 1
-		basic_light_tank_chassis = 1
-		#basic_heavy_tank_chassis = 1
-		improved_light_tank_chassis = 1
-		engine_tech_1 = 1
-		engine_tech_2 = 1
+	construction1 = 1
 }
+VAULT_coastal_escort_technology = yes
+
+# A small flying school predates the winter airstrip.
+if = {
+	limit = { has_dlc = "By Blood Alone" }
+	set_technology = {
+		aa_lmg = 1
+		engines_1 = 1
+		aircraft_construction = 1
+		iw_small_airframe = 1
+	}
+}
+else = { set_technology = { early_fighter = 1 } }
 
 # Home reserves and a replacement stock for the starting units.
-add_manpower = 8500
+add_manpower = 11000
 add_political_power = 35
-add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 320 producer = SPO }
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 460 producer = SPO }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPO }
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = SPO }
-
-# recruit_character = FIN_ar
-# recruit_character = FIN_acr
-# recruit_character = FIN_mt
-# recruit_character = FIN_stc
-# recruit_character = FIN_aa2
-# recruit_character = FIN_acgs
-# recruit_character = FIN_ncm
-# recruit_character = FIN_nccr
-# recruit_character = FIN_coi
-# recruit_character = FIN_democratic_guy
-# recruit_character = FIN_acd2
-# recruit_character = FIN_acas
-# recruit_character = FIN_communist_guy
-# recruit_character = FIN_ncs
-# recruit_character = FIN_awt
-# recruit_character = FIN_pot
-# recruit_character = FIN_fascist_guy
-# recruit_character = FIN_ai2
-# recruit_character = FIN_nt
-# recruit_character = FIN_aco2
-
 
 set_convoys = 40
 
 1939.1.1 = {
-	
-	#generic focuses
-	complete_national_focus = army_effort
-	complete_national_focus = equipment_effort
-	complete_national_focus = motorization_effort
-	complete_national_focus = aviation_effort
-	complete_national_focus = naval_effort
-	complete_national_focus = large_navy
-	complete_national_focus = industrial_effort
-	complete_national_focus = construction_effort
-	complete_national_focus = production_effort
-	
 	set_technology = {
 		tech_support = 1
 		tech_recon = 1
 		support_weapons = 1
 		gw_artillery = 1
-
-		#doctrines
-		
 
 		#electronics
 		electronic_mechanical_engineering = 1
@@ -125,6 +86,7 @@ set_popularities = {
 
 recruit_character = SPO_spood
 VAULT_register_starting_staff = yes
+recruit_character = SPO_oskari_lumi
 
 1939.1.1 = {
 	set_politics = {

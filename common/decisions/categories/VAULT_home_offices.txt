@@ -1,0 +1,11 @@
+GOG_dispatch_office = {
+	icon = VAULT_VAULT_post
+	allowed = { original_tag = GOG }
+	visible = { tag = GOG has_completed_focus = GOG_allus_relay_register }
+}
+
+SPO_lantern_service = {
+	icon = VAULT_SPO_frontier
+	allowed = { original_tag = SPO }
+	visible = { tag = SPO has_completed_focus = SPO_raise_the_lantern_patrols }
+}

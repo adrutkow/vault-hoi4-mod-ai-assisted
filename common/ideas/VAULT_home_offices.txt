@@ -1,0 +1,29 @@
+ideas = {
+	country = {
+		GOG_express_permits = {
+			picture = VAULT_GOG_charter
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.065
+				repair_speed_factor = 0.09
+			}
+		}
+		SPO_floating_sawmills = {
+			picture = VAULT_SPO_timber
+			removal_cost = -1
+			modifier = {
+				production_speed_industrial_complex_factor = 0.08
+				production_speed_arms_factory_factor = 0.06
+				country_resource_coal = 4
+			}
+		}
+		SPO_ice_watch = {
+			picture = VAULT_SPO_patrol
+			removal_cost = -1
+			modifier = {
+				dig_in_speed_factor = 0.07
+				army_core_defence_factor = 0.025
+			}
+		}
+	}
+}

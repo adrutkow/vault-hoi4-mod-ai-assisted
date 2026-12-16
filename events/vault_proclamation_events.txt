@@ -1,0 +1,727 @@
+add_namespace = vault_proclamation
+
+# The first option on each invitation safely declines on timeout. Check the
+# route and budget again at payment, in case the offer has been sitting open.
+
+country_event = {
+	id = vault_proclamation.1
+	title = SPE_megafactory
+	desc = SPE_proclaim_megafactory_desc
+	picture = GFX_report_event_SPE_proclamation
+	is_triggered_only = yes
+	trigger = { tag = SPE }
+
+	option = {
+		name = SPE_megafactory_raise
+		if = {
+			limit = { has_cosmetic_tag = SPE_imperial }
+			set_country_flag = SPE_berlin_union_formed
+		}
+		if = {
+			limit = { has_cosmetic_tag = SPEPOL }
+			set_country_flag = SPE_polish_union_formed
+		}
+		set_cosmetic_tag = SPE_megafactory
+		ai_chance = {
+			base = 9
+			modifier = { factor = 0 has_cosmetic_tag = SPEPOL }
+			modifier = { factor = 0 has_cosmetic_tag = SPE_imperial }
+			modifier = { factor = 0 has_cosmetic_tag = SPE_islamic }
+			modifier = { factor = 0 has_cosmetic_tag = SPE_theocratic }
+			modifier = { factor = 0 has_cosmetic_tag = SPE_ultra_nationalist }
+		}
+	}
+	option = {
+		name = VAULT_form_keep
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.11
+	title = SPE_BIT_guest_season
+	desc = SPE_BIT_guest_season_desc
+	picture = GFX_report_event_SPE_proclamation
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = BIT }
+
+	option = {
+		name = VAULT_guest_decline
+		if = {
+			limit = { country_exists = SPE }
+			SPE = { country_event = { id = vault_proclamation.23 } }
+		}
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = VAULT_guest_full
+		trigger = {
+			SPE_BIT_guest_season_open = yes
+			NOT = { has_political_power < 15 }
+		}
+		if = {
+			limit = {
+				SPE_BIT_guest_season_open = yes
+				NOT = { has_political_power < 15 }
+			}
+			add_political_power = -15
+			add_timed_idea = { idea = SPE_BIT_guest_season days = 150 }
+			SPE = {
+				add_timed_idea = { idea = SPE_BIT_guest_season days = 150 }
+				hidden_effect = { country_event = { id = vault_proclamation.21 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = SPE }
+			hidden_effect = { SPE = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = {
+			base = 7
+			modifier = { factor = 0.3 has_political_power < 45 }
+		}
+	}
+	option = {
+		name = VAULT_guest_sample
+		trigger = { SPE_BIT_guest_season_open = yes }
+		if = {
+			limit = { SPE_BIT_guest_season_open = yes }
+			custom_effect_tooltip = VAULT_guest_evolution_tt
+			add_to_variable = { var = BIT_evolution value = 10 }
+			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+			SPE = {
+				add_political_power = 10
+				hidden_effect = { country_event = { id = vault_proclamation.22 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = SPE }
+			hidden_effect = { SPE = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.2
+	title = BIT_high_hive
+	desc = BIT_proclaim_high_hive_desc
+	picture = GFX_report_event_BIT_proclamation
+	is_triggered_only = yes
+	trigger = { tag = BIT }
+
+	option = {
+		name = BIT_high_hive_raise
+		set_cosmetic_tag = BIT_high_hive
+		ai_chance = {
+			base = 9
+			modifier = { factor = 0 has_cosmetic_tag = BIT_theocracy }
+		}
+	}
+	option = {
+		name = VAULT_form_keep
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.12
+	title = BIT_GLO_guest_season
+	desc = BIT_GLO_guest_season_desc
+	picture = GFX_report_event_BIT_proclamation
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = GLO }
+
+	option = {
+		name = VAULT_guest_decline
+		if = {
+			limit = { country_exists = BIT }
+			BIT = { country_event = { id = vault_proclamation.23 } }
+		}
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = VAULT_guest_full
+		trigger = {
+			BIT_GLO_guest_season_open = yes
+			NOT = { has_political_power < 15 }
+		}
+		if = {
+			limit = {
+				BIT_GLO_guest_season_open = yes
+				NOT = { has_political_power < 15 }
+			}
+			add_political_power = -15
+			add_timed_idea = { idea = BIT_GLO_guest_season days = 150 }
+			BIT = {
+				add_timed_idea = { idea = BIT_GLO_guest_season days = 150 }
+				hidden_effect = { country_event = { id = vault_proclamation.21 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = BIT }
+			hidden_effect = { BIT = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = {
+			base = 7
+			modifier = { factor = 0.3 has_political_power < 45 }
+		}
+	}
+	option = {
+		name = VAULT_guest_sample
+		trigger = { BIT_GLO_guest_season_open = yes }
+		if = {
+			limit = { BIT_GLO_guest_season_open = yes }
+			custom_effect_tooltip = VAULT_guest_reserves_tt
+			add_to_variable = { var = GLO_trade_reserves value = 10 }
+			clamp_variable = { var = GLO_trade_reserves min = 0 max = 120 }
+			BIT = {
+				add_political_power = 10
+				hidden_effect = { country_event = { id = vault_proclamation.22 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = BIT }
+			hidden_effect = { BIT = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.3
+	title = DUB_nine_lives
+	desc = DUB_proclaim_nine_lives_desc
+	picture = GFX_report_event_DUB_proclamation
+	is_triggered_only = yes
+	trigger = { tag = DUB }
+
+	option = {
+		name = DUB_nine_lives_raise
+		set_cosmetic_tag = DUB_nine_lives
+		ai_chance = {
+			base = 9
+			modifier = { factor = 0 has_cosmetic_tag = DUB_monarchist }
+		}
+	}
+	option = {
+		name = VAULT_form_keep
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.13
+	title = DUB_GOG_guest_season
+	desc = DUB_GOG_guest_season_desc
+	picture = GFX_report_event_DUB_proclamation
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = GOG }
+
+	option = {
+		name = VAULT_guest_decline
+		if = {
+			limit = { country_exists = DUB }
+			DUB = { country_event = { id = vault_proclamation.23 } }
+		}
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = VAULT_guest_full
+		trigger = {
+			DUB_GOG_guest_season_open = yes
+			NOT = { has_political_power < 15 }
+		}
+		if = {
+			limit = {
+				DUB_GOG_guest_season_open = yes
+				NOT = { has_political_power < 15 }
+			}
+			add_political_power = -15
+			add_timed_idea = { idea = DUB_GOG_guest_season days = 150 }
+			DUB = {
+				add_timed_idea = { idea = DUB_GOG_guest_season days = 150 }
+				hidden_effect = { country_event = { id = vault_proclamation.21 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = DUB }
+			hidden_effect = { DUB = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = {
+			base = 7
+			modifier = { factor = 0.3 has_political_power < 45 }
+		}
+	}
+	option = {
+		name = VAULT_guest_sample
+		trigger = { DUB_GOG_guest_season_open = yes }
+		if = {
+			limit = { DUB_GOG_guest_season_open = yes }
+			army_experience = 12
+			DUB = {
+				add_political_power = 10
+				hidden_effect = { country_event = { id = vault_proclamation.22 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = DUB }
+			hidden_effect = { DUB = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.4
+	title = GLO_silk_league
+	desc = GLO_proclaim_silk_league_desc
+	picture = GFX_report_event_GLO_proclamation
+	is_triggered_only = yes
+	trigger = { tag = GLO }
+
+	option = {
+		name = GLO_silk_league_raise
+		set_cosmetic_tag = GLO_silk_league
+		ai_chance = {
+			base = 9
+			modifier = { factor = 0 has_cosmetic_tag = GLO_baltic }
+		}
+	}
+	option = {
+		name = VAULT_form_keep
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.14
+	title = GLO_SPO_guest_season
+	desc = GLO_SPO_guest_season_desc
+	picture = GFX_report_event_GLO_proclamation
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SPO }
+
+	option = {
+		name = VAULT_guest_decline
+		if = {
+			limit = { country_exists = GLO }
+			GLO = { country_event = { id = vault_proclamation.23 } }
+		}
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = VAULT_guest_full
+		trigger = {
+			GLO_SPO_guest_season_open = yes
+			NOT = { has_political_power < 15 }
+		}
+		if = {
+			limit = {
+				GLO_SPO_guest_season_open = yes
+				NOT = { has_political_power < 15 }
+			}
+			add_political_power = -15
+			add_timed_idea = { idea = GLO_SPO_guest_season days = 150 }
+			GLO = {
+				add_timed_idea = { idea = GLO_SPO_guest_season days = 150 }
+				hidden_effect = { country_event = { id = vault_proclamation.21 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = GLO }
+			hidden_effect = { GLO = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = {
+			base = 7
+			modifier = { factor = 0.3 has_political_power < 45 }
+		}
+	}
+	option = {
+		name = VAULT_guest_sample
+		trigger = { GLO_SPO_guest_season_open = yes }
+		if = {
+			limit = { GLO_SPO_guest_season_open = yes }
+			navy_experience = 12
+			GLO = {
+				add_political_power = 10
+				hidden_effect = { country_event = { id = vault_proclamation.22 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = GLO }
+			hidden_effect = { GLO = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.5
+	title = GOG_eternal_city
+	desc = GOG_proclaim_eternal_city_desc
+	picture = GFX_report_event_GOG_proclamation
+	is_triggered_only = yes
+	trigger = { tag = GOG }
+
+	option = {
+		name = GOG_eternal_city_raise
+		set_cosmetic_tag = GOG_eternal_city
+		ai_chance = {
+			base = 9
+		}
+	}
+	option = {
+		name = VAULT_form_keep
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.15
+	title = GOG_SLA_guest_season
+	desc = GOG_SLA_guest_season_desc
+	picture = GFX_report_event_GOG_proclamation
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SLA }
+
+	option = {
+		name = VAULT_guest_decline
+		if = {
+			limit = { country_exists = GOG }
+			GOG = { country_event = { id = vault_proclamation.23 } }
+		}
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = VAULT_guest_full
+		trigger = {
+			GOG_SLA_guest_season_open = yes
+			NOT = { has_political_power < 15 }
+		}
+		if = {
+			limit = {
+				GOG_SLA_guest_season_open = yes
+				NOT = { has_political_power < 15 }
+			}
+			add_political_power = -15
+			add_timed_idea = { idea = GOG_SLA_guest_season days = 150 }
+			GOG = {
+				add_timed_idea = { idea = GOG_SLA_guest_season days = 150 }
+				hidden_effect = { country_event = { id = vault_proclamation.21 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = GOG }
+			hidden_effect = { GOG = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = {
+			base = 7
+			modifier = { factor = 0.3 has_political_power < 45 }
+		}
+	}
+	option = {
+		name = VAULT_guest_sample
+		trigger = { GOG_SLA_guest_season_open = yes }
+		if = {
+			limit = { GOG_SLA_guest_season_open = yes }
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = SLA }
+			GOG = {
+				add_political_power = 10
+				hidden_effect = { country_event = { id = vault_proclamation.22 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = GOG }
+			hidden_effect = { GOG = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.6
+	title = SAL_commonwealth
+	desc = SAL_proclaim_commonwealth_desc
+	picture = GFX_report_event_SAL_proclamation
+	is_triggered_only = yes
+	trigger = { tag = SAL }
+
+	option = {
+		name = SAL_commonwealth_raise
+		set_cosmetic_tag = SAL_commonwealth
+		ai_chance = {
+			base = 9
+		}
+	}
+	option = {
+		name = VAULT_form_keep
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.16
+	title = SAL_SPE_guest_season
+	desc = SAL_SPE_guest_season_desc
+	picture = GFX_report_event_SAL_proclamation
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SPE }
+
+	option = {
+		name = VAULT_guest_decline
+		if = {
+			limit = { country_exists = SAL }
+			SAL = { country_event = { id = vault_proclamation.23 } }
+		}
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = VAULT_guest_full
+		trigger = {
+			SAL_SPE_guest_season_open = yes
+			NOT = { has_political_power < 15 }
+		}
+		if = {
+			limit = {
+				SAL_SPE_guest_season_open = yes
+				NOT = { has_political_power < 15 }
+			}
+			add_political_power = -15
+			add_timed_idea = { idea = SAL_SPE_guest_season days = 150 }
+			SAL = {
+				add_timed_idea = { idea = SAL_SPE_guest_season days = 150 }
+				hidden_effect = { country_event = { id = vault_proclamation.21 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = SAL }
+			hidden_effect = { SAL = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = {
+			base = 7
+			modifier = { factor = 0.3 has_political_power < 45 }
+		}
+	}
+	option = {
+		name = VAULT_guest_sample
+		trigger = { SAL_SPE_guest_season_open = yes }
+		if = {
+			limit = { SAL_SPE_guest_season_open = yes }
+			custom_effect_tooltip = VAULT_guest_pollution_tt
+			add_to_variable = { var = SPE_pollution value = -10 }
+			clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			SAL = {
+				add_political_power = 10
+				hidden_effect = { country_event = { id = vault_proclamation.22 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = SAL }
+			hidden_effect = { SAL = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.7
+	title = SLA_grand_kingdom
+	desc = SLA_proclaim_grand_kingdom_desc
+	picture = GFX_report_event_SLA_proclamation
+	is_triggered_only = yes
+	trigger = { tag = SLA }
+
+	option = {
+		name = SLA_grand_kingdom_raise
+		set_cosmetic_tag = SLA_grand_kingdom
+		ai_chance = {
+			base = 9
+			modifier = { factor = 0 has_cosmetic_tag = SLA_greater_greece }
+			modifier = { factor = 0 has_cosmetic_tag = SLA_crown }
+			modifier = { factor = 0 has_cosmetic_tag = SLA_dem_monarchy }
+		}
+	}
+	option = {
+		name = VAULT_form_keep
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.17
+	title = SLA_SAL_guest_season
+	desc = SLA_SAL_guest_season_desc
+	picture = GFX_report_event_SLA_proclamation
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = SAL }
+
+	option = {
+		name = VAULT_guest_decline
+		if = {
+			limit = { country_exists = SLA }
+			SLA = { country_event = { id = vault_proclamation.23 } }
+		}
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = VAULT_guest_full
+		trigger = {
+			SLA_SAL_guest_season_open = yes
+			NOT = { has_political_power < 15 }
+		}
+		if = {
+			limit = {
+				SLA_SAL_guest_season_open = yes
+				NOT = { has_political_power < 15 }
+			}
+			add_political_power = -15
+			add_timed_idea = { idea = SLA_SAL_guest_season days = 150 }
+			SLA = {
+				add_timed_idea = { idea = SLA_SAL_guest_season days = 150 }
+				hidden_effect = { country_event = { id = vault_proclamation.21 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = SLA }
+			hidden_effect = { SLA = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = {
+			base = 7
+			modifier = { factor = 0.3 has_political_power < 45 }
+		}
+	}
+	option = {
+		name = VAULT_guest_sample
+		trigger = { SLA_SAL_guest_season_open = yes }
+		if = {
+			limit = { SLA_SAL_guest_season_open = yes }
+			custom_effect_tooltip = VAULT_guest_reach_tt
+			add_to_variable = { var = SAL_cultural_reach value = 10 }
+			clamp_variable = { var = SAL_cultural_reach min = 0 max = 100 }
+			SLA = {
+				add_political_power = 10
+				hidden_effect = { country_event = { id = vault_proclamation.22 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = SLA }
+			hidden_effect = { SLA = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.8
+	title = SPO_lake_union
+	desc = SPO_proclaim_lake_union_desc
+	picture = GFX_report_event_SPO_proclamation
+	is_triggered_only = yes
+	trigger = { tag = SPO }
+
+	option = {
+		name = SPO_lake_union_raise
+		set_cosmetic_tag = SPO_lake_union
+		ai_chance = {
+			base = 9
+		}
+	}
+	option = {
+		name = VAULT_form_keep
+		ai_chance = { base = 1 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.18
+	title = SPO_DUB_guest_season
+	desc = SPO_DUB_guest_season_desc
+	picture = GFX_report_event_SPO_proclamation
+	is_triggered_only = yes
+	timeout_days = 14
+	trigger = { tag = DUB }
+
+	option = {
+		name = VAULT_guest_decline
+		if = {
+			limit = { country_exists = SPO }
+			SPO = { country_event = { id = vault_proclamation.23 } }
+		}
+		ai_chance = { base = 1 }
+	}
+	option = {
+		name = VAULT_guest_full
+		trigger = {
+			SPO_DUB_guest_season_open = yes
+			NOT = { has_political_power < 15 }
+		}
+		if = {
+			limit = {
+				SPO_DUB_guest_season_open = yes
+				NOT = { has_political_power < 15 }
+			}
+			add_political_power = -15
+			add_timed_idea = { idea = SPO_DUB_guest_season days = 150 }
+			SPO = {
+				add_timed_idea = { idea = SPO_DUB_guest_season days = 150 }
+				hidden_effect = { country_event = { id = vault_proclamation.21 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = SPO }
+			hidden_effect = { SPO = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = {
+			base = 7
+			modifier = { factor = 0.3 has_political_power < 45 }
+		}
+	}
+	option = {
+		name = VAULT_guest_sample
+		trigger = { SPO_DUB_guest_season_open = yes }
+		if = {
+			limit = { SPO_DUB_guest_season_open = yes }
+			add_manpower = 2500
+			SPO = {
+				add_political_power = 10
+				hidden_effect = { country_event = { id = vault_proclamation.22 } }
+			}
+		}
+		else_if = {
+			limit = { country_exists = SPO }
+			hidden_effect = { SPO = { country_event = { id = vault_proclamation.23 } } }
+		}
+		ai_chance = { base = 3 }
+	}
+}
+
+country_event = {
+	id = vault_proclamation.21
+	title = VAULT_guest_signed
+	desc = VAULT_guest_signed_desc
+	is_triggered_only = yes
+	option = { name = VAULT_guest_ok }
+}
+
+country_event = {
+	id = vault_proclamation.22
+	title = VAULT_guest_short
+	desc = VAULT_guest_short_desc
+	is_triggered_only = yes
+	option = { name = VAULT_guest_ok }
+}
+
+country_event = {
+	id = vault_proclamation.23
+	title = VAULT_guest_refused
+	desc = VAULT_guest_refused_desc
+	is_triggered_only = yes
+	option = { name = VAULT_guest_ok }
+}

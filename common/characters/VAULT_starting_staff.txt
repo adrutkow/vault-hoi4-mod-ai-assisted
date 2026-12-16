@@ -92,8 +92,16 @@ characters = {
 	DUB_admiral_herring = {
 		name = DUB_admiral_herring
 		portraits = {
-			army = { small = GFX_idea_generic_political_advisor_europe_2 }
-			navy = { small = GFX_idea_generic_political_advisor_europe_2 }
+			navy = { large = GFX_portrait_DUB_admiral_herring small = GFX_idea_DUB_admiral_herring }
+			army = { small = GFX_idea_DUB_admiral_herring }
+		}
+		navy_leader = {
+			traits = { spotter }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 1
 		}
 		advisor = {
 			slot = navy_chief
@@ -172,7 +180,18 @@ characters = {
 	# GLO
 	GLO_marta_ozola = {
 		name = GLO_marta_ozola
-		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		gender = female
+		portraits = {
+			army = { large = GFX_portrait_GLO_marta_ozola small = GFX_idea_GLO_marta_ozola }
+		}
+		corps_commander = {
+			traits = { infantry_officer }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 3
+			planning_skill = 1
+			logistics_skill = 2
+		}
 		advisor = {
 			slot = army_chief
 			idea_token = GLO_marta_ozola
@@ -187,8 +206,16 @@ characters = {
 	GLO_valdis_vilks = {
 		name = GLO_valdis_vilks
 		portraits = {
-			army = { small = GFX_idea_generic_political_advisor_europe_2 }
-			navy = { small = GFX_idea_generic_political_advisor_europe_2 }
+			navy = { large = GFX_portrait_GLO_valdis_vilks small = GFX_idea_GLO_valdis_vilks }
+			army = { small = GFX_idea_GLO_valdis_vilks }
+		}
+		navy_leader = {
+			traits = { fleet_protector }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			maneuvering_skill = 2
+			coordination_skill = 3
 		}
 		advisor = {
 			slot = navy_chief
@@ -280,7 +307,17 @@ characters = {
 	# GOG
 	GOG_lucius_severus = {
 		name = GOG_lucius_severus
-		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_3 } }
+		portraits = {
+			army = { large = GFX_portrait_GOG_lucius_severus small = GFX_idea_GOG_lucius_severus }
+		}
+		field_marshal = {
+			traits = { thorough_planner }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
 		advisor = {
 			slot = army_chief
 			idea_token = GOG_lucius_severus
@@ -295,8 +332,15 @@ characters = {
 	GOG_decimus_portus = {
 		name = GOG_decimus_portus
 		portraits = {
-			army = { small = GFX_idea_generic_political_advisor_europe_2 }
-			navy = { small = GFX_idea_generic_political_advisor_europe_2 }
+			navy = { large = GFX_portrait_GOG_decimus_portus small = GFX_idea_GOG_decimus_portus }
+			army = { small = GFX_idea_GOG_decimus_portus }
+		}
+		navy_leader = {
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			maneuvering_skill = 2
+			coordination_skill = 2
 		}
 		advisor = {
 			slot = navy_chief
@@ -414,9 +458,17 @@ characters = {
 	# SAL
 	SAL_vera_morskaya = {
 		name = SAL_vera_morskaya
+		gender = female
 		portraits = {
-			army = { small = GFX_idea_generic_political_advisor_europe_5 }
-			navy = { small = GFX_idea_generic_political_advisor_europe_5 }
+			navy = { large = GFX_portrait_SAL_vera_morskaya small = GFX_idea_SAL_vera_morskaya }
+			army = { small = GFX_idea_SAL_vera_morskaya }
+		}
+		navy_leader = {
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			maneuvering_skill = 2
+			coordination_skill = 2
 		}
 		advisor = {
 			slot = navy_chief
@@ -572,7 +624,18 @@ characters = {
 	# SPE
 	SPE_helena_zalewska = {
 		name = SPE_helena_zalewska
-		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_5 } }
+		gender = female
+		portraits = {
+			army = { large = GFX_portrait_SPE_helena_zalewska small = GFX_idea_SPE_helena_zalewska }
+		}
+		corps_commander = {
+			traits = { trait_engineer }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 2
+			planning_skill = 3
+			logistics_skill = 3
+		}
 		advisor = {
 			slot = army_chief
 			idea_token = SPE_helena_zalewska
@@ -587,8 +650,16 @@ characters = {
 	SPE_marek_sztorm = {
 		name = SPE_marek_sztorm
 		portraits = {
-			army = { small = GFX_idea_generic_political_advisor_europe_2 }
-			navy = { small = GFX_idea_generic_political_advisor_europe_2 }
+			navy = { large = GFX_portrait_SPE_marek_sztorm small = GFX_idea_SPE_marek_sztorm }
+			army = { small = GFX_idea_SPE_marek_sztorm }
+		}
+		navy_leader = {
+			traits = { spotter }
+			skill = 2
+			attack_skill = 2
+			defense_skill = 1
+			maneuvering_skill = 2
+			coordination_skill = 2
 		}
 		advisor = {
 			slot = navy_chief
@@ -667,7 +738,17 @@ characters = {
 	# SPO
 	SPO_kari_niemi = {
 		name = SPO_kari_niemi
-		portraits = { army = { small = GFX_idea_generic_political_advisor_europe_2 } }
+		portraits = {
+			army = { large = GFX_portrait_SPO_kari_niemi small = GFX_idea_SPO_kari_niemi }
+		}
+		field_marshal = {
+			traits = { defensive_doctrine }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 2
+			logistics_skill = 3
+		}
 		advisor = {
 			slot = army_chief
 			idea_token = SPO_kari_niemi
@@ -682,8 +763,16 @@ characters = {
 	SPO_ari_vesa = {
 		name = SPO_ari_vesa
 		portraits = {
-			army = { small = GFX_idea_generic_political_advisor_europe_3 }
-			navy = { small = GFX_idea_generic_political_advisor_europe_3 }
+			navy = { large = GFX_portrait_SPO_ari_vesa small = GFX_idea_SPO_ari_vesa }
+			army = { small = GFX_idea_SPO_ari_vesa }
+		}
+		navy_leader = {
+			traits = { fleet_protector }
+			skill = 2
+			attack_skill = 1
+			defense_skill = 2
+			maneuvering_skill = 2
+			coordination_skill = 2
 		}
 		advisor = {
 			slot = navy_chief

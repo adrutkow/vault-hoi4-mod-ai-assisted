@@ -13,18 +13,19 @@
 	default = no
 	
 	initial_show_position = { focus = winner_of_the_vault_war }
-	continuous_focus_position = { x = 70 y = 1050 }
+	continuous_focus_position = { x = 70 y = 1320 }
 	shortcut = { name = SPO_jump_armistice target = winner_of_the_vault_war }
 	shortcut = { name = SPO_jump_joint_projects target = SPO_put_the_lanterns_on_the_map }
 	shortcut = { name = SPO_jump_winter_routes target = SPO_read_the_winter_roads }
 	shortcut = { name = SPO_jump_winter_diet target = SPO_summon_the_winter_diet }
+	shortcut = { name = VAULT_jump_proclamation target = SPO_proclaim_lake_union }
 
 	# The old Vault War settlement
 
 	focus = {
 		id = winner_of_the_vault_war
 		icon = GFX_focus_EST_national_pride_in_finland
-		x = 3
+		x = 6
 		y = 0
 		cost = 6
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -299,7 +300,7 @@
 	focus = {
 		id = SPO_read_the_winter_roads
 		icon = GFX_focus_VAULT_SPO_winter_road
-		x = 16
+		x = 19
 		y = 0
 		cost = 4
 		available = { SPO_helsinki_open = yes }
@@ -320,7 +321,7 @@
 	focus = {
 		id = SPO_keep_the_sawmills_open
 		icon = GFX_focus_VAULT_SPO_sawmill
-		x = 16
+		x = 19
 		y = 1
 		cost = 4
 		prerequisite = { focus = SPO_read_the_winter_roads }
@@ -342,7 +343,7 @@
 	focus = {
 		id = SPO_dry_the_winter_stockpiles
 		icon = GFX_focus_VAULT_SPO_winter_kit
-		x = 16
+		x = 19
 		y = 2
 		cost = 4
 		prerequisite = { focus = SPO_keep_the_sawmills_open }
@@ -360,11 +361,12 @@
 	focus = {
 		id = SPO_raise_the_lantern_patrols
 		icon = GFX_focus_VAULT_SPO_lantern
-		x = 13
+		x = 16
 		y = 1
 		cost = 4
 		prerequisite = { focus = SPO_read_the_winter_roads }
 		completion_reward = {
+			unlock_decision_category_tooltip = SPO_lantern_service
 			if = {
 				limit = { NOT = { has_character = SPO_aino_sarkka } }
 				recruit_character = SPO_aino_sarkka
@@ -381,7 +383,7 @@
 	focus = {
 		id = SPO_manoeuvres_on_the_lakes
 		icon = GFX_focus_VAULT_SPO_patrol
-		x = 13
+		x = 16
 		y = 2
 		cost = 5
 		prerequisite = { focus = SPO_raise_the_lantern_patrols }
@@ -395,7 +397,7 @@
 	focus = {
 		id = SPO_open_the_harbour_yards
 		icon = GFX_focus_VAULT_SPO_icebreaker
-		x = 19
+		x = 22
 		y = 1
 		cost = 4
 		prerequisite = { focus = SPO_read_the_winter_roads }
@@ -414,7 +416,7 @@
 	focus = {
 		id = SPO_light_the_winter_channel
 		icon = GFX_focus_VAULT_SPO_lantern
-		x = 19
+		x = 22
 		y = 2
 		cost = 5
 		prerequisite = { focus = SPO_open_the_harbour_yards }
@@ -431,7 +433,7 @@
 	focus = {
 		id = SPO_offer_riga_the_ice_charts
 		icon = GFX_focus_VAULT_SPO_icebreaker
-		x = 22
+		x = 25
 		y = 3
 		cost = 4
 		prerequisite = { focus = SPO_light_the_winter_channel }
@@ -446,7 +448,7 @@
 	focus = {
 		id = SPO_keep_the_winter_mail
 		icon = GFX_focus_VAULT_SPO_mailbag
-		x = 16
+		x = 19
 		y = 4
 		cost = 5
 		prerequisite = { focus = SPO_manoeuvres_on_the_lakes }
@@ -464,7 +466,7 @@
 	focus = {
 		id = SPO_the_veterans_workshops
 		icon = GFX_focus_VAULT_SPO_sawmill
-		x = 4
+		x = 7
 		y = 5
 		cost = 5
 		prerequisite = { focus = structure }
@@ -485,7 +487,7 @@
 	focus = {
 		id = SPO_propose_the_cold_start_trial
 		icon = GFX_focus_VAULT_SPO_laboratory
-		x = 16
+		x = 19
 		y = 3
 		cost = 4
 		prerequisite = { focus = SPO_light_the_winter_channel }
@@ -504,7 +506,7 @@
 	focus = {
 		id = SPO_summon_the_winter_diet
 		icon = GFX_focus_VAULT_SPO_ballot
-		x = 31
+		x = 34
 		y = 0
 		cost = 4
 		search_filters = { FOCUS_FILTER_POLITICAL }
@@ -517,7 +519,7 @@
 	focus = {
 		id = SPO_the_winter_directorate
 		icon = GFX_focus_VAULT_SPO_ballot
-		x = 25
+		x = 28
 		y = 1
 		cost = 5
 		prerequisite = { focus = SPO_summon_the_winter_diet }
@@ -529,7 +531,7 @@
 		cancel_if_invalid = yes
 		completion_reward = {
 			set_politics = { ruling_party = fascism elections_allowed = no }
-			promote_character = SPO_spood
+			promote_character = { character = SPO_spood ideology = fascism_ideology }
 			add_popularity = { ideology = fascism popularity = 0.35 }
 			add_war_support = 0.035
 		}
@@ -539,7 +541,7 @@
 	focus = {
 		id = SPO_standardize_the_winter_kit
 		icon = GFX_focus_VAULT_SPO_winter_kit
-		x = 25
+		x = 28
 		y = 2
 		cost = 5
 		prerequisite = { focus = SPO_the_winter_directorate }
@@ -558,7 +560,7 @@
 	focus = {
 		id = SPO_the_lakeside_ballot
 		icon = GFX_focus_VAULT_SPO_ballot
-		x = 29
+		x = 32
 		y = 1
 		cost = 5
 		prerequisite = { focus = SPO_summon_the_winter_diet }
@@ -577,7 +579,7 @@
 			add_country_leader_role = {
 				character = SPO_aino_sarkka
 				promote_leader = yes
-				country_leader = { ideology = centrism }
+				country_leader = { ideology = liberalism traits = { SPO_ferry_speaker } }
 			}
 			add_popularity = { ideology = democratic popularity = 0.55 }
 			add_stability = 0.04
@@ -588,7 +590,7 @@
 	focus = {
 		id = SPO_elected_ferry_boards
 		icon = GFX_focus_VAULT_SPO_ballot
-		x = 29
+		x = 32
 		y = 2
 		cost = 5
 		prerequisite = { focus = SPO_the_lakeside_ballot }
@@ -611,7 +613,7 @@
 	focus = {
 		id = SPO_crown_of_the_lakes
 		icon = GFX_focus_VAULT_SPO_crown
-		x = 33
+		x = 36
 		y = 1
 		cost = 5
 		prerequisite = { focus = SPO_summon_the_winter_diet }
@@ -623,7 +625,7 @@
 		cancel_if_invalid = yes
 		completion_reward = {
 			set_politics = { ruling_party = neutrality elections_allowed = no }
-			promote_character = SPO_spood
+			promote_character = { character = SPO_spood ideology = despotism }
 			add_popularity = { ideology = neutrality popularity = 0.55 }
 			add_stability = 0.035
 		}
@@ -633,7 +635,7 @@
 	focus = {
 		id = SPO_the_kings_lantern_ride
 		icon = GFX_focus_VAULT_SPO_lantern
-		x = 33
+		x = 36
 		y = 2
 		cost = 5
 		prerequisite = { focus = SPO_crown_of_the_lakes }
@@ -652,7 +654,7 @@
 	focus = {
 		id = SPO_the_royal_winter_stores
 		icon = GFX_focus_VAULT_SPO_rations
-		x = 33
+		x = 36
 		y = 3
 		cost = 5
 		prerequisite = { focus = SPO_the_kings_lantern_ride }
@@ -672,7 +674,7 @@
 	focus = {
 		id = SPO_the_timber_councils
 		icon = GFX_focus_VAULT_SPO_ballot
-		x = 37
+		x = 40
 		y = 1
 		cost = 5
 		prerequisite = { focus = SPO_summon_the_winter_diet }
@@ -691,7 +693,7 @@
 			add_country_leader_role = {
 				character = SPO_aino_sarkka
 				promote_leader = yes
-				country_leader = { ideology = socialism }
+				country_leader = { ideology = marxism traits = { SPO_sawmill_delegate } }
 			}
 			add_popularity = { ideology = communism popularity = 0.55 }
 			add_stability = 0.03
@@ -702,7 +704,7 @@
 	focus = {
 		id = SPO_the_cooperative_sawmills
 		icon = GFX_focus_VAULT_SPO_ballot
-		x = 37
+		x = 40
 		y = 2
 		cost = 5
 		prerequisite = { focus = SPO_the_timber_councils }
@@ -722,7 +724,7 @@
 	focus = {
 		id = SPO_put_the_lanterns_on_the_map
 		icon = GFX_focus_VAULT_SPO_lantern
-		x = 16
+		x = 19
 		y = 5
 		cost = 4
 		prerequisite = { focus = SPO_keep_the_winter_mail }
@@ -742,7 +744,7 @@
 	focus = {
 		id = SPO_keep_a_thaw_route
 		icon = GFX_focus_VAULT_SPO_winter_road
-		x = 14
+		x = 17
 		y = 6
 		cost = 5
 		prerequisite = { focus = SPO_put_the_lanterns_on_the_map }
@@ -762,7 +764,7 @@
 	focus = {
 		id = SPO_patrol_the_white_nights
 		icon = GFX_focus_VAULT_SPO_lantern
-		x = 18
+		x = 21
 		y = 6
 		cost = 5
 		prerequisite = { focus = SPO_put_the_lanterns_on_the_map }
@@ -779,7 +781,7 @@
 	focus = {
 		id = SPO_publish_the_lantern_pilot_book
 		icon = GFX_focus_VAULT_SPO_icebreaker
-		x = 16
+		x = 19
 		y = 7
 		cost = 4
 		prerequisite = { focus = SPO_keep_a_thaw_route focus = SPO_patrol_the_white_nights }
@@ -800,7 +802,7 @@
 	focus = {
 		id = SPO_hang_bells_in_the_pines
 		icon = GFX_focus_VAULT_SPO_lantern
-		x = 11
+		x = 14
 		y = 2
 		cost = 4
 		prerequisite = { focus = SPO_raise_the_lantern_patrols }
@@ -815,7 +817,7 @@
 	focus = {
 		id = SPO_open_the_brood_crossings
 		icon = GFX_focus_VAULT_SPO_winter_road
-		x = 11
+		x = 14
 		y = 3
 		cost = 4
 		prerequisite = { focus = SPO_hang_bells_in_the_pines }
@@ -832,7 +834,7 @@
 	focus = {
 		id = SPO_light_the_sawmill_night_school
 		icon = GFX_focus_VAULT_SPO_sawmill
-		x = 22
+		x = 25
 		y = 1
 		cost = 4
 		prerequisite = { focus = SPO_read_the_winter_roads }
@@ -847,7 +849,7 @@
 	focus = {
 		id = SPO_host_the_cold_mess_trial
 		icon = GFX_focus_VAULT_SPO_rations
-		x = 22
+		x = 25
 		y = 2
 		cost = 4
 		prerequisite = { focus = SPO_light_the_sawmill_night_school }
@@ -865,7 +867,7 @@
 	focus = {
 		id = SPO_trial_the_cold_weather_housings
 		icon = GFX_focus_VAULT_SPO_winter_kit
-		x = 25
+		x = 28
 		y = 3
 		cost = 4
 		prerequisite = { focus = SPO_standardize_the_winter_kit }
@@ -874,6 +876,166 @@
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 25 producer = SPO }
 			custom_effect_tooltip = VAULT_mid_frozen_housings_tt
 			hidden_effect = { VAULT_mid_frozen_housings_offer = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPO_the_ski_instructors
+		icon = GFX_focus_VAULT_SPO_frontier
+		x = 12
+		y = 3
+		cost = 4
+		prerequisite = { focus = SPO_hang_bells_in_the_pines }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		available = { SPO_helsinki_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_manpower = 2000
+			army_experience = 8
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPO_the_frozen_airstrip
+		icon = GFX_focus_VAULT_SPO_laboratory
+		x = 12
+		y = 4
+		cost = 4
+		prerequisite = { focus = SPO_the_ski_instructors }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = { SPO_helsinki_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			111 = { add_building_construction = { type = air_base level = 1 instant_build = yes } }
+			air_experience = 15
+			add_tech_bonus = { name = SPO_the_frozen_airstrip bonus = 0.5 uses = 1 category = light_air }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPO_secure_the_log_booms
+		icon = GFX_focus_VAULT_SPO_port_fort
+		x = 22
+		y = 3
+		cost = 4
+		prerequisite = { focus = SPO_light_the_winter_channel }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { SPO_helsinki_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SPO_ice_watch
+			navy_experience = 10
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPO_the_harbour_machine_shop
+		icon = GFX_focus_VAULT_SPO_sawmill
+		x = 23
+		y = 4
+		cost = 4
+		prerequisite = { focus = SPO_secure_the_log_booms }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { SPO_helsinki_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			111 = {
+				add_extra_state_shared_building_slots = 1
+				add_building_construction = { type = arms_factory level = 1 instant_build = yes }
+			}
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 35 producer = SPO }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# Proclamation, research endowment and visiting delegation.
+
+	focus = {
+		id = SPO_proclaim_lake_union
+		icon = GFX_focus_VAULT_SPO_winter_treaty
+		x = 6
+		y = 7
+		cost = 7
+		prerequisite = { focus = academia }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			has_capitulated = no
+			owns_state = 111
+			controls_state = 111
+			OR = {
+				has_completed_focus = SPO_keep_the_winter_mail
+				has_completed_focus = SPO_dry_the_winter_stockpiles
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SPO_lake_union_charter
+			add_country_leader_trait = SPO_lake_union_founder
+			custom_effect_tooltip = VAULT_form_colours_tt
+			country_event = { id = vault_proclamation.8 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = SPO_endow_lake_union
+		icon = GFX_focus_VAULT_SPO_timber
+		x = 5
+		y = 8
+		cost = 8
+		prerequisite = { focus = SPO_proclaim_lake_union }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			has_capitulated = no
+			owns_state = 111
+			controls_state = 111
+			OR = { date > 1937.12.31 num_of_factories > 24 }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SPO_oskari_lumi_cabinet_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_character = SPO_oskari_lumi } }
+					recruit_character = SPO_oskari_lumi
+				}
+			}
+			if = {
+				limit = { amount_research_slots < 4 }
+				add_research_slot = 1
+			}
+			else = {
+				add_tech_bonus = { name = SPO_endow_lake_union bonus = 0.5 uses = 2 category = industry category = electronics }
+			}
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = SPO_welcome_DUB
+		icon = GFX_focus_VAULT_SPO_icebreaker
+		x = 7
+		y = 8
+		cost = 4
+		prerequisite = { focus = SPO_proclaim_lake_union }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_capitulated = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			army_experience = 12
+			if = {
+				limit = { SPO_DUB_guest_season_open = yes }
+				custom_effect_tooltip = SPO_DUB_guest_season_tt
+				hidden_effect = { DUB = { country_event = { id = vault_proclamation.18 hours = 1 } } }
+			}
+			else = { custom_effect_tooltip = VAULT_guest_closed_tt }
 		}
 		ai_will_do = { factor = 4 }
 	}

@@ -9,4 +9,11 @@ Spoodapolia starts in southern Finland, centered on Uusimaa and Helsinki. It can
 - **Summon the Winter Diet** leads toward the Winter Directorate, Lakeside Ballot, Crown of the Lakes, or Timber Councils. Spood’s crown has follow-up focuses for lantern patrols and winter stores.
 - **Put the Lanterns on the Map** opens the Milepost and Lantern Exchange with Gogapolis. **Open the Brood Crossings** links Helsinki to the Biters’ winter routes. Both use **Joint Vault Projects** once your own sponsor focus is complete.
 
+## Assign the lake guides
+
+**Raise the Lantern Patrols** opens **The Lantern Service**. While you hold Helsinki, pay 20 political power every 150 days to choose one job.
+
+- **Call the Lake Reserves** brings 3,000 volunteers below 15,000 reserves. **Sanna’s Ski School** adds 1,200 volunteers and 5 Army Experience.
+- **Guide the Timber Convoy** boosts factory construction and coal supplies for 120 days. **Secure the Log Booms** also gives five convoys each trip.
+
 For a multiplayer test, try the [winter railway](../shared-mechanics.md#winter-railway) with Speedland before and after **Light the Winter Channel** to see how the reply options change.

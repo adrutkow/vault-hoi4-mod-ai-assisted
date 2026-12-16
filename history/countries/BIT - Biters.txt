@@ -3,6 +3,7 @@ oob = "BIT_1936"
 
 set_convoys = 24
 set_research_slots = 2
+army_experience = 5
 set_stability = 0.55
 set_war_support = 0.45
 add_ideas = civilian_economy
@@ -51,6 +52,7 @@ recruit_character = BIT_big_spitter
 recruit_character = BIT_behemoth_spitter
 recruit_character = BIT_gay_spitter
 VAULT_register_starting_staff = yes
+recruit_character = BIT_amber_listener
 
 1939.1.1 = {
 	set_technology = {

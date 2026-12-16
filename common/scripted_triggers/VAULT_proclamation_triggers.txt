@@ -1,0 +1,97 @@
+# Both the offer and the reply check the same two tags. The diplomatic
+# focus still gives its domestic reward if the visit is no longer possible.
+SPE_BIT_guest_season_open = {
+	country_exists = SPE
+	country_exists = BIT
+	SPE = {
+		has_capitulated = no
+		NOT = { has_war_with = BIT }
+		NOT = { is_embargoing = BIT }
+		NOT = { is_embargoed_by = BIT }
+	}
+	BIT = { has_capitulated = no }
+}
+
+BIT_GLO_guest_season_open = {
+	country_exists = BIT
+	country_exists = GLO
+	BIT = {
+		has_capitulated = no
+		NOT = { has_war_with = GLO }
+		NOT = { is_embargoing = GLO }
+		NOT = { is_embargoed_by = GLO }
+	}
+	GLO = { has_capitulated = no }
+}
+
+DUB_GOG_guest_season_open = {
+	country_exists = DUB
+	country_exists = GOG
+	DUB = {
+		has_capitulated = no
+		NOT = { has_war_with = GOG }
+		NOT = { is_embargoing = GOG }
+		NOT = { is_embargoed_by = GOG }
+	}
+	GOG = { has_capitulated = no }
+}
+
+GLO_SPO_guest_season_open = {
+	country_exists = GLO
+	country_exists = SPO
+	GLO = {
+		has_capitulated = no
+		NOT = { has_war_with = SPO }
+		NOT = { is_embargoing = SPO }
+		NOT = { is_embargoed_by = SPO }
+	}
+	SPO = { has_capitulated = no }
+}
+
+GOG_SLA_guest_season_open = {
+	country_exists = GOG
+	country_exists = SLA
+	GOG = {
+		has_capitulated = no
+		NOT = { has_war_with = SLA }
+		NOT = { is_embargoing = SLA }
+		NOT = { is_embargoed_by = SLA }
+	}
+	SLA = { has_capitulated = no }
+}
+
+SAL_SPE_guest_season_open = {
+	country_exists = SAL
+	country_exists = SPE
+	SAL = {
+		has_capitulated = no
+		NOT = { has_war_with = SPE }
+		NOT = { is_embargoing = SPE }
+		NOT = { is_embargoed_by = SPE }
+	}
+	SPE = { has_capitulated = no }
+}
+
+SLA_SAL_guest_season_open = {
+	country_exists = SLA
+	country_exists = SAL
+	SLA = {
+		has_capitulated = no
+		NOT = { has_war_with = SAL }
+		NOT = { is_embargoing = SAL }
+		NOT = { is_embargoed_by = SAL }
+	}
+	SAL = { has_capitulated = no }
+}
+
+SPO_DUB_guest_season_open = {
+	country_exists = SPO
+	country_exists = DUB
+	SPO = {
+		has_capitulated = no
+		NOT = { has_war_with = DUB }
+		NOT = { is_embargoing = DUB }
+		NOT = { is_embargoed_by = DUB }
+	}
+	DUB = { has_capitulated = no }
+}

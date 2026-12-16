@@ -3,6 +3,7 @@ oob = "SAL_1936_nsb"
 
 set_convoys = 24
 set_research_slots = 2
+army_experience = 5
 set_stability = 0.55
 set_war_support = 0.36
 add_ideas = civilian_economy
@@ -21,7 +22,7 @@ set_technology = {
 # Home reserves and a replacement stock for the starting units.
 add_manpower = 18000
 add_political_power = 40
-add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 760 producer = SAL }
+add_equipment_to_stockpile = { type = infantry_equipment_0 amount = 1650 producer = SAL }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 70 producer = SAL }
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 10 producer = SAL }
 
@@ -47,6 +48,7 @@ recruit_character = SAL_pavel_zhuravlev
 recruit_character = SAL_nika
 SAL_register_provincial_notables = yes
 VAULT_register_starting_staff = yes
+recruit_character = SAL_boris_svetlov
 
 add_ideas = {
 	volunteer_only

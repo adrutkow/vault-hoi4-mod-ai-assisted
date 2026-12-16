@@ -18,11 +18,11 @@
  SPE_SLA_exclusive_rice_stores:0 "Exclusive Rice Stores"
  SPE_SLA_exclusive_rice_stores_desc:0 "The whole Gdynia deposit goes to our ration offices. There is enough rice to stretch our supplies for two years."
  SLA_lean_lake:0 "The Lean Lake"
- SLA_lean_lake_desc:0 "The lake in Thessaly keeps the local trade in Lean open and funds public works across the kingdom. Its benefits depend on our control of Thessaly."
+ SLA_lean_lake_desc:0 "The lake in Thessaly keeps the local trade in Lean open and funds public works across the kingdom. Our distribution office needs us to own and control Attica."
  SLA_automated_lean_lake:0 "Automated Lean Lake"
  SLA_automated_lean_lake_desc:0 "Speedland's machines extract more Lean than the old works. The kingdom keeps the larger share and ships a portion out in payment for the equipment."
  SPE_lean_imports:0 "Lean Lake Shipments"
- SPE_lean_imports_desc:0 "The Lean Kingdom is supplying the share agreed under our machinery contract. Shipments pause during war between the signatories or if the kingdom loses control of Thessaly."
+ SPE_lean_imports_desc:0 "The Lean Kingdom is supplying the share agreed under our machinery contract. Shipments pause during war between the signatories or if the kingdom loses Attica."
 
  spe_sla.1.t:0 "The Great Rice Deposit"
  spe_sla.1.d:0 "Survey teams from Speedland and the Lean Kingdom broke through opposite walls of an old warehouse under Gdynia at the same hour. Inside was the largest deposit of rice either delegation had ever seen. Each party stamped a discovery report before noticing that somebody on the other side of the room had already done the same."
@@ -57,7 +57,7 @@
  spe_sla.10.b:0 "Leave the lake on its existing equipment."
 
  spe_sla.11.t:0 "The First Lean Shipment"
- spe_sla.11.d:0 "The other government approved the contract. The new machines at the lake have raised output, and the first cargo marked for Speedland is ready to go. The agreement can operate as long as both countries are at peace with each other and the Lean Kingdom holds Thessaly."
+ spe_sla.11.d:0 "The other government approved the contract. The new machines at the lake have raised output, and the first cargo marked for Speedland is ready to go. The agreement can operate as long as both countries are at peace with each other and the Lean Kingdom owns and controls Attica."
  spe_sla.11.a:0 "Record the first delivery."
 
  spe_sla.12.t:0 "The Lake Contract Stalls"

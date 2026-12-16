@@ -51,6 +51,10 @@ units = {
 instant_effect = {
 	add_equipment_production = {
 		equipment = { type = infantry_equipment_1 creator = "BIT" }
+		requested_factories = 2
+	}
+	add_equipment_production = {
+		equipment = { type = support_equipment_1 creator = "BIT" }
 		requested_factories = 1
 	}
 }

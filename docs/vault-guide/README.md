@@ -22,6 +22,7 @@ On the start screen, pick **The Vault, 1936** and scroll the country list. Each 
 - **National Focus** is where most branches and unlocks start. The custom trees have branch shortcuts near the top where provided.
 - **Decisions** holds most currencies, repeatable actions, and diplomatic offers. Completing a focus can reveal a decision that still needs a specific state, partner, or budget.
 - **Political Advisors** is where you hire unlocked civilian advisors. Check the army, navy, air, and high command slots for staff. Some characters arrive through events or become available after a focus.
+- [National proclamations](proclamations.md) lists all eight formables, their founding leader bonuses, the fourth research slot, scientists, and visiting delegations.
 - [Shared mechanics](shared-mechanics.md) covers joint projects, diplomacy, the Works Board, relief, and cross-country disputes.
 - [Feature index and playtest checklist](feature-index.md) gives suggested cases and expected outcomes.
 

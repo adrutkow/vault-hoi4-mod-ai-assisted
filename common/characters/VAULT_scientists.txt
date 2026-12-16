@@ -1,0 +1,180 @@
+characters = {
+	SPE_zofia_korba = {
+		name = SPE_zofia_korba
+		gender = female
+		portraits = {
+			civilian = { large = GFX_portrait_SPE_zofia_korba small = GFX_idea_SPE_zofia_korba }
+		}
+		scientist = {
+			desc = SPE_zofia_korba_desc
+			skills = { specialization_land = 1 }
+		}
+		advisor = {
+			name = SPE_zofia_korba
+			desc = SPE_zofia_korba_desc
+			slot = political_advisor
+			idea_token = SPE_zofia_korba
+			cost = 100
+			allowed = { original_tag = SPE }
+			available = { ROOT = { has_completed_focus = SPE_endow_megafactory } }
+			traits = { SPE_zofia_korba_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	BIT_amber_listener = {
+		name = BIT_amber_listener
+		portraits = {
+			civilian = { large = GFX_portrait_BIT_amber_listener small = GFX_idea_BIT_amber_listener }
+		}
+		scientist = {
+			desc = BIT_amber_listener_desc
+			skills = { specialization_land = 1 }
+		}
+		advisor = {
+			name = BIT_amber_listener
+			desc = BIT_amber_listener_desc
+			slot = political_advisor
+			idea_token = BIT_amber_listener
+			cost = 100
+			allowed = { original_tag = BIT }
+			available = { ROOT = { has_completed_focus = BIT_endow_high_hive } }
+			traits = { BIT_amber_listener_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	DUB_professor_hertz = {
+		name = DUB_professor_hertz
+		portraits = {
+			civilian = { large = GFX_portrait_DUB_professor_hertz small = GFX_idea_DUB_professor_hertz }
+		}
+		scientist = {
+			desc = DUB_professor_hertz_desc
+			skills = { specialization_air = 1 }
+		}
+		advisor = {
+			name = DUB_professor_hertz
+			desc = DUB_professor_hertz_desc
+			slot = political_advisor
+			idea_token = DUB_professor_hertz
+			cost = 100
+			allowed = { original_tag = DUB }
+			available = { ROOT = { has_completed_focus = DUB_endow_nine_lives } }
+			traits = { DUB_professor_hertz_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GLO_artis_berzins = {
+		name = GLO_artis_berzins
+		portraits = {
+			civilian = { large = GFX_portrait_GLO_artis_berzins small = GFX_idea_GLO_artis_berzins }
+		}
+		scientist = {
+			desc = GLO_artis_berzins_desc
+			skills = { specialization_naval = 1 }
+		}
+		advisor = {
+			name = GLO_artis_berzins
+			desc = GLO_artis_berzins_desc
+			slot = political_advisor
+			idea_token = GLO_artis_berzins
+			cost = 100
+			allowed = { original_tag = GLO }
+			available = { ROOT = { has_completed_focus = GLO_endow_silk_league } }
+			traits = { GLO_artis_berzins_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	GOG_sabina_marcia = {
+		name = GOG_sabina_marcia
+		gender = female
+		portraits = {
+			civilian = { large = GFX_portrait_GOG_sabina_marcia small = GFX_idea_GOG_sabina_marcia }
+		}
+		scientist = {
+			desc = GOG_sabina_marcia_desc
+			skills = { specialization_land = 1 }
+		}
+		advisor = {
+			name = GOG_sabina_marcia
+			desc = GOG_sabina_marcia_desc
+			slot = political_advisor
+			idea_token = GOG_sabina_marcia
+			cost = 100
+			allowed = { original_tag = GOG }
+			available = { ROOT = { has_completed_focus = GOG_endow_eternal_city } }
+			traits = { GOG_sabina_marcia_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SAL_boris_svetlov = {
+		name = SAL_boris_svetlov
+		portraits = {
+			civilian = { large = GFX_portrait_SAL_boris_svetlov small = GFX_idea_SAL_boris_svetlov }
+		}
+		scientist = {
+			desc = SAL_boris_svetlov_desc
+			skills = { specialization_air = 1 }
+		}
+		advisor = {
+			name = SAL_boris_svetlov
+			desc = SAL_boris_svetlov_desc
+			slot = political_advisor
+			idea_token = SAL_boris_svetlov
+			cost = 100
+			allowed = { original_tag = SAL }
+			available = { ROOT = { has_completed_focus = SAL_endow_commonwealth } }
+			traits = { SAL_boris_svetlov_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SLA_eleni_violeta = {
+		name = SLA_eleni_violeta
+		gender = female
+		portraits = {
+			civilian = { large = GFX_portrait_SLA_eleni_violeta small = GFX_idea_SLA_eleni_violeta }
+		}
+		scientist = {
+			desc = SLA_eleni_violeta_desc
+			skills = { specialization_nuclear = 1 }
+		}
+		advisor = {
+			name = SLA_eleni_violeta
+			desc = SLA_eleni_violeta_desc
+			slot = political_advisor
+			idea_token = SLA_eleni_violeta
+			cost = 100
+			allowed = { original_tag = SLA }
+			available = { ROOT = { has_completed_focus = SLA_endow_grand_kingdom } }
+			traits = { SLA_eleni_violeta_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+
+	SPO_oskari_lumi = {
+		name = SPO_oskari_lumi
+		portraits = {
+			civilian = { large = GFX_portrait_SPO_oskari_lumi small = GFX_idea_SPO_oskari_lumi }
+		}
+		scientist = {
+			desc = SPO_oskari_lumi_desc
+			skills = { specialization_air = 1 }
+		}
+		advisor = {
+			name = SPO_oskari_lumi
+			desc = SPO_oskari_lumi_desc
+			slot = political_advisor
+			idea_token = SPO_oskari_lumi
+			cost = 100
+			allowed = { original_tag = SPO }
+			available = { ROOT = { has_completed_focus = SPO_endow_lake_union } }
+			traits = { SPO_oskari_lumi_trait }
+			ai_will_do = { factor = 1 }
+		}
+	}
+}

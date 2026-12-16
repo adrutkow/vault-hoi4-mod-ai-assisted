@@ -10,6 +10,7 @@ focus_tree = {
 		}
 	}
 	default = no
+	continuous_focus_position = { x = 70 y = 1450 }
 	initial_show_position = { focus = SPE_industry_efforts }
 
 	shortcut = { name = SPE_jump_industry target = SPE_industry_efforts }
@@ -21,6 +22,7 @@ focus_tree = {
 	shortcut = { name = SPE_jump_bakuganbot target = SPE_investigate_bakuganbot }
 	shortcut = { name = SPE_jump_military target = SPE_war_efforts }
 	shortcut = { name = SPE_jump_factory_politics target = SPE_open_the_factory_assembly }
+	shortcut = { name = VAULT_jump_proclamation target = SPE_proclaim_megafactory }
 
 	############################
 	####  INDUSTRY SECTION  ####
@@ -2169,7 +2171,10 @@ focus_tree = {
 		completion_reward = {
 			set_politics = { ruling_party = communism elections_allowed = no }
 			promote_character = SPE_musta_hardgas
-			drop_cosmetic_tag = yes
+			if = {
+				limit = { NOT = { has_cosmetic_tag = SPE_megafactory } }
+				drop_cosmetic_tag = yes
+			}
 			add_popularity = { ideology = communism popularity = 0.5 }
 			add_stability = 0.03
 		}
@@ -2213,10 +2218,13 @@ focus_tree = {
 			add_country_leader_role = {
 				character = SPE_adam_the_first
 				promote_leader = yes
-				country_leader = { ideology = fascism_ideology }
+				country_leader = { ideology = fascism_ideology traits = { SPE_harbour_controller } }
 			}
 			add_popularity = { ideology = fascism popularity = 0.35 }
-			drop_cosmetic_tag = yes
+			if = {
+				limit = { NOT = { has_cosmetic_tag = SPE_megafactory } }
+				drop_cosmetic_tag = yes
+			}
 			add_war_support = 0.035
 			add_stability = -0.02
 		}
@@ -2568,6 +2576,127 @@ focus_tree = {
 		completion_reward = {
 			add_equipment_to_stockpile = { type = support_equipment_1 amount = 45 producer = SPE }
 			add_ideas = SPE_sentry_depot_labels
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_give_the_bot_a_lab_partner
+		icon = GFX_focus_VAULT_SPE_crystal
+		x = 6
+		y = 4
+		cost = 4
+		prerequisite = { focus = SPE_bakuganbot_finish_repairs }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = { has_idea = SPE_bakuganbot_repairs_2 }
+		cancel_if_invalid = yes
+		completion_reward = {
+			swap_ideas = { remove_idea = SPE_bakuganbot_repairs_2 add_idea = SPE_bakuganbot_repairs_3 }
+			add_tech_bonus = { name = SPE_give_the_bot_a_lab_partner bonus = 0.35 uses = 1 category = electronics }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SPE_the_last_spare_leg
+		icon = GFX_focus_VAULT_SPE_clockwork_leg
+		x = 12
+		y = 4
+		cost = 4
+		prerequisite = { focus = SPE_bakuganbot_finish_salvage }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { has_idea = SPE_salvage_foundries }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 65 producer = SPE }
+			add_tech_bonus = { name = SPE_the_last_spare_leg bonus = 0.5 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# Proclamation, research endowment and visiting delegation.
+
+	focus = {
+		id = SPE_proclaim_megafactory
+		icon = GFX_focus_VAULT_SPE_circuits
+		x = 44
+		y = 10
+		cost = 7
+		prerequisite = { focus = SPE_beacons }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			has_capitulated = no
+			owns_state = 85
+			controls_state = 85
+			has_completed_focus = SPE_quantum_processing
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SPE_megafactory_charter
+			add_country_leader_trait = SPE_megafactory_founder
+			custom_effect_tooltip = VAULT_form_colours_tt
+			country_event = { id = vault_proclamation.1 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = SPE_endow_megafactory
+		icon = GFX_focus_VAULT_SPE_crystal
+		x = 43
+		y = 11
+		cost = 8
+		prerequisite = { focus = SPE_proclaim_megafactory }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			has_capitulated = no
+			owns_state = 85
+			controls_state = 85
+			OR = { date > 1937.12.31 num_of_factories > 24 }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SPE_zofia_korba_cabinet_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_character = SPE_zofia_korba } }
+					recruit_character = SPE_zofia_korba
+				}
+			}
+			if = {
+				limit = { amount_research_slots < 4 }
+				add_research_slot = 1
+			}
+			else = {
+				add_tech_bonus = { name = SPE_endow_megafactory bonus = 0.5 uses = 2 category = industry category = electronics }
+			}
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = SPE_welcome_BIT
+		icon = GFX_focus_VAULT_SPE_clasped_gloves
+		x = 45
+		y = 11
+		cost = 4
+		prerequisite = { focus = SPE_proclaim_megafactory }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_capitulated = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = VAULT_guest_pollution_tt
+			add_to_variable = { var = SPE_pollution value = -10 }
+			clamp_variable = { var = SPE_pollution min = 0 max = 100 }
+			if = {
+				limit = { SPE_BIT_guest_season_open = yes }
+				custom_effect_tooltip = SPE_BIT_guest_season_tt
+				hidden_effect = { BIT = { country_event = { id = vault_proclamation.11 hours = 1 } } }
+			}
+			else = { custom_effect_tooltip = VAULT_guest_closed_tt }
 		}
 		ai_will_do = { factor = 4 }
 	}

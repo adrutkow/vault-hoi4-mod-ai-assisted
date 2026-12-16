@@ -99,7 +99,7 @@ characters = {
 			slot = political_advisor
 			idea_token = llias_mamalakis
 			allowed = { original_tag = SLA }
-			available = { has_completed_focus = mafia }
+			available = { ROOT = { has_completed_focus = mafia } }
 			traits = { mafioso_trait }
 		}
 	}
@@ -214,7 +214,7 @@ characters = {
 			slot = political_advisor
 			idea_token = SLA_akira_toriyama
 			allowed = { original_tag = SLA }
-			available = { has_completed_focus = steal_akira_toriyama }
+			available = { ROOT = { has_completed_focus = steal_akira_toriyama } }
 			traits = { creator_of_dragonball_trait }
 		}
 	}
@@ -291,7 +291,7 @@ characters = {
 			slot = political_advisor
 			idea_token = SLA_father_dimistrios
 			allowed = { original_tag = SLA }
-			available = { has_intelligence_agency = yes }
+			available = { ROOT = { has_intelligence_agency = yes } }
 			traits = { head_of_intelligence }
 		}
 	}

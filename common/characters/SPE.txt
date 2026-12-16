@@ -25,6 +25,7 @@ characters = {
 		}
 		country_leader = {
 			ideology = oligarchism
+			traits = { SPE_first_shift_engineer }
 		}
 		advisor = {
 			cost = 100
@@ -64,6 +65,7 @@ characters = {
 
 		country_leader = {
 			ideology = nazism
+			traits = { SPE_timetable_marshal }
 		}
 
 		advisor = {
@@ -102,6 +104,7 @@ characters = {
 		}
 		country_leader = {
 			ideology = socialism
+			traits = { SPE_shift_delegate }
 		}
 		advisor = {
 			cost = 100
@@ -130,6 +133,7 @@ characters = {
 		}
 		country_leader = {
 			ideology = marxism
+			traits = { SPE_one_union_card }
 		}
 		advisor = {
 			cost = 100
@@ -165,7 +169,8 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = centrism
+			ideology = liberalism
+			traits = { SPE_open_patents }
 		}
 		advisor = {
 			cost = 150
@@ -199,7 +204,7 @@ characters = {
 			allowed = {
 				original_tag = SPE
 			}
-			available = { SPE_has_chosen_faith = yes }
+			available = { ROOT = { SPE_has_chosen_faith = yes } }
 			traits = {
 				trait_spe_remag
 			}

@@ -1,0 +1,34 @@
+spriteTypes = {
+	spriteType = {
+		name = GFX_report_event_SPE_proclamation
+		texturefile = "gfx/interface/SPE/event_SPE_proclamation.dds"
+	}
+	spriteType = {
+		name = GFX_report_event_BIT_proclamation
+		texturefile = "gfx/interface/BIT/event_BIT_proclamation.dds"
+	}
+	spriteType = {
+		name = GFX_report_event_DUB_proclamation
+		texturefile = "gfx/interface/DUB/event_DUB_proclamation.dds"
+	}
+	spriteType = {
+		name = GFX_report_event_GLO_proclamation
+		texturefile = "gfx/interface/GLO/event_GLO_proclamation.dds"
+	}
+	spriteType = {
+		name = GFX_report_event_GOG_proclamation
+		texturefile = "gfx/interface/GOG/event_GOG_proclamation.dds"
+	}
+	spriteType = {
+		name = GFX_report_event_SAL_proclamation
+		texturefile = "gfx/interface/SAL/event_SAL_proclamation.dds"
+	}
+	spriteType = {
+		name = GFX_report_event_SLA_proclamation
+		texturefile = "gfx/interface/SLA/event_SLA_proclamation.dds"
+	}
+	spriteType = {
+		name = GFX_report_event_SPO_proclamation
+		texturefile = "gfx/interface/SPO/event_SPO_proclamation.dds"
+	}
+}

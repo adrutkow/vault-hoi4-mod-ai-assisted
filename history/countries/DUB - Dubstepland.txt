@@ -1,6 +1,7 @@
 capital = 825
 oob = "DUB_1936"
 set_research_slots = 2
+army_experience = 5
 set_stability = 0.57
 set_war_support = 0.34
 add_ideas = civilian_economy
@@ -33,6 +34,7 @@ recruit_character = DUB_peter_griffin
 recruit_character = DUB_play_me
 recruit_character = DUB_sidorovich
 VAULT_register_starting_staff = yes
+recruit_character = DUB_professor_hertz
 VAULT_register_guest_advisors = yes
 
 set_convoys = 26

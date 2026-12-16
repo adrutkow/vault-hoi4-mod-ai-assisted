@@ -16,6 +16,7 @@ focus_tree = {
 	shortcut = { name = SLA_jump_diplomacy target = SLA_vault_trade_desk }
 	shortcut = { name = SLA_jump_aegean target = SLA_aegean_desk }
 	shortcut = { name = SLA_jump_greek_union target = SLA_call_the_panhellenic_congress }
+	shortcut = { name = VAULT_jump_proclamation target = SLA_proclaim_grand_kingdom }
 
 	# Postwar reconstruction
 
@@ -29,6 +30,10 @@ focus_tree = {
 			add_political_power = 55
 			add_stability = 0.04
 			SLA_ease_reconstruction_burden = yes
+			if = {
+				limit = { has_idea = mafia_problems }
+				swap_ideas = { remove_idea = mafia_problems add_idea = mafia_problems_2 }
+			}
 		}
 		ai_will_do = { factor = 12 }
 	}
@@ -146,6 +151,11 @@ focus_tree = {
 		prerequisite = { focus = build_an_economy }
 		completion_reward = {
 			SLA_ease_reconstruction_burden = yes
+			if = {
+				limit = { OR = { has_idea = mafia_problems has_idea = mafia_problems_2 } }
+				remove_ideas = { mafia_problems mafia_problems_2 }
+				add_ideas = mafia_problems_3
+			}
 			add_stability = 0.03
 		}
 		ai_will_do = { factor = 9 }
@@ -851,7 +861,7 @@ focus_tree = {
 		mutually_exclusive = { focus = SLA_restore_the_crown focus = SLA_parliamentary_crown focus = SLA_workers_assembly }
 		completion_reward = {
 			set_politics = { ruling_party = fascism elections_allowed = no }
-			promote_character = SLA_anastasis_slav_papadopoulos
+			promote_character = { character = SLA_anastasis_slav_papadopoulos ideology = fascism_ideology }
 			add_popularity = { ideology = fascism popularity = 0.25 }
 			add_ideas = SLA_emergency_mandate
 			SLA_ease_recovery_crisis = yes
@@ -869,14 +879,8 @@ focus_tree = {
 		mutually_exclusive = { focus = SLA_renew_the_mandate focus = SLA_parliamentary_crown focus = SLA_workers_assembly }
 		completion_reward = {
 			set_politics = { ruling_party = neutrality elections_allowed = no }
-			add_country_leader_role = {
-				character = SLA_anastasis_slav_papadopoulos
-				promote_leader = yes
-				country_leader = {
-					ideology = oligarchism
-					traits = { SLA_chartered_king }
-				}
-			}
+			promote_character = { character = SLA_anastasis_slav_papadopoulos ideology = despotism }
+			add_country_leader_trait = SLA_chartered_king
 			add_popularity = { ideology = neutrality popularity = 0.25 }
 			set_cosmetic_tag = SLA_crown
 			add_ideas = SLA_crown_council
@@ -1992,11 +1996,13 @@ focus_tree = {
 		search_filters = { FOCUS_FILTER_POLITICAL }
 		available = {
 			has_government = neutrality
-			has_cosmetic_tag = SLA_crown
 		}
 		cancel_if_invalid = yes
 		completion_reward = {
-			drop_cosmetic_tag = yes
+			if = {
+				limit = { has_cosmetic_tag = SLA_crown }
+				drop_cosmetic_tag = yes
+			}
 			add_stability = 0.025
 			add_political_power = 25
 		}
@@ -2164,7 +2170,7 @@ focus_tree = {
 			SLA_lean_lake_open = yes
 			custom_trigger_tooltip = {
 				tooltip = SLA_democratic_greater_greece_required_tt
-				has_cosmetic_tag = SLA_greater_greece
+				SLA_united_kingdom_established = yes
 			}
 		}
 		cancel_if_invalid = yes
@@ -2523,4 +2529,93 @@ focus_tree = {
 		ai_will_do = { factor = 4 }
 	}
 
+	# Proclamation, research endowment and visiting delegation.
+
+	focus = {
+		id = SLA_proclaim_grand_kingdom
+		icon = GFX_focus_VAULT_SLA_crown
+		x = 27
+		y = 6
+		cost = 7
+		prerequisite = { focus = fix_the_school_crisis }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			has_capitulated = no
+			owns_state = 47
+			controls_state = 47
+			has_completed_focus = SLA_close_the_emergency
+			OR = {
+				has_completed_focus = SLA_lake_quality_board
+				has_completed_focus = SLA_staff_college
+				has_completed_focus = SLA_one_hellenic_state
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = SLA_grand_kingdom_charter
+			add_country_leader_trait = SLA_grand_kingdom_founder
+			custom_effect_tooltip = VAULT_form_colours_tt
+			country_event = { id = vault_proclamation.7 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = SLA_endow_grand_kingdom
+		icon = GFX_focus_VAULT_SLA_schoolbook
+		x = 26
+		y = 7
+		cost = 8
+		prerequisite = { focus = SLA_proclaim_grand_kingdom }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			has_capitulated = no
+			owns_state = 47
+			controls_state = 47
+			OR = { date > 1937.12.31 num_of_factories > 24 }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SLA_eleni_violeta_cabinet_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_character = SLA_eleni_violeta } }
+					recruit_character = SLA_eleni_violeta
+				}
+			}
+			if = {
+				limit = { amount_research_slots < 4 }
+				add_research_slot = 1
+			}
+			else = {
+				add_tech_bonus = { name = SLA_endow_grand_kingdom bonus = 0.5 uses = 2 category = industry category = electronics }
+			}
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = SLA_welcome_SAL
+		icon = GFX_focus_VAULT_SLA_canteen
+		x = 28
+		y = 7
+		cost = 4
+		prerequisite = { focus = SLA_proclaim_grand_kingdom }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_capitulated = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = support_equipment_1 amount = 60 producer = SLA }
+			if = {
+				limit = { SLA_SAL_guest_season_open = yes }
+				custom_effect_tooltip = SLA_SAL_guest_season_tt
+				hidden_effect = { SAL = { country_event = { id = vault_proclamation.17 hours = 1 } } }
+			}
+			else = { custom_effect_tooltip = VAULT_guest_closed_tt }
+		}
+		ai_will_do = { factor = 4 }
+	}
 }

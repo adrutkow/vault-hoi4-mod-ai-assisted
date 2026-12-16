@@ -12,7 +12,7 @@ characters = {
 			idea_token = SAL_anton_i
 			cost = 100
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_archive_of_antonland }
+			available = { ROOT = { has_completed_focus = SAL_archive_of_antonland } }
 			traits = { SAL_founding_director }
 			ai_will_do = { factor = 1 }
 		}
@@ -31,7 +31,7 @@ characters = {
 			idea_token = SAL_guston
 			cost = 100
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_draw_the_river_maps }
+			available = { ROOT = { has_completed_focus = SAL_draw_the_river_maps } }
 			traits = { SAL_backroad_explorer }
 			ai_will_do = { factor = 1 }
 		}
@@ -50,7 +50,7 @@ characters = {
 			idea_token = SAL_vova
 			cost = 75
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_field_broadcast_vans }
+			available = { ROOT = { has_completed_focus = SAL_field_broadcast_vans } }
 			traits = { SAL_broadcast_apprentice }
 			ai_will_do = { factor = 1 }
 		}
@@ -115,6 +115,14 @@ characters = {
 			civilian = { large = GFX_SAL_ajonjon small = GFX_idea_SAL_ajonjon }
 			army = { large = GFX_SAL_ajonjon small = GFX_idea_SAL_ajonjon }
 		}
+		field_marshal = {
+			traits = { defensive_doctrine }
+			skill = 3
+			attack_skill = 2
+			defense_skill = 3
+			planning_skill = 3
+			logistics_skill = 2
+		}
 		advisor = {
 			name = SAL_ajonjon
 			desc = SAL_ajonjon_desc
@@ -123,7 +131,7 @@ characters = {
 			idea_token = SAL_ajonjon
 			cost = 100
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_arm_the_regional_staff }
+			available = { ROOT = { has_completed_focus = SAL_arm_the_regional_staff } }
 			traits = { SAL_reserve_tactician }
 			ai_will_do = { factor = 1 }
 		}
@@ -142,7 +150,7 @@ characters = {
 			idea_token = SAL_andrew
 			cost = 75
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_reopen_playhouses }
+			available = { ROOT = { has_completed_focus = SAL_reopen_playhouses } }
 			traits = { SAL_ribboned_inspector }
 			ai_will_do = { factor = 1 }
 		}
@@ -174,7 +182,7 @@ characters = {
 			idea_token = SAL_don_jone
 			cost = 100
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_send_the_show_abroad }
+			available = { ROOT = { has_completed_focus = SAL_send_the_show_abroad } }
 			traits = { SAL_international_bookings_agent }
 			ai_will_do = { factor = 1 }
 		}
@@ -193,7 +201,7 @@ characters = {
 			idea_token = SAL_goldus
 			cost = 100
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_polytechnic_by_the_studios }
+			available = { ROOT = { has_completed_focus = SAL_polytechnic_by_the_studios } }
 			traits = { SAL_precision_fitter }
 			ai_will_do = { factor = 1 }
 		}
@@ -213,7 +221,7 @@ characters = {
 			idea_token = SAL_heatworth
 			cost = 100
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_depot_jobs_for_kaluga }
+			available = { ROOT = { has_completed_focus = SAL_depot_jobs_for_kaluga } }
 			traits = { SAL_heated_depot_foreman }
 			ai_will_do = { factor = 1 }
 		}
@@ -232,7 +240,7 @@ characters = {
 			idea_token = SAL_jew_jewson
 			cost = 100
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_reading_rooms_by_post }
+			available = { ROOT = { has_completed_focus = SAL_reading_rooms_by_post } }
 			traits = { SAL_reading_room_keeper }
 			ai_will_do = { factor = 1 }
 		}
@@ -277,7 +285,7 @@ characters = {
 			idea_token = SAL_neegus
 			cost = 75
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_reopen_playhouses }
+			available = { ROOT = { has_completed_focus = SAL_reopen_playhouses } }
 			traits = { SAL_convoy_mascot }
 			ai_will_do = { factor = 1 }
 		}
@@ -296,7 +304,7 @@ characters = {
 			idea_token = SAL_thomas
 			cost = 100
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_spare_parts_for_every_train }
+			available = { ROOT = { has_completed_focus = SAL_spare_parts_for_every_train } }
 			traits = { SAL_railway_stores_foreman }
 			ai_will_do = { factor = 1 }
 		}
@@ -316,8 +324,10 @@ characters = {
 			cost = 100
 			allowed = { original_tag = SAL }
 			available = {
-				has_completed_focus = SAL_seats_for_returning_families
-				has_completed_focus = SAL_apprentice_schools
+				ROOT = {
+					has_completed_focus = SAL_seats_for_returning_families
+					has_completed_focus = SAL_apprentice_schools
+				}
 			}
 			traits = { SAL_provincial_mechanic }
 			ai_will_do = { factor = 1 }

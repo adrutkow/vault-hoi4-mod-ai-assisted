@@ -103,6 +103,7 @@ SPE_integrate_berlin = {
 		}
 	}
 	annex_country = { target = GER transfer_troops = yes }
+	set_country_flag = SPE_berlin_union_formed
 	set_cosmetic_tag = SPE_imperial
 }
 

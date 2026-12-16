@@ -80,7 +80,7 @@ Test with time advancing and with both countries able to confront each other. Th
 
 Speedland and Lean Kingdom can settle the Gdynia rice discovery by sharing, buying out the claim, or escalating to a war goal. Find the options under **Speedland and the Lean Kingdom** in Decisions. The buyout costs **75 political power** if accepted. A wartime settlement checks who owns and controls Gdynia when the war ends.
 
-In the same category, the Lean machinery contract exchanges Speedland’s extraction equipment for a share of the lake output. Fulfillment costs Speedland **40 political power** and adds **5 Pollution**. Shipments can pause during war between the signatories or when Lean Kingdom loses control of Thessaly.
+In the same category, the Lean machinery contract exchanges Speedland’s extraction equipment for a share of the lake output. Fulfillment costs Speedland **40 political power** and adds **5 Pollution**. Shipments can pause during war between the signatories or when Lean Kingdom loses ownership or control of Attica (state 47).
 
 ## Postal and freight agreements
 

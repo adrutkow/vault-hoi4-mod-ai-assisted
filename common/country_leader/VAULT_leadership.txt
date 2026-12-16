@@ -1,0 +1,160 @@
+leader_traits = {
+	SPE_first_shift_engineer = {
+		random = no
+		sprite = 13
+		production_factory_efficiency_gain_factor = 0.045
+		repair_speed_factor = 0.04
+	}
+	SPE_open_patents = {
+		random = no
+		sprite = 13
+		research_speed_factor = 0.025
+		stability_factor = 0.02
+	}
+	SPE_one_union_card = {
+		random = no
+		sprite = 13
+		production_speed_arms_factory_factor = 0.045
+		production_factory_max_efficiency_factor = 0.015
+	}
+	SPE_shift_delegate = {
+		random = no
+		sprite = 13
+		political_power_gain = 0.045
+		stability_factor = 0.02
+	}
+	SPE_timetable_marshal = {
+		random = no
+		sprite = 13
+		planning_speed = 0.05
+		org_loss_when_moving = -0.035
+	}
+	DUB_master_of_feedback = {
+		random = no
+		sprite = 13
+		political_power_gain = 0.045
+		army_morale_factor = 0.02
+	}
+	DUB_open_mic = {
+		random = no
+		sprite = 13
+		stability_factor = 0.025
+		political_power_gain = 0.045
+	}
+	DUB_five_year_nap = {
+		random = no
+		sprite = 13
+		production_factory_efficiency_gain_factor = 0.04
+		consumer_goods_factor = -0.025
+	}
+	DUB_concert_promoter = {
+		random = no
+		sprite = 13
+		political_power_gain = 0.05
+		production_speed_infrastructure_factor = 0.045
+	}
+	DUB_breakfast_chair = {
+		random = no
+		sprite = 13
+		supply_consumption_factor = -0.025
+		stability_factor = 0.01
+	}
+	SPO_winter_director = {
+		random = no
+		sprite = 13
+		winter_attrition_factor = -0.10
+		mobilization_speed = 0.06
+	}
+	SPO_lake_warden = {
+		random = no
+		sprite = 13
+		stability_factor = 0.025
+		production_speed_infrastructure_factor = 0.05
+	}
+	SPO_ferry_speaker = {
+		random = no
+		sprite = 13
+		political_power_gain = 0.04
+		production_speed_industrial_complex_factor = 0.04
+	}
+	SPO_sawmill_delegate = {
+		random = no
+		sprite = 13
+		production_factory_efficiency_gain_factor = 0.045
+		supply_consumption_factor = -0.025
+	}
+	GOG_tribune_of_works = {
+		random = no
+		sprite = 13
+		production_speed_buildings_factor = 0.025
+		political_power_gain = 0.04
+	}
+	GOG_march_legate = {
+		random = no
+		sprite = 13
+		planning_speed = 0.05
+		org_loss_when_moving = -0.04
+	}
+	GOG_first_postmaster = {
+		random = no
+		sprite = 13
+		supply_consumption_factor = -0.035
+		land_reinforce_rate = 0.005
+	}
+	SPE_harbour_controller = {
+		random = no
+		sprite = 13
+		industrial_capacity_dockyard = 0.05
+		army_core_defence_factor = 0.025
+	}
+
+	# Earned by the incumbent when a nation adopts its proclamation.
+	SPE_megafactory_founder = {
+		random = no
+		sprite = 13
+		production_lack_of_resource_penalty_factor = -0.035
+		repair_speed_factor = 0.04
+	}
+	BIT_high_hive_founder = {
+		random = no
+		sprite = 13
+		mobilization_speed = 0.06
+		army_core_defence_factor = 0.02
+	}
+	DUB_nine_lives_founder = {
+		random = no
+		sprite = 13
+		political_power_gain = 0.035
+		attrition = -0.025
+	}
+	GLO_silk_league_founder = {
+		random = no
+		sprite = 13
+		industrial_capacity_dockyard = 0.04
+		political_power_gain = 0.035
+	}
+	GOG_eternal_city_founder = {
+		random = no
+		sprite = 13
+		army_core_defence_factor = 0.025
+		political_power_gain = 0.03
+	}
+	SAL_commonwealth_founder = {
+		random = no
+		sprite = 13
+		political_power_gain = 0.04
+		training_time_army_factor = -0.025
+	}
+	SLA_grand_kingdom_founder = {
+		random = no
+		sprite = 13
+		army_morale_factor = 0.02
+		planning_speed = 0.035
+	}
+	SPO_lake_union_founder = {
+		random = no
+		sprite = 13
+		supply_consumption_factor = -0.025
+		production_speed_industrial_complex_factor = 0.04
+	}
+}

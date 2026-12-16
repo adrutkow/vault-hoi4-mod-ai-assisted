@@ -3,6 +3,7 @@ oob = "SLA_1936"
 
 set_convoys = 24
 set_research_slots = 2
+army_experience = 5
 set_stability = 0.62
 set_war_support = 0.35
 add_ideas = civilian_economy
@@ -19,25 +20,22 @@ set_technology = {
 	gw_artillery = 1
 }
 
-# Starting escort and coastal patrol technologies.
+# The Lean fleet also has modern escorts, cruisers and submarines.
+VAULT_coastal_escort_technology = yes
 if = {
 	limit = { has_dlc = "Man the Guns" }
 	set_technology = {
-		early_ship_hull_light = 1
 		basic_ship_hull_light = 1
 		early_ship_hull_submarine = 1
 		early_ship_hull_cruiser = 1
-		basic_battery = 1
-		basic_torpedo = 1
 		basic_naval_mines = 1
 	}
-	else = {
-		set_technology = {
-			early_destroyer = 1
-			basic_destroyer = 1
-			early_submarine = 1
-			early_light_cruiser = 1
-		}
+}
+else = {
+	set_technology = {
+		basic_destroyer = 1
+		early_submarine = 1
+		early_light_cruiser = 1
 	}
 }
 
@@ -78,6 +76,7 @@ recruit_character = SLA_father_dimistrios
 recruit_character = SLA_georgios_papandreou
 SLA_register_notables = yes
 VAULT_register_starting_staff = yes
+recruit_character = SLA_eleni_violeta
 
 add_ideas = {
 	limited_conscription

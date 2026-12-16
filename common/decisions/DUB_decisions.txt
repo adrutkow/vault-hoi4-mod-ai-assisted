@@ -81,6 +81,67 @@ DUB_obelisk_category = {
 		ai_will_do = { factor = 0 }
 	}
 
+	DUB_borrow_the_night_shift = {
+		icon = VAULT_DUB_workshop
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		visible = { has_idea = DUB_wish_shift_works }
+		available = {
+			DUB_frontier_office_open = yes
+			NOT = { has_idea = DUB_stone_overtime }
+		}
+		complete_effect = {
+			add_timed_idea = { idea = DUB_stone_overtime days = 90 }
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+
+	DUB_read_the_roll_again = {
+		icon = VAULT_DUB_cat_infantry
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		visible = { has_idea = DUB_wish_guard_roll }
+		available = {
+			DUB_frontier_office_open = yes
+			has_manpower < 20000
+		}
+		complete_effect = {
+			add_manpower = 4500
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 180 producer = DUB }
+		}
+		ai_will_do = {
+			factor = 4
+			modifier = { factor = 0 has_manpower > 10000 has_war = no }
+		}
+	}
+
+	DUB_record_the_forecast = {
+		icon = VAULT_DUB_radio
+		cost = 25
+		fire_only_once = no
+		days_re_enable = 180
+		visible = { has_idea = DUB_wish_shortwave }
+		available = { DUB_frontier_office_open = yes }
+		complete_effect = {
+			add_tech_bonus = {
+				name = DUB_record_the_forecast
+				bonus = 0.5
+				uses = 1
+				category = electronics
+				category = industry
+			}
+		}
+		ai_will_do = {
+			factor = 3
+			modifier = { factor = 0 has_political_power < 60 }
+		}
+	}
+
 	DUB_print_an_assembly_line = {
 		icon = VAULT_DUB_workshop
 		cost = 30

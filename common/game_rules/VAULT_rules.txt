@@ -1,0 +1,14 @@
+VAULT_obelisk_power = {
+	name = VAULT_obelisk_power
+	group = VAULT_rule_group
+	default = {
+		name = VAULT_BALANCED
+		text = VAULT_rule_balanced
+		desc = VAULT_rule_balanced_desc
+	}
+	option = {
+		name = VAULT_UNBOUND
+		text = VAULT_rule_unbound
+		desc = VAULT_rule_unbound_desc
+	}
+}

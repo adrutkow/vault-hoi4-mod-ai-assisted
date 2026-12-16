@@ -3,6 +3,7 @@ oob = "GLO_1936"
 
 set_convoys = 40
 set_research_slots = 2
+army_experience = 5
 set_stability = 0.67
 set_war_support = 0.25
 add_ideas = civilian_economy
@@ -17,11 +18,12 @@ set_technology = {
 	basic_machine_tools = 1
 	tech_support = 1
 }
+VAULT_coastal_escort_technology = yes
 
 # Home reserves and a replacement stock for the starting units.
-add_manpower = 6000
+add_manpower = 9500
 add_political_power = 40
-add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 240 producer = GLO }
+add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 380 producer = GLO }
 add_equipment_to_stockpile = { type = support_equipment_1 amount = 40 producer = GLO }
 add_equipment_to_stockpile = { type = train_equipment_1 amount = 6 producer = GLO }
 
@@ -45,6 +47,7 @@ recruit_character = GLO_holow_knight
 recruit_character = GLO_elza_dzintara
 recruit_character = GLO_maris_veja
 VAULT_register_starting_staff = yes
+recruit_character = GLO_artis_berzins
 VAULT_register_guest_advisors = yes
 
 add_ideas = {

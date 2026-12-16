@@ -1,6 +1,8 @@
 capital = 198
 oob = "GOG_1936"
+set_convoys = 12
 set_research_slots = 2
+army_experience = 5
 set_stability = 0.63
 set_war_support = 0.29
 add_ideas = civilian_economy
@@ -37,3 +39,4 @@ recruit_character = GOG_marcus_vallo
 recruit_character = GOG_tertia_nerva
 recruit_character = GOG_junia_maris
 VAULT_register_starting_staff = yes
+recruit_character = GOG_sabina_marcia

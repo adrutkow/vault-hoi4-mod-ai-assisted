@@ -9,7 +9,7 @@ focus_tree = {
 	}
 	default = no
 	initial_show_position = { focus = GOG_a_city_appears }
-	continuous_focus_position = { x = 70 y = 2000 }
+	continuous_focus_position = { x = 70 y = 2130 }
 	shortcut = { name = GOG_jump_founding target = GOG_a_city_appears }
 	shortcut = { name = GOG_jump_industry target = GOG_pave_the_first_road }
 	shortcut = { name = GOG_jump_guard target = GOG_muster_the_guard }
@@ -17,6 +17,7 @@ focus_tree = {
 	shortcut = { name = GOG_jump_joint_projects target = GOG_allus_marks_the_winter_mile }
 	shortcut = { name = GOG_jump_coast target = GOG_allus_at_the_black_sea }
 	shortcut = { name = GOG_jump_politics target = GOG_convene_the_forum }
+	shortcut = { name = VAULT_jump_proclamation target = GOG_proclaim_eternal_city }
 
 	focus = {
 		id = GOG_a_city_appears
@@ -601,6 +602,7 @@ focus_tree = {
 		cost = 4
 		prerequisite = { focus = GOG_envoys_with_maps }
 		completion_reward = {
+			unlock_decision_category_tooltip = GOG_dispatch_office
 			add_political_power = 20
 			add_stability = 0.02
 			add_ideas = GOG_certified_dispatches
@@ -808,7 +810,7 @@ focus_tree = {
 			add_country_leader_role = {
 				character = GOG_livia_quintana
 				promote_leader = yes
-				country_leader = { ideology = conservatism }
+				country_leader = { ideology = conservatism traits = { GOG_tribune_of_works } }
 			}
 			add_popularity = { ideology = democratic popularity = 0.5 }
 			add_stability = 0.04
@@ -857,7 +859,7 @@ focus_tree = {
 			add_country_leader_role = {
 				character = GOG_marcus_vallo
 				promote_leader = yes
-				country_leader = { ideology = fascism_ideology }
+				country_leader = { ideology = fascism_ideology traits = { GOG_march_legate } }
 			}
 			add_popularity = { ideology = fascism popularity = 0.5 }
 			add_war_support = 0.04
@@ -902,7 +904,7 @@ focus_tree = {
 			add_country_leader_role = {
 				character = GOG_allus_earus
 				promote_leader = yes
-				country_leader = { ideology = socialism }
+				country_leader = { ideology = marxism traits = { GOG_first_postmaster } }
 			}
 			add_popularity = { ideology = communism popularity = 0.5 }
 			add_stability = 0.03
@@ -1201,6 +1203,144 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = GOG_located_addresses
 			add_stability = 0.02
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_the_midnight_relay
+		icon = GFX_focus_VAULT_GOG_lantern
+		x = 20
+		y = 5
+		cost = 4
+		prerequisite = { focus = GOG_open_the_dead_letter_office }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = { VAULT_post_southern_depot_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_political_power = 20
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 3 producer = GOG }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_the_bronze_address_plates
+		icon = GFX_focus_GOG_forum_budget
+		x = 21
+		y = 6
+		cost = 4
+		prerequisite = { focus = GOG_the_midnight_relay }
+		search_filters = { FOCUS_FILTER_INDUSTRY }
+		available = { VAULT_post_southern_depot_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			198 = { add_resource = { type = steel amount = 4 } }
+			add_tech_bonus = { name = GOG_the_bronze_address_plates bonus = 0.35 uses = 1 category = industry }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = GOG_the_postal_cohort
+		icon = GFX_focus_VAULT_GOG_legion
+		x = 20
+		y = 7
+		cost = 4
+		prerequisite = { focus = GOG_the_bronze_address_plates }
+		search_filters = { FOCUS_FILTER_MANPOWER }
+		available = { VAULT_post_southern_depot_open = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_manpower = 1800
+			army_experience = 12
+			add_equipment_to_stockpile = { type = infantry_equipment_1 amount = 180 producer = GOG }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# Proclamation, research endowment and visiting delegation.
+
+	focus = {
+		id = GOG_proclaim_eternal_city
+		icon = GFX_focus_VAULT_GOG_one_day
+		x = 8
+		y = 13
+		cost = 7
+		prerequisite = { focus = GOG_hear_the_ward_tribunes }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			has_capitulated = no
+			owns_state = 198
+			controls_state = 198
+			has_completed_focus = GOG_a_place_in_the_forum
+			has_completed_focus = GOG_forum_academy
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = GOG_eternal_city_charter
+			add_country_leader_trait = GOG_eternal_city_founder
+			custom_effect_tooltip = VAULT_form_colours_tt
+			country_event = { id = vault_proclamation.5 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = GOG_endow_eternal_city
+		icon = GFX_focus_VAULT_GOG_charter
+		x = 7
+		y = 14
+		cost = 8
+		prerequisite = { focus = GOG_proclaim_eternal_city }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			has_capitulated = no
+			owns_state = 198
+			controls_state = 198
+			OR = { date > 1937.12.31 num_of_factories > 24 }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = GOG_sabina_marcia_cabinet_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_character = GOG_sabina_marcia } }
+					recruit_character = GOG_sabina_marcia
+				}
+			}
+			if = {
+				limit = { amount_research_slots < 4 }
+				add_research_slot = 1
+			}
+			else = {
+				add_tech_bonus = { name = GOG_endow_eternal_city bonus = 0.5 uses = 2 category = industry category = electronics }
+			}
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = GOG_welcome_SLA
+		icon = GFX_focus_VAULT_GOG_courier
+		x = 9
+		y = 14
+		cost = 4
+		prerequisite = { focus = GOG_proclaim_eternal_city }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_capitulated = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_equipment_to_stockpile = { type = train_equipment_1 amount = 5 producer = GOG }
+			if = {
+				limit = { GOG_SLA_guest_season_open = yes }
+				custom_effect_tooltip = GOG_SLA_guest_season_tt
+				hidden_effect = { SLA = { country_event = { id = vault_proclamation.15 hours = 1 } } }
+			}
+			else = { custom_effect_tooltip = VAULT_guest_closed_tt }
 		}
 		ai_will_do = { factor = 4 }
 	}

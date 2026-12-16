@@ -13,6 +13,7 @@ focus_tree = {
 	shortcut = { name = BIT_jump_politics target = BIT_signal_between_nests }
 	shortcut = { name = BIT_jump_cloud target = BIT_nose_to_the_wind }
 	shortcut = { name = BIT_jump_vault target = BIT_chalk_marks_at_the_gate }
+	shortcut = { name = VAULT_jump_proclamation target = BIT_proclaim_high_hive }
 
 	# Hatcheries and industry
 
@@ -165,6 +166,7 @@ focus_tree = {
 		available = { BIT_nests_survive = yes }
 		cancel_if_invalid = yes
 		completion_reward = {
+			add_manpower = 1200
 			custom_effect_tooltip = BIT_filter_broods_unlock_tt
 		}
 		ai_will_do = { factor = 3 }
@@ -1817,6 +1819,97 @@ focus_tree = {
 		completion_reward = {
 			add_ideas = BIT_shell_door_watch
 			army_experience = 12
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# Proclamation, research endowment and visiting delegation.
+
+	focus = {
+		id = BIT_proclaim_high_hive
+		icon = GFX_focus_VAULT_BIT_behemoth
+		x = 11
+		y = 6
+		cost = 7
+		prerequisite = { focus = BIT_seed_banks }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			has_capitulated = no
+			owns_state = 763
+			controls_state = 763
+			OR = {
+				has_completed_focus = BIT_behemoth_broods
+				has_completed_focus = BIT_a_green_coast
+				has_completed_focus = BIT_clean_workshops
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = BIT_high_hive_charter
+			add_country_leader_trait = BIT_high_hive_founder
+			custom_effect_tooltip = VAULT_form_colours_tt
+			country_event = { id = vault_proclamation.2 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = BIT_endow_high_hive
+		icon = GFX_focus_VAULT_BIT_compound_eyes
+		x = 10
+		y = 7
+		cost = 8
+		prerequisite = { focus = BIT_proclaim_high_hive }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			has_capitulated = no
+			owns_state = 763
+			controls_state = 763
+			OR = { date > 1937.12.31 num_of_factories > 24 }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = BIT_amber_listener_cabinet_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_character = BIT_amber_listener } }
+					recruit_character = BIT_amber_listener
+				}
+			}
+			if = {
+				limit = { amount_research_slots < 4 }
+				add_research_slot = 1
+			}
+			else = {
+				add_tech_bonus = { name = BIT_endow_high_hive bonus = 0.5 uses = 2 category = industry category = electronics }
+			}
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = BIT_welcome_GLO
+		icon = GFX_focus_VAULT_BIT_broken_factory
+		x = 12
+		y = 7
+		cost = 4
+		prerequisite = { focus = BIT_proclaim_high_hive }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_capitulated = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = VAULT_guest_evolution_tt
+			add_to_variable = { var = BIT_evolution value = 10 }
+			clamp_variable = { var = BIT_evolution min = 0 max = 100 }
+			if = {
+				limit = { BIT_GLO_guest_season_open = yes }
+				custom_effect_tooltip = BIT_GLO_guest_season_tt
+				hidden_effect = { GLO = { country_event = { id = vault_proclamation.12 hours = 1 } } }
+			}
+			else = { custom_effect_tooltip = VAULT_guest_closed_tt }
 		}
 		ai_will_do = { factor = 4 }
 	}

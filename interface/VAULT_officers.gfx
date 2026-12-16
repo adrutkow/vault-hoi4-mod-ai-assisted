@@ -1,0 +1,130 @@
+spriteTypes = {
+	spriteType = {
+		name = GFX_portrait_GOG_goga
+		texturefile = "gfx/leaders/GOG/portrait_GOG_goga.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GOG_goga
+		texturefile = "gfx/interface/GOG/idea_GOG_goga.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_GOG_livia_quintana
+		texturefile = "gfx/leaders/GOG/portrait_GOG_livia_quintana.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GOG_livia_quintana
+		texturefile = "gfx/interface/GOG/idea_GOG_livia_quintana.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_GOG_marcus_vallo
+		texturefile = "gfx/leaders/GOG/portrait_GOG_marcus_vallo.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GOG_marcus_vallo
+		texturefile = "gfx/interface/GOG/idea_GOG_marcus_vallo.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_GOG_allus_earus
+		texturefile = "gfx/leaders/GOG/portrait_GOG_allus_earus.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GOG_allus_earus
+		texturefile = "gfx/interface/GOG/idea_GOG_allus_earus.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SPO_aino_sarkka
+		texturefile = "gfx/leaders/SPO/portrait_SPO_aino_sarkka.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SPO_aino_sarkka
+		texturefile = "gfx/interface/SPO/idea_SPO_aino_sarkka.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SPO_kari_niemi
+		texturefile = "gfx/leaders/SPO/portrait_SPO_kari_niemi.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SPO_kari_niemi
+		texturefile = "gfx/interface/SPO/idea_SPO_kari_niemi.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SPO_sanna_kallio
+		texturefile = "gfx/leaders/SPO/portrait_SPO_sanna_kallio.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SPO_sanna_kallio
+		texturefile = "gfx/interface/SPO/idea_SPO_sanna_kallio.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SPO_ari_vesa
+		texturefile = "gfx/leaders/SPO/portrait_SPO_ari_vesa.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SPO_ari_vesa
+		texturefile = "gfx/interface/SPO/idea_SPO_ari_vesa.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_GOG_lucius_severus
+		texturefile = "gfx/leaders/GOG/portrait_GOG_lucius_severus.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GOG_lucius_severus
+		texturefile = "gfx/interface/GOG/idea_GOG_lucius_severus.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_GOG_decimus_portus
+		texturefile = "gfx/leaders/GOG/portrait_GOG_decimus_portus.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GOG_decimus_portus
+		texturefile = "gfx/interface/GOG/idea_GOG_decimus_portus.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_GLO_valdis_vilks
+		texturefile = "gfx/leaders/GLO/portrait_GLO_valdis_vilks.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GLO_valdis_vilks
+		texturefile = "gfx/interface/GLO/idea_GLO_valdis_vilks.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SPE_marek_sztorm
+		texturefile = "gfx/leaders/SPE/portrait_SPE_marek_sztorm.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SPE_marek_sztorm
+		texturefile = "gfx/interface/SPE/idea_SPE_marek_sztorm.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SAL_vera_morskaya
+		texturefile = "gfx/leaders/SAL/portrait_SAL_vera_morskaya.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SAL_vera_morskaya
+		texturefile = "gfx/interface/SAL/idea_SAL_vera_morskaya.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_DUB_admiral_herring
+		texturefile = "gfx/leaders/DUB/portrait_DUB_admiral_herring.dds"
+	}
+	spriteType = {
+		name = GFX_idea_DUB_admiral_herring
+		texturefile = "gfx/interface/DUB/idea_DUB_admiral_herring.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SPE_helena_zalewska
+		texturefile = "gfx/leaders/SPE/portrait_SPE_helena_zalewska.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SPE_helena_zalewska
+		texturefile = "gfx/interface/SPE/idea_SPE_helena_zalewska.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_GLO_marta_ozola
+		texturefile = "gfx/leaders/GLO/portrait_GLO_marta_ozola.dds"
+	}
+	spriteType = {
+		name = GFX_idea_GLO_marta_ozola
+		texturefile = "gfx/interface/GLO/idea_GLO_marta_ozola.dds"
+	}
+}

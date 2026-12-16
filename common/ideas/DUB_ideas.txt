@@ -194,6 +194,49 @@ ideas = {
 			}
 		}
 
+		# Balanced wishes have their own ideas, so old saves keep their original powers.
+		DUB_wish_shift_works = {
+			picture = VAULT_DUB_workshop
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.05
+				country_resource_steel = 6
+				country_resource_coal = 6
+				country_resource_aluminium = 3
+			}
+		}
+
+		DUB_stone_overtime = {
+			picture = VAULT_DUB_obelisk
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_factory = 0.08
+				industrial_capacity_dockyard = 0.08
+				production_factory_efficiency_gain_factor = 0.05
+			}
+		}
+
+		DUB_wish_guard_roll = {
+			picture = VAULT_DUB_veterinary
+			removal_cost = -1
+			modifier = {
+				army_defence_factor = 0.045
+				army_morale_factor = 0.04
+				conscription = 0.0025
+			}
+		}
+
+		DUB_wish_shortwave = {
+			picture = VAULT_DUB_radio
+			removal_cost = -1
+			modifier = {
+				research_speed_factor = 0.05
+				planning_speed = 0.08
+				political_power_gain = 0.05
+			}
+		}
+
+		# Unbound wishes
 		DUB_wish_endless_works = {
 			picture = VAULT_DUB_workshop
 			removal_cost = -1

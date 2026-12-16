@@ -5,6 +5,7 @@ focus_tree = {
 		modifier = { add = 10 tag = DUB }
 	}
 	default = no
+	continuous_focus_position = { x = 70 y = 1230 }
 	initial_show_position = { focus = DUB_industry_efforts }
 
 	shortcut = { name = DUB_jump_home target = DUB_qol_improvements }
@@ -14,6 +15,7 @@ focus_tree = {
 	shortcut = { name = DUB_jump_politics target = DUB_political_efforts }
 	shortcut = { name = DUB_obelisk_category target = DUB_obelisk }
 	shortcut = { name = DUB_jump_vault target = DUB_foreign_desk }
+	shortcut = { name = VAULT_jump_proclamation target = DUB_proclaim_nine_lives }
 
 	# The Homiki at Home
 
@@ -786,14 +788,8 @@ focus_tree = {
 		mutually_exclusive = { focus = DUB_stack_the_council focus = DUB_bass_directorate focus = DUB_open_the_ballot_boxes }
 		completion_reward = {
 			set_politics = { ruling_party = neutrality elections_allowed = no }
-			add_country_leader_role = {
-				character = DUB_meal
-				promote_leader = yes
-				country_leader = {
-					ideology = oligarchism
-					traits = { DUB_royal_homik_trait }
-				}
-			}
+			promote_character = DUB_meal
+			add_country_leader_trait = DUB_royal_homik_trait
 			set_character_name = { character = DUB_meal name = DUB_king_meal }
 			set_cosmetic_tag = DUB_monarchist
 			add_stability = 0.04
@@ -947,6 +943,11 @@ focus_tree = {
 		completion_reward = {
 			unlock_decision_category_tooltip = DUB_obelisk_category
 			custom_effect_tooltip = DUB_obelisk_awakening_tt
+			if = {
+				limit = { DUB_obelisk_unbound = yes }
+				custom_effect_tooltip = VAULT_rule_unbound_desc
+			}
+			else = { custom_effect_tooltip = VAULT_rule_balanced_desc }
 			hidden_effect = { DUB_awaken_obelisk = yes }
 		}
 		ai_will_do = { factor = 2 }
@@ -1670,6 +1671,96 @@ focus_tree = {
 			army_experience = 12
 			custom_effect_tooltip = VAULT_mid_mixed_scrim_tt
 			hidden_effect = { VAULT_mid_mixed_scrim_offer = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	# Proclamation, research endowment and visiting delegation.
+
+	focus = {
+		id = DUB_proclaim_nine_lives
+		icon = GFX_focus_VAULT_DUB_cat_crown
+		x = 18
+		y = 6
+		cost = 7
+		prerequisite = { focus = DUB_acoustics_academy }
+		prerequisite = { focus = DUB_northern_schedule }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			is_subject = no
+			has_capitulated = no
+			owns_state = 825
+			controls_state = 825
+			has_completed_focus = DUB_political_efforts
+			OR = {
+				has_completed_focus = DUB_wire_the_meowlcast
+				has_completed_focus = DUB_guard_exercises
+			}
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_ideas = DUB_nine_lives_charter
+			add_country_leader_trait = DUB_nine_lives_founder
+			custom_effect_tooltip = VAULT_form_colours_tt
+			country_event = { id = vault_proclamation.3 }
+		}
+		ai_will_do = { factor = 7 }
+	}
+
+	focus = {
+		id = DUB_endow_nine_lives
+		icon = GFX_focus_VAULT_DUB_snow
+		x = 17
+		y = 7
+		cost = 8
+		prerequisite = { focus = DUB_proclaim_nine_lives }
+		search_filters = { FOCUS_FILTER_RESEARCH }
+		available = {
+			has_capitulated = no
+			owns_state = 825
+			controls_state = 825
+			OR = { date > 1937.12.31 num_of_factories > 24 }
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = DUB_professor_hertz_cabinet_tt
+			hidden_effect = {
+				if = {
+					limit = { NOT = { has_character = DUB_professor_hertz } }
+					recruit_character = DUB_professor_hertz
+				}
+			}
+			if = {
+				limit = { amount_research_slots < 4 }
+				add_research_slot = 1
+			}
+			else = {
+				add_tech_bonus = { name = DUB_endow_nine_lives bonus = 0.5 uses = 2 category = industry category = electronics }
+			}
+		}
+		ai_will_do = { factor = 9 }
+	}
+
+	focus = {
+		id = DUB_welcome_GOG
+		icon = GFX_focus_VAULT_DUB_radio
+		x = 19
+		y = 7
+		cost = 4
+		prerequisite = { focus = DUB_proclaim_nine_lives }
+		search_filters = { FOCUS_FILTER_POLITICAL }
+		available = {
+			has_capitulated = no
+		}
+		cancel_if_invalid = yes
+		completion_reward = {
+			add_manpower = 2500
+			if = {
+				limit = { DUB_GOG_guest_season_open = yes }
+				custom_effect_tooltip = DUB_GOG_guest_season_tt
+				hidden_effect = { GOG = { country_event = { id = vault_proclamation.13 hours = 1 } } }
+			}
+			else = { custom_effect_tooltip = VAULT_guest_closed_tt }
 		}
 		ai_will_do = { factor = 4 }
 	}

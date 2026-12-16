@@ -1,0 +1,57 @@
+leader_traits = {
+	SPE_zofia_korba_trait = {
+		random = no
+		sprite = 13
+		production_factory_efficiency_gain_factor = 0.06
+		production_lack_of_resource_penalty_factor = -0.05
+	}
+
+	BIT_amber_listener_trait = {
+		random = no
+		sprite = 13
+		land_reinforce_rate = 0.006
+		attrition = -0.06
+	}
+
+	DUB_professor_hertz_trait = {
+		random = no
+		sprite = 13
+		research_speed_factor = 0.03
+		planning_speed = 0.08
+	}
+
+	GLO_artis_berzins_trait = {
+		random = no
+		sprite = 13
+		industrial_capacity_dockyard = 0.06
+		naval_attrition = -0.1
+	}
+
+	GOG_sabina_marcia_trait = {
+		random = no
+		sprite = 13
+		production_speed_buildings_factor = 0.04
+		production_speed_infrastructure_factor = 0.08
+	}
+
+	SAL_boris_svetlov_trait = {
+		random = no
+		sprite = 13
+		training_time_army_factor = -0.04
+		political_power_gain = 0.06
+	}
+
+	SLA_eleni_violeta_trait = {
+		random = no
+		sprite = 13
+		industrial_capacity_factory = 0.04
+		supply_consumption_factor = -0.045
+	}
+
+	SPO_oskari_lumi_trait = {
+		random = no
+		sprite = 13
+		experience_gain_air = 0.06
+		winter_attrition_factor = -0.10
+	}
+}

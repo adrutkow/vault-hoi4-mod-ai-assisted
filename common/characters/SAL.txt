@@ -27,7 +27,7 @@ characters = {
 			slot = political_advisor
 			idea_token = SAL_joyrge_joyd
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = six_seven_tasty_crousty }
+			available = { ROOT = { has_completed_focus = six_seven_tasty_crousty } }
 			traits = { SAL_kitchen_quartermaster }
 		}
 	}
@@ -48,7 +48,7 @@ characters = {
 			slot = political_advisor
 			idea_token = SAL_antosha
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_artists_council }
+			available = { ROOT = { has_completed_focus = SAL_artists_council } }
 			traits = { SAL_cooperative_director }
 		}
 	}
@@ -69,7 +69,7 @@ characters = {
 			slot = political_advisor
 			idea_token = SAL_israel_pedir
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_archive_of_antonland }
+			available = { ROOT = { has_completed_focus = SAL_archive_of_antonland } }
 			traits = { SAL_repertory_curator }
 		}
 	}
@@ -84,7 +84,7 @@ characters = {
 			slot = political_advisor
 			idea_token = SAL_katya_sokolova
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_apprentice_schools }
+			available = { ROOT = { has_completed_focus = SAL_apprentice_schools } }
 			traits = { SAL_apprentice_instructor }
 		}
 	}
@@ -112,7 +112,7 @@ characters = {
 			ledger = army
 			idea_token = SAL_pavel_zhuravlev
 			allowed = { original_tag = SAL }
-			available = { has_completed_focus = SAL_arm_the_regional_staff }
+			available = { ROOT = { has_completed_focus = SAL_arm_the_regional_staff } }
 			traits = { army_chief_defensive_2 }
 		}
 		advisor = {

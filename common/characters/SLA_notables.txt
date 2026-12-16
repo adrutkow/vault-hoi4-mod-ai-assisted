@@ -108,7 +108,7 @@ characters = {
 			cost = 100
 			allowed = { original_tag = SLA }
 			ledger = army
-			available = { has_completed_focus = SLA_staff_college }
+			available = { ROOT = { has_completed_focus = SLA_staff_college } }
 			traits = { SLA_ultra_leanstinct_jew_jewson_trait }
 			ai_will_do = { factor = 1 }
 		}
@@ -145,7 +145,7 @@ characters = {
 			idea_token = SLA_minion_sinson
 			cost = 100
 			allowed = { original_tag = SLA }
-			available = { has_completed_focus = SLA_lake_pump_station }
+			available = { ROOT = { has_completed_focus = SLA_lake_pump_station } }
 			traits = { SLA_minion_sinson_trait }
 			ai_will_do = { factor = 1 }
 		}
@@ -154,8 +154,17 @@ characters = {
 	SLA_old_man_papalopoudistri = {
 		name = SLA_old_man_papalopoudistri
 		portraits = {
+			navy = { large = GFX_portrait_SLA_old_man_papalopoudistri small = GFX_idea_SLA_old_man_papalopoudistri }
 			civilian = { large = GFX_portrait_SLA_old_man_papalopoudistri small = GFX_idea_SLA_old_man_papalopoudistri }
 			army = { large = GFX_portrait_SLA_old_man_papalopoudistri small = GFX_idea_SLA_old_man_papalopoudistri }
+		}
+		navy_leader = {
+			traits = { superior_tactician }
+			skill = 3
+			attack_skill = 3
+			defense_skill = 2
+			maneuvering_skill = 3
+			coordination_skill = 2
 		}
 		advisor = {
 			name = SLA_old_man_papalopoudistri
@@ -165,7 +174,7 @@ characters = {
 			cost = 100
 			allowed = { original_tag = SLA }
 			ledger = navy
-			available = { has_completed_focus = SLA_escort_contracts }
+			available = { ROOT = { has_completed_focus = SLA_escort_contracts } }
 			traits = { SLA_old_man_papalopoudistri_trait }
 			ai_will_do = { factor = 1 }
 		}
@@ -185,7 +194,7 @@ characters = {
 			cost = 100
 			allowed = { original_tag = SLA }
 			ledger = army
-			available = { has_completed_focus = Greek_guard }
+			available = { ROOT = { has_completed_focus = Greek_guard } }
 			traits = { SLA_dwanos_petros_johnsonopoulos_trait }
 			ai_will_do = { factor = 1 }
 		}
@@ -204,7 +213,7 @@ characters = {
 			idea_token = SLA_unknown_animator
 			cost = 75
 			allowed = { original_tag = SLA }
-			available = { has_completed_focus = SLA_animal_animation_studio }
+			available = { ROOT = { has_completed_focus = SLA_animal_animation_studio } }
 			traits = { SLA_unknown_animator_trait }
 			ai_will_do = { factor = 1 }
 		}

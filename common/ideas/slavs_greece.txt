@@ -74,7 +74,7 @@ ideas = {
 			cancel = {
 				OR = {
 					NOT = { has_government = democratic }
-					NOT = { has_cosmetic_tag = SLA_greater_greece }
+					NOT = { SLA_united_kingdom_established = yes }
 				}
 			}
 			removal_cost = -1
@@ -99,7 +99,7 @@ ideas = {
 			allowed = { original_tag = SLA }
 			removal_cost = -1
 			modifier = {
-				research_speed_factor = -0.12
+				research_speed_factor = -0.10
 			}
 		}
 

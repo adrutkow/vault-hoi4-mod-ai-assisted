@@ -1,0 +1,147 @@
+ideas = {
+	country = {
+		SPE_megafactory_charter = {
+			picture = VAULT_SPE_conveyor
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.04
+				production_factory_max_efficiency_factor = 0.015
+			}
+		}
+
+		SPE_BIT_guest_season = {
+			picture = VAULT_SPE_filters
+			removal_cost = -1
+			modifier = {
+				production_factory_efficiency_gain_factor = 0.05
+				repair_speed_factor = 0.06
+			}
+		}
+
+		BIT_high_hive_charter = {
+			picture = VAULT_BIT_burrow_law
+			removal_cost = -1
+			modifier = {
+				army_morale_factor = 0.035
+				supply_consumption_factor = -0.025
+			}
+		}
+
+		BIT_GLO_guest_season = {
+			picture = VAULT_BIT_carapace
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.08
+				supply_consumption_factor = -0.035
+			}
+		}
+
+		DUB_nine_lives_charter = {
+			picture = VAULT_DUB_cat_crown
+			removal_cost = -1
+			modifier = {
+				conscription = 0.0025
+				army_morale_factor = 0.025
+			}
+		}
+
+		DUB_GOG_guest_season = {
+			picture = VAULT_DUB_radio
+			removal_cost = -1
+			modifier = {
+				land_reinforce_rate = 0.01
+				planning_speed = 0.06
+			}
+		}
+
+		GLO_silk_league_charter = {
+			picture = VAULT_GLO_ledger
+			removal_cost = -1
+			modifier = {
+				consumer_goods_factor = -0.025
+				production_lack_of_resource_penalty_factor = -0.045
+			}
+		}
+
+		GLO_SPO_guest_season = {
+			picture = VAULT_GLO_convoy
+			removal_cost = -1
+			modifier = {
+				industrial_capacity_dockyard = 0.07
+				naval_attrition = -0.08
+			}
+		}
+
+		GOG_eternal_city_charter = {
+			picture = VAULT_GOG_forum
+			removal_cost = -1
+			modifier = {
+				production_speed_infrastructure_factor = 0.06
+				supply_consumption_factor = -0.03
+			}
+		}
+
+		GOG_SLA_guest_season = {
+			picture = VAULT_GOG_bridge
+			removal_cost = -1
+			modifier = {
+				production_speed_buildings_factor = 0.04
+				repair_speed_factor = 0.06
+			}
+		}
+
+		SAL_commonwealth_charter = {
+			picture = VAULT_SAL_festival
+			removal_cost = -1
+			modifier = {
+				stability_factor = 0.025
+				production_speed_infrastructure_factor = 0.045
+			}
+		}
+
+		SAL_SPE_guest_season = {
+			picture = VAULT_SAL_film_camera
+			removal_cost = -1
+			modifier = {
+				production_speed_arms_factory_factor = 0.06
+				production_factory_efficiency_gain_factor = 0.045
+			}
+		}
+
+		SLA_grand_kingdom_charter = {
+			picture = VAULT_SLA_crown
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.025
+				production_speed_industrial_complex_factor = 0.04
+			}
+		}
+
+		SLA_SAL_guest_season = {
+			picture = VAULT_SLA_canteen
+			removal_cost = -1
+			modifier = {
+				supply_consumption_factor = -0.04
+				army_morale_factor = 0.035
+			}
+		}
+
+		SPO_lake_union_charter = {
+			picture = VAULT_SPO_winter_treaty
+			removal_cost = -1
+			modifier = {
+				winter_attrition_factor = -0.08
+				army_core_defence_factor = 0.035
+			}
+		}
+
+		SPO_DUB_guest_season = {
+			picture = VAULT_SPO_patrol
+			removal_cost = -1
+			modifier = {
+				attrition = -0.05
+				casualty_trickleback = 0.03
+			}
+		}
+	}
+}

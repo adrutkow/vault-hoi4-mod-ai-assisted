@@ -45,6 +45,7 @@ characters = {
 		}
 		country_leader = {
 			ideology = oligarchism
+			traits = { DUB_master_of_feedback }
 		}
 		advisor = {
 			cost = 100
@@ -74,6 +75,7 @@ characters = {
 		}
 		country_leader = {
 			ideology = marxism
+			traits = { DUB_five_year_nap }
 		}
 		advisor = {
 			cost = 100
@@ -103,6 +105,7 @@ characters = {
 		}
 		country_leader = {
 			ideology = socialism
+			traits = { DUB_concert_promoter }
 		}
 		advisor = {
 			cost = 100
@@ -166,7 +169,8 @@ characters = {
 			}
 		}
 		country_leader = {
-			ideology = centrism
+			ideology = liberalism
+			traits = { DUB_open_mic }
 		}
 		advisor = {
 			cost = 100
@@ -206,6 +210,7 @@ characters = {
 		}
 		country_leader = {
 			ideology = centrism
+			traits = { DUB_breakfast_chair }
 		}
 		advisor = {
 			cost = 100
@@ -235,6 +240,14 @@ characters = {
 			}
 		}
 
+		corps_commander = {
+			traits = { trickster }
+			skill = 2
+			attack_skill = 3
+			defense_skill = 2
+			planning_skill = 1
+			logistics_skill = 1
+		}
 		advisor = {
 			cost = 100
 			slot = theorist
@@ -297,7 +310,7 @@ characters = {
 			allowed = {
 				original_tag = DUB
 			}
-			available = { has_completed_focus = DUB_meatballcraft }
+			available = { ROOT = { has_completed_focus = DUB_meatballcraft } }
 			traits = { trait_dub_play_me }
 			ai_will_do = {
 				factor = 1.000
@@ -335,7 +348,7 @@ characters = {
 			allowed = {
 				original_tag = DUB
 			}
-			available = { has_completed_focus = DUB_recruit_sidorovich }
+			available = { ROOT = { has_completed_focus = DUB_recruit_sidorovich } }
 			traits = { trait_dub_sidorovich }
 			ai_will_do = {
 				factor = 1.000
