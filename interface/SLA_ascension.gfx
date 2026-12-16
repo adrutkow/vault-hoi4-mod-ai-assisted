@@ -1,0 +1,78 @@
+spriteTypes = {
+	spriteType = {
+		name = GFX_idea_SLA_anas_civilian
+		texturefile = "gfx/interface/SLA/idea_SLA_anas_civilian.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_royal_form_1
+		texturefile = "gfx/leaders/SLA/AnasS1.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_royal_form_1
+		texturefile = "gfx/interface/SLA/idea_SLA_royal_form_1.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_royal_form_2
+		texturefile = "gfx/leaders/SLA/portrait_SLA_royal_form_2.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_royal_form_2
+		texturefile = "gfx/interface/SLA/idea_SLA_royal_form_2.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_royal_form_3
+		texturefile = "gfx/leaders/SLA/portrait_SLA_royal_form_3.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_royal_form_3
+		texturefile = "gfx/interface/SLA/idea_SLA_royal_form_3.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_royal_form_4
+		texturefile = "gfx/leaders/SLA/portrait_SLA_royal_form_4.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_royal_form_4
+		texturefile = "gfx/interface/SLA/idea_SLA_royal_form_4.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_royal_form_5
+		texturefile = "gfx/leaders/SLA/portrait_SLA_royal_form_5.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_royal_form_5
+		texturefile = "gfx/interface/SLA/idea_SLA_royal_form_5.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_royal_form_6
+		texturefile = "gfx/leaders/SLA/portrait_SLA_royal_form_6.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_royal_form_6
+		texturefile = "gfx/interface/SLA/idea_SLA_royal_form_6.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_royal_form_7
+		texturefile = "gfx/leaders/SLA/portrait_SLA_royal_form_7.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_royal_form_7
+		texturefile = "gfx/interface/SLA/idea_SLA_royal_form_7.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_royal_form_8
+		texturefile = "gfx/leaders/SLA/portrait_SLA_royal_form_8.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_royal_form_8
+		texturefile = "gfx/interface/SLA/idea_SLA_royal_form_8.dds"
+	}
+	spriteType = {
+		name = GFX_portrait_SLA_royal_form_9
+		texturefile = "gfx/leaders/SLA/portrait_SLA_royal_form_9.dds"
+	}
+	spriteType = {
+		name = GFX_idea_SLA_royal_form_9
+		texturefile = "gfx/interface/SLA/idea_SLA_royal_form_9.dds"
+	}
+}

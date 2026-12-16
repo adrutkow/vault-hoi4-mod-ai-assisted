@@ -3,7 +3,7 @@ leader_traits = {
 		random = no
 		sprite = 13
 		political_power_gain = 0.07
-		production_speed_industrial_complex_factor = 0.05
+		production_speed_industrial_complex_factor = 0.08
 	}
 
 	SLA_guardian_king = {
@@ -11,6 +11,7 @@ leader_traits = {
 		sprite = 13
 		army_defence_factor = 0.05
 		dig_in_speed_factor = 0.12
+		land_reinforce_rate = 0.01
 	}
 
 	SAL_itinerant_king = {

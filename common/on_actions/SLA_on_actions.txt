@@ -4,6 +4,7 @@ on_actions = {
 			if = {
 				limit = { tag = SLA }
 				SLA_register_notables = yes
+				SLA_refresh_royal_ascension = yes
 			}
 		}
 	}

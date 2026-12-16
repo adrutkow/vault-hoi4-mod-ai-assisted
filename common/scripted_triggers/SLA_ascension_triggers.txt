@@ -1,0 +1,5 @@
+SLA_can_advance_royal_form = {
+	tag = SLA
+	has_government = neutrality
+	has_country_leader = { character = SLA_anastasis_slav_papadopoulos ruling_only = yes }
+}

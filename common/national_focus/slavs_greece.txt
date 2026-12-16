@@ -11,6 +11,7 @@ focus_tree = {
 	shortcut = { name = SLA_jump_joint_projects target = SLA_serving_windows_at_the_quays }
 	shortcut = { name = SLA_jump_guard target = Greek_guard }
 	shortcut = { name = SLA_jump_politics target = greece_will_rise_again }
+	shortcut = { name = SLA_jump_royal_ascension target = SLA_restore_the_crown }
 	shortcut = { name = SLA_jump_democratic target = SLA_you_should_democratize }
 	shortcut = { name = SLA_jump_diplomacy target = SLA_vault_trade_desk }
 	shortcut = { name = SLA_jump_aegean target = SLA_aegean_desk }
@@ -880,6 +881,8 @@ focus_tree = {
 			set_cosmetic_tag = SLA_crown
 			add_ideas = SLA_crown_council
 			SLA_ease_recovery_crisis = yes
+			custom_effect_tooltip = SLA_royal_form_1_tt
+			hidden_effect = { SLA_apply_royal_form_1 = yes }
 		}
 		ai_will_do = { factor = 2 }
 	}
@@ -1950,6 +1953,8 @@ focus_tree = {
 		cancel_if_invalid = yes
 		completion_reward = {
 			add_country_leader_trait = SLA_auditor_king
+			custom_effect_tooltip = SLA_royal_form_2_tt
+			hidden_effect = { SLA_apply_royal_form_2 = yes }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -1970,6 +1975,8 @@ focus_tree = {
 		completion_reward = {
 			army_experience = 15
 			add_country_leader_trait = SLA_guardian_king
+			custom_effect_tooltip = SLA_royal_form_3_tt
+			hidden_effect = { SLA_apply_royal_form_3 = yes }
 		}
 		ai_will_do = { factor = 3 }
 	}
@@ -2411,4 +2418,109 @@ focus_tree = {
 		}
 		ai_will_do = { factor = 4 }
 	}
+
+	# Royal ascension
+
+	focus = {
+		id = SLA_master_the_primal_crown
+		icon = GFX_focus_VAULT_SLA_crown
+		x = 53
+		y = 5
+		cost = 5
+		prerequisite = { focus = SLA_keeper_of_the_shores }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		available = { SLA_can_advance_royal_form = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SLA_royal_form_4_tt
+			hidden_effect = { SLA_apply_royal_form_4 = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_light_the_crimson_rite
+		icon = GFX_focus_VAULT_SLA_crown
+		x = 53
+		y = 6
+		cost = 5
+		prerequisite = { focus = SLA_master_the_primal_crown }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		available = { SLA_can_advance_royal_form = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SLA_royal_form_5_tt
+			hidden_effect = { SLA_apply_royal_form_5 = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_train_beneath_the_blue_flame
+		icon = GFX_focus_VAULT_SLA_infantry
+		x = 53
+		y = 7
+		cost = 5
+		prerequisite = { focus = SLA_light_the_crimson_rite }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		available = { SLA_can_advance_royal_form = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SLA_royal_form_6_tt
+			hidden_effect = { SLA_apply_royal_form_6 = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_deepen_the_cobalt_aura
+		icon = GFX_focus_VAULT_SLA_infantry
+		x = 53
+		y = 8
+		cost = 5
+		prerequisite = { focus = SLA_train_beneath_the_blue_flame }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		available = { SLA_can_advance_royal_form = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SLA_royal_form_7_tt
+			hidden_effect = { SLA_apply_royal_form_7 = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_listen_beyond_the_crown
+		icon = GFX_focus_VAULT_SLA_infantry
+		x = 53
+		y = 9
+		cost = 5
+		prerequisite = { focus = SLA_deepen_the_cobalt_aura }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		available = { SLA_can_advance_royal_form = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SLA_royal_form_8_tt
+			hidden_effect = { SLA_apply_royal_form_8 = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
+	focus = {
+		id = SLA_master_the_silver_crown
+		icon = GFX_focus_VAULT_SLA_crown
+		x = 53
+		y = 10
+		cost = 7
+		prerequisite = { focus = SLA_listen_beyond_the_crown }
+		search_filters = { FOCUS_FILTER_POLITICAL FOCUS_FILTER_ARMY_XP }
+		available = { SLA_can_advance_royal_form = yes }
+		cancel_if_invalid = yes
+		completion_reward = {
+			custom_effect_tooltip = SLA_royal_form_9_tt
+			hidden_effect = { SLA_apply_royal_form_9 = yes }
+		}
+		ai_will_do = { factor = 4 }
+	}
+
 }

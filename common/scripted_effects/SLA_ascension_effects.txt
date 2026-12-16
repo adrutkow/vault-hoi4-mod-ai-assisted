@@ -1,0 +1,309 @@
+SLA_clear_royal_form_traits = {
+	if = {
+		limit = { has_country_leader_with_trait = SLA_royal_form_1 }
+		remove_country_leader_trait = SLA_royal_form_1
+	}
+	if = {
+		limit = { has_country_leader_with_trait = SLA_royal_form_2 }
+		remove_country_leader_trait = SLA_royal_form_2
+	}
+	if = {
+		limit = { has_country_leader_with_trait = SLA_royal_form_3 }
+		remove_country_leader_trait = SLA_royal_form_3
+	}
+	if = {
+		limit = { has_country_leader_with_trait = SLA_royal_form_4 }
+		remove_country_leader_trait = SLA_royal_form_4
+	}
+	if = {
+		limit = { has_country_leader_with_trait = SLA_royal_form_5 }
+		remove_country_leader_trait = SLA_royal_form_5
+	}
+	if = {
+		limit = { has_country_leader_with_trait = SLA_royal_form_6 }
+		remove_country_leader_trait = SLA_royal_form_6
+	}
+	if = {
+		limit = { has_country_leader_with_trait = SLA_royal_form_7 }
+		remove_country_leader_trait = SLA_royal_form_7
+	}
+	if = {
+		limit = { has_country_leader_with_trait = SLA_royal_form_8 }
+		remove_country_leader_trait = SLA_royal_form_8
+	}
+	if = {
+		limit = { has_country_leader_with_trait = SLA_royal_form_9 }
+		remove_country_leader_trait = SLA_royal_form_9
+	}
+}
+
+SLA_apply_royal_form_1 = {
+	if = {
+		limit = {
+			SLA_can_advance_royal_form = yes
+			OR = {
+				NOT = { has_country_flag = SLA_ascension_portrait_active }
+				NOT = { has_country_leader_with_trait = SLA_royal_form_1 }
+			}
+		}
+		SLA_clear_royal_form_traits = yes
+		add_country_leader_trait = SLA_royal_form_1
+		SLA_anastasis_slav_papadopoulos = {
+			set_portraits = {
+				civilian = {
+					large = GFX_portrait_SLA_royal_form_1
+					small = GFX_idea_SLA_royal_form_1
+				}
+			}
+		}
+		set_country_flag = SLA_ascension_portrait_active
+	}
+}
+
+SLA_apply_royal_form_2 = {
+	if = {
+		limit = {
+			SLA_can_advance_royal_form = yes
+			OR = {
+				NOT = { has_country_flag = SLA_ascension_portrait_active }
+				NOT = { has_country_leader_with_trait = SLA_royal_form_2 }
+			}
+		}
+		SLA_clear_royal_form_traits = yes
+		add_country_leader_trait = SLA_royal_form_2
+		SLA_anastasis_slav_papadopoulos = {
+			set_portraits = {
+				civilian = {
+					large = GFX_portrait_SLA_royal_form_2
+					small = GFX_idea_SLA_royal_form_2
+				}
+			}
+		}
+		set_country_flag = SLA_ascension_portrait_active
+	}
+}
+
+SLA_apply_royal_form_3 = {
+	if = {
+		limit = {
+			SLA_can_advance_royal_form = yes
+			OR = {
+				NOT = { has_country_flag = SLA_ascension_portrait_active }
+				NOT = { has_country_leader_with_trait = SLA_royal_form_3 }
+			}
+		}
+		SLA_clear_royal_form_traits = yes
+		add_country_leader_trait = SLA_royal_form_3
+		SLA_anastasis_slav_papadopoulos = {
+			set_portraits = {
+				civilian = {
+					large = GFX_portrait_SLA_royal_form_3
+					small = GFX_idea_SLA_royal_form_3
+				}
+			}
+		}
+		set_country_flag = SLA_ascension_portrait_active
+	}
+}
+
+SLA_apply_royal_form_4 = {
+	if = {
+		limit = {
+			SLA_can_advance_royal_form = yes
+			OR = {
+				NOT = { has_country_flag = SLA_ascension_portrait_active }
+				NOT = { has_country_leader_with_trait = SLA_royal_form_4 }
+			}
+		}
+		SLA_clear_royal_form_traits = yes
+		add_country_leader_trait = SLA_royal_form_4
+		SLA_anastasis_slav_papadopoulos = {
+			set_portraits = {
+				civilian = {
+					large = GFX_portrait_SLA_royal_form_4
+					small = GFX_idea_SLA_royal_form_4
+				}
+			}
+		}
+		set_country_flag = SLA_ascension_portrait_active
+	}
+}
+
+SLA_apply_royal_form_5 = {
+	if = {
+		limit = {
+			SLA_can_advance_royal_form = yes
+			OR = {
+				NOT = { has_country_flag = SLA_ascension_portrait_active }
+				NOT = { has_country_leader_with_trait = SLA_royal_form_5 }
+			}
+		}
+		SLA_clear_royal_form_traits = yes
+		add_country_leader_trait = SLA_royal_form_5
+		SLA_anastasis_slav_papadopoulos = {
+			set_portraits = {
+				civilian = {
+					large = GFX_portrait_SLA_royal_form_5
+					small = GFX_idea_SLA_royal_form_5
+				}
+			}
+		}
+		set_country_flag = SLA_ascension_portrait_active
+	}
+}
+
+SLA_apply_royal_form_6 = {
+	if = {
+		limit = {
+			SLA_can_advance_royal_form = yes
+			OR = {
+				NOT = { has_country_flag = SLA_ascension_portrait_active }
+				NOT = { has_country_leader_with_trait = SLA_royal_form_6 }
+			}
+		}
+		SLA_clear_royal_form_traits = yes
+		add_country_leader_trait = SLA_royal_form_6
+		SLA_anastasis_slav_papadopoulos = {
+			set_portraits = {
+				civilian = {
+					large = GFX_portrait_SLA_royal_form_6
+					small = GFX_idea_SLA_royal_form_6
+				}
+			}
+		}
+		set_country_flag = SLA_ascension_portrait_active
+	}
+}
+
+SLA_apply_royal_form_7 = {
+	if = {
+		limit = {
+			SLA_can_advance_royal_form = yes
+			OR = {
+				NOT = { has_country_flag = SLA_ascension_portrait_active }
+				NOT = { has_country_leader_with_trait = SLA_royal_form_7 }
+			}
+		}
+		SLA_clear_royal_form_traits = yes
+		add_country_leader_trait = SLA_royal_form_7
+		SLA_anastasis_slav_papadopoulos = {
+			set_portraits = {
+				civilian = {
+					large = GFX_portrait_SLA_royal_form_7
+					small = GFX_idea_SLA_royal_form_7
+				}
+			}
+		}
+		set_country_flag = SLA_ascension_portrait_active
+	}
+}
+
+SLA_apply_royal_form_8 = {
+	if = {
+		limit = {
+			SLA_can_advance_royal_form = yes
+			OR = {
+				NOT = { has_country_flag = SLA_ascension_portrait_active }
+				NOT = { has_country_leader_with_trait = SLA_royal_form_8 }
+			}
+		}
+		SLA_clear_royal_form_traits = yes
+		add_country_leader_trait = SLA_royal_form_8
+		SLA_anastasis_slav_papadopoulos = {
+			set_portraits = {
+				civilian = {
+					large = GFX_portrait_SLA_royal_form_8
+					small = GFX_idea_SLA_royal_form_8
+				}
+			}
+		}
+		set_country_flag = SLA_ascension_portrait_active
+	}
+}
+
+SLA_apply_royal_form_9 = {
+	if = {
+		limit = {
+			SLA_can_advance_royal_form = yes
+			OR = {
+				NOT = { has_country_flag = SLA_ascension_portrait_active }
+				NOT = { has_country_leader_with_trait = SLA_royal_form_9 }
+			}
+		}
+		SLA_clear_royal_form_traits = yes
+		add_country_leader_trait = SLA_royal_form_9
+		SLA_anastasis_slav_papadopoulos = {
+			set_portraits = {
+				civilian = {
+					large = GFX_portrait_SLA_royal_form_9
+					small = GFX_idea_SLA_royal_form_9
+				}
+			}
+		}
+		set_country_flag = SLA_ascension_portrait_active
+	}
+}
+
+# Restore the highest completed form for existing saves or a restored crown.
+SLA_refresh_royal_ascension = {
+	if = {
+		limit = {
+			SLA_can_advance_royal_form = yes
+			has_completed_focus = SLA_restore_the_crown
+		}
+		if = {
+			limit = { has_completed_focus = SLA_master_the_silver_crown }
+			SLA_apply_royal_form_9 = yes
+		}
+		else_if = {
+			limit = { has_completed_focus = SLA_listen_beyond_the_crown }
+			SLA_apply_royal_form_8 = yes
+		}
+		else_if = {
+			limit = { has_completed_focus = SLA_deepen_the_cobalt_aura }
+			SLA_apply_royal_form_7 = yes
+		}
+		else_if = {
+			limit = { has_completed_focus = SLA_train_beneath_the_blue_flame }
+			SLA_apply_royal_form_6 = yes
+		}
+		else_if = {
+			limit = { has_completed_focus = SLA_light_the_crimson_rite }
+			SLA_apply_royal_form_5 = yes
+		}
+		else_if = {
+			limit = { has_completed_focus = SLA_master_the_primal_crown }
+			SLA_apply_royal_form_4 = yes
+		}
+		else_if = {
+			limit = { has_completed_focus = SLA_keeper_of_the_shores }
+			SLA_apply_royal_form_3 = yes
+		}
+		else_if = {
+			limit = { has_completed_focus = SLA_the_kings_auditors }
+			SLA_apply_royal_form_2 = yes
+		}
+		else = {
+			SLA_apply_royal_form_1 = yes
+		}
+	}
+	else_if = {
+		limit = { has_country_flag = SLA_ascension_portrait_active }
+		if = {
+			limit = { has_country_leader = { character = SLA_anastasis_slav_papadopoulos ruling_only = yes } }
+			SLA_clear_royal_form_traits = yes
+		}
+		if = {
+			limit = { has_character = SLA_anastasis_slav_papadopoulos }
+			SLA_anastasis_slav_papadopoulos = {
+				set_portraits = {
+					civilian = {
+						large = GFX_portrait_SLA_anas
+						small = GFX_idea_SLA_anas_civilian
+					}
+				}
+			}
+		}
+		clr_country_flag = SLA_ascension_portrait_active
+	}
+}

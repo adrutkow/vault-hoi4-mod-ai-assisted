@@ -1,0 +1,94 @@
+leader_traits = {
+	SLA_royal_form_1 = {
+		random = no
+		sprite = 13
+		army_org_factor = 0.015
+		war_support_factor = 0.015
+	}
+
+	SLA_royal_form_2 = {
+		random = no
+		sprite = 13
+		army_org_factor = 0.02
+		army_attack_factor = 0.015
+		war_support_factor = 0.02
+	}
+
+	SLA_royal_form_3 = {
+		random = no
+		sprite = 13
+		army_org_factor = 0.025
+		army_attack_factor = 0.025
+		war_support_factor = 0.02
+	}
+
+	SLA_royal_form_4 = {
+		random = no
+		sprite = 13
+		army_org_factor = 0.03
+		army_attack_factor = 0.035
+		army_defence_factor = 0.02
+		war_support_factor = 0.025
+	}
+
+	SLA_royal_form_5 = {
+		random = no
+		sprite = 13
+		army_org_factor = 0.035
+		army_attack_factor = 0.04
+		army_defence_factor = 0.025
+		war_support_factor = 0.025
+		stability_factor = 0.015
+	}
+
+	SLA_royal_form_6 = {
+		random = no
+		sprite = 13
+		army_org_factor = 0.035
+		army_attack_factor = 0.045
+		army_defence_factor = 0.025
+		war_support_factor = 0.025
+		stability_factor = 0.015
+		planning_speed = 0.05
+	}
+
+	SLA_royal_form_7 = {
+		random = no
+		sprite = 13
+		army_org_factor = 0.04
+		army_attack_factor = 0.055
+		army_defence_factor = 0.03
+		war_support_factor = 0.025
+		stability_factor = 0.02
+		planning_speed = 0.06
+	}
+
+	SLA_royal_form_8 = {
+		random = no
+		sprite = 13
+		army_org_factor = 0.045
+		army_attack_factor = 0.06
+		army_defence_factor = 0.035
+		war_support_factor = 0.025
+		stability_factor = 0.02
+		planning_speed = 0.07
+	}
+
+	SLA_royal_form_9 = {
+		random = no
+		sprite = 13
+		army_org_factor = 0.05
+		army_attack_factor = 0.07
+		army_defence_factor = 0.04
+		war_support_factor = 0.025
+		stability_factor = 0.025
+		planning_speed = 0.09
+	}
+
+	SLA_reigning_monarch = {
+		random = no
+		sprite = 13
+		stability_factor = 0.015
+		political_power_gain = 0.04
+	}
+}

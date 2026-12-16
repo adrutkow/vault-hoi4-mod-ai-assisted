@@ -18,7 +18,10 @@ characters = {
 	SLA_anastasis_slav_papadopoulos = {
 		name = "Anastasis 'Slav' Papadopoulos"
 		portraits = {
-			civilian = { large = GFX_portrait_SLA_anas }
+			civilian = {
+				large = GFX_portrait_SLA_anas
+				small = GFX_idea_SLA_anas_civilian
+			}
 			army = {
 				large = GFX_portrait_SLA_anas_marshal
 				small = GFX_idea_generic_political_advisor_europe_2
@@ -42,6 +45,7 @@ characters = {
 		}
 		country_leader = {
 			ideology = despotism
+			traits = { SLA_reigning_monarch }
 		}
 		country_leader = {
 			ideology = fascism_ideology
